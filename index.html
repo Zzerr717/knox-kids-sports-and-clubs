@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knox Kids Sports &amp; Clubs – Knoxville youth sports, clubs and activities</title>
+  <meta name="description" content="Find kids sports, clubs and activities in Knoxville, TN. Filter by age, activity, season and area.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to listings</a>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Knoxville, Tennessee</p>
+      <h1>Knox Kids Sports &amp; Clubs</h1>
+      <p class="lead">Find sports, clubs and activities for kids in the Knoxville area. Filter by age, activity, season and where you live.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="filters" aria-label="Filter listings">
+      <form id="filter-form" autocomplete="off" role="search">
+        <div class="field field-search">
+          <label for="q">Search</label>
+          <input id="q" name="q" type="search" placeholder="Name, sport, park or neighborhood">
+        </div>
+        <div class="field">
+          <label for="age">Age group</label>
+          <select id="age" name="age"></select>
+        </div>
+        <div class="field">
+          <label for="activity">Activity</label>
+          <select id="activity" name="activity"></select>
+        </div>
+        <div class="field">
+          <label for="season">Season</label>
+          <select id="season" name="season"></select>
+        </div>
+        <div class="field">
+          <label for="area">Area</label>
+          <select id="area" name="area"></select>
+        </div>
+      </form>
+      <div class="status-row">
+        <p id="count" class="count" role="status" aria-live="polite"></p>
+        <ul id="pills" class="pills" aria-label="Active filters"></ul>
+        <button id="clear" class="btn btn-ghost" type="button" hidden>Clear filters</button>
+      </div>
+    </section>
+
+    <section id="results" aria-label="Listings">
+      <ul id="listings" class="grid"></ul>
+      <div id="empty" class="empty" hidden>
+        <h2>No programs match those filters</h2>
+        <p>Try removing a filter or searching with fewer words.</p>
+        <button id="empty-clear" class="btn" type="button">Clear filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Program details change often. Always confirm ages, dates and fees with the program before registering.</p>
+      <p>Know a program that should be listed? <a href="https://github.com/Zzerr717/knox-kids-sports-and-clubs" rel="noopener noreferrer" target="_blank">Suggest it on GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <script src="data/listings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
