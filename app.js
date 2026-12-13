@@ -18,7 +18,11 @@
     return a.name.localeCompare(b.name);
   });
 
-  var state = { q: "", age: "", activity: "", season: "", area: "" };
+  var state = { q: "", age: "", activity: "", season: "", area: "", mine: false, shared: null };
+  var PAGE_SIZE = 24;
+  var limit = PAGE_SIZE;
+  var FAV = window.KKS_FAV || null;
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6s-7.6-4.7-9.4-9.1C1.3 8.3 3.3 4.6 6.9 4.6c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.3 6.9-1.8 4.4-9.4 9.1-9.4 9.1z"/></svg>';
 
   var els = {
     q: document.getElementById("q"),
@@ -31,7 +35,20 @@
     clear: document.getElementById("clear"),
     emptyClear: document.getElementById("empty-clear"),
     list: document.getElementById("listings"),
-    empty: document.getElementById("empty")
+    empty: document.getElementById("empty"),
+    emptyTitle: document.getElementById("empty-title"),
+    emptyText: document.getElementById("empty-text"),
+    moreRow: document.getElementById("more-row"),
+    showMore: document.getElementById("show-more"),
+    moreNote: document.getElementById("more-note"),
+    mine: document.getElementById("mine-toggle"),
+    navMine: document.getElementById("nav-mine"),
+    note: document.getElementById("list-note"),
+    filters: document.getElementById("filters"),
+    toggle: document.getElementById("filter-toggle"),
+    filterCount: document.getElementById("filter-count"),
+    filterDone: document.getElementById("filter-done"),
+    stat: document.getElementById("stat-programs")
   };
 
   // Safe element helper: text is always set via textContent, never innerHTML.
@@ -51,6 +68,8 @@
   }
 
   function matches(item) {
+    if (state.shared && state.shared.indexOf(item.id) === -1) return false;
+    if (state.mine && !(FAV && FAV.has(item.id))) return false;
     var keys = ["age", "activity", "season", "area"];
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i];
@@ -80,36 +99,72 @@
     dl.appendChild(el("dd", "", value));
   }
 
+  // Contact text with phone numbers as tap-to-call links (text nodes only, no innerHTML).
+  var PHONE_RE = /\(?\b\d{3}\)?[-.\s]\d{3}[-.]\d{4}\b/g;
+  function contactNode(text) {
+    var dd = el("dd");
+    var str = String(text || "");
+    var last = 0, m;
+    PHONE_RE.lastIndex = 0;
+    while ((m = PHONE_RE.exec(str))) {
+      if (m.index > last) dd.appendChild(document.createTextNode(str.slice(last, m.index)));
+      var tel = el("a", "", m[0]);
+      tel.href = "tel:+1" + m[0].replace(/\D/g, "");
+      dd.appendChild(tel);
+      last = m.index + m[0].length;
+    }
+    if (last < str.length) dd.appendChild(document.createTextNode(str.slice(last)));
+    return dd;
+  }
+
+  function favButton(item) {
+    var btn = el("button", "fav-btn");
+    btn.type = "button";
+    btn.setAttribute("data-fav-id", item.id);
+    btn.setAttribute("data-fav-name", item.name);
+    var on = !!(FAV && FAV.has(item.id));
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) btn.classList.add("is-on");
+    btn.setAttribute("aria-label", (on ? "Remove " : "Save ") + item.name + (on ? " from" : " to") + " My list");
+    btn.innerHTML = HEART; // static markup constant, no listing data
+    return btn;
+  }
+
   function renderCard(item) {
     var li = el("li");
     var card = el("article", "card" + (item.featured ? " is-featured" : ""));
 
-    card.appendChild(el("h2", "", item.name));
-
+    var top = el("div", "card-top");
     var badges = el("div", "badges");
     if (item.featured) badges.appendChild(el("span", "badge badge-featured", "Featured"));
     (item.activities || []).forEach(function (a) { badges.appendChild(el("span", "badge badge-activity", a)); });
-    (item.seasons || []).forEach(function (s) { badges.appendChild(el("span", "badge badge-season", s)); });
-    (item.areas || []).forEach(function (a) { badges.appendChild(el("span", "badge badge-area", a)); });
-    card.appendChild(badges);
+    top.appendChild(badges);
+    if (item.id) top.appendChild(favButton(item));
+    card.appendChild(top);
 
+    card.appendChild(el("h2", "", item.name));
     card.appendChild(el("p", "desc", item.description));
 
     var dl = el("dl", "details");
     detailRow(dl, "Ages", item.ageDisplay);
     detailRow(dl, "Season", item.seasonDisplay);
-    detailRow(dl, "Location", item.location);
-    detailRow(dl, "Contact", item.contact);
+    if ((item.areas || []).length) detailRow(dl, "Serves", item.areas.join(", "));
+    detailRow(dl, "Where", item.location);
+    dl.appendChild(el("dt", "", "Contact"));
+    dl.appendChild(contactNode(item.contact));
     card.appendChild(dl);
 
     var href = safeUrl(item.website);
     if (href) {
       var actions = el("div", "card-actions");
-      var a = el("a", "link", "Website / registration");
+      var a = el("a", "link", "Visit official site ");
+      var arrow = el("span", "", "\u2197");
+      arrow.setAttribute("aria-hidden", "true");
+      a.appendChild(arrow);
       a.href = href;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      a.setAttribute("aria-label", "Website and registration for " + item.name + " (opens in a new tab)");
+      a.setAttribute("aria-label", "Visit the official site for " + item.name + " (opens in a new tab)");
       actions.appendChild(a);
       card.appendChild(actions);
     }
@@ -123,6 +178,7 @@
       if (state[k]) out.push({ key: k, label: LABELS[k] + ": " + state[k] });
     });
     if (state.q) out.push({ key: "q", label: "Search: \u201c" + state.q + "\u201d" });
+    if (state.shared) out.push({ key: "shared", label: "Shared list" });
     return out;
   }
 
@@ -270,17 +326,110 @@
     bannerSlot.hidden = false;
   }
 
+  function renderNote() {
+    if (!els.note) return;
+    els.note.textContent = "";
+    if (!state.mine && !state.shared) { els.note.hidden = true; return; }
+    var p = el("p");
+    var actions = [];
+    if (state.shared) {
+      p.textContent = "You're viewing a list of " + state.shared.length + " program" + (state.shared.length === 1 ? "" : "s") + " someone shared with you.";
+      actions.push(noteButton("Save all to My list", "btn", function () {
+        if (!FAV) return;
+        var current = FAV.get();
+        state.shared.forEach(function (id) { if (current.indexOf(id) === -1) current.push(id); });
+        FAV.set(current);
+        FAV.toast("Saved to My list");
+      }));
+    } else {
+      var n = FAV ? FAV.get().length : 0;
+      p.textContent = n
+        ? "Your saved programs (" + n + "). Your list stays on this device."
+        : "Your list is empty. Tap the heart on any program to save it here.";
+      if (n) actions.push(noteButton("Share my list", "btn", shareList));
+    }
+    actions.push(noteButton("Show all programs", "btn btn-outline", function () {
+      state.mine = false;
+      state.shared = null;
+      limit = PAGE_SIZE;
+      render();
+    }));
+    els.note.appendChild(p);
+    actions.forEach(function (b) { els.note.appendChild(b); });
+    els.note.hidden = false;
+  }
+
+  function noteButton(label, cls, fn) {
+    var b = el("button", cls, label);
+    b.type = "button";
+    b.addEventListener("click", fn);
+    return b;
+  }
+
+  function shareList() {
+    var ids = FAV ? FAV.get() : [];
+    if (!ids.length) return;
+    var url = window.location.origin + window.location.pathname + "?list=" + ids.map(encodeURIComponent).join(",");
+    var title = "My Knox Kids Sports list";
+    if (navigator.share) {
+      navigator.share({ title: title, text: "Programs I saved on Knox Kids Sports & Clubs", url: url }).catch(function () {});
+      return;
+    }
+    var done = function () { if (FAV) FAV.toast("Link copied. Paste it in a text or email."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt("Copy this link:", url); });
+    else window.prompt("Copy this link:", url);
+  }
+
+  // Keep the address bar in sync so filtered views can be bookmarked or shared.
+  function syncUrl() {
+    if (!window.history || !window.history.replaceState) return;
+    var params = new URLSearchParams();
+    if (state.q) params.set("q", state.q);
+    ["age", "activity", "season", "area"].forEach(function (k) { if (state[k]) params.set(k, state[k]); });
+    if (state.mine) params.set("mine", "1");
+    if (state.shared) params.set("list", state.shared.join(","));
+    var qs = params.toString();
+    try { window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash); } catch (e) { /* file:// etc. */ }
+  }
+
   function render() {
     var results = listings.filter(matches);
     var frag = document.createDocumentFragment();
-    results.forEach(function (item) { frag.appendChild(renderCard(item)); });
+    results.slice(0, limit).forEach(function (item) { frag.appendChild(renderCard(item)); });
     els.list.textContent = "";
     els.list.appendChild(frag);
     els.empty.hidden = results.length !== 0;
+    if (results.length === 0 && els.emptyTitle) {
+      if (state.mine && !activeFilters().length) {
+        els.emptyTitle.textContent = "Nothing saved yet";
+        els.emptyText.textContent = "Tap the heart on any program to add it to My list. It's saved on this device, no account needed.";
+      } else {
+        els.emptyTitle.textContent = "No programs match those filters";
+        els.emptyText.textContent = "Try removing a filter, picking a nearby area or searching with fewer words.";
+      }
+    }
+    if (els.moreRow) {
+      var left = results.length - Math.min(limit, results.length);
+      els.moreRow.hidden = left <= 0;
+      if (left > 0) {
+        els.showMore.textContent = "Show " + Math.min(left, PAGE_SIZE) + " more programs";
+        els.moreNote.textContent = "Showing " + Math.min(limit, results.length) + " of " + results.length;
+      }
+    }
 
-    els.count.textContent = results.length === listings.length
-      ? "Showing all " + listings.length + " programs"
-      : "Showing " + results.length + " of " + listings.length + " programs";
+    var total = listings.length;
+    if (state.mine) els.count.textContent = results.length + " saved program" + (results.length === 1 ? "" : "s");
+    else if (state.shared) els.count.textContent = results.length + " shared program" + (results.length === 1 ? "" : "s");
+    else els.count.textContent = results.length === total
+      ? "All " + total + " programs"
+      : results.length + " of " + total + " programs";
+    if (els.mine) els.mine.setAttribute("aria-pressed", state.mine ? "true" : "false");
+    if (els.filterDone) els.filterDone.textContent = results.length ? "Show " + results.length + " program" + (results.length === 1 ? "" : "s") : "No matches yet";
+    var selected = ["age", "activity", "season", "area"].filter(function (k) { return !!state[k]; }).length;
+    if (els.filterCount) { els.filterCount.textContent = selected ? String(selected) : ""; els.filterCount.hidden = !selected; }
+    ["age", "activity", "season", "area"].forEach(function (k) { els[k].classList.toggle("has-value", !!state[k]); });
+    renderNote();
+    syncUrl();
 
     var filters = activeFilters();
     els.pills.textContent = "";
@@ -296,12 +445,14 @@
       li.appendChild(btn);
       els.pills.appendChild(li);
     });
-    els.clear.hidden = filters.length === 0;
+    els.clear.hidden = filters.length === 0 && !state.mine;
 
     renderAreaBanner();
   }
 
   function setFilter(key, value) {
+    limit = PAGE_SIZE;
+    if (key === "shared") { state.shared = null; render(); return; }
     state[key] = value;
     els[key].value = value;
     render();
@@ -309,14 +460,71 @@
 
   function clearAll() {
     ["q", "age", "activity", "season", "area"].forEach(function (k) { state[k] = ""; els[k].value = ""; });
+    state.mine = false;
+    state.shared = null;
+    limit = PAGE_SIZE;
     render();
   }
 
   ["age", "activity", "season", "area"].forEach(function (k) {
     fillSelect(k);
-    els[k].addEventListener("change", function () { state[k] = els[k].value; render(); });
+    els[k].addEventListener("change", function () { state[k] = els[k].value; limit = PAGE_SIZE; render(); });
   });
-  els.q.addEventListener("input", function () { state.q = els.q.value.trim(); render(); });
+  var qTimer = null;
+  els.q.addEventListener("input", function () {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function () { state.q = els.q.value.trim(); limit = PAGE_SIZE; render(); }, 120);
+  });
+  if (els.showMore) els.showMore.addEventListener("click", function () {
+    var first = limit;
+    limit += PAGE_SIZE;
+    render();
+    // Move focus to the first newly shown card for keyboard and screen reader users.
+    var next = els.list.children[first];
+    var focusable = next && next.querySelector("a.link, button");
+    if (focusable) focusable.focus({ preventScroll: true });
+  });
+
+  // ---- My list (favorites) ----
+  function showMine(on) {
+    state.mine = on;
+    if (on) state.shared = null;
+    limit = PAGE_SIZE;
+    render();
+  }
+  if (els.mine) els.mine.addEventListener("click", function () { showMine(!state.mine); });
+  if (els.navMine) els.navMine.addEventListener("click", function (e) {
+    e.preventDefault();
+    showMine(true);
+    if (els.filters) els.filters.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  if (FAV) FAV.onChange(function () { if (state.mine) render(); else renderNote(); });
+
+  // ---- Collapsible filters on phones ----
+  var narrow = window.matchMedia ? window.matchMedia("(max-width: 699px)") : null;
+  function setOpen(open) {
+    if (!els.filters) return;
+    els.filters.classList.toggle("is-open", open);
+    if (els.toggle) els.toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function applyLayout() {
+    if (!els.filters) return;
+    var collapsible = !!(narrow && narrow.matches);
+    els.filters.classList.toggle("is-collapsible", collapsible);
+    setOpen(!collapsible);
+  }
+  applyLayout();
+  if (narrow) {
+    if (narrow.addEventListener) narrow.addEventListener("change", applyLayout);
+    else if (narrow.addListener) narrow.addListener(applyLayout);
+  }
+  if (els.toggle) els.toggle.addEventListener("click", function () { setOpen(!els.filters.classList.contains("is-open")); });
+  if (els.filterDone) els.filterDone.addEventListener("click", function () {
+    setOpen(false);
+    var results = document.getElementById("results");
+    if (results) results.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  if (els.stat) els.stat.textContent = String(listings.length);
   els.clear.addEventListener("click", clearAll);
   els.emptyClear.addEventListener("click", clearAll);
   document.getElementById("filter-form").addEventListener("submit", function (e) { e.preventDefault(); });
@@ -334,6 +542,14 @@
     if (q) {
       q = q.replace(/\s+/g, " ").trim().slice(0, 100);
       if (q) { state.q = q; els.q.value = q; }
+    }
+    if (params.get("mine") === "1") state.mine = true;
+    var list = params.get("list");
+    if (list) {
+      var known = {};
+      listings.forEach(function (l) { known[l.id] = true; });
+      var ids = list.split(",").filter(function (id) { return known[id]; }).slice(0, 200);
+      if (ids.length) { state.shared = ids; state.mine = false; }
     }
   }
   applyQueryParams();

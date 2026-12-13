@@ -3,7 +3,8 @@
  * Static SEO page generator for https://knoxkidsports.com
  *
  * Reads data/listings.js (and data/sponsors.js for the area and sport banners) and writes:
- *   - <slug>/index.html  for every landing page defined in PAGES below (39 pages)
+ *   - <slug>/index.html  for every landing page defined in PAGES below
+ *   - <area>/<activity>/index.html  town + sport combo pages (see buildCombos)
  *   - sitemap.xml        for the homepage plus every landing page
  *
  * No dependencies. Run from anywhere:   node scripts/build-seo-pages.js
@@ -22,6 +23,8 @@ const CONTACT_EMAIL = "hello@knoxkidsports.com";
 const REPO_URL = "https://github.com/Zzerr717/knox-kids-sports-and-clubs";
 // Bump this when listings change so search engines see fresh content (YYYY-MM-DD).
 const LASTMOD = "2026-12-13";
+// Human-readable form of LASTMOD for the "Listings last reviewed" footer line.
+const LASTMOD_LABEL = new Date(LASTMOD + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 // ---------- Load listings (data/listings.js assigns window.KNOX_LISTINGS) ----------
 function loadListings() {
@@ -587,35 +590,132 @@ const GROUPS = [
   { key: "season", heading: "Browse by Season & Age", homeHeading: "Seasons & Ages" }
 ];
 
+const OG_IMAGE = SITE + "/assets/og-image.png";
+const BEACON = '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "6babe36c0384481cbdd53ba42824a77b"}\'></' + 'script>';
+
+// ---------- Town + sport combo pages (/<area-slug>/<activity-slug>/) ----------
+// Generated only when a town has at least COMBO_MIN programs for a sport, at least COMBO_MIN_LOCAL of them
+// are local (tagged to 3 or fewer areas, so regional programs alone never make a page), and the combo
+// is smaller than both its area page and its activity page (no near-duplicates).
+const COMBO_MIN = 3;
+const COMBO_MIN_LOCAL = 2;
+const COMBO_LOCAL_MAX_AREAS = 3;
+const ACTIVITY_PHRASE = {
+  "Soccer": "Youth Soccer",
+  "Baseball/Softball": "Youth Baseball & Softball",
+  "Basketball": "Youth Basketball",
+  "Flag Football": "Youth Flag Football",
+  "Lacrosse": "Youth Lacrosse",
+  "Hockey": "Kids Hockey & Ice Skating",
+  "Martial Arts": "Kids Martial Arts",
+  "Swimming": "Kids Swim Lessons & Swim Teams",
+  "Dance": "Kids Dance Classes",
+  "Scouts": "Scouts & Youth Organizations",
+  "Parks & Rec": "Parks & Rec Youth Programs",
+  "Golf": "Junior Golf",
+  "Cheer": "Youth Cheer & Tumbling",
+  "Outdoors": "Kids Outdoor Programs & Fishing",
+  "Other": "Kids Clubs, STEM & Arts"
+};
+// How a town reads in a sentence / title ("in Farragut, TN").
+function placeName(areaPage) {
+  if (areaPage.filter[1] === "City") return "Knoxville City & South Knoxville";
+  return areaPage.name;
+}
+
+function buildCombos(listings) {
+  const acts = PAGES.filter((p) => p.group === "activity");
+  const areas = PAGES.filter((p) => p.group === "area");
+  const out = [];
+  areas.forEach((A) => {
+    const areaCount = listings.filter(A.match).length;
+    acts.forEach((B) => {
+      const matches = listings.filter((x) => A.match(x) && B.match(x));
+      const local = matches.filter((x) => (x.areas || []).length <= COMBO_LOCAL_MAX_AREAS).length;
+      const actCount = listings.filter(B.match).length;
+      if (matches.length < COMBO_MIN || local < COMBO_MIN_LOCAL) return;
+      if (matches.length >= actCount || matches.length >= areaCount) return;
+      out.push({ area: A, activity: B, slug: A.slug + "/" + B.slug, matches: matches });
+    });
+  });
+  return out;
+}
+
+function listJoin(items) {
+  if (items.length <= 1) return items.join("");
+  if (items.length === 2) return items[0] + " and " + items[1];
+  return items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+}
+
+function ageSpan(matches) {
+  const order = ["3-5", "6-8", "9-12", "13-15"];
+  const present = order.filter((g) => matches.some((m) => (m.ageGroups || []).indexOf(g) !== -1));
+  if (!present.length) return "";
+  return "ages " + present[0].split("-")[0] + " to " + present[present.length - 1].split("-")[1];
+}
+
+function seasonList(matches) {
+  const order = ["Spring", "Summer", "Fall", "Winter", "Year-round"];
+  return order.filter((s) => matches.some((m) => (m.seasons || []).indexOf(s) !== -1));
+}
+
+function comboMeta(combo) {
+  const phrase = ACTIVITY_PHRASE[combo.activity.filter[1]] || combo.activity.name;
+  const place = placeName(combo.area);
+  const n = combo.matches.length;
+  const names = combo.matches.map((m) => m.name);
+  const h1 = phrase + " in " + place + ", TN";
+  const title = h1 + " | " + n + " Programs Compared";
+  const ages = ageSpan(combo.matches);
+  const seasons = seasonList(combo.matches).map((s) => s.toLowerCase());
+  let description = n + " " + phrase.toLowerCase() + " options for " + place + " families, including " + listJoin(names.slice(0, 2)) +
+    ". Compare ages, seasons, locations and sign-up links.";
+  if (description.length > 160) description = n + " " + phrase.toLowerCase() + " options for " + place + " families. Compare ages, seasons, locations and sign-up links in one place.";
+  const intro = [
+    "We list " + n + " " + phrase.toLowerCase() + " options that serve " + place + " families, including " + listJoin(names.slice(0, 3)) + ".",
+    (ages ? "Together they cover " + ages : "Programs run") + (seasons.length ? ", with seasons in " + listJoin(seasons) : "") +
+      ". Each listing links to the program's own website so you can check current dates, fees and registration."
+  ];
+  return { phrase, place, h1, title, description, intro, lead: n + " programs near " + place + ", side by side." };
+}
+
 // ---------- HTML builders ----------
+const PHONE_RE = /(\(?\b\d{3}\)?[-.\s]\d{3}[-.]\d{4}\b)/g;
+// Contact text with phone numbers turned into tap-to-call links (text is escaped first).
+function contactHtml(text) {
+  return esc(text).replace(PHONE_RE, (m) => '<a href="tel:+1' + m.replace(/\D/g, "") + '">' + m + "</a>");
+}
+
 function renderCard(item) {
   const badges = [];
   if (item.featured) badges.push('<span class="badge badge-featured">Featured</span>');
   (item.activities || []).forEach((a) => badges.push('<span class="badge badge-activity">' + esc(a) + "</span>"));
-  (item.seasons || []).forEach((s) => badges.push('<span class="badge badge-season">' + esc(s) + "</span>"));
-  (item.areas || []).forEach((a) => badges.push('<span class="badge badge-area">' + esc(a) + "</span>"));
 
   const href = safeUrl(item.website);
   const action = href
     ? '\n          <div class="card-actions"><a class="link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
-      esc("Website and registration for " + item.name + " (opens in a new tab)") + '">Website / registration</a></div>'
+      esc("Visit the official site for " + item.name + " (opens in a new tab)") + '">Visit official site <span aria-hidden="true">&#8599;</span></a></div>'
     : "";
+  const where = (item.areas || []).join(", ");
 
   return [
     "        <li>",
     '          <article class="card' + (item.featured ? " is-featured" : "") + '">',
+    '          <div class="card-top"><div class="badges">' + badges.join("") + "</div>" +
+      '<button type="button" class="fav-btn" data-fav-id="' + esc(item.id) + '" data-fav-name="' + esc(item.name) + '" aria-pressed="false" aria-label="' +
+      esc("Save " + item.name + " to My list") + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6s-7.6-4.7-9.4-9.1C1.3 8.3 3.3 4.6 6.9 4.6c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.3 6.9-1.8 4.4-9.4 9.1-9.4 9.1z"/></svg></button></div>',
     "          <h3>" + esc(item.name) + "</h3>",
-    '          <div class="badges">' + badges.join("") + "</div>",
     '          <p class="desc">' + esc(item.description) + "</p>",
     '          <dl class="details">',
     "            <dt>Ages</dt><dd>" + esc(item.ageDisplay) + "</dd>",
     "            <dt>Season</dt><dd>" + esc(item.seasonDisplay) + "</dd>",
-    "            <dt>Location</dt><dd>" + esc(item.location) + "</dd>",
-    "            <dt>Contact</dt><dd>" + esc(item.contact) + "</dd>",
+    where ? "            <dt>Serves</dt><dd>" + esc(where) + "</dd>" : "",
+    "            <dt>Where</dt><dd>" + esc(item.location) + "</dd>",
+    "            <dt>Contact</dt><dd>" + contactHtml(item.contact) + "</dd>",
     "          </dl>" + action,
     "          </article>",
     "        </li>"
-  ].join("\n");
+  ].filter((l) => l !== "").join("\n");
 }
 
 // Banners on the area and activity landing pages (data/sponsors.js):
@@ -628,7 +728,7 @@ function renderPaidBanner(paid, kind, name) {
   let logo = "";
   if (paid.logoUrl) {
     const abs = safeUrl(paid.logoUrl);
-    const rel = !abs && /^[A-Za-z0-9._\/-]+$/.test(paid.logoUrl) && paid.logoUrl.indexOf("//") !== 0 ? "../" + paid.logoUrl.replace(/^\/+/, "") : null;
+    const rel = !abs && /^[A-Za-z0-9._\/-]+$/.test(paid.logoUrl) && paid.logoUrl.indexOf("//") !== 0 ? "/" + paid.logoUrl.replace(/^\/+/, "") : null;
     const src = abs || rel;
     if (src) logo = '\n        <img class="area-banner-logo" src="' + esc(src) + '" alt="' + esc(paid.businessName + " logo") + '" loading="lazy">';
   }
@@ -710,14 +810,25 @@ function renderAreaBanner(page, sponsors) {
 function renderActivityBanner(page, sponsors) {
   if (!sponsors || page.group !== "activity" || !page.filter || page.filter[0] !== "activity") return "";
   const activity = page.filter[1];
+  return renderSportGear(sponsors, activity, "");
+}
+
+// Sport banner for an activity page (area = "") or a town + sport combo page.
+// Priority: paid area sponsor (combo only) > paid sport sponsor > sport gear banner.
+function renderSportGear(sponsors, activity, area) {
+  if (!sponsors) return "";
+  if (area) {
+    const paidArea = typeof sponsors.getAreaSponsor === "function" ? sponsors.getAreaSponsor(area) : null;
+    if (paidArea) return renderPaidBanner(paidArea, "area", area);
+  }
   const label = typeof sponsors.activityLabel === "function" ? sponsors.activityLabel(activity) : activity;
   const paid = typeof sponsors.getSportSponsor === "function" ? sponsors.getSportSponsor(activity) : null;
   if (paid) return renderPaidBanner(paid, "sport", label);
   const gear = typeof sponsors.getGearBanner === "function" ? sponsors.getGearBanner(activity) : sponsors.defaultGearBanner;
   if (!gear) return "";
   return renderGearBanner(sponsors, gear, {
-    title: sponsors.sportBannerTitle(activity),
-    ariaLabel: "Youth sports gear for " + label,
+    title: typeof sponsors.sportBannerTitle === "function" ? sponsors.sportBannerTitle(activity, area) : "Gear Up for " + (area ? area + " " : "") + label,
+    ariaLabel: "Youth sports gear for " + (area ? area + " " : "") + label,
     sponsorLabel: "Sponsor " + label,
     mailtoSubject: "Sport Banner Sponsorship - " + label
   });
@@ -727,188 +838,320 @@ function renderBanner(page, sponsors) {
   return page.group === "activity" ? renderActivityBanner(page, sponsors) : renderAreaBanner(page, sponsors);
 }
 
-function chipsFor(group, currentSlug, prefix) {
+function chipsFor(group, currentSlug) {
   return PAGES.filter((p) => p.group === group && p.slug !== currentSlug)
-    .map((p) => '<li><a class="chip" href="' + prefix + p.slug + '/">' + esc(p.chip) + "</a></li>")
+    .map((p) => '<li><a class="chip" href="/' + p.slug + '/">' + esc(p.chip) + "</a></li>")
     .join("\n          ");
 }
 
-function deepLink(page, prefix) {
-  return prefix + "?" + page.filter[0] + "=" + encodeURIComponent(page.filter[1]);
+function chipSection(id, heading, chips) {
+  if (!chips) return "";
+  return [
+    '      <section class="browse-group" aria-labelledby="browse-' + id + '">',
+    '        <h2 id="browse-' + id + '">' + esc(heading) + "</h2>",
+    '        <ul class="chips">',
+    "          " + chips,
+    "        </ul>",
+    "      </section>"
+  ].join("\n");
 }
 
-function buildPage(page, listings, sponsors) {
-  const url = SITE + "/" + page.slug + "/";
-  const matches = listings.filter(page.match);
-  if (matches.length === 0) throw new Error("No listings for " + page.slug);
-  const fullTitle = page.title + " | " + SITE_NAME;
+function deepLink(filters) {
+  return "/?" + filters.map((f) => f[0] + "=" + encodeURIComponent(f[1])).join("&");
+}
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "CollectionPage",
-        "@id": url + "#page",
-        name: page.h1,
-        url: url,
-        description: page.description,
-        inLanguage: "en-US",
-        isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE + "/" },
-        about: "Youth sports, clubs and activities in Knoxville, Tennessee",
-        spatialCoverage: { "@type": "City", name: "Knoxville", address: { "@type": "PostalAddress", addressRegion: "TN", addressCountry: "US" } },
-        breadcrumb: { "@id": url + "#breadcrumb" },
-        mainEntity: { "@id": url + "#list" }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": url + "#breadcrumb",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
-          { "@type": "ListItem", position: 2, name: page.name, item: url }
-        ]
-      },
-      {
-        "@type": "ItemList",
-        "@id": url + "#list",
-        name: page.h1,
-        numberOfItems: matches.length,
-        itemListElement: matches.map((m, idx) => {
-          const entry = { "@type": "ListItem", position: idx + 1, name: m.name };
-          const u = safeUrl(m.website);
-          if (u) entry.url = u;
-          return entry;
-        })
-      }
-    ]
-  };
-
-  const groupSections = GROUPS.map((g) => {
-    const chips = chipsFor(g.key, page.slug, "../");
-    if (!chips) return "";
-    const heading = g.key === page.group && g.key === "activity" ? "Browse Other Sports" : g.heading;
-    return [
-      '      <section class="browse-group" aria-labelledby="browse-' + g.key + '">',
-      '        <h2 id="browse-' + g.key + '">' + esc(heading) + "</h2>",
-      '        <ul class="chips">',
-      "          " + chips,
-      "        </ul>",
-      "      </section>"
-    ].join("\n");
-  }).filter(Boolean).join("\n");
-
-  const count = matches.length;
-  const countText = count + (count === 1 ? " program" : " programs");
-
+// Shared <head> tags: title, description, canonical, Open Graph / Twitter share previews, icons, styles.
+function headHtml(opts) {
   return [
     "<!DOCTYPE html>",
     '<html lang="en">',
     "<head>",
     '  <meta charset="utf-8">',
     '  <meta name="viewport" content="width=device-width, initial-scale=1">',
-    "  <title>" + esc(fullTitle) + "</title>",
-    '  <meta name="description" content="' + esc(page.description) + '">',
-    '  <link rel="canonical" href="' + esc(url) + '">',
+    "  <title>" + esc(opts.title) + "</title>",
+    '  <meta name="description" content="' + esc(opts.description) + '">',
+    '  <link rel="canonical" href="' + esc(opts.url) + '">',
+    '  <meta name="theme-color" content="#c2410c">',
+    '  <link rel="icon" href="/favicon.ico" sizes="any">',
+    '  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">',
+    '  <link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+    '  <link rel="manifest" href="/site.webmanifest">',
     "",
     '  <meta property="og:type" content="website">',
-    '  <meta property="og:url" content="' + esc(url) + '">',
-    '  <meta property="og:title" content="' + esc(fullTitle) + '">',
-    '  <meta property="og:description" content="' + esc(page.description) + '">',
     '  <meta property="og:site_name" content="' + esc(SITE_NAME) + '">',
+    '  <meta property="og:locale" content="en_US">',
+    '  <meta property="og:url" content="' + esc(opts.url) + '">',
+    '  <meta property="og:title" content="' + esc(opts.ogTitle || opts.title) + '">',
+    '  <meta property="og:description" content="' + esc(opts.description) + '">',
+    '  <meta property="og:image" content="' + OG_IMAGE + '">',
+    '  <meta property="og:image:width" content="1200">',
+    '  <meta property="og:image:height" content="630">',
+    '  <meta property="og:image:alt" content="Knox Kids Sports &amp; Clubs: kids sports, clubs and camps in Knoxville and East Tennessee">',
+    '  <meta name="twitter:card" content="summary_large_image">',
+    '  <meta name="twitter:title" content="' + esc(opts.ogTitle || opts.title) + '">',
+    '  <meta name="twitter:description" content="' + esc(opts.description) + '">',
+    '  <meta name="twitter:image" content="' + OG_IMAGE + '">',
     "",
-    '  <meta name="twitter:card" content="summary">',
-    '  <meta name="twitter:title" content="' + esc(fullTitle) + '">',
-    '  <meta name="twitter:description" content="' + esc(page.description) + '">',
-    "",
-    '  <script type="application/ld+json">',
-    safeJson(jsonLd),
-    "  <\/script>",
-    '  <link rel="stylesheet" href="../styles.css">',
-    "</head>",
-    "<body>",
+    opts.jsonLd.map((obj) => '  <script type="application/ld+json">\n' + safeJson(obj) + "\n  </" + "script>").join("\n"),
+    '  <link rel="stylesheet" href="/styles.css">',
+    "</head>"
+  ].join("\n");
+}
+
+function siteHeader() {
+  return [
     '  <a class="skip-link" href="#results">Skip to listings</a>',
-    '  <header class="hero">',
-    '    <div class="wrap">',
-    '      <nav class="hero-nav" aria-label="Site links">',
-    '        <a class="hero-btn" href="../">All Programs</a>',
-    '        <a class="hero-btn" href="mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent("Program submission - " + SITE_NAME) + '">Submit a Program</a>',
-    '        <a class="hero-btn hero-btn-solid" href="mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / Feature</a>',
+    '  <header class="site-header">',
+    '    <div class="wrap site-bar">',
+    '      <a class="brand" href="/" aria-label="Knox Kids Sports &amp; Clubs home"><img src="/assets/logo.svg" width="36" height="36" alt=""><span class="brand-name">Knox Kids <span>Sports &amp; Clubs</span></span></a>',
+    '      <nav class="site-nav" aria-label="Site">',
+    '        <a class="nav-link nav-hide-sm" href="/">All programs</a>',
+    '        <a class="nav-link nav-fav" href="/?mine=1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6s-7.6-4.7-9.4-9.1C1.3 8.3 3.3 4.6 6.9 4.6c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.3 6.9-1.8 4.4-9.4 9.1-9.4 9.1z"/></svg>My list<span class="fav-count" data-fav-count hidden></span></a>',
     "      </nav>",
-    '      <p class="eyebrow">Knoxville, Tennessee</p>',
-    "      <h1>" + esc(page.h1) + "</h1>",
-    '      <p class="lead">' + esc(page.lead) + "</p>",
     "    </div>",
-    "  </header>",
+    "  </header>"
+  ].join("\n");
+}
+
+function breadcrumbHtml(crumbs) {
+  return [
+    '    <nav class="breadcrumb" aria-label="Breadcrumb">',
+    "      <ol>",
+    crumbs.map((c, i) => i === crumbs.length - 1
+      ? '        <li aria-current="page">' + esc(c.name) + "</li>"
+      : '        <li><a href="' + esc(c.path) + '">' + esc(c.name) + "</a></li>").join("\n"),
+    "      </ol>",
+    "    </nav>"
+  ].join("\n");
+}
+
+function breadcrumbJsonLd(crumbs, label) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    name: label,
+    itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: SITE + c.path }))
+  };
+}
+
+function collectionJsonLd(url, name, description, matches) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": url + "#page",
+    name: name,
+    url: url,
+    description: description,
+    inLanguage: "en-US",
+    isPartOf: { "@type": "WebSite", "@id": SITE + "/#website", name: SITE_NAME, url: SITE + "/" },
+    about: "Youth sports, clubs and activities in Knoxville and East Tennessee",
+    mainEntity: {
+      "@type": "ItemList",
+      name: name,
+      numberOfItems: matches.length,
+      itemListElement: matches.map((m, idx) => {
+        const entry = { "@type": "ListItem", position: idx + 1, name: m.name };
+        const u = safeUrl(m.website);
+        if (u) entry.url = u;
+        return entry;
+      })
+    }
+  };
+}
+
+function footerHtml() {
+  return [
+    '  <footer class="footer">',
+    '    <div class="wrap footer-inner">',
+    '      <div class="footer-brand"><img src="/assets/logo.svg" width="32" height="32" alt=""><div><strong>Knox Kids Sports &amp; Clubs</strong><p>A free, family-run directory of kids sports, clubs and activities around Knoxville and East Tennessee.</p></div></div>',
+    "      <p>Program details change often. Always confirm ages, dates and fees with the program before registering. Listings last reviewed " + esc(LASTMOD_LABEL) + ".</p>",
+    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Program submission - " + SITE_NAME) + '">Submit a program</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a></p>',
+    '      <p>Questions or corrections? Email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> or <a href="' + REPO_URL + '" rel="noopener noreferrer" target="_blank">suggest it on GitHub</a>.</p>',
+    "    </div>",
+    "  </footer>",
+    '  <script src="/favorites.js" defer></' + "script>",
+    "  " + BEACON
+  ].join("\n");
+}
+
+function pageHtml(o) {
+  const count = o.matches.length;
+  const countText = count + (count === 1 ? " program" : " programs");
+  return [
+    headHtml({ title: o.title, ogTitle: o.ogTitle, description: o.description, url: o.url, jsonLd: o.jsonLd }),
+    "<body>",
+    siteHeader(),
+    '  <section class="hero hero-page">',
+    '    <div class="wrap">',
+    '      <p class="eyebrow">' + esc(o.eyebrow) + "</p>",
+    "      <h1>" + esc(o.h1) + "</h1>",
+    '      <p class="lead">' + esc(o.lead) + "</p>",
+    "    </div>",
+    "  </section>",
     "",
     '  <main class="wrap">',
-    '    <nav class="breadcrumb" aria-label="Breadcrumb">',
-    '      <ol>',
-    '        <li><a href="../">Home</a></li>',
-    '        <li aria-current="page">' + esc(page.name) + "</li>",
-    "      </ol>",
-    "    </nav>",
+    breadcrumbHtml(o.crumbs),
     "",
     '    <section class="intro" aria-label="About these programs">',
-    page.intro.map((p) => "      <p>" + esc(p) + "</p>").join("\n"),
-    '      <p class="intro-actions"><a class="btn" href="' + esc(deepLink(page, "../")) + '">Filter these further on the full directory</a> <a class="btn btn-outline" href="../">All filters on full directory</a></p>',
+    o.intro.map((p) => "      <p>" + p + "</p>").join("\n"),
+    '      <p class="intro-actions"><a class="btn" href="' + esc(o.deepLink) + '">Filter by age &amp; season</a> <a class="btn btn-outline" href="/">See all programs</a></p>',
     "    </section>",
     "",
-    ...(renderBanner(page, sponsors) ? [renderBanner(page, sponsors), ""] : []),
+    ...(o.banner ? [o.banner, ""] : []),
     '    <section id="results" aria-labelledby="results-heading">',
     '      <h2 id="results-heading" class="results-heading">' + esc(countText) + "</h2>",
     '      <ul class="grid">',
-    matches.map(renderCard).join("\n"),
+    o.matches.map(renderCard).join("\n"),
     "      </ul>",
     "    </section>",
     "",
     '    <section class="browse" aria-label="More Knoxville kids sports and activities">',
-    groupSections,
+    o.browse.filter(Boolean).join("\n"),
     "    </section>",
     "  </main>",
     "",
-    '  <footer class="footer">',
-    '    <div class="wrap">',
-    "      <p>Program details change often. Always confirm ages, dates and fees with the program before registering.</p>",
-    '      <p class="footer-links"><a href="../">Back to all Knoxville kids sports &amp; clubs</a></p>',
-    '      <p>Know a program that should be listed? <a href="' + REPO_URL + '" rel="noopener noreferrer" target="_blank">Suggest it on GitHub</a> or email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a>.</p>",
-    "    </div>",
-    "  </footer>",
-    '  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "6babe36c0384481cbdd53ba42824a77b"}\'><\/script>',
+    footerHtml(),
     "</body>",
     "</html>",
     ""
   ].join("\n");
 }
 
-function buildSitemap() {
-  const urls = [{ loc: SITE + "/", changefreq: "weekly", priority: "1.0" }].concat(
-    PAGES.map((p) => ({ loc: SITE + "/" + p.slug + "/", changefreq: "weekly", priority: "0.8" }))
-  );
-  return (
-    '<?xml version="1.0" encoding="UTF-8"?>\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.map((u) =>
-      "  <url>\n    <loc>" + esc(u.loc) + "</loc>\n    <lastmod>" + LASTMOD + "</lastmod>\n    <changefreq>" + u.changefreq +
-      "</changefreq>\n    <priority>" + u.priority + "</priority>\n  </url>\n"
-    ).join("") +
-    "</urlset>\n"
-  );
+function buildPage(page, listings, sponsors, combos) {
+  const url = SITE + "/" + page.slug + "/";
+  const matches = listings.filter(page.match);
+  if (matches.length === 0) throw new Error("No listings for " + page.slug);
+  const crumbs = [{ name: "Home", path: "/" }, { name: page.name, path: "/" + page.slug + "/" }];
+
+  // Town + sport combo links for this area or activity page.
+  let comboSection = "";
+  if (page.group === "area") {
+    const mine = combos.filter((c) => c.area.slug === page.slug);
+    comboSection = chipSection("combos", "Popular in " + page.name,
+      mine.map((c) => '<li><a class="chip chip-strong" href="/' + c.slug + '/">' + esc(c.activity.chip) + ' <span class="chip-count">' + c.matches.length + "</span></a></li>").join("\n          "));
+  } else if (page.group === "activity") {
+    const mine = combos.filter((c) => c.activity.slug === page.slug);
+    comboSection = chipSection("combos", page.name + " by Town",
+      mine.map((c) => '<li><a class="chip chip-strong" href="/' + c.slug + '/">' + esc(c.area.chip) + ' <span class="chip-count">' + c.matches.length + "</span></a></li>").join("\n          "));
+  }
+
+  const browse = [comboSection].concat(GROUPS.map((g) => {
+    const heading = g.key === page.group && g.key === "activity" ? "Browse Other Sports" : g.heading;
+    return chipSection(g.key, heading, chipsFor(g.key, page.slug));
+  }));
+
+  return pageHtml({
+    url: url,
+    title: page.title + " | " + SITE_NAME,
+    ogTitle: page.h1,
+    description: page.description,
+    jsonLd: [collectionJsonLd(url, page.h1, page.description, matches), breadcrumbJsonLd(crumbs, page.name + " breadcrumb")],
+    eyebrow: page.group === "area" ? "Kids activities near you" : "Knoxville & East Tennessee",
+    h1: page.h1,
+    lead: page.lead,
+    crumbs: crumbs,
+    intro: page.intro.map(esc),
+    deepLink: deepLink([page.filter]),
+    banner: renderBanner(page, sponsors),
+    matches: matches,
+    browse: browse
+  });
+}
+
+function buildComboPage(combo, combos, sponsors) {
+  const meta = comboMeta(combo);
+  const url = SITE + "/" + combo.slug + "/";
+  const A = combo.area;
+  const B = combo.activity;
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: A.name, path: "/" + A.slug + "/" },
+    { name: B.name, path: "/" + combo.slug + "/" }
+  ];
+  const intro = meta.intro.map(esc);
+  intro.push('See every program in <a href="/' + A.slug + '/">' + esc(A.name) + '</a>, or compare <a href="/' + B.slug + '/">' +
+    esc(B.name.toLowerCase()) + " across the Knoxville area</a>.");
+  const sameArea = combos.filter((c) => c.area.slug === A.slug && c.slug !== combo.slug)
+    .map((c) => '<li><a class="chip" href="/' + c.slug + '/">' + esc(c.activity.chip) + "</a></li>").join("\n          ");
+  const sameAct = combos.filter((c) => c.activity.slug === B.slug && c.slug !== combo.slug)
+    .map((c) => '<li><a class="chip" href="/' + c.slug + '/">' + esc(c.area.chip) + "</a></li>").join("\n          ");
+  return pageHtml({
+    url: url,
+    title: meta.title + " | " + SITE_NAME,
+    ogTitle: meta.h1,
+    description: meta.description,
+    jsonLd: [collectionJsonLd(url, meta.h1, meta.description, combo.matches), breadcrumbJsonLd(crumbs, meta.h1 + " breadcrumb")],
+    eyebrow: A.name + " \u00b7 " + B.name,
+    h1: meta.h1,
+    lead: meta.lead,
+    crumbs: crumbs,
+    intro: intro,
+    deepLink: deepLink([A.filter, B.filter]),
+    banner: renderSportGear(sponsors, B.filter[1], A.filter[1]),
+    matches: combo.matches,
+    browse: [
+      chipSection("more-area", "More in " + A.name, sameArea),
+      chipSection("more-activity", B.name + " in Other Towns", sameAct),
+      chipSection("activity", "All Sports & Activities", chipsFor("activity", "")),
+      chipSection("area", "All Areas", chipsFor("area", ""))
+    ]
+  });
+}
+
+function buildSitemap(combos) {
+  const urls = [{ loc: SITE + "/", changefreq: "weekly", priority: "1.0" }]
+    .concat(PAGES.map((p) => ({ loc: SITE + "/" + p.slug + "/", changefreq: "weekly", priority: "0.8" })))
+    .concat(combos.map((c) => ({ loc: SITE + "/" + c.slug + "/", changefreq: "weekly", priority: "0.6" })));
+  return {
+    count: urls.length,
+    xml:
+      '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      urls.map((u) =>
+        "  <url>\n    <loc>" + esc(u.loc) + "</loc>\n    <lastmod>" + LASTMOD + "</lastmod>\n    <changefreq>" + u.changefreq +
+        "</changefreq>\n    <priority>" + u.priority + "</priority>\n  </url>\n"
+      ).join("") +
+      "</urlset>\n"
+  };
 }
 
 function main() {
   const listings = loadListings();
   const sponsors = loadSponsors();
+  const combos = buildCombos(listings);
   const seen = new Set();
   PAGES.forEach((page) => {
     if (seen.has(page.slug)) throw new Error("Duplicate slug " + page.slug);
     seen.add(page.slug);
     const dir = path.join(ROOT, page.slug);
     fs.mkdirSync(dir, { recursive: true });
-    const html = buildPage(page, listings, sponsors);
-    fs.writeFileSync(path.join(dir, "index.html"), html);
+    fs.writeFileSync(path.join(dir, "index.html"), buildPage(page, listings, sponsors, combos));
     console.log("wrote " + page.slug + "/index.html (" + listings.filter(page.match).length + " programs)");
   });
-  fs.writeFileSync(path.join(ROOT, "sitemap.xml"), buildSitemap());
-  console.log("wrote sitemap.xml (" + (PAGES.length + 1) + " URLs)");
+
+  // Remove combo folders that no longer qualify (only folders this script created: <area>/<activity>/index.html).
+  const comboSlugs = new Set(combos.map((c) => c.slug));
+  PAGES.filter((p) => p.group === "area").forEach((A) => {
+    PAGES.filter((p) => p.group === "activity").forEach((B) => {
+      const slug = A.slug + "/" + B.slug;
+      const dir = path.join(ROOT, A.slug, B.slug);
+      if (!comboSlugs.has(slug) && fs.existsSync(path.join(dir, "index.html"))) {
+        fs.rmSync(path.join(dir, "index.html"));
+        try { fs.rmdirSync(dir); } catch (e) { /* not empty: leave it */ }
+        console.log("removed stale combo " + slug + "/");
+      }
+    });
+  });
+  combos.forEach((combo) => {
+    const dir = path.join(ROOT, combo.area.slug, combo.activity.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), buildComboPage(combo, combos, sponsors));
+  });
+  console.log("wrote " + combos.length + " town + sport combo pages");
+
+  const sitemap = buildSitemap(combos);
+  fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap.xml);
+  console.log("wrote sitemap.xml (" + sitemap.count + " URLs)");
 }
 
 main();

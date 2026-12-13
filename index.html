@@ -3,97 +3,192 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Knox Kids Sports &amp; Clubs | Knoxville Youth Sports, Leagues &amp; Activities Directory</title>
-  <meta name="description" content="Find youth sports, leagues and clubs for kids in Knoxville, Farragut, Maryville, Alcoa, Oak Ridge, Powell, Clinton, Sevierville, Morristown, Newport and surrounding East Tennessee. Browse by age group (3-15), activity, season and area.">
+  <title>Knox Kids Sports &amp; Clubs | Knoxville Youth Sports, Clubs &amp; Activities</title>
+  <meta name="description" content="Find youth sports, leagues, clubs and camps for kids in Knoxville, Farragut, Maryville, Alcoa, Oak Ridge, Powell, Clinton, Sevierville, Morristown, Newport and nearby East Tennessee towns. Filter by age (3-15), activity, season and area.">
   <link rel="canonical" href="https://knoxkidsports.com/">
+  <meta name="theme-color" content="#c2410c">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://knoxkidsports.com/">
-  <meta property="og:title" content="Knox Kids Sports &amp; Clubs | Knoxville Youth Sports, Leagues &amp; Activities Directory">
-  <meta property="og:description" content="Find youth sports, leagues and clubs for kids in Knoxville, Farragut, Maryville, Alcoa, Oak Ridge, Powell, Clinton, Sevierville, Morristown, Newport and surrounding East Tennessee. Browse by age group (3-15), activity, season and area.">
   <meta property="og:site_name" content="Knox Kids Sports &amp; Clubs">
-
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Knox Kids Sports &amp; Clubs | Knoxville Youth Sports, Leagues &amp; Activities Directory">
-  <meta name="twitter:description" content="Find youth sports, leagues and clubs for kids in Knoxville, Farragut, Maryville, Alcoa, Oak Ridge, Powell, Clinton, Sevierville, Morristown, Newport and surrounding East Tennessee. Browse by age group (3-15), activity, season and area.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://knoxkidsports.com/">
+  <meta property="og:title" content="Knox Kids Sports &amp; Clubs: find kids sports, clubs &amp; camps near Knoxville">
+  <meta property="og:description" content="Find youth sports, leagues, clubs and camps for kids in Knoxville, Farragut, Maryville, Alcoa, Oak Ridge, Powell, Clinton, Sevierville, Morristown, Newport and nearby East Tennessee towns. Filter by age (3-15), activity, season and area.">
+  <meta property="og:image" content="https://knoxkidsports.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Knox Kids Sports &amp; Clubs: kids sports, clubs and camps in Knoxville and East Tennessee">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Knox Kids Sports &amp; Clubs: find kids sports, clubs &amp; camps near Knoxville">
+  <meta name="twitter:description" content="Find youth sports, leagues, clubs and camps for kids in Knoxville, Farragut, Maryville, Alcoa, Oak Ridge, Powell, Clinton, Sevierville, Morristown, Newport and nearby East Tennessee towns. Filter by age (3-15), activity, season and area.">
+  <meta name="twitter:image" content="https://knoxkidsports.com/assets/og-image.png">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Knox Kids Sports & Clubs",
-    "url": "https://knoxkidsports.com/",
-    "description": "Find youth sports, leagues and clubs for kids in Knoxville, Farragut, Maryville, Alcoa, Oak Ridge, Powell, Clinton, Sevierville, Morristown, Newport and surrounding East Tennessee. Browse by age group (3-15), activity, season and area.",
-    "inLanguage": "en-US",
-    "about": "Knoxville, TN youth sports, leagues, clubs and activities directory",
-    "spatialCoverage": {
-      "@type": "City",
-      "name": "Knoxville",
-      "address": { "@type": "PostalAddress", "addressRegion": "TN", "addressCountry": "US" }
-    },
-    "isPartOf": {
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
       "@type": "WebSite",
+      "@id": "https://knoxkidsports.com/#website",
       "name": "Knox Kids Sports & Clubs",
-      "url": "https://knoxkidsports.com/"
+      "alternateName": "Knox Kids Sports",
+      "url": "https://knoxkidsports.com/",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://knoxkidsports.com/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://knoxkidsports.com/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://knoxkidsports.com/#organization",
+      "name": "Knox Kids Sports & Clubs",
+      "url": "https://knoxkidsports.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://knoxkidsports.com/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://knoxkidsports.com/assets/og-image.png",
+      "email": "hello@knoxkidsports.com",
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Knoxville and East Tennessee"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://knoxkidsports.com/#page",
+      "name": "Knox Kids Sports & Clubs: Knoxville youth sports, clubs and activities",
+      "url": "https://knoxkidsports.com/",
+      "description": "Find youth sports, leagues, clubs and camps for kids in Knoxville, Farragut, Maryville, Alcoa, Oak Ridge, Powell, Clinton, Sevierville, Morristown, Newport and nearby East Tennessee towns. Filter by age (3-15), activity, season and area.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://knoxkidsports.com/#website"
+      },
+      "about": "Knoxville, TN youth sports, leagues, clubs and activities directory",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://knoxkidsports.com/assets/og-image.png"
+      },
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Knoxville, Tennessee and surrounding East Tennessee",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Knoxville",
+          "addressRegion": "TN",
+          "addressCountry": "US"
+        }
+      }
     }
-  }
+  ]
+}
   </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#results">Skip to listings</a>
-  <header class="hero">
-    <div class="wrap">
-      <nav class="hero-nav" aria-label="Get listed or advertise">
-        <button type="button" class="hero-btn" data-open-dialog="submit-dialog">Submit a Program</button>
-        <button type="button" class="hero-btn hero-btn-solid" data-open-dialog="advertise-dialog">Advertise / Feature</button>
+  <header class="site-header">
+    <div class="wrap site-bar">
+      <a class="brand" href="/" aria-label="Knox Kids Sports &amp; Clubs home"><img src="assets/logo.svg" width="36" height="36" alt=""><span class="brand-name">Knox Kids <span>Sports &amp; Clubs</span></span></a>
+      <nav class="site-nav" aria-label="Site">
+        <button type="button" class="nav-link nav-hide-sm" data-open-dialog="submit-dialog">Submit a program</button>
+        <button type="button" class="nav-link nav-hide-sm" data-open-dialog="advertise-dialog">Advertise</button>
+        <a class="nav-link nav-fav" id="nav-mine" href="/?mine=1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6s-7.6-4.7-9.4-9.1C1.3 8.3 3.3 4.6 6.9 4.6c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.3 6.9-1.8 4.4-9.4 9.1-9.4 9.1z"/></svg>My list<span class="fav-count" data-fav-count hidden></span></a>
       </nav>
-      <p class="eyebrow">Knoxville &amp; East Tennessee</p>
-      <h1>Knox Kids Sports &amp; Clubs</h1>
-      <p class="lead">Find sports, clubs and activities for kids in Knoxville, Farragut, Maryville, Alcoa, Oak Ridge, Powell, Clinton, Sevierville, Morristown, Newport and surrounding East Tennessee. Filter by age, activity, season and where you live.</p>
     </div>
   </header>
 
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Knoxville &amp; East Tennessee</p>
+      <h1>Find the right sport, club or camp for your kid</h1>
+      <p class="lead">Compare youth leagues, clubs, classes and camps across Knoxville and nearby towns, then sign up on each program's official site.</p>
+      <ul class="hero-stats" aria-label="Directory at a glance">
+        <li><strong id="stat-programs">194</strong>&nbsp;programs</li>
+        <li><strong>19</strong>&nbsp;towns &amp; areas</li>
+        <li>Ages 3&ndash;15</li>
+        <li>Free for families</li>
+      </ul>
+    </div>
+  </section>
+
   <main class="wrap">
-    <section class="filters" aria-label="Filter listings">
+    <section class="filters" id="filters" aria-label="Filter listings">
       <form id="filter-form" autocomplete="off" role="search">
-        <div class="field field-search">
-          <label for="q">Search</label>
-          <input id="q" name="q" type="search" placeholder="Name, sport, park or neighborhood">
+        <div class="filter-top">
+          <div class="field field-search">
+            <label for="q" class="visually-hidden">Search programs</label>
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6" stroke-linecap="round"/></svg>
+              <input id="q" name="q" type="search" enterkeyhint="search" placeholder="Search sport, program, park or town">
+            </div>
+          </div>
+          <button type="button" id="filter-toggle" class="filter-toggle" aria-expanded="true" aria-controls="filter-panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Filters<span class="fav-count" id="filter-count" hidden></span>
+          </button>
         </div>
-        <div class="field">
-          <label for="age">Age group</label>
-          <select id="age" name="age"></select>
-        </div>
-        <div class="field">
-          <label for="activity">Activity</label>
-          <select id="activity" name="activity"></select>
-        </div>
-        <div class="field">
-          <label for="season">Season</label>
-          <select id="season" name="season"></select>
-        </div>
-        <div class="field">
-          <label for="area">Area</label>
-          <select id="area" name="area"></select>
+        <div class="filter-panel" id="filter-panel">
+          <div class="field">
+            <label for="age">Age group</label>
+            <select id="age" name="age"></select>
+          </div>
+          <div class="field">
+            <label for="activity">Activity</label>
+            <select id="activity" name="activity"></select>
+          </div>
+          <div class="field">
+            <label for="season">Season</label>
+            <select id="season" name="season"></select>
+          </div>
+          <div class="field">
+            <label for="area">Area</label>
+            <select id="area" name="area"></select>
+          </div>
+          <div class="filter-panel-actions">
+            <button type="button" class="btn" id="filter-done">Show programs</button>
+          </div>
         </div>
       </form>
       <div class="status-row">
         <p id="count" class="count" role="status" aria-live="polite"></p>
+        <button type="button" id="mine-toggle" class="mine-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6s-7.6-4.7-9.4-9.1C1.3 8.3 3.3 4.6 6.9 4.6c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.3 6.9-1.8 4.4-9.4 9.1-9.4 9.1z"/></svg>My list<span class="fav-count" data-fav-count hidden></span></button>
+        <button id="clear" class="btn btn-ghost" type="button" hidden>Clear all</button>
         <ul id="pills" class="pills" aria-label="Active filters"></ul>
-        <button id="clear" class="btn btn-ghost" type="button" hidden>Clear filters</button>
       </div>
     </section>
+
+    <div id="list-note" class="list-note" hidden></div>
 
     <!-- Area banner: shown only when an Area filter is selected (see app.js + data/sponsors.js) -->
     <div id="area-banner" class="area-banner-slot" hidden></div>
 
     <section id="results" aria-label="Listings">
       <ul id="listings" class="grid"></ul>
+      <div id="more-row" class="more-row" hidden>
+        <button id="show-more" class="btn btn-outline" type="button">Show more programs</button>
+        <p id="more-note"></p>
+      </div>
       <div id="empty" class="empty" hidden>
-        <h2>No programs match those filters</h2>
-        <p>Try removing a filter or searching with fewer words.</p>
-        <button id="empty-clear" class="btn" type="button">Clear filters</button>
+        <h2 id="empty-title">No programs match those filters</h2>
+        <p id="empty-text">Try removing a filter, picking a nearby area or searching with fewer words.</p>
+        <div class="empty-actions">
+          <button id="empty-clear" class="btn" type="button">Clear filters</button>
+          <button type="button" class="btn btn-outline" data-open-dialog="submit-dialog">Suggest a program</button>
+        </div>
       </div>
     </section>
 
@@ -160,14 +255,15 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap">
-      <p>Program details change often. Always confirm ages, dates and fees with the program before registering.</p>
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img src="assets/logo.svg" width="32" height="32" alt=""><div><strong>Knox Kids Sports &amp; Clubs</strong><p>A free, family-run directory of kids sports, clubs and activities around Knoxville and East Tennessee.</p></div></div>
+      <p>Program details change often. Always confirm ages, dates and fees with the program before registering. Listings last reviewed <span id="last-reviewed">December 13, 2026</span>.</p>
       <p class="footer-links">
         <button type="button" class="footer-link" data-open-dialog="submit-dialog">Submit a Program</button>
         <span aria-hidden="true">&middot;</span>
         <button type="button" class="footer-link" data-open-dialog="advertise-dialog">Advertise / Feature Your Program</button>
       </p>
-      <p>Know a program that should be listed? <a href="https://github.com/Zzerr717/knox-kids-sports-and-clubs" rel="noopener noreferrer" target="_blank">Suggest it on GitHub</a> or email <a href="mailto:hello@knoxkidsports.com">hello@knoxkidsports.com</a>.</p>
+      <p>Questions or corrections? Email <a href="mailto:hello@knoxkidsports.com">hello@knoxkidsports.com</a> or <a href="https://github.com/Zzerr717/knox-kids-sports-and-clubs" rel="noopener noreferrer" target="_blank">suggest it on GitHub</a>.</p>
     </div>
   </footer>
 
@@ -261,7 +357,8 @@
 
   <script src="data/listings.js"></script>
   <script src="data/sponsors.js"></script>
+  <script src="favorites.js"></script>
   <script src="app.js"></script>
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6babe36c0384481cbdd53ba42824a77b"}'><\/script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6babe36c0384481cbdd53ba42824a77b"}'></script>
 </body>
 </html>
