@@ -126,11 +126,12 @@
     return out;
   }
 
-  // ---- Area banner (paid local sponsor, or fallback Youth Sports Gear banner) ----
-  // Data lives in data/sponsors.js (window.KNOX_SPONSORS). Shown only when an Area is selected.
+  // ---- Area / sport banner (paid sponsor, or Youth Sports Gear banner) ----
+  // Data lives in data/sponsors.js (window.KNOX_SPONSORS). Shown when an Area and/or Activity is selected.
+  // Priority: paid area sponsor > paid sport sponsor > sport gear banner > area gear banner.
   var sponsors = window.KNOX_SPONSORS || null;
   var bannerSlot = document.getElementById("area-banner");
-  var sponsorArea = ""; // area requested from a "Sponsor [Area]" button; used in the advertise email subject
+  var sponsorSubject = ""; // subject topic from a "Sponsor ..." button, e.g. "Area Banner Sponsorship - Powell"
   var sponsorPrefill = ""; // details text auto-filled by that button, cleared if Advertise is opened elsewhere
 
   function safeLink(url, allowRelative) {
@@ -150,9 +151,11 @@
     return a;
   }
 
-  function renderPaidBanner(sponsor, area) {
+  // kind: "area" (Local Sponsor) or "sport" (Sport Sponsor)
+  function renderPaidBanner(sponsor, kind, name) {
     var box = el("aside", "area-banner is-paid");
-    box.setAttribute("aria-label", "Local sponsor for " + area);
+    var isSport = kind === "sport";
+    box.setAttribute("aria-label", (isSport ? "Sport sponsor for " : "Local sponsor for ") + name);
     var body = el("div", "area-banner-body");
     var logo = safeLink(sponsor.logoUrl, true);
     if (logo) {
@@ -163,7 +166,7 @@
       body.appendChild(img);
     }
     var text = el("div", "area-banner-text");
-    text.appendChild(el("span", "area-banner-label area-banner-label-paid", "Local Sponsor"));
+    text.appendChild(el("span", "area-banner-label area-banner-label-paid", isSport ? "Sport Sponsor" : "Local Sponsor"));
     text.appendChild(el("p", "area-banner-title", sponsor.businessName));
     if (sponsor.headline) text.appendChild(el("p", "area-banner-headline", sponsor.headline));
     body.appendChild(text);
@@ -178,25 +181,26 @@
     return box;
   }
 
-  function renderGearBanner(gear, area) {
+  // opts: { title, ariaLabel, sponsorButtons: [{ type: "area"|"activity", name }] }
+  function renderGearBanner(gear, opts) {
+    var prepared = typeof sponsors.prepareGear === "function" ? sponsors.prepareGear(gear) : null;
+    if (!prepared) return null;
     var box = el("aside", "area-banner is-gear");
-    box.setAttribute("aria-label", "Youth sports gear for " + area);
+    box.setAttribute("aria-label", opts.ariaLabel);
     var body = el("div", "area-banner-body");
     var text = el("div", "area-banner-text");
-    text.appendChild(el("span", "area-banner-label", gear.label || "Youth Sports Gear"));
-    text.appendChild(el("p", "area-banner-title", "Gear Up for " + area + " Sports"));
-    if (gear.headline) text.appendChild(el("p", "area-banner-headline", gear.headline));
+    text.appendChild(el("span", "area-banner-label", prepared.label));
+    text.appendChild(el("p", "area-banner-title", opts.title));
+    if (prepared.headline) text.appendChild(el("p", "area-banner-headline", prepared.headline));
     body.appendChild(text);
     box.appendChild(body);
 
-    var affiliate = gear.isAffiliate === true;
-    var rel = affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer";
     var list = el("ul", "retailer-list");
-    (gear.retailers || []).forEach(function (r) {
-      var href = r && safeUrl(r.url);
+    prepared.retailers.forEach(function (r) {
+      var href = safeUrl(r.url);
       if (!href) return;
       var li = el("li");
-      var a = externalLink("retailer-link", href, rel);
+      var a = externalLink("retailer-link", href, r.rel);
       a.appendChild(el("span", "retailer-name", r.name));
       if (r.tagline) a.appendChild(el("span", "retailer-tagline", r.tagline));
       a.setAttribute("aria-label", r.name + (r.tagline ? " \u2013 " + r.tagline : "") + " (opens in a new tab)");
@@ -206,29 +210,61 @@
     box.appendChild(list);
 
     var foot = el("div", "area-banner-foot");
-    if (affiliate) {
-      foot.appendChild(el("p", "area-banner-disclosure", gear.affiliateDisclosure ||
-        "Affiliate links: we may earn a commission from qualifying purchases at no extra cost to you."));
-    }
-    var sponsorBtn = el("button", "area-banner-sponsor", "Sponsor " + area + " \u2192");
-    sponsorBtn.type = "button";
-    sponsorBtn.setAttribute("data-sponsor-area", area);
-    sponsorBtn.setAttribute("aria-haspopup", "dialog");
-    foot.appendChild(sponsorBtn);
+    if (prepared.disclosure) foot.appendChild(el("p", "area-banner-disclosure", prepared.disclosure));
+    var buttons = el("div", "area-banner-sponsor-actions");
+    (opts.sponsorButtons || []).forEach(function (b) {
+      var btn = el("button", "area-banner-sponsor", "Sponsor " + b.name + " \u2192");
+      btn.type = "button";
+      btn.setAttribute("data-sponsor-type", b.type);
+      btn.setAttribute("data-sponsor-name", b.name);
+      btn.setAttribute("aria-haspopup", "dialog");
+      buttons.appendChild(btn);
+    });
+    foot.appendChild(buttons);
     box.appendChild(foot);
     return box;
+  }
+
+  function buildBanner() {
+    var area = state.area;
+    var activity = state.activity;
+    if (!sponsors) return null;
+    if (area && OPTIONS.area.indexOf(area) === -1) area = "";
+    if (activity && OPTIONS.activity.indexOf(activity) === -1) activity = "";
+    if (!area && !activity) return null;
+
+    // 1. Paid local area sponsor
+    var paidArea = area && typeof sponsors.getAreaSponsor === "function" ? sponsors.getAreaSponsor(area) : null;
+    if (paidArea) return renderPaidBanner(paidArea, "area", area);
+
+    if (activity) {
+      // 2. Paid sport sponsor
+      var paidSport = typeof sponsors.getSportSponsor === "function" ? sponsors.getSportSponsor(activity) : null;
+      if (paidSport) return renderPaidBanner(paidSport, "sport", sponsors.activityLabel ? sponsors.activityLabel(activity) : activity);
+      // 3. Sport-specific gear banner (with the area in the title when both are selected)
+      var label = typeof sponsors.activityLabel === "function" ? sponsors.activityLabel(activity) : activity;
+      var gear = typeof sponsors.getGearBanner === "function" ? sponsors.getGearBanner(activity) : sponsors.defaultGearBanner;
+      if (!gear) return null;
+      var title = typeof sponsors.sportBannerTitle === "function" ? sponsors.sportBannerTitle(activity, area) : "Gear Up for " + (area ? area + " " : "") + label;
+      var buttons = [];
+      if (area) buttons.push({ type: "area", name: area });
+      buttons.push({ type: "activity", name: label });
+      return renderGearBanner(gear, { title: title, ariaLabel: "Youth sports gear for " + (area ? area + " " : "") + label, sponsorButtons: buttons });
+    }
+
+    // 4. Area only: area fallback gear banner
+    if (!sponsors.defaultGearBanner) return null;
+    return renderGearBanner(sponsors.defaultGearBanner, {
+      title: "Gear Up for " + area + " Sports",
+      ariaLabel: "Youth sports gear for " + area,
+      sponsorButtons: [{ type: "area", name: area }]
+    });
   }
 
   function renderAreaBanner() {
     if (!bannerSlot) return;
     bannerSlot.textContent = "";
-    var area = state.area;
-    if (!area || !sponsors || OPTIONS.area.indexOf(area) === -1) {
-      bannerSlot.hidden = true;
-      return;
-    }
-    var paid = typeof sponsors.getAreaSponsor === "function" ? sponsors.getAreaSponsor(area) : null;
-    var node = paid ? renderPaidBanner(paid, area) : (sponsors.defaultGearBanner ? renderGearBanner(sponsors.defaultGearBanner, area) : null);
+    var node = buildBanner();
     if (!node) { bannerSlot.hidden = true; return; }
     bannerSlot.appendChild(node);
     bannerSlot.hidden = false;
@@ -316,8 +352,8 @@
     var subject, lines;
     if (kind === "advertise") {
       var org = val(form, "org");
-      subject = sponsorArea
-        ? "Area Banner Sponsorship - " + sponsorArea
+      subject = sponsorSubject
+        ? sponsorSubject
         : "Advertising inquiry" + (org ? ": " + org : "") + " - Knox Kids Sports & Clubs";
       lines = [
         "Hi Knox Kids Sports & Clubs,",
@@ -364,17 +400,20 @@
     if (link) link.addEventListener("click", function () { refreshMailto(form); });
   });
 
-  // "Sponsor [Area]" button on the fallback banner: open Advertise and pre-fill the area.
+  // "Sponsor [Area]" / "Sponsor [Activity]" button on a gear banner: open Advertise and pre-fill it.
   if (bannerSlot) {
     bannerSlot.addEventListener("click", function (e) {
-      var btn = e.target.closest ? e.target.closest("[data-sponsor-area]") : null;
+      var btn = e.target.closest ? e.target.closest("[data-sponsor-type]") : null;
       if (!btn) return;
-      sponsorArea = btn.getAttribute("data-sponsor-area") || "";
+      var type = btn.getAttribute("data-sponsor-type");
+      var name = btn.getAttribute("data-sponsor-name") || "";
+      var isArea = type === "area";
+      sponsorSubject = (isArea ? "Area Banner Sponsorship - " : "Sport Banner Sponsorship - ") + name;
       var form = document.querySelector('form[data-compose="advertise"]');
       if (form) {
         var details = form.elements.details;
         if (details && !String(details.value || "").trim()) {
-          sponsorPrefill = "I'm interested in sponsoring the " + sponsorArea + " area banner.";
+          sponsorPrefill = "I'm interested in sponsoring the " + name + (isArea ? " area banner." : " sport banner.");
           details.value = sponsorPrefill;
         }
         refreshMailto(form);
@@ -387,8 +426,8 @@
     var dlg = document.getElementById(id);
     if (!dlg) return;
     // Opened from the header/footer instead of a banner: use the normal advertising subject.
-    if (id === "advertise-dialog" && !(opener && opener.hasAttribute && opener.hasAttribute("data-sponsor-area"))) {
-      sponsorArea = "";
+    if (id === "advertise-dialog" && !(opener && opener.hasAttribute && opener.hasAttribute("data-sponsor-type"))) {
+      sponsorSubject = "";
       var advForm = document.querySelector('form[data-compose="advertise"]');
       if (advForm) {
         var advDetails = advForm.elements.details;

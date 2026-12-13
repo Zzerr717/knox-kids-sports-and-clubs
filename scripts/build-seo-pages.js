@@ -2,7 +2,7 @@
 /**
  * Static SEO page generator for https://knoxkidsports.com
  *
- * Reads data/listings.js (and data/sponsors.js for the area banners) and writes:
+ * Reads data/listings.js (and data/sponsors.js for the area and sport banners) and writes:
  *   - <slug>/index.html  for every landing page defined in PAGES below (30 pages)
  *   - sitemap.xml        for the homepage plus every landing page
  *
@@ -502,51 +502,50 @@ function renderCard(item) {
   ].join("\n");
 }
 
-// Area banner for the 11 area landing pages: active paid local sponsor, otherwise the
-// fallback Youth Sports Gear banner (retailers from data/sponsors.js) with a "Sponsor [Area]" mailto.
-function renderAreaBanner(page, sponsors) {
-  if (!sponsors || page.group !== "area" || !page.filter || page.filter[0] !== "area") return "";
-  const area = page.filter[1];
-  const paid = typeof sponsors.getAreaSponsor === "function" ? sponsors.getAreaSponsor(area) : null;
-
-  if (paid) {
-    const href = safeUrl(paid.url);
-    let logo = "";
-    if (paid.logoUrl) {
-      const abs = safeUrl(paid.logoUrl);
-      const rel = !abs && /^[A-Za-z0-9._\/-]+$/.test(paid.logoUrl) && paid.logoUrl.indexOf("//") !== 0 ? "../" + paid.logoUrl.replace(/^\/+/, "") : null;
-      const src = abs || rel;
-      if (src) logo = '\n        <img class="area-banner-logo" src="' + esc(src) + '" alt="' + esc(paid.businessName + " logo") + '" loading="lazy">';
-    }
-    const ctaLabel = paid.ctaLabel || "Learn More";
-    const cta = href
-      ? '\n      <a class="btn area-banner-cta" href="' + esc(href) + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="' +
-        esc(ctaLabel + ": " + paid.businessName + " (opens in a new tab)") + '">' + esc(ctaLabel) + "</a>"
-      : "";
-    return [
-      '    <aside class="area-banner is-paid" aria-label="' + esc("Local sponsor for " + area) + '">',
-      '      <div class="area-banner-body">' + logo,
-      '        <div class="area-banner-text">',
-      '          <span class="area-banner-label area-banner-label-paid">Local Sponsor</span>',
-      '          <p class="area-banner-title">' + esc(paid.businessName) + "</p>",
-      paid.headline ? '          <p class="area-banner-headline">' + esc(paid.headline) + "</p>" : "",
-      "        </div>",
-      "      </div>" + cta,
-      "    </aside>",
-      ""
-    ].filter((l) => l !== "").join("\n");
+// Banners on the area and activity landing pages (data/sponsors.js):
+//   - 11 area pages: active paid local sponsor, otherwise the fallback Youth Sports Gear banner,
+//     with a "Sponsor [Area]" mailto.
+//   - 14 activity pages: active paid sport sponsor, otherwise the sport-specific Dick's / Academy / Amazon
+//     gear banner, with a "Sponsor [Activity]" mailto ("Sport Banner Sponsorship - [Activity]").
+function renderPaidBanner(paid, kind, name) {
+  const href = safeUrl(paid.url);
+  let logo = "";
+  if (paid.logoUrl) {
+    const abs = safeUrl(paid.logoUrl);
+    const rel = !abs && /^[A-Za-z0-9._\/-]+$/.test(paid.logoUrl) && paid.logoUrl.indexOf("//") !== 0 ? "../" + paid.logoUrl.replace(/^\/+/, "") : null;
+    const src = abs || rel;
+    if (src) logo = '\n        <img class="area-banner-logo" src="' + esc(src) + '" alt="' + esc(paid.businessName + " logo") + '" loading="lazy">';
   }
+  const ctaLabel = paid.ctaLabel || "Learn More";
+  const cta = href
+    ? '\n      <a class="btn area-banner-cta" href="' + esc(href) + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="' +
+      esc(ctaLabel + ": " + paid.businessName + " (opens in a new tab)") + '">' + esc(ctaLabel) + "</a>"
+    : "";
+  const isSport = kind === "sport";
+  return [
+    '    <aside class="area-banner is-paid" aria-label="' + esc((isSport ? "Sport sponsor for " : "Local sponsor for ") + name) + '">',
+    '      <div class="area-banner-body">' + logo,
+    '        <div class="area-banner-text">',
+    '          <span class="area-banner-label area-banner-label-paid">' + (isSport ? "Sport Sponsor" : "Local Sponsor") + "</span>",
+    '          <p class="area-banner-title">' + esc(paid.businessName) + "</p>",
+    paid.headline ? '          <p class="area-banner-headline">' + esc(paid.headline) + "</p>" : "",
+    "        </div>",
+    "      </div>" + cta,
+    "    </aside>",
+    ""
+  ].filter((l) => l !== "").join("\n");
+}
 
-  const gear = sponsors.defaultGearBanner;
-  if (!gear) return "";
-  const affiliate = gear.isAffiliate === true;
-  const rel = affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer";
-  const retailers = (gear.retailers || []).map((r) => {
-    const href = r && safeUrl(r.url);
+// opts: { title, ariaLabel, sponsorLabel, mailtoSubject }
+function renderGearBanner(sponsors, gear, opts) {
+  const prepared = typeof sponsors.prepareGear === "function" ? sponsors.prepareGear(gear) : null;
+  if (!prepared) return "";
+  const retailers = prepared.retailers.map((r) => {
+    const href = safeUrl(r.url);
     if (!href) return "";
     return [
       "        <li>",
-      '          <a class="retailer-link" href="' + esc(href) + '" target="_blank" rel="' + rel + '" aria-label="' +
+      '          <a class="retailer-link" href="' + esc(href) + '" target="_blank" rel="' + esc(r.rel) + '" aria-label="' +
         esc(r.name + (r.tagline ? " \u2013 " + r.tagline : "") + " (opens in a new tab)") + '">',
       '            <span class="retailer-name">' + esc(r.name) + "</span>",
       r.tagline ? '            <span class="retailer-tagline">' + esc(r.tagline) + "</span>" : "",
@@ -555,29 +554,61 @@ function renderAreaBanner(page, sponsors) {
     ].filter((l) => l !== "").join("\n");
   }).filter(Boolean).join("\n");
 
-  const sponsorHref = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Area Banner Sponsorship - " + area);
+  const sponsorHref = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(opts.mailtoSubject);
   return [
-    '    <aside class="area-banner is-gear" aria-label="' + esc("Youth sports gear for " + area) + '">',
+    '    <aside class="area-banner is-gear" aria-label="' + esc(opts.ariaLabel) + '">',
     '      <div class="area-banner-body">',
     '        <div class="area-banner-text">',
-    '          <span class="area-banner-label">' + esc(gear.label || "Youth Sports Gear") + "</span>",
-    '          <p class="area-banner-title">' + esc("Gear Up for " + area + " Sports") + "</p>",
-    gear.headline ? '          <p class="area-banner-headline">' + esc(gear.headline) + "</p>" : "",
+    '          <span class="area-banner-label">' + esc(prepared.label) + "</span>",
+    '          <p class="area-banner-title">' + esc(opts.title) + "</p>",
+    prepared.headline ? '          <p class="area-banner-headline">' + esc(prepared.headline) + "</p>" : "",
     "        </div>",
     "      </div>",
     '      <ul class="retailer-list">',
     retailers,
     "      </ul>",
     '      <div class="area-banner-foot">',
-    affiliate
-      ? '        <p class="area-banner-disclosure">' + esc(gear.affiliateDisclosure ||
-        "Affiliate links: we may earn a commission from qualifying purchases at no extra cost to you.") + "</p>"
-      : "",
-    '        <a class="area-banner-sponsor" href="' + esc(sponsorHref) + '">' + esc("Sponsor " + area + " \u2192") + "</a>",
+    prepared.disclosure ? '        <p class="area-banner-disclosure">' + esc(prepared.disclosure) + "</p>" : "",
+    '        <a class="area-banner-sponsor" href="' + esc(sponsorHref) + '">' + esc(opts.sponsorLabel + " \u2192") + "</a>",
     "      </div>",
     "    </aside>",
     ""
   ].filter((l) => l !== "").join("\n");
+}
+
+function renderAreaBanner(page, sponsors) {
+  if (!sponsors || page.group !== "area" || !page.filter || page.filter[0] !== "area") return "";
+  const area = page.filter[1];
+  const paid = typeof sponsors.getAreaSponsor === "function" ? sponsors.getAreaSponsor(area) : null;
+  if (paid) return renderPaidBanner(paid, "area", area);
+  const gear = sponsors.defaultGearBanner;
+  if (!gear) return "";
+  return renderGearBanner(sponsors, gear, {
+    title: "Gear Up for " + area + " Sports",
+    ariaLabel: "Youth sports gear for " + area,
+    sponsorLabel: "Sponsor " + area,
+    mailtoSubject: "Area Banner Sponsorship - " + area
+  });
+}
+
+function renderActivityBanner(page, sponsors) {
+  if (!sponsors || page.group !== "activity" || !page.filter || page.filter[0] !== "activity") return "";
+  const activity = page.filter[1];
+  const label = typeof sponsors.activityLabel === "function" ? sponsors.activityLabel(activity) : activity;
+  const paid = typeof sponsors.getSportSponsor === "function" ? sponsors.getSportSponsor(activity) : null;
+  if (paid) return renderPaidBanner(paid, "sport", label);
+  const gear = typeof sponsors.getGearBanner === "function" ? sponsors.getGearBanner(activity) : sponsors.defaultGearBanner;
+  if (!gear) return "";
+  return renderGearBanner(sponsors, gear, {
+    title: sponsors.sportBannerTitle(activity),
+    ariaLabel: "Youth sports gear for " + label,
+    sponsorLabel: "Sponsor " + label,
+    mailtoSubject: "Sport Banner Sponsorship - " + label
+  });
+}
+
+function renderBanner(page, sponsors) {
+  return page.group === "activity" ? renderActivityBanner(page, sponsors) : renderAreaBanner(page, sponsors);
 }
 
 function chipsFor(group, currentSlug, prefix) {
@@ -705,7 +736,7 @@ function buildPage(page, listings, sponsors) {
     '      <p class="intro-actions"><a class="btn" href="' + esc(deepLink(page, "../")) + '">Filter these further on the full directory</a> <a class="btn btn-outline" href="../">All filters on full directory</a></p>',
     "    </section>",
     "",
-    ...(renderAreaBanner(page, sponsors) ? [renderAreaBanner(page, sponsors), ""] : []),
+    ...(renderBanner(page, sponsors) ? [renderBanner(page, sponsors), ""] : []),
     '    <section id="results" aria-labelledby="results-heading">',
     '      <h2 id="results-heading" class="results-heading">' + esc(countText) + "</h2>",
     '      <ul class="grid">',

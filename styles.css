@@ -146,6 +146,8 @@ a.btn-outline:hover{background:#fff4ec}
 .area-banner-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem .75rem}
 .area-banner-disclosure{margin:0;font-size:.76rem;color:var(--muted);flex:1 1 16rem}
 .area-banner-sponsor{margin-left:auto;min-height:44px;padding:.3rem .25rem;border:0;background:none;color:var(--muted);font:inherit;font-size:.85rem;font-weight:600;text-decoration:underline;cursor:pointer}
+.area-banner-sponsor-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 .9rem;margin-left:auto}
+.area-banner-sponsor-actions .area-banner-sponsor{margin-left:0}
 .area-banner-sponsor:hover{color:var(--orange-dark)}
 .area-banner-sponsor:focus-visible,.retailer-link:focus-visible{outline:3px solid #f59f00;outline-offset:2px}
 .area-banner-cta{justify-self:start;white-space:nowrap}

@@ -10,8 +10,8 @@ A simple, zero-build directory of kids sports, clubs and activities in the Knoxv
 | `styles.css` | Mobile-first styling |
 | `app.js` | Filtering, search and safe DOM rendering (vanilla JS) |
 | `data/listings.js` | All listings, as `window.KNOX_LISTINGS = [...]` |
-| `data/sponsors.js` | Area banner sponsors (`window.KNOX_SPONSORS`): paid local area sponsors plus the fallback Youth Sports Gear banner |
-| `scripts/build-seo-pages.js` | Generates the 26 static SEO landing pages (`<slug>/index.html`) and `sitemap.xml` |
+| `data/sponsors.js` | Area + sport banner sponsors and affiliate settings (`window.KNOX_SPONSORS`): paid area/sport sponsors, sport-specific gear banners (Dick's, Academy, Amazon) and the fallback Youth Sports Gear banner |
+| `scripts/build-seo-pages.js` | Generates the 31 static SEO landing pages (`<slug>/index.html`) and `sitemap.xml` |
 | `<slug>/index.html` | Generated landing pages (sports, areas, seasons). Do not edit by hand |
 
 Because the data is a plain `.js` file (not fetched JSON), the site works when opened directly from disk and on GitHub Pages.
@@ -105,3 +105,13 @@ node --check data/listings.js
 ## Ideas for later
 
 Featured listings (`featured: true`), a "suggest a listing" form, registration-deadline reminders, and more landing pages (for example per-sport and area combinations).
+
+## Sport banners & affiliate links
+
+Picking an **Activity** on the homepage (alone or with an Area), and each of the 14 activity landing pages, shows a sport-specific banner. Homepage priority: paid area sponsor > paid sport sponsor > sport gear banner > area gear banner.
+
+- `sportGearBanners` in `data/sponsors.js` has a banner per activity (keyed by the exact activity name) with verified Dick's Sporting Goods, Academy Sports + Outdoors and Amazon category/search links. Edit taglines or URLs there.
+- To sell a sport banner, copy the commented example into `sportSponsors` (`activity`, `businessName`, `headline`, `logoUrl`, `ctaLabel`, `url`, `startDate`, `endDate`, `active`), then run `node scripts/build-seo-pages.js` and commit.
+- **Amazon Associates:** put your tracking ID in `affiliateConfig.amazonTag`. Every Amazon link then gets `&tag=<id>`, `rel="sponsored"`, and the required "As an Amazon Associate I earn from qualifying purchases." disclosure.
+- **Dick's (CJ Affiliate) / Academy (Impact):** after approval, paste the network deep-link prefix into `affiliateConfig.dicksDeepLinkPrefix` / `academyDeepLinkPrefix`, or give a retailer an `affiliateUrl`. See the comments in `data/sponsors.js`.
+- After any change to `data/sponsors.js`, run `node scripts/build-seo-pages.js` and commit the regenerated pages.
