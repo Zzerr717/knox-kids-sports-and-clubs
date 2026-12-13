@@ -66,6 +66,14 @@ node --check data/listings.js
 2. In the repo go to **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/ (root)**, then save.
 4. The site will be live at `https://<username>.github.io/knox-kids-sports-and-clubs/`.
+5. Custom domain: the repo root `CNAME` file points GitHub Pages at `knoxkidsports.com`, so the site is live at https://knoxkidsports.com/.
+
+## SEO files
+
+- `CNAME`: custom domain (`knoxkidsports.com`)
+- `robots.txt`: allows crawling and points to the sitemap
+- `sitemap.xml`: lists https://knoxkidsports.com/ for search engines
+- `index.html` `<head>`: title, meta description, canonical URL, Open Graph/Twitter tags and JSON-LD structured data
 
 ## Ideas for later
 
