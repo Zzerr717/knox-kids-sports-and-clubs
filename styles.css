@@ -124,3 +124,38 @@ a.btn-outline:hover{background:#fff4ec}
 .chip{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .9rem;border:1px solid var(--orange);border-radius:999px;background:#fff4ec;color:var(--orange-dark);font-size:.92rem;font-weight:600;text-decoration:none}
 .chip:hover{background:#ffe8d6}
 .footer-links a{color:var(--orange-dark);font-weight:600}
+
+/* Area banner: paid local sponsor or fallback Youth Sports Gear banner */
+.area-banner-slot{margin:0 0 1.25rem}
+.area-banner-slot[hidden]{display:none}
+.area-banner{display:grid;grid-template-columns:1fr;gap:.85rem;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:var(--radius);padding:.9rem 1rem;box-shadow:0 4px 14px rgba(124,45,18,.06)}
+.area-banner-body{display:flex;align-items:center;gap:.85rem;min-width:0}
+.area-banner-text{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;min-width:0}
+.area-banner-label{display:inline-block;padding:.1rem .55rem;border-radius:999px;background:#fff4ec;color:var(--orange-dark);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.area-banner-label-paid{background:var(--orange);color:#fff}
+.area-banner-title{margin:.1rem 0 0;font-size:1.1rem;font-weight:700;line-height:1.25}
+.area-banner-headline{margin:0;color:var(--muted);font-size:.92rem}
+.area-banner-logo{flex:0 0 auto;width:auto;max-width:120px;max-height:64px;object-fit:contain;border-radius:8px}
+.retailer-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:.5rem}
+.retailer-list li{display:flex}
+.retailer-link{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:.4rem .9rem;border:1px solid var(--orange);border-radius:10px;background:#fff4ec;color:var(--orange-dark);text-decoration:none;line-height:1.25}
+.retailer-link:hover{background:#ffe8d6}
+.retailer-name{font-weight:700;font-size:.95rem}
+.retailer-tagline{font-size:.78rem;color:var(--muted)}
+.retailer-link:hover .retailer-tagline{color:var(--orange-dark)}
+.area-banner-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem .75rem}
+.area-banner-disclosure{margin:0;font-size:.76rem;color:var(--muted);flex:1 1 16rem}
+.area-banner-sponsor{margin-left:auto;min-height:44px;padding:.3rem .25rem;border:0;background:none;color:var(--muted);font:inherit;font-size:.85rem;font-weight:600;text-decoration:underline;cursor:pointer}
+.area-banner-sponsor:hover{color:var(--orange-dark)}
+.area-banner-sponsor:focus-visible,.retailer-link:focus-visible{outline:3px solid #f59f00;outline-offset:2px}
+.area-banner-cta{justify-self:start;white-space:nowrap}
+.area-banner.is-paid{border-left-color:var(--orange);background:linear-gradient(180deg,#fffaf6,#fff)}
+@media (min-width:560px){
+  .retailer-list{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:860px){
+  .area-banner.is-gear{grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);align-items:center;column-gap:1.25rem}
+  .area-banner.is-gear .area-banner-foot{grid-column:1/-1;justify-content:flex-end;margin-top:-.35rem}
+  .area-banner.is-paid{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:1.25rem}
+  .area-banner-cta{justify-self:end}
+}

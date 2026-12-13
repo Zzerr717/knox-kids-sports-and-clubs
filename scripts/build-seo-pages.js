@@ -2,12 +2,12 @@
 /**
  * Static SEO page generator for https://knoxkidsports.com
  *
- * Reads data/listings.js and writes:
+ * Reads data/listings.js (and data/sponsors.js for the area banners) and writes:
  *   - <slug>/index.html  for every landing page defined in PAGES below (30 pages)
  *   - sitemap.xml        for the homepage plus every landing page
  *
  * No dependencies. Run from anywhere:   node scripts/build-seo-pages.js
- * Re-run whenever data/listings.js changes, then commit the generated files.
+ * Re-run whenever data/listings.js or data/sponsors.js changes, then commit the generated files.
  */
 "use strict";
 
@@ -34,6 +34,16 @@ function loadListings() {
     if (!!b.featured !== !!a.featured) return b.featured ? 1 : -1;
     return a.name.localeCompare(b.name);
   });
+}
+
+// ---------- Load sponsors (data/sponsors.js assigns window.KNOX_SPONSORS) ----------
+function loadSponsors() {
+  const file = path.join(ROOT, "data", "sponsors.js");
+  if (!fs.existsSync(file)) return null;
+  const code = fs.readFileSync(file, "utf8");
+  const sandbox = { window: {} };
+  vm.runInNewContext(code, sandbox, { filename: "data/sponsors.js" });
+  return sandbox.window.KNOX_SPONSORS || null;
 }
 
 // ---------- Helpers ----------
@@ -492,6 +502,84 @@ function renderCard(item) {
   ].join("\n");
 }
 
+// Area banner for the 11 area landing pages: active paid local sponsor, otherwise the
+// fallback Youth Sports Gear banner (retailers from data/sponsors.js) with a "Sponsor [Area]" mailto.
+function renderAreaBanner(page, sponsors) {
+  if (!sponsors || page.group !== "area" || !page.filter || page.filter[0] !== "area") return "";
+  const area = page.filter[1];
+  const paid = typeof sponsors.getAreaSponsor === "function" ? sponsors.getAreaSponsor(area) : null;
+
+  if (paid) {
+    const href = safeUrl(paid.url);
+    let logo = "";
+    if (paid.logoUrl) {
+      const abs = safeUrl(paid.logoUrl);
+      const rel = !abs && /^[A-Za-z0-9._\/-]+$/.test(paid.logoUrl) && paid.logoUrl.indexOf("//") !== 0 ? "../" + paid.logoUrl.replace(/^\/+/, "") : null;
+      const src = abs || rel;
+      if (src) logo = '\n        <img class="area-banner-logo" src="' + esc(src) + '" alt="' + esc(paid.businessName + " logo") + '" loading="lazy">';
+    }
+    const ctaLabel = paid.ctaLabel || "Learn More";
+    const cta = href
+      ? '\n      <a class="btn area-banner-cta" href="' + esc(href) + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="' +
+        esc(ctaLabel + ": " + paid.businessName + " (opens in a new tab)") + '">' + esc(ctaLabel) + "</a>"
+      : "";
+    return [
+      '    <aside class="area-banner is-paid" aria-label="' + esc("Local sponsor for " + area) + '">',
+      '      <div class="area-banner-body">' + logo,
+      '        <div class="area-banner-text">',
+      '          <span class="area-banner-label area-banner-label-paid">Local Sponsor</span>',
+      '          <p class="area-banner-title">' + esc(paid.businessName) + "</p>",
+      paid.headline ? '          <p class="area-banner-headline">' + esc(paid.headline) + "</p>" : "",
+      "        </div>",
+      "      </div>" + cta,
+      "    </aside>",
+      ""
+    ].filter((l) => l !== "").join("\n");
+  }
+
+  const gear = sponsors.defaultGearBanner;
+  if (!gear) return "";
+  const affiliate = gear.isAffiliate === true;
+  const rel = affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer";
+  const retailers = (gear.retailers || []).map((r) => {
+    const href = r && safeUrl(r.url);
+    if (!href) return "";
+    return [
+      "        <li>",
+      '          <a class="retailer-link" href="' + esc(href) + '" target="_blank" rel="' + rel + '" aria-label="' +
+        esc(r.name + (r.tagline ? " \u2013 " + r.tagline : "") + " (opens in a new tab)") + '">',
+      '            <span class="retailer-name">' + esc(r.name) + "</span>",
+      r.tagline ? '            <span class="retailer-tagline">' + esc(r.tagline) + "</span>" : "",
+      "          </a>",
+      "        </li>"
+    ].filter((l) => l !== "").join("\n");
+  }).filter(Boolean).join("\n");
+
+  const sponsorHref = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Area Banner Sponsorship - " + area);
+  return [
+    '    <aside class="area-banner is-gear" aria-label="' + esc("Youth sports gear for " + area) + '">',
+    '      <div class="area-banner-body">',
+    '        <div class="area-banner-text">',
+    '          <span class="area-banner-label">' + esc(gear.label || "Youth Sports Gear") + "</span>",
+    '          <p class="area-banner-title">' + esc("Gear Up for " + area + " Sports") + "</p>",
+    gear.headline ? '          <p class="area-banner-headline">' + esc(gear.headline) + "</p>" : "",
+    "        </div>",
+    "      </div>",
+    '      <ul class="retailer-list">',
+    retailers,
+    "      </ul>",
+    '      <div class="area-banner-foot">',
+    affiliate
+      ? '        <p class="area-banner-disclosure">' + esc(gear.affiliateDisclosure ||
+        "Affiliate links: we may earn a commission from qualifying purchases at no extra cost to you.") + "</p>"
+      : "",
+    '        <a class="area-banner-sponsor" href="' + esc(sponsorHref) + '">' + esc("Sponsor " + area + " \u2192") + "</a>",
+    "      </div>",
+    "    </aside>",
+    ""
+  ].filter((l) => l !== "").join("\n");
+}
+
 function chipsFor(group, currentSlug, prefix) {
   return PAGES.filter((p) => p.group === group && p.slug !== currentSlug)
     .map((p) => '<li><a class="chip" href="' + prefix + p.slug + '/">' + esc(p.chip) + "</a></li>")
@@ -502,7 +590,7 @@ function deepLink(page, prefix) {
   return prefix + "?" + page.filter[0] + "=" + encodeURIComponent(page.filter[1]);
 }
 
-function buildPage(page, listings) {
+function buildPage(page, listings, sponsors) {
   const url = SITE + "/" + page.slug + "/";
   const matches = listings.filter(page.match);
   if (matches.length === 0) throw new Error("No listings for " + page.slug);
@@ -617,6 +705,7 @@ function buildPage(page, listings) {
     '      <p class="intro-actions"><a class="btn" href="' + esc(deepLink(page, "../")) + '">Filter these further on the full directory</a> <a class="btn btn-outline" href="../">All filters on full directory</a></p>',
     "    </section>",
     "",
+    ...(renderAreaBanner(page, sponsors) ? [renderAreaBanner(page, sponsors), ""] : []),
     '    <section id="results" aria-labelledby="results-heading">',
     '      <h2 id="results-heading" class="results-heading">' + esc(countText) + "</h2>",
     '      <ul class="grid">',
@@ -659,13 +748,14 @@ function buildSitemap() {
 
 function main() {
   const listings = loadListings();
+  const sponsors = loadSponsors();
   const seen = new Set();
   PAGES.forEach((page) => {
     if (seen.has(page.slug)) throw new Error("Duplicate slug " + page.slug);
     seen.add(page.slug);
     const dir = path.join(ROOT, page.slug);
     fs.mkdirSync(dir, { recursive: true });
-    const html = buildPage(page, listings);
+    const html = buildPage(page, listings, sponsors);
     fs.writeFileSync(path.join(dir, "index.html"), html);
     console.log("wrote " + page.slug + "/index.html (" + listings.filter(page.match).length + " programs)");
   });

@@ -10,6 +10,7 @@ A simple, zero-build directory of kids sports, clubs and activities in the Knoxv
 | `styles.css` | Mobile-first styling |
 | `app.js` | Filtering, search and safe DOM rendering (vanilla JS) |
 | `data/listings.js` | All listings, as `window.KNOX_LISTINGS = [...]` |
+| `data/sponsors.js` | Area banner sponsors (`window.KNOX_SPONSORS`): paid local area sponsors plus the fallback Youth Sports Gear banner |
 | `scripts/build-seo-pages.js` | Generates the 26 static SEO landing pages (`<slug>/index.html`) and `sitemap.xml` |
 | `<slug>/index.html` | Generated landing pages (sports, areas, seasons). Do not edit by hand |
 
@@ -46,7 +47,17 @@ Rules of thumb:
 - Area tags are a best-effort guide based on the program's listed location.
 - Program dates, ages and fees change. Re-check listings each season.
 
-## Preview locally
+## Area banners & sponsors
+
+When a visitor picks an **Area** on the homepage, and on each of the 11 area landing pages, a banner appears above the listings:
+
+- If `areaSponsors` in `data/sponsors.js` has an active, in-date sponsor for that area, the **Local Sponsor** banner is shown.
+- Otherwise the fallback **Youth Sports Gear** banner links to Dick's Sporting Goods, Academy Sports + Outdoors and Amazon, with a subtle "Sponsor [Area]" link.
+
+To add a paid local sponsor, copy the commented example in `data/sponsors.js` into `areaSponsors` and fill in the area, business name, headline, optional logo, button label, URL and optional `startDate` / `endDate` (YYYY-MM-DD, inclusive, Eastern time). Then run `node scripts/build-seo-pages.js` so the static area pages update, and commit.
+
+If the gear links become affiliate links, set `defaultGearBanner.isAffiliate` to `true`. The retailer links then get `rel="sponsored noopener noreferrer"` and a short affiliate disclosure appears.
+
 
 Open `index.html` in a browser, or run a tiny server:
 

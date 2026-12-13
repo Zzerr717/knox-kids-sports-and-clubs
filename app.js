@@ -126,6 +126,114 @@
     return out;
   }
 
+  // ---- Area banner (paid local sponsor, or fallback Youth Sports Gear banner) ----
+  // Data lives in data/sponsors.js (window.KNOX_SPONSORS). Shown only when an Area is selected.
+  var sponsors = window.KNOX_SPONSORS || null;
+  var bannerSlot = document.getElementById("area-banner");
+  var sponsorArea = ""; // area requested from a "Sponsor [Area]" button; used in the advertise email subject
+  var sponsorPrefill = ""; // details text auto-filled by that button, cleared if Advertise is opened elsewhere
+
+  function safeLink(url, allowRelative) {
+    if (!url) return null;
+    var abs = safeUrl(url);
+    if (abs) return abs;
+    // Optional relative paths for locally hosted logos, e.g. "assets/sponsors/logo.png".
+    if (allowRelative && /^[A-Za-z0-9._\/-]+$/.test(url) && url.indexOf("//") !== 0 && !/^[a-z][a-z0-9+.-]*:/i.test(url)) return url;
+    return null;
+  }
+
+  function externalLink(className, href, rel) {
+    var a = el("a", className);
+    a.href = href;
+    a.target = "_blank";
+    a.rel = rel;
+    return a;
+  }
+
+  function renderPaidBanner(sponsor, area) {
+    var box = el("aside", "area-banner is-paid");
+    box.setAttribute("aria-label", "Local sponsor for " + area);
+    var body = el("div", "area-banner-body");
+    var logo = safeLink(sponsor.logoUrl, true);
+    if (logo) {
+      var img = el("img", "area-banner-logo");
+      img.src = logo;
+      img.alt = sponsor.businessName + " logo";
+      img.loading = "lazy";
+      body.appendChild(img);
+    }
+    var text = el("div", "area-banner-text");
+    text.appendChild(el("span", "area-banner-label area-banner-label-paid", "Local Sponsor"));
+    text.appendChild(el("p", "area-banner-title", sponsor.businessName));
+    if (sponsor.headline) text.appendChild(el("p", "area-banner-headline", sponsor.headline));
+    body.appendChild(text);
+    box.appendChild(body);
+    var href = safeUrl(sponsor.url);
+    if (href) {
+      var cta = externalLink("btn area-banner-cta", href, "sponsored noopener noreferrer");
+      cta.textContent = sponsor.ctaLabel || "Learn More";
+      cta.setAttribute("aria-label", (sponsor.ctaLabel || "Learn More") + ": " + sponsor.businessName + " (opens in a new tab)");
+      box.appendChild(cta);
+    }
+    return box;
+  }
+
+  function renderGearBanner(gear, area) {
+    var box = el("aside", "area-banner is-gear");
+    box.setAttribute("aria-label", "Youth sports gear for " + area);
+    var body = el("div", "area-banner-body");
+    var text = el("div", "area-banner-text");
+    text.appendChild(el("span", "area-banner-label", gear.label || "Youth Sports Gear"));
+    text.appendChild(el("p", "area-banner-title", "Gear Up for " + area + " Sports"));
+    if (gear.headline) text.appendChild(el("p", "area-banner-headline", gear.headline));
+    body.appendChild(text);
+    box.appendChild(body);
+
+    var affiliate = gear.isAffiliate === true;
+    var rel = affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer";
+    var list = el("ul", "retailer-list");
+    (gear.retailers || []).forEach(function (r) {
+      var href = r && safeUrl(r.url);
+      if (!href) return;
+      var li = el("li");
+      var a = externalLink("retailer-link", href, rel);
+      a.appendChild(el("span", "retailer-name", r.name));
+      if (r.tagline) a.appendChild(el("span", "retailer-tagline", r.tagline));
+      a.setAttribute("aria-label", r.name + (r.tagline ? " \u2013 " + r.tagline : "") + " (opens in a new tab)");
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+
+    var foot = el("div", "area-banner-foot");
+    if (affiliate) {
+      foot.appendChild(el("p", "area-banner-disclosure", gear.affiliateDisclosure ||
+        "Affiliate links: we may earn a commission from qualifying purchases at no extra cost to you."));
+    }
+    var sponsorBtn = el("button", "area-banner-sponsor", "Sponsor " + area + " \u2192");
+    sponsorBtn.type = "button";
+    sponsorBtn.setAttribute("data-sponsor-area", area);
+    sponsorBtn.setAttribute("aria-haspopup", "dialog");
+    foot.appendChild(sponsorBtn);
+    box.appendChild(foot);
+    return box;
+  }
+
+  function renderAreaBanner() {
+    if (!bannerSlot) return;
+    bannerSlot.textContent = "";
+    var area = state.area;
+    if (!area || !sponsors || OPTIONS.area.indexOf(area) === -1) {
+      bannerSlot.hidden = true;
+      return;
+    }
+    var paid = typeof sponsors.getAreaSponsor === "function" ? sponsors.getAreaSponsor(area) : null;
+    var node = paid ? renderPaidBanner(paid, area) : (sponsors.defaultGearBanner ? renderGearBanner(sponsors.defaultGearBanner, area) : null);
+    if (!node) { bannerSlot.hidden = true; return; }
+    bannerSlot.appendChild(node);
+    bannerSlot.hidden = false;
+  }
+
   function render() {
     var results = listings.filter(matches);
     var frag = document.createDocumentFragment();
@@ -153,6 +261,8 @@
       els.pills.appendChild(li);
     });
     els.clear.hidden = filters.length === 0;
+
+    renderAreaBanner();
   }
 
   function setFilter(key, value) {
@@ -206,7 +316,9 @@
     var subject, lines;
     if (kind === "advertise") {
       var org = val(form, "org");
-      subject = "Advertising inquiry" + (org ? ": " + org : "") + " - Knox Kids Sports & Clubs";
+      subject = sponsorArea
+        ? "Area Banner Sponsorship - " + sponsorArea
+        : "Advertising inquiry" + (org ? ": " + org : "") + " - Knox Kids Sports & Clubs";
       lines = [
         "Hi Knox Kids Sports & Clubs,",
         "",
@@ -252,9 +364,39 @@
     if (link) link.addEventListener("click", function () { refreshMailto(form); });
   });
 
+  // "Sponsor [Area]" button on the fallback banner: open Advertise and pre-fill the area.
+  if (bannerSlot) {
+    bannerSlot.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-sponsor-area]") : null;
+      if (!btn) return;
+      sponsorArea = btn.getAttribute("data-sponsor-area") || "";
+      var form = document.querySelector('form[data-compose="advertise"]');
+      if (form) {
+        var details = form.elements.details;
+        if (details && !String(details.value || "").trim()) {
+          sponsorPrefill = "I'm interested in sponsoring the " + sponsorArea + " area banner.";
+          details.value = sponsorPrefill;
+        }
+        refreshMailto(form);
+      }
+      openDialog("advertise-dialog", btn);
+    });
+  }
+
   function openDialog(id, opener) {
     var dlg = document.getElementById(id);
     if (!dlg) return;
+    // Opened from the header/footer instead of a banner: use the normal advertising subject.
+    if (id === "advertise-dialog" && !(opener && opener.hasAttribute && opener.hasAttribute("data-sponsor-area"))) {
+      sponsorArea = "";
+      var advForm = document.querySelector('form[data-compose="advertise"]');
+      if (advForm) {
+        var advDetails = advForm.elements.details;
+        if (advDetails && sponsorPrefill && advDetails.value === sponsorPrefill) advDetails.value = "";
+        sponsorPrefill = "";
+        refreshMailto(advForm);
+      }
+    }
     lastOpener = opener || null;
     if (typeof dlg.showModal === "function") dlg.showModal();
     else dlg.setAttribute("open", "");
