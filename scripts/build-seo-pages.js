@@ -3,7 +3,7 @@
  * Static SEO page generator for https://knoxkidsports.com
  *
  * Reads data/listings.js (and data/sponsors.js for the area and sport banners) and writes:
- *   - <slug>/index.html  for every landing page defined in PAGES below (30 pages)
+ *   - <slug>/index.html  for every landing page defined in PAGES below (31 pages)
  *   - sitemap.xml        for the homepage plus every landing page
  *
  * No dependencies. Run from anywhere:   node scripts/build-seo-pages.js
@@ -21,7 +21,7 @@ const SITE_NAME = "Knox Kids Sports & Clubs";
 const CONTACT_EMAIL = "hello@knoxkidsports.com";
 const REPO_URL = "https://github.com/Zzerr717/knox-kids-sports-and-clubs";
 // Bump this when listings change so search engines see fresh content (YYYY-MM-DD).
-const LASTMOD = "2026-12-12";
+const LASTMOD = "2026-12-13";
 
 // ---------- Load listings (data/listings.js assigns window.KNOX_LISTINGS) ----------
 function loadListings() {
@@ -246,6 +246,18 @@ const PAGES = [
       "Gym-based programs usually have classes for ages 4 and up, and many community clubs pair cheer with their youth football and basketball seasons."
     ],
     filter: ["activity", "Cheer"], match: byActivity("Cheer")
+  },
+  {
+    slug: "outdoors", group: "activity", name: "Outdoors", chip: "Outdoors & Fishing",
+    h1: "Kids Outdoor Programs in Knoxville: Fishing, Hunter Education, Archery & Nature",
+    title: "Kids Outdoor Programs in Knoxville, TN | Fishing, Hunter Education, Archery & Nature",
+    description: "Outdoor programs for kids in Knoxville, Oak Ridge, Maryville and Sevierville: youth fishing events, hunter education, 4-H archery and shotgun teams, nature camps, Junior Ranger programs and forest preschools.",
+    lead: "Fishing, hunter education, archery, nature camps and Junior Rangers.",
+    intro: [
+      "East Tennessee is a great place to grow up outdoors, with free kids fishing days, TWRA hunter education classes, 4-H archery and shotgun teams, and nature programs at Ijams, state parks and the Smokies.",
+      "Many outdoor programs are seasonal: fishing events cluster around Free Fishing Day in early June, nature and Junior Ranger camps run in summer, and shooting sports teams start practicing in winter. Hunter education is the first step for youth hunters and scholastic shooting teams, so sign up early."
+    ],
+    filter: ["activity", "Outdoors"], match: byActivity("Outdoors")
   },
   {
     slug: "clubs-and-activities", group: "activity", name: "Clubs & Activities", chip: "Clubs, STEM & Arts",
@@ -505,7 +517,7 @@ function renderCard(item) {
 // Banners on the area and activity landing pages (data/sponsors.js):
 //   - 11 area pages: active paid local sponsor, otherwise the fallback Youth Sports Gear banner,
 //     with a "Sponsor [Area]" mailto.
-//   - 14 activity pages: active paid sport sponsor, otherwise the sport-specific Dick's / Academy / Amazon
+//   - 15 activity pages: active paid sport sponsor, otherwise the sport-specific Dick's / Academy / Amazon
 //     gear banner, with a "Sponsor [Activity]" mailto ("Sport Banner Sponsorship - [Activity]").
 function renderPaidBanner(paid, kind, name) {
   const href = safeUrl(paid.url);

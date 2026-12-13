@@ -15,9 +15,9 @@
  * After editing this file, run:  node scripts/build-seo-pages.js
  * so the static area pages pick up the change.
  *
- * The same banner system also runs per SPORT / ACTIVITY (14 categories):
+ * The same banner system also runs per SPORT / ACTIVITY (15 categories):
  *   - on the homepage, when a visitor picks an Activity (alone or together with an Area)
- *   - on the 14 static activity landing pages (e.g. /soccer/, /baseball-softball/)
+ *   - on the 15 static activity landing pages (e.g. /soccer/, /baseball-softball/)
  * Priority on the homepage: paid area sponsor > paid sport sponsor (sportSponsors) >
  * sport-specific gear banner (sportGearBanners) > area gear banner (defaultGearBanner).
  *
@@ -27,7 +27,7 @@
  *
  * Activity values (must match exactly):
  *   Soccer | Baseball/Softball | Basketball | Flag Football | Lacrosse | Hockey | Martial Arts |
- *   Swimming | Dance | Scouts | Parks & Rec | Golf | Cheer | Other
+ *   Swimming | Dance | Scouts | Parks & Rec | Golf | Cheer | Outdoors | Other
  */
 (function (root) {
   "use strict";
@@ -84,7 +84,7 @@
     //
     // sportSponsors: [
     //   {
-    //     activity: "Soccer",                              // one of the 14 activity values above, e.g. "Baseball/Softball"
+    //     activity: "Soccer",                              // one of the 15 activity values above, e.g. "Baseball/Softball"
     //     businessName: "Example Soccer Shop",
     //     headline: "Cleats, goalie gloves, and team orders for Knoxville soccer families",
     //     logoUrl: "assets/sponsors/example-logo.png",     // optional; PNG/SVG, roughly 240x120. Leave "" for none
@@ -249,6 +249,15 @@
           { name: "Amazon", tagline: "Youth cheer shoes & uniforms", url: "https://www.amazon.com/s?k=youth+cheer+shoes+uniform" }
         ]
       },
+      "Outdoors": {
+        label: "Youth Sports Gear",
+        headline: "Fishing poles, tackle, and outdoor gear for nature days and camp.",
+        retailers: [
+          { name: "Dick's Sporting Goods", tagline: "Kids' fishing gear", url: "https://www.dickssportinggoods.com/f/kids-fishing" },
+          { name: "Academy Sports + Outdoors", tagline: "Kids' fishing poles & combos", url: "https://www.academy.com/c/outdoors/fishing/kids-fishing-gear" },
+          { name: "Amazon", tagline: "Kids' fishing poles & tackle", url: "https://www.amazon.com/s?k=kids+fishing+pole+tackle+box" }
+        ]
+      },
       "Other": {
         label: "Youth Sports Gear",
         headline: "Backpacks, activewear, and supplies for clubs and after-school activities.",
@@ -322,7 +331,7 @@
 
   // ---- Display names ----
   var ACTIVITY_LABELS = { "Baseball/Softball": "Baseball & Softball", "Other": "Clubs & Activities" };
-  var ACTIVITY_TITLE_PHRASES = { "Parks & Rec": "Parks & Rec Programs" };
+  var ACTIVITY_TITLE_PHRASES = { "Parks & Rec": "Parks & Rec Programs", "Outdoors": "Outdoor Adventures" };
   var AREA_LABELS = { "West Knox": "West Knoxville", "East Knox": "East Knoxville", "North Knox": "North Knoxville", "City": "Knoxville" };
 
   // Short name for buttons / email subjects: "Soccer", "Baseball & Softball", "Clubs & Activities".

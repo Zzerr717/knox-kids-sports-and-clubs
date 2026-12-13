@@ -5,7 +5,7 @@
  * Allowed values (must match exactly):
  *   ageGroups  : "3-5" | "6-8" | "9-12" | "13-15"
  *   activities : Soccer | Baseball/Softball | Basketball | Flag Football | Lacrosse | Hockey |
- *                Martial Arts | Swimming | Dance | Scouts | Parks & Rec | Golf | Cheer | Other
+ *                Martial Arts | Swimming | Dance | Scouts | Parks & Rec | Golf | Cheer | Outdoors | Other
  *   seasons    : Spring | Summer | Fall | Winter | Year-round
  *   areas      : West Knox | Farragut | North Knox | East Knox | City | Maryville | Alcoa |
  *                Oak Ridge | Powell | Clinton | Sevierville
@@ -548,7 +548,8 @@ window.KNOX_LISTINGS = [
     "id": "gsmc-scouting-america",
     "name": "Great Smoky Mountain Council – Scouting America",
     "activities": [
-      "Scouts"
+      "Scouts",
+      "Outdoors"
     ],
     "ageGroups": [
       "3-5",
@@ -584,7 +585,8 @@ window.KNOX_LISTINGS = [
     "id": "girl-scouts-southern-appalachians",
     "name": "Girl Scouts of the Southern Appalachians",
     "activities": [
-      "Scouts"
+      "Scouts",
+      "Outdoors"
     ],
     "ageGroups": [
       "3-5",
@@ -649,6 +651,7 @@ window.KNOX_LISTINGS = [
     "id": "ijams-camps",
     "name": "Ijams Nature Center – Camps",
     "activities": [
+      "Outdoors",
       "Other"
     ],
     "ageGroups": [
@@ -2046,6 +2049,7 @@ window.KNOX_LISTINGS = [
     "id": "grace-youth-sports-archery",
     "name": "Grace Youth Sports – Archery",
     "activities": [
+      "Outdoors",
       "Other"
     ],
     "ageGroups": [
@@ -3830,6 +3834,7 @@ window.KNOX_LISTINGS = [
     "id": "sevier-county-4h",
     "name": "Sevier County 4-H Youth Development (UT Extension)",
     "activities": [
+      "Outdoors",
       "Other"
     ],
     "ageGroups": [
@@ -3845,7 +3850,7 @@ window.KNOX_LISTINGS = [
       "Sevierville"
     ],
     "location": "752 Old Knoxville Highway, Sevierville 37862",
-    "description": "4-H clubs, after-school programs, camps and workshops, contests, and teams and sports with hands-on learning in animals, science, public speaking and leadership.",
+    "description": "4-H clubs, after-school programs, camps and workshops, contests, and teams and sports with hands-on learning in animals, science, public speaking and leadership. Includes 4-H shooting sports teams in archery, air rifle, smallbore and shotgun.",
     "website": "https://sevier.tennessee.edu/4-h-youth-development/",
     "contact": "865-453-3695",
     "featured": false
@@ -3955,6 +3960,571 @@ window.KNOX_LISTINGS = [
     "description": "Dance studio with a wide range of dance classes and skill levels in a positive environment.",
     "website": "https://www.mountainmovementdancetn.com/",
     "contact": "See website",
+    "featured": false
+  },
+  {
+    "id": "twra-hunter-education-knoxville",
+    "name": "TWRA Hunter Education – John Sevier Hunter Education Center (Knoxville)",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 9+ to certify (free; parents encouraged to attend)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Classes offered through the year – check the TWRA schedule",
+    "areas": [
+      "City",
+      "North Knox",
+      "East Knox",
+      "West Knox",
+      "Farragut",
+      "Powell"
+    ],
+    "location": "John Sevier Hunter Education Center, 2327 Rifle Range Rd, Knoxville 37918 (TWRA also lists classes at other East Tennessee sites)",
+    "description": "Free Tennessee Wildlife Resources Agency classroom-and-field course on firearm safety, hunter ethics, wildlife management and first aid. Required for youth hunters age 10+ and for scholastic shooting teams. Pre-registration required. TWRA also runs Young Sportsman hunts for ages 6–16.",
+    "website": "https://www.tn.gov/twra/hunting/hunter-education/in-person-hunting-education.html",
+    "contact": "Pre-register at twraapps.tn.gov/HunterEdEventRegistration · TWRA 615-781-6500 · Ask.TWRA@tn.gov",
+    "featured": false
+  },
+  {
+    "id": "knox-county-reel-fun-fishing-fest",
+    "name": "Knox County Parks & Rec – Reel Fun Free Fishing Fest (The Cove at Concord Park)",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Kids of all ages (free; families welcome)",
+    "seasons": [
+      "Summer"
+    ],
+    "seasonDisplay": "Early June, on Tennessee's Free Fishing Day (annual)",
+    "areas": [
+      "West Knox",
+      "Farragut"
+    ],
+    "location": "The Cove at Concord Park, 11808 S Northshore Dr, Knoxville 37922",
+    "description": "Free family fishing event with free equipment rentals, live demonstrations, prizes for biggest and most unique catch, and a bait swap. No registration needed at the June 6, 2026 event; confirm next year's date with the park.",
+    "website": "https://www.knoxcounty.org/parks/",
+    "contact": "Knox County Parks & Rec · 865-215-6600",
+    "featured": false
+  },
+  {
+    "id": "alcoa-duck-pond-fishing-derby",
+    "name": "Duck Pond Fishing Derby for Kids (Blount County Parks & Rec)",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 3–15 (divisions 3–4, 5–7, 8–10, 11–12, 13–15)",
+    "seasons": [
+      "Summer"
+    ],
+    "seasonDisplay": "Early June, Saturday morning (annual)",
+    "areas": [
+      "Alcoa",
+      "Maryville"
+    ],
+    "location": "Alcoa Duck Pond, Alcoa",
+    "description": "Long-running kids' bank-fishing derby run with TWRA: trophies by age division for largest fish and most fish, goody bags and door prizes. Pre-register ($10) or sign up on site ($15); no license needed on event day and an adult must accompany each child. The 2026 derby was June 6.",
+    "website": "https://www.parksrec.com/special-events/fishing-derby",
+    "contact": "Blount Parks & Rec · 865-983-9244 · info@parksrec.com",
+    "featured": false
+  },
+  {
+    "id": "blount-just-get-outdoors-camp",
+    "name": "“Just Get Outdoors” Nature Adventure Camp (Blount County Parks & Rec)",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Ages 8–12",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "seasonDisplay": "4-day day camp (late May in 2026)",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "Springbrook Park Pavilion (Blount County Parks & Rec)",
+    "description": "Day camp led by a naturalist and wildlife biologist covering stream and forest ecology, plant and animal biology, animal signs and tracking, and nature crafts. Bring lunch, water and rain gear.",
+    "website": "https://parksrec.com/recreation-program/summer-day-camps",
+    "contact": "Blount Parks & Rec · 865-983-9244 · info@parksrec.com",
+    "featured": false
+  },
+  {
+    "id": "clinch-river-tu-kids-fish-free-day",
+    "name": "Clinch River Trout Unlimited – Kids Fish Free Day (Norris)",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 3–16 (free)",
+    "seasons": [
+      "Summer"
+    ],
+    "seasonDisplay": "Early June, on Tennessee's Free Fishing Day (annual)",
+    "areas": [
+      "Clinton",
+      "Oak Ridge"
+    ],
+    "location": "Miller Island boat access, River Rd, Norris (Clinch River below Norris Dam)",
+    "description": "Free annual morning of fishing, fly tying, boat rides and lunch for kids, with rods, reels and gear supplied. The 2024 edition ran 9am–1pm with TVA and TWRA; registration is through the chapter website. Confirm the current year's date.",
+    "website": "https://www.crctu.org/",
+    "contact": "Registration form and event calendar at crctu.org",
+    "featured": false
+  },
+  {
+    "id": "manhattan-project-nhp-lets-go-fishing",
+    "name": "Manhattan Project National Historical Park – Let's Go Fishing (Oak Ridge)",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Ages 12 and under",
+    "seasons": [
+      "Summer",
+      "Fall"
+    ],
+    "seasonDisplay": "Monthly, June–September (2026 season)",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "Manhattan Project National Historical Park, Oak Ridge",
+    "description": "Free youth fishing education with park rangers and volunteers: knot-tying, fishing basics and river stewardship. Kids earn a Junior Ranger angler badge and keep a fishing pole and basic tackle. Offered June–September 2026 with National Park Foundation support; confirm future dates.",
+    "website": "https://www.nps.gov/mapr/learn/news/fishingeducation.htm",
+    "contact": "Park Visitor Center · 865-482-1942",
+    "featured": false
+  },
+  {
+    "id": "tn-bass-nation-youth-high-school",
+    "name": "Tennessee BASS Nation – Youth & High School Bass Fishing",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Junior and high school divisions (see site for eligibility)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Tournament trail through the year",
+    "areas": [
+      "West Knox",
+      "Farragut",
+      "North Knox",
+      "East Knox",
+      "City",
+      "Maryville",
+      "Alcoa",
+      "Oak Ridge",
+      "Powell",
+      "Clinton",
+      "Sevierville"
+    ],
+    "location": "East Tennessee lakes and regional trail ramps (see schedule)",
+    "description": "Bassmaster-affiliated youth and high school tournament bass fishing with 167 school and community teams statewide and 30–36 tournaments a year on statewide and regional trails, including an East Tennessee region. Run by volunteers.",
+    "website": "https://tbnhsy.com/",
+    "contact": "Via tbnhsy.com (East Tennessee director listed on the site)",
+    "featured": false
+  },
+  {
+    "id": "ijams-nature-preschool-play-club",
+    "name": "Ijams Nature Center – Nature Preschool & Nature Play Club",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "3-5"
+    ],
+    "ageDisplay": "Ages 3–5 (must be potty-trained)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "School-year programs; Play Club Tue & Thu 9:30am–12:30pm",
+    "areas": [
+      "City"
+    ],
+    "location": "Ijams Nature Center, 2915 Island Home Ave, Knoxville 37920",
+    "description": "Full-time licensed Nature Preschool with at least half of each day outdoors, plus a part-time Nature Play Club that spends every morning outside in a forest-school style program on Ijams' protected acreage. Spots fill quickly.",
+    "website": "https://www.ijams.org/nature-preschool",
+    "contact": "865-577-4717 ext. 1018 (Early Learning Programs)",
+    "featured": false
+  },
+  {
+    "id": "knoxville-botanical-garden-story-thyme",
+    "name": "Knoxville Botanical Garden – Story Thyme",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "3-5"
+    ],
+    "ageDisplay": "Preschool-age (all ages welcome)",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall"
+    ],
+    "seasonDisplay": "April–October, Tuesdays 10–11am",
+    "areas": [
+      "City"
+    ],
+    "location": "Every Child Outdoors (ECO) Garden, Knoxville Botanical Garden & Arboretum, 2743 Wimpole Ave, Knoxville 37914",
+    "description": "Free weekly preschool program with stories, nature exploration, planting, watering and harvesting in the garden. Enter at 2649 Boyds Bridge Pike; yearly family registration form.",
+    "website": "https://www.knoxgarden.org/storythyme",
+    "contact": "865-862-8717",
+    "featured": false
+  },
+  {
+    "id": "gsmit-tremont-youth-camps",
+    "name": "Great Smoky Mountains Institute at Tremont – Youth Summer Camps",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 4–17 (by camp)",
+    "seasons": [
+      "Summer"
+    ],
+    "seasonDisplay": "Multi-day overnight camps, June–July",
+    "areas": [
+      "Maryville",
+      "Alcoa",
+      "Sevierville"
+    ],
+    "location": "9275 Tremont Rd, Townsend, TN 37882 (Great Smoky Mountains National Park)",
+    "description": "All-inclusive overnight camps in the Smokies: Firefly Camp (ages 4–8 with an adult), Discovery Camp (ages 9–12), Girls in Science, teen backpacking and high-adventure treks, and the John Thurman Trout Adventure fly-fishing camp (ages 12–15). Early-bird discount through Dec 31 for 2027 camps.",
+    "website": "https://gsmit.org/summer-youth/",
+    "contact": "865-448-6709",
+    "featured": false
+  },
+  {
+    "id": "gsmnp-junior-ranger",
+    "name": "Great Smoky Mountains National Park – Junior Ranger Program",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Kids of all ages (with a parent or guardian)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round at the park",
+    "areas": [
+      "Sevierville",
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "Park visitor centers; park headquarters at 107 Park Headquarters Rd, Gatlinburg 37738",
+    "description": "Kids complete at least five activities and five experiences in the Junior Ranger Activity Guide (sold at visitor centers and online) and are sworn in as Junior Rangers at any park visitor center.",
+    "website": "https://www.nps.gov/grsm/learn/kidsyouth/junior-ranger.htm",
+    "contact": "Park information · 865-436-1200",
+    "featured": false
+  },
+  {
+    "id": "seven-islands-youth-programs",
+    "name": "Seven Islands State Birding Park – Junior Ranger & Kids' Birding Programs",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 6–14 (about $5 per child in 2026)",
+    "seasons": [
+      "Summer",
+      "Fall"
+    ],
+    "seasonDisplay": "Summer Junior Ranger and birding sessions; fall homeschool programs",
+    "areas": [
+      "East Knox",
+      "Sevierville"
+    ],
+    "location": "Seven Islands State Birding Park, 2809 Kelly Ln, Kodak, TN 37764",
+    "description": "Ranger-led programs on plants, wildlife, outdoor safety and water safety for a Junior Ranger badge, plus kids' birding programs and homeschool sessions (recommended ages 6–12). Registration online through Tennessee State Parks / Legacy Parks.",
+    "website": "https://tnstateparks.com/parks/seven-islands",
+    "contact": "Seven Islands State Birding Park · 865-407-8335",
+    "featured": false
+  },
+  {
+    "id": "norris-dam-junior-ranger-camp",
+    "name": "Norris Dam State Park – Junior Ranger Camp",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Ages 8–12",
+    "seasons": [
+      "Summer"
+    ],
+    "seasonDisplay": "4-day camp in July (Mon–Thu; 2026 session)",
+    "areas": [
+      "Clinton",
+      "Oak Ridge"
+    ],
+    "location": "Norris Dam State Park, 125 Village Green Cir, Rocky Top, TN 37769",
+    "description": "Day camp (10am–3pm Mon–Wed, evening program and graduation Thu) with hiking, wildlife, wilderness skills, history demonstrations and time on the water. Registration required; $55 in 2026.",
+    "website": "https://tnstateparks.com/parks/norris-dam",
+    "contact": "Norris Dam State Park · 865-425-4500",
+    "featured": false
+  },
+  {
+    "id": "big-ridge-junior-ranger-camp",
+    "name": "Big Ridge State Park – Junior Ranger Camp",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Ages 8–12",
+    "seasons": [
+      "Summer"
+    ],
+    "seasonDisplay": "4-day camp in June (Mon–Thu, 9am–3pm; 2026 session)",
+    "areas": [
+      "Powell",
+      "North Knox"
+    ],
+    "location": "Big Ridge State Park, 1015 Big Ridge Park Rd, Maynardville, TN 37807 (Union County, about 30 minutes north of Powell)",
+    "description": "Day camp with hikes, games, crafts and water activities at Big Ridge Lake, covering safety, flora, fauna, history and conservation. Registration required; $65 in 2026.",
+    "website": "https://tnstateparks.com/parks/big-ridge",
+    "contact": "Big Ridge State Park · 865-992-5523",
+    "featured": false
+  },
+  {
+    "id": "ut-arboretum-bug-camp",
+    "name": "UT Arboretum – Bug Camp for Children",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Rising 3rd–5th graders (limited to 16 campers)",
+    "seasons": [
+      "Summer"
+    ],
+    "seasonDisplay": "3-day camp each June (June 10–12 in 2026)",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "UT Arboretum, 901 S Illinois Ave, Oak Ridge 37830",
+    "description": "Kids get up close with insects through bug crafts, nature walks, science activities and the UT Insect Zoo. Application required; the 2026 camp was full with a waitlist, so contact the Arboretum early for next June.",
+    "website": "https://utarboretum.tennessee.edu/bug-camp/",
+    "contact": "865-483-7277 (Education Programs Coordinator)",
+    "featured": false
+  },
+  {
+    "id": "oak-ridge-nature-school",
+    "name": "Oak Ridge Nature School",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Preschool, plus homeschool enrichment for ages 5½–10",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round enrollment",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "Oak Ridge, TN (see website)",
+    "description": "Nature-based preschool with daily outdoor exploration, a homeschool outdoor enrichment program for ages 5½–10, and a summer program for enrolled families.",
+    "website": "https://www.oakridgenatureschool.com/oak-ridge-nature-based-education",
+    "contact": "oakridgenatureschool@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "sevier-4h-smoky-mountain-archers",
+    "name": "Sevier County 4-H – Smoky Mountain Archers",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Grades 4–12 (4-H members; beginners welcome)",
+    "seasons": [
+      "Winter",
+      "Spring",
+      "Summer"
+    ],
+    "seasonDisplay": "Practices start late January; spring and summer competitions",
+    "areas": [
+      "Sevierville"
+    ],
+    "location": "UT Extension – Sevier County, 752 Old Knoxville Hwy, Sevierville 37862",
+    "description": "4-H archery team teaching technique, safety and sportsmanship, with weekly practices, county and state competitions and Target SMART camp. $150 per archer (2027 season); loaner bows for first- and second-year shooters.",
+    "website": "https://sevier.tennessee.edu/sevier-county-4-h-enrichment-club/smoky-mountain-archers/",
+    "contact": "UT Extension Sevier County · 865-453-3695",
+    "featured": false
+  },
+  {
+    "id": "sevier-4h-smoky-mountain-top-guns",
+    "name": "Sevier County 4-H – Smoky Mountain Top Guns (Shotgun Team)",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Current 5th–12th graders (4-H members)",
+    "seasons": [
+      "Winter",
+      "Spring",
+      "Summer"
+    ],
+    "seasonDisplay": "Season starts in winter; practices and competitions through summer",
+    "areas": [
+      "Sevierville"
+    ],
+    "location": "UT Extension – Sevier County, 752 Old Knoxville Hwy, Sevierville 37862",
+    "description": "4-H shotgun team practicing trap, skeet and sporting clays. Hunter Education is required, 4-H members under 16 need an adult at practices and team families help with fundraising.",
+    "website": "https://sevier.tennessee.edu/shooting-sports/smtg/",
+    "contact": "UT Extension Sevier County · 865-453-3695",
+    "featured": false
+  },
+  {
+    "id": "william-blount-shooting-team",
+    "name": "William Blount Shooting Team (TNSCTP Shotgun & Scholastic Pistol)",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Age 9+ and enrolled in school; Hunter Education required",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "September–June; practices Mondays and Thursdays",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "Practices at the Blount County Sheriff's Firing Range (Mon) and Smoky Mountain Sportsman Club (Thu)",
+    "description": "Tennessee Scholastic Clay Target Program shotgun team (trap, skeet, five-stand) and Scholastic Pistol team for Blount County Schools students. $30 TNSCTP registration, no team membership fee, and $5 per round of 25 shells; athletes supply their own shotgun, with loaners available for new shooters.",
+    "website": "https://www.wbshootingteam.org/",
+    "contact": "Contact form at wbshootingteam.org",
+    "featured": false
+  },
+  {
+    "id": "tn-scholastic-clay-target-program",
+    "name": "Tennessee Scholastic Clay Target Program – Find a Team",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 9 through 12th grade",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "seasonDisplay": "Most teams practice from Feb–Mar; state tournaments in May–July",
+    "areas": [
+      "West Knox",
+      "Farragut",
+      "North Knox",
+      "East Knox",
+      "City",
+      "Maryville",
+      "Alcoa",
+      "Oak Ridge",
+      "Powell",
+      "Clinton",
+      "Sevierville"
+    ],
+    "location": "Teams across Tennessee, including East Tennessee; the program matches you with a nearby coach",
+    "description": "Statewide youth shotgun program from the Tennessee Wildlife Federation covering trap, skeet and sporting clays. Hunter Education certification and team safety training are required. Fill in the form to be connected with the head coach of the team that fits you.",
+    "website": "https://tnwf.org/tennessee-scholastic-clay-target-program/",
+    "contact": "Team-match form at tnwf.org",
+    "featured": false
+  },
+  {
+    "id": "concord-sailing-center-sail-camp",
+    "name": "Concord Sailing Center – Youth Sail Camp",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 8–16 (must swim 50 yards)",
+    "seasons": [
+      "Summer"
+    ],
+    "seasonDisplay": "One-week June sessions, 9am–5pm; after-school youth sailing in spring and fall",
+    "areas": [
+      "West Knox",
+      "Farragut"
+    ],
+    "location": "Concord Sailing Center, Fort Loudoun Lake (near Concord Park), Knoxville",
+    "description": "Beginner-friendly sailing instruction on Fort Loudoun Lake with Optimist, Fusion, O'Pen Skiff and Club 420 boats from the Concord Yacht Club's nonprofit sailing center. Registration for Sail Camp 2026 has closed, so check the site for next summer.",
+    "website": "https://concordyachtclub.org/education/",
+    "contact": "concordsail@gmail.com",
     "featured": false
   }
 ];
