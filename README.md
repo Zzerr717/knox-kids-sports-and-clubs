@@ -22,7 +22,7 @@ Open `data/listings.js` and copy an existing object. Fields:
   id: "unique-kebab-case-id",
   name: "Program name",
   activities: ["Soccer"],          // Soccer, Baseball/Softball, Basketball, Flag Football, Lacrosse, Hockey,
-                                   // Martial Arts, Swimming, Dance, Scouts, Parks & Rec, Other
+                                   // Martial Arts, Swimming, Dance, Scouts, Parks & Rec, Golf, Cheer, Other
   ageGroups: ["6-8", "9-12"],      // 3-5, 6-8, 9-12, 13-15 (used by the filter)
   ageDisplay: "Ages 6–12",         // shown on the card
   seasons: ["Spring", "Fall"],     // Spring, Summer, Fall, Winter, Year-round

@@ -5,7 +5,7 @@
  * Allowed values (must match exactly):
  *   ageGroups  : "3-5" | "6-8" | "9-12" | "13-15"
  *   activities : Soccer | Baseball/Softball | Basketball | Flag Football | Lacrosse | Hockey |
- *                Martial Arts | Swimming | Dance | Scouts | Parks & Rec | Other
+ *                Martial Arts | Swimming | Dance | Scouts | Parks & Rec | Golf | Cheer | Other
  *   seasons    : Spring | Summer | Fall | Winter | Year-round
  *   areas      : West Knox | Farragut | North Knox | East Knox | City
  * Other fields: id (unique, kebab-case), name, ageDisplay, seasonDisplay, location,
@@ -1090,6 +1090,7 @@ window.KNOX_LISTINGS = [
       "Basketball",
       "Soccer",
       "Flag Football",
+      "Cheer",
       "Other"
     ],
     "ageGroups": [
@@ -1149,6 +1150,7 @@ window.KNOX_LISTINGS = [
     "activities": [
       "Basketball",
       "Baseball/Softball",
+      "Cheer",
       "Other"
     ],
     "ageGroups": [
@@ -1318,6 +1320,7 @@ window.KNOX_LISTINGS = [
     "name": "Karns Youth Sports",
     "activities": [
       "Basketball",
+      "Cheer",
       "Other"
     ],
     "ageGroups": [
@@ -1373,6 +1376,7 @@ window.KNOX_LISTINGS = [
     "activities": [
       "Flag Football",
       "Basketball",
+      "Cheer",
       "Other"
     ],
     "ageGroups": [
@@ -1398,6 +1402,7 @@ window.KNOX_LISTINGS = [
     "id": "bearden-mac-football-cheer",
     "name": "Bearden MAC Football & Cheer",
     "activities": [
+      "Cheer",
       "Other"
     ],
     "ageGroups": [
@@ -1610,7 +1615,7 @@ window.KNOX_LISTINGS = [
     "id": "first-tee-greater-knoxville",
     "name": "First Tee – Greater Knoxville",
     "activities": [
-      "Other"
+      "Golf"
     ],
     "ageGroups": [
       "6-8",
@@ -1711,6 +1716,7 @@ window.KNOX_LISTINGS = [
     "id": "premier-athletics-knox-west",
     "name": "Premier Athletics – Gymnastics & All-Star Cheer",
     "activities": [
+      "Cheer",
       "Other"
     ],
     "ageGroups": [
@@ -1814,7 +1820,7 @@ window.KNOX_LISTINGS = [
     "id": "knoxville-twisters-cheer",
     "name": "Knoxville Twisters Cheer & Tumbling",
     "activities": [
-      "Other"
+      "Cheer"
     ],
     "ageGroups": [
       "3-5",
@@ -1840,7 +1846,7 @@ window.KNOX_LISTINGS = [
     "id": "diamonds-all-stars",
     "name": "Diamonds All Stars Cheer",
     "activities": [
-      "Other"
+      "Cheer"
     ],
     "ageGroups": [
       "6-8",
@@ -2122,6 +2128,7 @@ window.KNOX_LISTINGS = [
       "Flag Football",
       "Soccer",
       "Swimming",
+      "Golf",
       "Other"
     ],
     "ageGroups": [
@@ -2412,6 +2419,118 @@ window.KNOX_LISTINGS = [
     "description": "Non-profit supporting hands-on robotics and STEM teams and competitions for students.",
     "website": "https://www.tnvrobotics.org/",
     "contact": "cwspencer@tnvrobotics.org",
+    "featured": false
+  },
+  {
+    "id": "tgf-knoxville-kids-play-free",
+    "name": "Kids Play Free – TGF Knoxville Junior Golf (Scott Stallings Initiative)",
+    "activities": [
+      "Golf"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Juniors under 18 (Youth on Course members)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round, 365 days a year",
+    "areas": [
+      "City",
+      "West Knox",
+      "East Knox"
+    ],
+    "location": "The Barn Short Course at Beverly Park, Concord Park Par 3, Williams Creek Par 3 & The Wee Course at Williams Creek (plus Knoxville Municipal & Whittle Springs for $3)",
+    "description": "Free or discounted rounds of golf for Tennessee juniors at Knoxville-area courses through the Tennessee Golf Foundation's Kids Play Free initiative. Tennessee junior golfers can get a free Youth on Course membership to use the published rates.",
+    "website": "https://tgfknoxville.org/kpf/",
+    "contact": "TGF Knoxville · free Youth on Course membership: hechols@tngolf.org",
+    "featured": false
+  },
+  {
+    "id": "tgf-knoxville-junior-leagues-camps",
+    "name": "TGF Knoxville Junior Golf Leagues & Summer Camps (Fall Ball, Sub-48)",
+    "activities": [
+      "Golf"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Fall Ball: grades 2–8; Sub-48 League: grades 6–8; summer camps (see site)",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall"
+    ],
+    "seasonDisplay": "Spring Sub-48 League, summer camps, fall Fall Ball team league",
+    "areas": [
+      "City",
+      "West Knox"
+    ],
+    "location": "Concord Park Par 3 Golf Course & The Barn Short Course at Beverly Park",
+    "description": "Tennessee Golf Foundation junior programs in Knoxville: the fall \"Fall Ball\" team-scramble league for grades 2–8, the 8-week spring Sub-48 development league for grades 6–8 beginners, and June–July junior summer camps.",
+    "website": "https://tgfknoxville.org/junior-golf/fall-ball/",
+    "contact": "Nash Gosser · ngosser@tngolf.org",
+    "featured": false
+  },
+  {
+    "id": "sneds-tour-junior-golf",
+    "name": "Sneds Tour – Tennessee Junior Golf Tour (TN Golf Foundation)",
+    "activities": [
+      "Golf"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Junior golfers (see site for divisions)",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall"
+    ],
+    "seasonDisplay": "Tournament season (see schedule)",
+    "areas": [
+      "West Knox",
+      "Farragut",
+      "North Knox",
+      "East Knox",
+      "City"
+    ],
+    "location": "Golf courses across Tennessee, including the Knoxville region",
+    "description": "Tennessee's premier junior golf tour, a Tennessee Golf Foundation program in partnership with the Snedeker Family Foundation, giving young golfers competitive tournament experience across the state.",
+    "website": "https://www.snedstour.org/",
+    "contact": "TN Golf Foundation junior golf · tnjuniorgolf@tngolf.org",
+    "featured": false
+  },
+  {
+    "id": "fairways-and-greens-junior-lessons",
+    "name": "Fairways and Greens Golf Center – Junior Lessons",
+    "activities": [
+      "Golf"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Junior lessons ages 6–17",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round lessons",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "626 Simmons Rd, Knoxville",
+    "description": "Golf lessons for juniors ages 6–17 with PGA/LPGA instructors at a Top 50 stand-alone driving range, with Trackman bays, putting greens and a short course on site.",
+    "website": "https://fairwaysandgreens.com/golf-lessons/",
+    "contact": "(865) 777-GOLF (4653)",
     "featured": false
   }
 ];
