@@ -44,6 +44,10 @@
   <a class="skip-link" href="#results">Skip to listings</a>
   <header class="hero">
     <div class="wrap">
+      <nav class="hero-nav" aria-label="Get listed or advertise">
+        <button type="button" class="hero-btn" data-open-dialog="submit-dialog">Submit a Program</button>
+        <button type="button" class="hero-btn hero-btn-solid" data-open-dialog="advertise-dialog">Advertise / Feature</button>
+      </nav>
       <p class="eyebrow">Knoxville, Tennessee</p>
       <h1>Knox Kids Sports &amp; Clubs</h1>
       <p class="lead">Find sports, clubs and activities for kids in the Knoxville area. Filter by age, activity, season and where you live.</p>
@@ -94,9 +98,102 @@
   <footer class="footer">
     <div class="wrap">
       <p>Program details change often. Always confirm ages, dates and fees with the program before registering.</p>
-      <p>Know a program that should be listed? <a href="https://github.com/Zzerr717/knox-kids-sports-and-clubs" rel="noopener noreferrer" target="_blank">Suggest it on GitHub</a>.</p>
+      <p class="footer-links">
+        <button type="button" class="footer-link" data-open-dialog="submit-dialog">Submit a Program</button>
+        <span aria-hidden="true">&middot;</span>
+        <button type="button" class="footer-link" data-open-dialog="advertise-dialog">Advertise / Feature Your Program</button>
+      </p>
+      <p>Know a program that should be listed? <a href="https://github.com/Zzerr717/knox-kids-sports-and-clubs" rel="noopener noreferrer" target="_blank">Suggest it on GitHub</a> or email <a href="mailto:hello@knoxkidsports.com">hello@knoxkidsports.com</a>.</p>
     </div>
   </footer>
+
+  <dialog id="submit-dialog" class="inquiry" aria-labelledby="submit-title">
+    <div class="inquiry-inner">
+      <div class="inquiry-head">
+        <h2 id="submit-title">Submit a Program</h2>
+        <button type="button" class="inquiry-close" data-close-dialog aria-label="Close Submit a Program">&times;</button>
+      </div>
+      <p class="inquiry-intro">Run a youth sports program, club or activity in the Knoxville area that isn't listed yet? Or spotted details that need an update? Send it our way and we'll review it for the directory.</p>
+      <form class="inquiry-form" data-compose="submit" novalidate>
+        <div class="field">
+          <label for="submit-name">Program name</label>
+          <input id="submit-name" name="name" type="text" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="submit-activity">Activity / sport</label>
+          <input id="submit-activity" name="activity" type="text" placeholder="e.g. Soccer, Dance, Robotics">
+        </div>
+        <div class="field">
+          <label for="submit-ages">Ages &amp; season</label>
+          <input id="submit-ages" name="ages" type="text" placeholder="e.g. Ages 6-12, Spring and Fall">
+        </div>
+        <div class="field">
+          <label for="submit-website">Website URL</label>
+          <input id="submit-website" name="website" type="url" inputmode="url" placeholder="https://">
+        </div>
+        <div class="field field-full">
+          <label for="submit-notes">Optional notes</label>
+          <textarea id="submit-notes" name="notes" rows="3" placeholder="Location, registration dates, contact info or corrections"></textarea>
+        </div>
+        <div class="inquiry-actions">
+          <a class="btn" data-mailto href="mailto:hello@knoxkidsports.com">Send to hello@knoxkidsports.com</a>
+          <button type="button" class="btn btn-outline" data-copy="hello@knoxkidsports.com">Copy hello@knoxkidsports.com</button>
+        </div>
+        <p class="copy-status" role="status" aria-live="polite"></p>
+        <p class="inquiry-note">The send button opens your email app with your details filled in. No email app? Copy the address and send from any email account.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="advertise-dialog" class="inquiry" aria-labelledby="advertise-title">
+    <div class="inquiry-inner">
+      <div class="inquiry-head">
+        <h2 id="advertise-title">Advertise / Feature Your Program</h2>
+        <button type="button" class="inquiry-close" data-close-dialog aria-label="Close Advertise / Feature Your Program">&times;</button>
+      </div>
+      <p class="inquiry-intro">Reach Knoxville-area parents who are actively looking for sports, camps, classes and activities for their kids. We partner with local sports academies, camps, studios and family businesses.</p>
+      <ul class="placement-list">
+        <li>
+          <strong>Featured Category Listing</strong>
+          <span>Pinned at the top of a sport or activity with a Featured badge.</span>
+        </li>
+        <li>
+          <strong>Local Partner Spotlight</strong>
+          <span>A clean partner placement for Knoxville family businesses, such as camps, clinics, studios or kid-focused services.</span>
+        </li>
+        <li>
+          <strong>Seasonal Registration Feature</strong>
+          <span>Highlighted ahead of Spring and Fall sign-ups, when parents are searching most.</span>
+        </li>
+      </ul>
+      <p class="inquiry-intro">Placements and rates are flexible. Inquire for current availability and rates.</p>
+      <form class="inquiry-form" data-compose="advertise" novalidate>
+        <div class="field">
+          <label for="advertise-org">Organization / business name</label>
+          <input id="advertise-org" name="org" type="text" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="advertise-placement">Placement interest</label>
+          <select id="advertise-placement" name="placement">
+            <option value="Featured Category Listing">Featured Category Listing</option>
+            <option value="Local Partner Spotlight">Local Partner Spotlight</option>
+            <option value="Seasonal Registration Feature">Seasonal Registration Feature</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+        </div>
+        <div class="field field-full">
+          <label for="advertise-details">Optional details</label>
+          <textarea id="advertise-details" name="details" rows="3" placeholder="Sport or category, timing, or questions"></textarea>
+        </div>
+        <div class="inquiry-actions">
+          <a class="btn" data-mailto href="mailto:hello@knoxkidsports.com">Open Email to hello@knoxkidsports.com</a>
+          <button type="button" class="btn btn-outline" data-copy="hello@knoxkidsports.com">Copy hello@knoxkidsports.com</button>
+        </div>
+        <p class="copy-status" role="status" aria-live="polite"></p>
+        <p class="inquiry-note">The email button opens your email app with your details filled in. No email app? Copy the address and send from any email account.</p>
+      </form>
+    </div>
+  </dialog>
 
   <script src="data/listings.js"></script>
   <script src="app.js"></script>

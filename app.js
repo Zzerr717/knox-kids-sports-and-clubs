@@ -175,5 +175,149 @@
   els.emptyClear.addEventListener("click", clearAll);
   document.getElementById("filter-form").addEventListener("submit", function (e) { e.preventDefault(); });
 
+  // ---- Submit a Program / Advertise dialogs (contact: hello@knoxkidsports.com) ----
+  var CONTACT_EMAIL = "hello@knoxkidsports.com";
+  var lastOpener = null;
+
+  function val(form, name) {
+    var f = form.elements[name];
+    return f ? String(f.value || "").trim() : "";
+  }
+
+  function buildMailto(form) {
+    var kind = form.getAttribute("data-compose");
+    var subject, lines;
+    if (kind === "advertise") {
+      var org = val(form, "org");
+      subject = "Advertising inquiry" + (org ? ": " + org : "") + " - Knox Kids Sports & Clubs";
+      lines = [
+        "Hi Knox Kids Sports & Clubs,",
+        "",
+        "I'm interested in advertising / featuring on knoxkidsports.com.",
+        "",
+        "Organization / business: " + org,
+        "Placement interest: " + val(form, "placement"),
+        "Details: " + val(form, "details"),
+        "",
+        "Thanks!"
+      ];
+    } else {
+      var name = val(form, "name");
+      subject = "Program submission" + (name ? ": " + name : "") + " - Knox Kids Sports & Clubs";
+      lines = [
+        "Hi Knox Kids Sports & Clubs,",
+        "",
+        "I'd like to suggest a program or share an update for the directory.",
+        "",
+        "Program name: " + name,
+        "Activity / sport: " + val(form, "activity"),
+        "Ages & season: " + val(form, "ages"),
+        "Website: " + val(form, "website"),
+        "Notes: " + val(form, "notes"),
+        "",
+        "Thanks!"
+      ];
+    }
+    return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function refreshMailto(form) {
+    var link = form.querySelector("[data-mailto]");
+    if (link) link.href = buildMailto(form);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("form[data-compose]"), function (form) {
+    refreshMailto(form);
+    form.addEventListener("input", function () { refreshMailto(form); });
+    form.addEventListener("change", function () { refreshMailto(form); });
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    var link = form.querySelector("[data-mailto]");
+    if (link) link.addEventListener("click", function () { refreshMailto(form); });
+  });
+
+  function openDialog(id, opener) {
+    var dlg = document.getElementById(id);
+    if (!dlg) return;
+    lastOpener = opener || null;
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+    var first = dlg.querySelector("input, select, textarea");
+    if (first) first.focus();
+  }
+
+  function closeDialog(dlg) {
+    if (typeof dlg.close === "function") dlg.close();
+    else {
+      dlg.removeAttribute("open");
+      if (lastOpener) lastOpener.focus();
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open-dialog]"), function (btn) {
+    btn.addEventListener("click", function () { openDialog(btn.getAttribute("data-open-dialog"), btn); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("dialog.inquiry"), function (dlg) {
+    Array.prototype.forEach.call(dlg.querySelectorAll("[data-close-dialog]"), function (btn) {
+      btn.addEventListener("click", function () { closeDialog(dlg); });
+    });
+    // Backdrop click: the dialog element itself is the target only outside its content.
+    dlg.addEventListener("click", function (e) {
+      if (e.target !== dlg) return;
+      var r = dlg.getBoundingClientRect();
+      var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) closeDialog(dlg);
+    });
+    // Escape is handled natively by <dialog>; this covers the fallback path.
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && typeof dlg.showModal !== "function") closeDialog(dlg);
+    });
+    dlg.addEventListener("close", function () {
+      if (lastOpener) { lastOpener.focus(); lastOpener = null; }
+    });
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function showCopyStatus(btn, message) {
+    var status = btn.closest("form").querySelector(".copy-status");
+    if (status) status.textContent = message;
+    var original = btn.getAttribute("data-label") || btn.textContent;
+    btn.setAttribute("data-label", original);
+    if (message === "Copied!") {
+      btn.textContent = "Copied!";
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () { btn.textContent = original; }, 2000);
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      var done = function () { showCopyStatus(btn, "Copied!"); };
+      var fail = function () {
+        if (fallbackCopy(text)) done();
+        else showCopyStatus(btn, "Copy failed. Please copy the address manually: " + text);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fail);
+      } else {
+        fail();
+      }
+    });
+  });
+
   render();
 })();
