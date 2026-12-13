@@ -1,0 +1,597 @@
+#!/usr/bin/env node
+/**
+ * Static SEO page generator for https://knoxkidsports.com
+ *
+ * Reads data/listings.js and writes:
+ *   - <slug>/index.html  for every landing page defined in PAGES below (24 pages)
+ *   - sitemap.xml        for the homepage plus every landing page
+ *
+ * No dependencies. Run from anywhere:   node scripts/build-seo-pages.js
+ * Re-run whenever data/listings.js changes, then commit the generated files.
+ */
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const ROOT = path.resolve(__dirname, "..");
+const SITE = "https://knoxkidsports.com";
+const SITE_NAME = "Knox Kids Sports & Clubs";
+const CONTACT_EMAIL = "hello@knoxkidsports.com";
+const REPO_URL = "https://github.com/Zzerr717/knox-kids-sports-and-clubs";
+// Bump this when listings change so search engines see fresh content (YYYY-MM-DD).
+const LASTMOD = "2026-12-12";
+
+// ---------- Load listings (data/listings.js assigns window.KNOX_LISTINGS) ----------
+function loadListings() {
+  const code = fs.readFileSync(path.join(ROOT, "data", "listings.js"), "utf8");
+  const sandbox = { window: {} };
+  vm.runInNewContext(code, sandbox, { filename: "data/listings.js" });
+  const list = sandbox.window.KNOX_LISTINGS;
+  if (!Array.isArray(list) || list.length === 0) throw new Error("No listings found in data/listings.js");
+  return list.slice().sort((a, b) => {
+    if (!!b.featured !== !!a.featured) return b.featured ? 1 : -1;
+    return a.name.localeCompare(b.name);
+  });
+}
+
+// ---------- Helpers ----------
+function esc(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// JSON for use inside <script type="application/ld+json">: never allow "<\/script>" or similar to break out.
+function safeJson(obj) {
+  return JSON.stringify(obj, null, 2)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+function safeUrl(url) {
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" || u.protocol === "http:" ? u.href : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+const has = (item, field, value) => (item[field] || []).indexOf(value) !== -1;
+const byActivity = (a) => (item) => has(item, "activities", a);
+const byArea = (a) => (item) => has(item, "areas", a);
+const bySeason = (s) => (item) => has(item, "seasons", s);
+
+// ---------- Page definitions ----------
+// group: "activity" | "area" | "season"; filter: the matching ?param=value deep link on the full directory.
+const PAGES = [
+  // ===== Activities & sports =====
+  {
+    slug: "soccer", group: "activity", name: "Soccer", chip: "Soccer",
+    h1: "Youth Soccer in Knoxville & Surrounding Areas",
+    title: "Youth Soccer in Knoxville, TN | Leagues, Clubs & Academies",
+    description: "Find youth soccer in Knoxville, Knox County, Farragut, Powell and Halls: AYSO regions, club and academy teams, and toddler programs from ages 2 to 19.",
+    lead: "AYSO regions, club teams and academies for Knoxville-area kids.",
+    intro: [
+      "Soccer is one of the easiest sports to start in Knoxville, with recreational AYSO regions spread across the city and county, plus club and academy programs for kids who want more training.",
+      "Little ones can begin as young as 18 months to age 3 in play-based classes, while older players can move into competitive club teams through high school.",
+      "Rec seasons usually run in spring and fall and registration fills early, so check each program's website for sign-up dates."
+    ],
+    filter: ["activity", "Soccer"], match: byActivity("Soccer")
+  },
+  {
+    slug: "baseball-softball", group: "activity", name: "Baseball & Softball", chip: "Baseball & Softball",
+    h1: "Youth Baseball & Softball in Knoxville, Farragut & Knox County",
+    title: "Youth Baseball & Softball in Knoxville, Farragut & Knox County",
+    description: "Tee ball, coach pitch, baseball and girls softball leagues in Knoxville, Farragut, Powell, Halls, Gibbs, Karns and across Knox County. Compare ages and seasons.",
+    lead: "Tee ball through 14U leagues, from community parks across Knox County.",
+    intro: [
+      "Knox County has a deep bench of community baseball and softball leagues, from West Knoxville and Farragut to Powell, Halls, Gibbs and Carter.",
+      "Most leagues start kids in tee ball or coach pitch around age 3 to 5 and move up by age division, with spring and fall seasons at neighborhood parks.",
+      "Because each league covers its own zone and sets its own dates, it helps to compare a few nearby options before registering."
+    ],
+    filter: ["activity", "Baseball/Softball"], match: byActivity("Baseball/Softball")
+  },
+  {
+    slug: "basketball", group: "activity", name: "Basketball", chip: "Basketball",
+    h1: "Youth Basketball Leagues in Knoxville & Knox County",
+    title: "Youth Basketball Leagues in Knoxville & Knox County, TN",
+    description: "Youth basketball leagues in Knoxville, Farragut, Powell, Halls, Karns and Hardin Valley: city rec leagues, community sports clubs, church leagues and AAU options.",
+    lead: "Winter rec leagues, community clubs and church leagues for young hoopers.",
+    intro: [
+      "Youth basketball in the Knoxville area runs mostly through winter, using school, church and community center gyms from Karns and Hardin Valley to Halls and Gibbs.",
+      "You will find beginner-friendly rec leagues for preschoolers and elementary kids, church-hosted leagues, and recreational and AAU-style teams for older players.",
+      "Registration for winter leagues typically opens in the fall, so it is worth looking early."
+    ],
+    filter: ["activity", "Basketball"], match: byActivity("Basketball")
+  },
+  {
+    slug: "flag-football", group: "activity", name: "Flag Football", chip: "Flag Football",
+    h1: "Youth Flag Football in Knoxville, TN",
+    title: "Youth Flag Football in Knoxville, TN | Leagues for Boys & Girls",
+    description: "Youth flag football in Knoxville and Knox County, including Knox Youth Sports, Hardin Valley, Upward church leagues and girls-only flag football for grades K-8.",
+    lead: "A low-contact way for kids to start playing football.",
+    intro: [
+      "Flag football gives Knoxville kids a low-contact way to learn football basics, with leagues for elementary-age boys and girls and a girls-only option for grades K to 8.",
+      "Most flag seasons run in the fall, with a spring option for girls, and games are usually played on weekends at neighborhood fields.",
+      "Looking for tackle football? Many community sports clubs in West Knoxville, Farragut and the north county also offer youth football and cheer."
+    ],
+    filter: ["activity", "Flag Football"], match: byActivity("Flag Football")
+  },
+  {
+    slug: "lacrosse", group: "activity", name: "Lacrosse", chip: "Lacrosse",
+    h1: "Youth Lacrosse in Knoxville & Farragut",
+    title: "Youth Lacrosse in Knoxville & Farragut, TN | Boys & Girls Programs",
+    description: "Youth lacrosse for boys and girls in Knoxville, Farragut and West Knox County: Knox Youth Sports, Farragut Youth Lacrosse, Smoky Mountain Shine and camps.",
+    lead: "Boys and girls lacrosse from beginner to high school.",
+    intro: [
+      "Lacrosse has grown steadily in the Knoxville area, with beginner-friendly youth programs in West Knoxville and Farragut and girls-focused clubs for older players.",
+      "Seasons are mostly spring and fall, and many programs welcome kids who have never held a stick."
+    ],
+    filter: ["activity", "Lacrosse"], match: byActivity("Lacrosse")
+  },
+  {
+    slug: "hockey", group: "activity", name: "Hockey & Ice Skating", chip: "Hockey & Skating",
+    h1: "Kids Hockey & Ice Skating in Knoxville, TN",
+    title: "Kids Hockey & Ice Skating in Knoxville, TN | Learn to Play & Skate",
+    description: "Youth hockey, learn-to-play, learn-to-skate and figure skating for kids in Knoxville and Farragut, from ages 4 and up. Compare KAHA, Cool Sports and camps.",
+    lead: "Learn to skate, learn to play and youth hockey leagues.",
+    intro: [
+      "Knoxville's ice rink scene centers on West Knoxville and Farragut, where kids can take learn-to-skate classes, try learn-to-play hockey, or join a youth hockey league.",
+      "Programs begin around age 4 and run through high school, with winter, spring and summer camp options.",
+      "Rental gear is often available for beginners, so you can try it out before buying equipment."
+    ],
+    filter: ["activity", "Hockey"],
+    match: (i) => has(i, "activities", "Hockey") || /skating/i.test(i.name)
+  },
+  {
+    slug: "martial-arts", group: "activity", name: "Martial Arts", chip: "Martial Arts",
+    h1: "Kids Martial Arts, Taekwondo & BJJ in Knoxville",
+    title: "Kids Martial Arts, Taekwondo & Jiu-Jitsu in Knoxville, TN",
+    description: "Kids martial arts classes in Knoxville, West Knoxville and Farragut: taekwondo, karate and Brazilian jiu-jitsu for preschoolers through teens.",
+    lead: "Karate, taekwondo and jiu-jitsu classes for kids.",
+    intro: [
+      "Martial arts classes in Knoxville teach focus, respect and fitness, with kids programs in taekwondo, karate and Brazilian jiu-jitsu.",
+      "Most studios welcome kids from around age 4 and run classes year-round, so you can usually start any month."
+    ],
+    filter: ["activity", "Martial Arts"], match: byActivity("Martial Arts")
+  },
+  {
+    slug: "swimming", group: "activity", name: "Swimming", chip: "Swimming",
+    h1: "Kids Swim Lessons & Swim Teams in Knoxville",
+    title: "Kids Swim Lessons & Swim Teams in Knoxville, TN",
+    description: "Swim lessons, year-round swim teams and summer league swimming for kids in Knoxville, West Knoxville and Knox County, from infants to age 18.",
+    lead: "Lessons, summer league and year-round competitive swimming.",
+    intro: [
+      "From first swim lessons to competitive age-group teams, Knoxville families have options for kids of every comfort level in the water.",
+      "Summer league swimming through neighborhood pools is a popular way to start racing, while year-round clubs offer more training for older swimmers."
+    ],
+    filter: ["activity", "Swimming"], match: byActivity("Swimming")
+  },
+  {
+    slug: "dance", group: "activity", name: "Dance", chip: "Dance",
+    h1: "Kids Dance Classes & Studios in Knoxville",
+    title: "Kids Dance Classes & Studios in Knoxville, TN",
+    description: "Kids dance classes in Knoxville, West Knoxville and Farragut: studio programs for preschoolers through teens, plus parks and recreation classes.",
+    lead: "Studios and rec classes for young dancers.",
+    intro: [
+      "Knoxville dance studios and parks programs offer classes for children as young as 3, from beginner classes to performance programs.",
+      "Dance seasons usually follow the school year, with fall and spring sessions, and many studios host summer camps and recitals."
+    ],
+    filter: ["activity", "Dance"], match: byActivity("Dance")
+  },
+  {
+    slug: "scouts", group: "activity", name: "Scouts & Youth Organizations", chip: "Scouts & Youth Orgs",
+    h1: "Scouts & Youth Organizations in Knoxville & East Tennessee",
+    title: "Scouts & Youth Organizations in Knoxville & East Tennessee",
+    description: "Cub Scouts, Scouts BSA, Girl Scouts, 4-H and Boys & Girls Clubs for kids in Knoxville, Knox County and East Tennessee. Find a troop, pack or club near you.",
+    lead: "Scouting, 4-H and youth clubs across East Tennessee.",
+    intro: [
+      "Scouting and community youth organizations help Knoxville kids build skills, friendships and confidence outside of sports.",
+      "Packs, troops and clubs meet in neighborhoods across Knox County, and most organizations can connect you with a unit near your home or school."
+    ],
+    filter: ["activity", "Scouts"],
+    match: (i) => has(i, "activities", "Scouts") || /boys & girls clubs|4-h/i.test(i.name)
+  },
+  {
+    slug: "parks-and-rec", group: "activity", name: "Parks & Rec", chip: "Parks & Rec",
+    h1: "City of Knoxville, Knox County & Farragut Parks & Rec Youth Sports",
+    title: "Parks & Rec Youth Sports in Knoxville, Knox County & Farragut",
+    description: "Youth sports and classes from City of Knoxville, Knox County and Town of Farragut parks and recreation departments, plus community clubs that use public parks.",
+    lead: "Public parks and recreation programs for kids.",
+    intro: [
+      "City, county and town parks and recreation departments are often the most affordable way to try a new sport in Knoxville.",
+      "Knox County works with community sports partners at neighborhood parks, the City of Knoxville runs youth basketball leagues, and the Town of Farragut offers classes and camps for kids of many ages."
+    ],
+    filter: ["activity", "Parks & Rec"], match: byActivity("Parks & Rec")
+  },
+  {
+    slug: "golf", group: "activity", name: "Golf", chip: "Golf",
+    h1: "Junior Golf Programs, Leagues & Lessons in Knoxville",
+    title: "Junior Golf Programs, Leagues & Lessons in Knoxville, TN",
+    description: "Junior golf in Knoxville and Knox County: First Tee, TN Golf Foundation leagues and summer camps, junior lessons, tournaments and kids-play-free programs.",
+    lead: "Lessons, leagues, camps and junior tournaments.",
+    intro: [
+      "Junior golf in Knoxville is very accessible, with beginner programs, school-age leagues and statewide junior tournaments.",
+      "Whether your child is picking up a club for the first time or ready to compete, you will find lessons, summer camps and youth-friendly rounds around the Knoxville area."
+    ],
+    filter: ["activity", "Golf"], match: byActivity("Golf")
+  },
+  {
+    slug: "cheer", group: "activity", name: "Cheer & Tumbling", chip: "Cheer & Tumbling",
+    h1: "Youth Cheerleading & Tumbling in Knoxville",
+    title: "Youth Cheerleading & Tumbling in Knoxville, TN",
+    description: "Youth cheerleading and tumbling in Knoxville, Karns, Bearden, Hardin Valley and North Knox County: community football cheer, all-star cheer and gymnastics gyms.",
+    lead: "Community cheer, all-star teams and tumbling gyms.",
+    intro: [
+      "Knoxville kids can cheer with community football programs in the fall or join all-star cheer and tumbling gyms that train year-round.",
+      "Gym-based programs usually have classes for ages 4 and up, and many community clubs pair cheer with their youth football and basketball seasons."
+    ],
+    filter: ["activity", "Cheer"], match: byActivity("Cheer")
+  },
+  {
+    slug: "clubs-and-activities", group: "activity", name: "Clubs & Activities", chip: "Clubs, STEM & Arts",
+    h1: "Kids Clubs, STEM, Robotics, Arts & More in Knoxville",
+    title: "Kids Clubs, STEM, Robotics, Arts & More in Knoxville, TN",
+    description: "Kids clubs and activities in Knoxville: robotics, coding, theatre, music, gymnastics, tennis, volleyball, climbing, camps and other programs beyond traditional team sports.",
+    lead: "Robotics, coding, theatre, music, gymnastics and more.",
+    intro: [
+      "Not every kid wants to play a team sport, and Knoxville has plenty of other ways to learn and have fun: robotics and coding, theatre, music, nature camps, gymnastics, climbing, tennis, volleyball and more.",
+      "This page collects programs that fall outside our main sport categories, including many camps and year-round classes."
+    ],
+    filter: ["activity", "Other"], match: byActivity("Other")
+  },
+
+  // ===== Areas =====
+  {
+    slug: "west-knoxville", group: "area", name: "West Knoxville", chip: "West Knoxville",
+    h1: "Kids Sports & Clubs in West Knoxville (Bearden, Cedar Bluff, Hardin Valley, Karns)",
+    title: "Kids Sports & Clubs in West Knoxville | Bearden, Cedar Bluff, Hardin Valley, Karns",
+    description: "Youth sports, camps and clubs in West Knoxville, including Bearden, Cedar Bluff, Hardin Valley and Karns. Browse soccer, baseball, hockey, dance, gymnastics and more.",
+    lead: "Bearden, Cedar Bluff, Hardin Valley, Karns and nearby neighborhoods.",
+    intro: [
+      "West Knoxville has the largest concentration of kids programs in the area, from Bearden and Cedar Bluff to Hardin Valley and Karns.",
+      "You will find community sports clubs, club and academy teams, hockey, dance, gymnastics, martial arts and more within a short drive of most west-side neighborhoods."
+    ],
+    filter: ["area", "West Knox"], match: byArea("West Knox")
+  },
+  {
+    slug: "farragut", group: "area", name: "Farragut", chip: "Farragut",
+    h1: "Kids Sports & Clubs in Farragut, TN",
+    title: "Kids Sports & Clubs in Farragut, TN | Youth Sports, Camps & Classes",
+    description: "Youth sports, camps, classes and clubs in Farragut, TN and nearby Concord and Turkey Creek: baseball, soccer, lacrosse, hockey, dance, football and parks and rec.",
+    lead: "Youth sports and activities in and around Farragut.",
+    intro: [
+      "Farragut families have a strong lineup of local leagues, including baseball, lacrosse and community sports clubs, plus programs from the Town of Farragut Parks and Recreation.",
+      "Nearby ice rinks, gymnastics gyms and studios mean many other activities are close to home, too."
+    ],
+    filter: ["area", "Farragut"], match: byArea("Farragut")
+  },
+  {
+    slug: "north-knoxville", group: "area", name: "North Knoxville", chip: "North Knoxville",
+    h1: "Kids Sports & Clubs in North Knoxville (Halls, Powell, Fountain City, Gibbs)",
+    title: "Kids Sports & Clubs in North Knoxville | Halls, Powell, Fountain City, Gibbs",
+    description: "Youth sports and clubs in North Knox County, including Halls, Powell, Fountain City and Gibbs: baseball, softball, basketball, soccer, cheer and community programs.",
+    lead: "Halls, Powell, Fountain City, Gibbs and the north county.",
+    intro: [
+      "North Knox County is home to long-running community leagues in Halls, Powell and Gibbs, where many families play baseball, softball and basketball close to home.",
+      "You will also find AYSO soccer, cheer, and youth organizations serving Fountain City and the surrounding area."
+    ],
+    filter: ["area", "North Knox"], match: byArea("North Knox")
+  },
+  {
+    slug: "east-knoxville", group: "area", name: "East Knoxville & Carter", chip: "East Knoxville & Carter",
+    h1: "Kids Sports & Clubs in East Knoxville & Carter",
+    title: "Kids Sports & Clubs in East Knoxville & Carter | Youth Sports & Clubs",
+    description: "Youth sports and clubs in East Knoxville and Carter, East Knox County: baseball, softball, basketball, soccer and countywide programs serving east-side families.",
+    lead: "East Knoxville, Carter and east Knox County.",
+    intro: [
+      "East Knox County families can sign up with neighborhood leagues like East Knox Youth Sports and Carter Youth Sports, along with AYSO soccer and countywide programs.",
+      "Many programs based in other parts of Knoxville also serve east-side kids, so it is worth browsing neighboring areas as well."
+    ],
+    filter: ["area", "East Knox"], match: byArea("East Knox")
+  },
+  {
+    slug: "knoxville-city", group: "area", name: "Knoxville City & South Knoxville", chip: "Knoxville City & South",
+    h1: "Kids Sports & Clubs in Knoxville City & South Knoxville",
+    title: "Kids Sports & Clubs in Knoxville City & South Knoxville",
+    description: "Youth sports, camps and clubs in the city of Knoxville and South Knoxville, including Sequoyah Hills and South Doyle: soccer, swimming, theatre, nature camps and more.",
+    lead: "In-town and South Knoxville programs, camps and clubs.",
+    intro: [
+      "Inside the city limits and in South Knoxville, families can choose from city-run leagues, soccer clubs, swim teams, nature and zoo camps, theatre, music and STEM programs.",
+      "Many of these programs draw kids from across Knox County, so they are good options if you work or go to school in town."
+    ],
+    filter: ["area", "City"], match: byArea("City")
+  },
+
+  // ===== Seasons & ages =====
+  {
+    slug: "spring-sports", group: "season", name: "Spring Sports", chip: "Spring",
+    h1: "Spring Youth Sports & Leagues in Knoxville",
+    title: "Spring Youth Sports & Leagues in Knoxville, TN",
+    description: "Spring youth sports in Knoxville, Farragut and Knox County: baseball, softball, soccer, lacrosse, flag football and more. Registration often opens in winter.",
+    lead: "Baseball, softball, soccer, lacrosse and more for spring.",
+    intro: [
+      "Spring is the big season for youth baseball, softball, soccer and lacrosse in Knoxville, and registration often opens in the winter.",
+      "Use this page to compare spring programs across Knox County, then confirm dates, ages and fees on each program's site."
+    ],
+    filter: ["season", "Spring"], match: bySeason("Spring")
+  },
+  {
+    slug: "summer-camps", group: "season", name: "Summer Camps", chip: "Summer Camps",
+    h1: "Summer Sports & Kids Camps in Knoxville",
+    title: "Summer Sports & Kids Camps in Knoxville, TN",
+    description: "Summer sports, camps and swim leagues for kids in Knoxville, Farragut and Knox County: golf, hockey, nature, zoo, museum and STEM camps. Plan your summer early.",
+    lead: "Summer leagues, camps and swim teams.",
+    intro: [
+      "Knoxville summers are full of options, from swim league and golf camps to nature, zoo, museum and sports camps.",
+      "Popular camps fill early in the spring, so plan ahead and check each program's sign-up dates."
+    ],
+    filter: ["season", "Summer"],
+    match: (i) => has(i, "seasons", "Summer") || /camp/i.test(i.name)
+  },
+  {
+    slug: "fall-sports", group: "season", name: "Fall Sports", chip: "Fall",
+    h1: "Fall Youth Sports & Leagues in Knoxville",
+    title: "Fall Youth Sports & Leagues in Knoxville, TN",
+    description: "Fall youth sports in Knoxville, Farragut and Knox County: soccer, baseball, flag football, cheer, lacrosse and more. Compare leagues and registration.",
+    lead: "Soccer, football, baseball, cheer and more for fall.",
+    intro: [
+      "Fall brings soccer, flag and youth football, cheer, baseball and lacrosse back to Knoxville-area fields.",
+      "Registration for many fall leagues opens during the summer, so now is a good time to compare programs near you."
+    ],
+    filter: ["season", "Fall"], match: bySeason("Fall")
+  },
+  {
+    slug: "winter-sports", group: "season", name: "Winter Sports", chip: "Winter",
+    h1: "Winter Youth Sports & Indoor Programs in Knoxville",
+    title: "Winter Youth Sports & Indoor Programs in Knoxville, TN",
+    description: "Winter youth sports and indoor programs in Knoxville: basketball, hockey, wrestling, archery, theatre, music and more across Knox County.",
+    lead: "Basketball, hockey and indoor activities for cooler months.",
+    intro: [
+      "Winter is prime time for youth basketball, hockey, wrestling and other indoor programs in Knoxville, along with theatre, music and STEM clubs.",
+      "Many winter leagues start registration in the fall, so check dates early."
+    ],
+    filter: ["season", "Winter"], match: bySeason("Winter")
+  },
+  {
+    slug: "preschool-sports", group: "season", name: "Preschool & Toddler Sports", chip: "Preschool (Ages 3-5)",
+    h1: "Preschool & Toddler Sports & Activities (Ages 3–5) in Knoxville",
+    title: "Preschool & Toddler Sports & Activities (Ages 3-5) in Knoxville",
+    description: "Sports and activities for toddlers and preschoolers ages 3 to 5 in Knoxville: tee ball, soccer, gymnastics, dance, swim lessons, karate and learn-to-skate.",
+    lead: "First sports and activities for ages 3 to 5.",
+    intro: [
+      "The first sports experience should be fun and low-pressure, and Knoxville has plenty of programs designed for ages 3 to 5, from tee ball and soccer to gymnastics, dance and swim lessons.",
+      "Preschool programs are usually shorter and more play-based, and many run year-round."
+    ],
+    filter: ["age", "3-5"], match: (i) => has(i, "ageGroups", "3-5")
+  }
+];
+
+const GROUPS = [
+  { key: "activity", heading: "Browse Other Sports", homeHeading: "Sports & Clubs" },
+  { key: "area", heading: "Browse by Knoxville Area", homeHeading: "Knoxville Areas" },
+  { key: "season", heading: "Browse by Season & Age", homeHeading: "Seasons & Ages" }
+];
+
+// ---------- HTML builders ----------
+function renderCard(item) {
+  const badges = [];
+  if (item.featured) badges.push('<span class="badge badge-featured">Featured</span>');
+  (item.activities || []).forEach((a) => badges.push('<span class="badge badge-activity">' + esc(a) + "</span>"));
+  (item.seasons || []).forEach((s) => badges.push('<span class="badge badge-season">' + esc(s) + "</span>"));
+  (item.areas || []).forEach((a) => badges.push('<span class="badge badge-area">' + esc(a) + "</span>"));
+
+  const href = safeUrl(item.website);
+  const action = href
+    ? '\n          <div class="card-actions"><a class="link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+      esc("Website and registration for " + item.name + " (opens in a new tab)") + '">Website / registration</a></div>'
+    : "";
+
+  return [
+    "        <li>",
+    '          <article class="card' + (item.featured ? " is-featured" : "") + '">',
+    "          <h3>" + esc(item.name) + "</h3>",
+    '          <div class="badges">' + badges.join("") + "</div>",
+    '          <p class="desc">' + esc(item.description) + "</p>",
+    '          <dl class="details">',
+    "            <dt>Ages</dt><dd>" + esc(item.ageDisplay) + "</dd>",
+    "            <dt>Season</dt><dd>" + esc(item.seasonDisplay) + "</dd>",
+    "            <dt>Location</dt><dd>" + esc(item.location) + "</dd>",
+    "            <dt>Contact</dt><dd>" + esc(item.contact) + "</dd>",
+    "          </dl>" + action,
+    "          </article>",
+    "        </li>"
+  ].join("\n");
+}
+
+function chipsFor(group, currentSlug, prefix) {
+  return PAGES.filter((p) => p.group === group && p.slug !== currentSlug)
+    .map((p) => '<li><a class="chip" href="' + prefix + p.slug + '/">' + esc(p.chip) + "</a></li>")
+    .join("\n          ");
+}
+
+function deepLink(page, prefix) {
+  return prefix + "?" + page.filter[0] + "=" + encodeURIComponent(page.filter[1]);
+}
+
+function buildPage(page, listings) {
+  const url = SITE + "/" + page.slug + "/";
+  const matches = listings.filter(page.match);
+  if (matches.length === 0) throw new Error("No listings for " + page.slug);
+  const fullTitle = page.title + " | " + SITE_NAME;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": url + "#page",
+        name: page.h1,
+        url: url,
+        description: page.description,
+        inLanguage: "en-US",
+        isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE + "/" },
+        about: "Youth sports, clubs and activities in Knoxville, Tennessee",
+        spatialCoverage: { "@type": "City", name: "Knoxville", address: { "@type": "PostalAddress", addressRegion: "TN", addressCountry: "US" } },
+        breadcrumb: { "@id": url + "#breadcrumb" },
+        mainEntity: { "@id": url + "#list" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": url + "#breadcrumb",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+          { "@type": "ListItem", position: 2, name: page.name, item: url }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": url + "#list",
+        name: page.h1,
+        numberOfItems: matches.length,
+        itemListElement: matches.map((m, idx) => {
+          const entry = { "@type": "ListItem", position: idx + 1, name: m.name };
+          const u = safeUrl(m.website);
+          if (u) entry.url = u;
+          return entry;
+        })
+      }
+    ]
+  };
+
+  const groupSections = GROUPS.map((g) => {
+    const chips = chipsFor(g.key, page.slug, "../");
+    if (!chips) return "";
+    const heading = g.key === page.group && g.key === "activity" ? "Browse Other Sports" : g.heading;
+    return [
+      '      <section class="browse-group" aria-labelledby="browse-' + g.key + '">',
+      '        <h2 id="browse-' + g.key + '">' + esc(heading) + "</h2>",
+      '        <ul class="chips">',
+      "          " + chips,
+      "        </ul>",
+      "      </section>"
+    ].join("\n");
+  }).filter(Boolean).join("\n");
+
+  const count = matches.length;
+  const countText = count + (count === 1 ? " program" : " programs");
+
+  return [
+    "<!DOCTYPE html>",
+    '<html lang="en">',
+    "<head>",
+    '  <meta charset="utf-8">',
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    "  <title>" + esc(fullTitle) + "</title>",
+    '  <meta name="description" content="' + esc(page.description) + '">',
+    '  <link rel="canonical" href="' + esc(url) + '">',
+    "",
+    '  <meta property="og:type" content="website">',
+    '  <meta property="og:url" content="' + esc(url) + '">',
+    '  <meta property="og:title" content="' + esc(fullTitle) + '">',
+    '  <meta property="og:description" content="' + esc(page.description) + '">',
+    '  <meta property="og:site_name" content="' + esc(SITE_NAME) + '">',
+    "",
+    '  <meta name="twitter:card" content="summary">',
+    '  <meta name="twitter:title" content="' + esc(fullTitle) + '">',
+    '  <meta name="twitter:description" content="' + esc(page.description) + '">',
+    "",
+    '  <script type="application/ld+json">',
+    safeJson(jsonLd),
+    "  <\/script>",
+    '  <link rel="stylesheet" href="../styles.css">',
+    "</head>",
+    "<body>",
+    '  <a class="skip-link" href="#results">Skip to listings</a>',
+    '  <header class="hero">',
+    '    <div class="wrap">',
+    '      <nav class="hero-nav" aria-label="Site links">',
+    '        <a class="hero-btn" href="../">All Programs</a>',
+    '        <a class="hero-btn" href="mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent("Program submission - " + SITE_NAME) + '">Submit a Program</a>',
+    '        <a class="hero-btn hero-btn-solid" href="mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / Feature</a>',
+    "      </nav>",
+    '      <p class="eyebrow">Knoxville, Tennessee</p>',
+    "      <h1>" + esc(page.h1) + "</h1>",
+    '      <p class="lead">' + esc(page.lead) + "</p>",
+    "    </div>",
+    "  </header>",
+    "",
+    '  <main class="wrap">',
+    '    <nav class="breadcrumb" aria-label="Breadcrumb">',
+    '      <ol>',
+    '        <li><a href="../">Home</a></li>',
+    '        <li aria-current="page">' + esc(page.name) + "</li>",
+    "      </ol>",
+    "    </nav>",
+    "",
+    '    <section class="intro" aria-label="About these programs">',
+    page.intro.map((p) => "      <p>" + esc(p) + "</p>").join("\n"),
+    '      <p class="intro-actions"><a class="btn" href="' + esc(deepLink(page, "../")) + '">Filter these further on the full directory</a> <a class="btn btn-outline" href="../">All filters on full directory</a></p>',
+    "    </section>",
+    "",
+    '    <section id="results" aria-labelledby="results-heading">',
+    '      <h2 id="results-heading" class="results-heading">' + esc(countText) + "</h2>",
+    '      <ul class="grid">',
+    matches.map(renderCard).join("\n"),
+    "      </ul>",
+    "    </section>",
+    "",
+    '    <section class="browse" aria-label="More Knoxville kids sports and activities">',
+    groupSections,
+    "    </section>",
+    "  </main>",
+    "",
+    '  <footer class="footer">',
+    '    <div class="wrap">',
+    "      <p>Program details change often. Always confirm ages, dates and fees with the program before registering.</p>",
+    '      <p class="footer-links"><a href="../">Back to all Knoxville kids sports &amp; clubs</a></p>',
+    '      <p>Know a program that should be listed? <a href="' + REPO_URL + '" rel="noopener noreferrer" target="_blank">Suggest it on GitHub</a> or email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a>.</p>",
+    "    </div>",
+    "  </footer>",
+    "</body>",
+    "</html>",
+    ""
+  ].join("\n");
+}
+
+function buildSitemap() {
+  const urls = [{ loc: SITE + "/", changefreq: "weekly", priority: "1.0" }].concat(
+    PAGES.map((p) => ({ loc: SITE + "/" + p.slug + "/", changefreq: "weekly", priority: "0.8" }))
+  );
+  return (
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls.map((u) =>
+      "  <url>\n    <loc>" + esc(u.loc) + "</loc>\n    <lastmod>" + LASTMOD + "</lastmod>\n    <changefreq>" + u.changefreq +
+      "</changefreq>\n    <priority>" + u.priority + "</priority>\n  </url>\n"
+    ).join("") +
+    "</urlset>\n"
+  );
+}
+
+function main() {
+  const listings = loadListings();
+  const seen = new Set();
+  PAGES.forEach((page) => {
+    if (seen.has(page.slug)) throw new Error("Duplicate slug " + page.slug);
+    seen.add(page.slug);
+    const dir = path.join(ROOT, page.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    const html = buildPage(page, listings);
+    fs.writeFileSync(path.join(dir, "index.html"), html);
+    console.log("wrote " + page.slug + "/index.html (" + listings.filter(page.match).length + " programs)");
+  });
+  fs.writeFileSync(path.join(ROOT, "sitemap.xml"), buildSitemap());
+  console.log("wrote sitemap.xml (" + (PAGES.length + 1) + " URLs)");
+}
+
+main();

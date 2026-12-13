@@ -175,6 +175,23 @@
   els.emptyClear.addEventListener("click", clearAll);
   document.getElementById("filter-form").addEventListener("submit", function (e) { e.preventDefault(); });
 
+  // ---- Deep links from landing pages: /?activity=Soccer&area=Farragut&season=Fall&age=6-8&q=text ----
+  // Values are validated against OPTIONS (or trimmed and length-limited for q) before use.
+  function applyQueryParams() {
+    var params;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+    ["age", "activity", "season", "area"].forEach(function (k) {
+      var v = params.get(k);
+      if (v && OPTIONS[k].indexOf(v) !== -1) { state[k] = v; els[k].value = v; }
+    });
+    var q = params.get("q");
+    if (q) {
+      q = q.replace(/\s+/g, " ").trim().slice(0, 100);
+      if (q) { state.q = q; els.q.value = q; }
+    }
+  }
+  applyQueryParams();
+
   // ---- Submit a Program / Advertise dialogs (contact: hello@knoxkidsports.com) ----
   var CONTACT_EMAIL = "hello@knoxkidsports.com";
   var lastOpener = null;
