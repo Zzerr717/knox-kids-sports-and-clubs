@@ -3,7 +3,7 @@
  * Static SEO page generator for https://knoxkidsports.com
  *
  * Reads data/listings.js and writes:
- *   - <slug>/index.html  for every landing page defined in PAGES below (26 pages)
+ *   - <slug>/index.html  for every landing page defined in PAGES below (30 pages)
  *   - sitemap.xml        for the homepage plus every landing page
  *
  * No dependencies. Run from anywhere:   node scripts/build-seo-pages.js
@@ -336,6 +336,59 @@ const PAGES = [
       "Springbrook Pool in Alcoa is home to the Maryville-Alcoa Flying Dolphins summer swim team, and local dance studios, martial arts schools and the Boys & Girls Club in Alcoa add even more choices."
     ],
     filter: ["area", "Alcoa"], match: byArea("Alcoa")
+  },
+
+  {
+    slug: "oak-ridge", group: "area", name: "Oak Ridge", chip: "Oak Ridge",
+    h1: "Kids Sports & Clubs in Oak Ridge, TN",
+    title: "Kids Sports & Clubs in Oak Ridge, TN | Youth Sports, Leagues & Activities",
+    description: "Youth sports, leagues and clubs in Oak Ridge, TN: City Recreation & Parks, AYSO and SCOR soccer, ORYA baseball and softball, Boys & Girls Club, ORCA and Atomic City swim teams, rowing, dance, martial arts and youth theatre.",
+    lead: "Youth sports, swim teams, studios and clubs in Oak Ridge and Anderson County.",
+    intro: [
+      "Oak Ridge families can sign up for City of Oak Ridge Recreation & Parks programs, AYSO Region 390 and Soccer Club of Oak Ridge soccer, ORYA baseball and softball, and Boys & Girls Club athletics including basketball, baseball, cheer and football.",
+      "The city is also home to the ORCA and Atomic City Aquatic Club swim teams, the Oak Ridge Rowing Association's junior program, several dance studios and the Oak Ridge Civic Ballet, and martial arts academies.",
+      "Scouting, 4-H, Girl Scouts and the Jr. Playhouse youth theatre add options beyond team sports."
+    ],
+    filter: ["area", "Oak Ridge"], match: byArea("Oak Ridge")
+  },
+  {
+    slug: "powell", group: "area", name: "Powell", chip: "Powell",
+    h1: "Kids Sports & Clubs in Powell, TN",
+    title: "Kids Sports & Clubs in Powell, TN | Youth Sports, Leagues & Activities",
+    description: "Youth sports, leagues and clubs in Powell, TN: Powell Levi baseball and softball, Powell Youth Football and Cheer, AYSO soccer, martial arts, swim, Scouts and 4-H serving Powell and north Knox County.",
+    lead: "Youth leagues, martial arts and clubs serving Powell and north Knox County.",
+    intro: [
+      "Powell kids can play baseball and softball with Powell Levi Recreation, football and cheer with Powell Youth Football & Cheer, and recreational soccer with AYSO Region 124.",
+      "Martial arts academies in Powell, county parks partner leagues, Soccer Shots and the summer GKAISA swim league round out the options close to home.",
+      "Scouting, Girl Scouts and Knox County 4-H also serve Powell families, and many programs in neighboring North Knoxville and Halls are a short drive away."
+    ],
+    filter: ["area", "Powell"], match: byArea("Powell")
+  },
+  {
+    slug: "clinton", group: "area", name: "Clinton", chip: "Clinton",
+    h1: "Kids Sports & Clubs in Clinton, TN",
+    title: "Kids Sports & Clubs in Clinton, TN | Youth Sports, Leagues & Activities",
+    description: "Youth sports, leagues and clubs in Clinton, TN and Anderson County: Clinton Community Center swim lessons, Clinton Baseball, Boys & Girls Clubs, Anderson County 4-H, dance and martial arts.",
+    lead: "Youth sports, swim, dance and clubs in Clinton and Anderson County.",
+    intro: [
+      "Clinton families can use the City of Clinton Community Center, with an indoor heated pool, basketball courts and summer swim lessons for ages 4 to 17, and sign up for Clinton Baseball Inc. for ages 4 to 14.",
+      "The Boys & Girls Clubs of the Tennessee Valley Clinton Community Center, Anderson County 4-H, Scouting and Girl Scouts provide after-school and club activities.",
+      "Dream Dance Studio and Mad Science Judo & Jiu-Jitsu offer dance and martial arts, and neighboring Oak Ridge adds more leagues and teams."
+    ],
+    filter: ["area", "Clinton"], match: byArea("Clinton")
+  },
+  {
+    slug: "sevierville", group: "area", name: "Sevierville", chip: "Sevierville",
+    h1: "Kids Sports & Clubs in Sevierville, TN",
+    title: "Kids Sports & Clubs in Sevierville, TN | Youth Sports, Leagues & Activities",
+    description: "Youth sports, leagues and clubs in Sevierville, TN and Sevier County: City Parks & Recreation, Smoky Mountain Youth Baseball, One Knox soccer, Boys & Girls Club, 4-H, cheer, dance and Scouts.",
+    lead: "Youth leagues, clubs and studios in Sevierville and Sevier County.",
+    intro: [
+      "Sevierville Parks & Recreation runs youth basketball clinics and swim lessons at the Community Center, and partners with Pigeon Forge on Smoky Mountain Youth Baseball and Softball for ages 3 to 12.",
+      "One Knox Sevier offers youth soccer from the Monsters to competitive teams, and Seymour Youth Football & Cheer serves Sevier County school families.",
+      "The Boys & Girls Club of the Smoky Mountains, Sevier County 4-H, Scouting and local dance and cheer studios round out the choices."
+    ],
+    filter: ["area", "Sevierville"], match: byArea("Sevierville")
   },
 
   // ===== Seasons & ages =====

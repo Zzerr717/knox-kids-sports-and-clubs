@@ -7,7 +7,8 @@
  *   activities : Soccer | Baseball/Softball | Basketball | Flag Football | Lacrosse | Hockey |
  *                Martial Arts | Swimming | Dance | Scouts | Parks & Rec | Golf | Cheer | Other
  *   seasons    : Spring | Summer | Fall | Winter | Year-round
- *   areas      : West Knox | Farragut | North Knox | East Knox | City | Maryville | Alcoa
+ *   areas      : West Knox | Farragut | North Knox | East Knox | City | Maryville | Alcoa |
+ *                Oak Ridge | Powell | Clinton | Sevierville
  * Other fields: id (unique, kebab-case), name, ageDisplay, seasonDisplay, location,
  *   description, website (https URL), contact (phone/email/contact note),
  *   featured (true pins a listing to the top – reserved for future featured listings).
@@ -280,7 +281,8 @@ window.KNOX_LISTINGS = [
       "West Knox",
       "Farragut",
       "North Knox",
-      "East Knox"
+      "East Knox",
+      "Powell"
     ],
     "location": "County parks across Knox County (Ball Camp, Karns, Halls, Gibbs, Carter, Powell, Farragut & more)",
     "description": "Directory of the community associations that run county youth baseball, softball, basketball, soccer and more, with commissioner contacts for each.",
@@ -394,7 +396,10 @@ window.KNOX_LISTINGS = [
       "East Knox",
       "Farragut",
       "Maryville",
-      "Alcoa"
+      "Alcoa",
+      "Oak Ridge",
+      "Powell",
+      "Clinton"
     ],
     "location": "Neighborhood and club pools across the Knoxville area",
     "description": "The summer swim league that links local neighborhood and club teams. Find a member team to join through the league site.",
@@ -563,7 +568,11 @@ window.KNOX_LISTINGS = [
       "East Knox",
       "Farragut",
       "Maryville",
-      "Alcoa"
+      "Alcoa",
+      "Oak Ridge",
+      "Powell",
+      "Clinton",
+      "Sevierville"
     ],
     "location": "Council office: 1333 Old Weisgarber Rd, Knoxville 37909; packs and troops across East Tennessee",
     "description": "Local packs, troops, crews and ships for outdoor adventure, leadership and service, plus council summer camp.",
@@ -595,7 +604,11 @@ window.KNOX_LISTINGS = [
       "East Knox",
       "Farragut",
       "Maryville",
-      "Alcoa"
+      "Alcoa",
+      "Oak Ridge",
+      "Powell",
+      "Clinton",
+      "Sevierville"
     ],
     "location": "Troops and events across Knoxville and East Tennessee",
     "description": "Girl Scout troops, badge workshops, camp getaways and events; find a troop and join through the council site.",
@@ -897,7 +910,8 @@ window.KNOX_LISTINGS = [
     "seasonDisplay": "Spring & Fall (plus winter indoor)",
     "areas": [
       "City",
-      "North Knox"
+      "North Knox",
+      "Powell"
     ],
     "location": "Powell Middle School & Northwest Middle School fields, Knoxville",
     "description": "Knoxville's oldest AYSO program (chartered 1978), serving the City of Knoxville and Powell communities. Everyone-plays recreational soccer plus competitive Alliance teams.",
@@ -1081,7 +1095,9 @@ window.KNOX_LISTINGS = [
     "areas": [
       "West Knox",
       "Farragut",
-      "North Knox"
+      "North Knox",
+      "Powell",
+      "Oak Ridge"
     ],
     "location": "Sites near Bearden, Farragut, Fountain City, Hardin Valley, Powell, Oak Ridge & Maryville",
     "description": "Character-building soccer classes for toddlers, preschoolers and early elementary kids, with a winter league for ages 4½–8.",
@@ -1228,7 +1244,8 @@ window.KNOX_LISTINGS = [
     ],
     "seasonDisplay": "Spring, summer softball & fall",
     "areas": [
-      "North Knox"
+      "North Knox",
+      "Powell"
     ],
     "location": "Powell Levi Ballpark, Powell",
     "description": "Community baseball and softball for Powell-area kids with online registration each season.",
@@ -1991,7 +2008,8 @@ window.KNOX_LISTINGS = [
     ],
     "seasonDisplay": "Fall & Spring racing seasons (Learn to Row days offered)",
     "areas": [
-      "West Knox"
+      "West Knox",
+      "Oak Ridge"
     ],
     "location": "697 Melton Lake Dr, Oak Ridge 37830",
     "description": "Junior rowing on Melton Lake with a development squad for new rowers and a performance-based varsity team. Located in Oak Ridge, a short drive west of Knoxville.",
@@ -2231,7 +2249,8 @@ window.KNOX_LISTINGS = [
       "Farragut",
       "North Knox",
       "East Knox",
-      "City"
+      "City",
+      "Powell"
     ],
     "location": "Knox County UT Extension office, Knoxville",
     "description": "Volunteer-led 4-H clubs and project groups in leadership, agriculture, STEM and more, run by UT Extension agents.",
@@ -2508,7 +2527,11 @@ window.KNOX_LISTINGS = [
       "East Knox",
       "City",
       "Maryville",
-      "Alcoa"
+      "Alcoa",
+      "Oak Ridge",
+      "Powell",
+      "Clinton",
+      "Sevierville"
     ],
     "location": "Golf courses across Tennessee, including the Knoxville region",
     "description": "Tennessee's premier junior golf tour, a Tennessee Golf Foundation program in partnership with the Snedeker Family Foundation, giving young golfers competitive tournament experience across the state.",
@@ -3045,6 +3068,893 @@ window.KNOX_LISTINGS = [
     "description": "Alcoa dance studio with professional instructors in a structured, welcoming setting for serious dancers and kids who just want to move, with a seasonal brochure and summer camp and classes.",
     "website": "https://www.artisticdanceunlimited.com/",
     "contact": "(865) 982-1993",
+    "featured": false
+  },
+  {
+    "id": "oak-ridge-rec-parks-youth",
+    "name": "City of Oak Ridge Recreation & Parks – Youth Programs",
+    "activities": [
+      "Parks & Rec",
+      "Basketball",
+      "Swimming"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Toddlers through teens (varies by program)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round; winter basketball, swim lessons, school-break camps",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "Oak Ridge Recreation Center, 1403 Oak Ridge Turnpike, Oak Ridge 37830",
+    "description": "City-run recreation programs including winter teen basketball leagues (open to anyone 18 or younger who is not playing TSSAA basketball that season), swim lessons, Toddler Time, sports clinics, and summer and fall break camps. The department's Youth Sports page also links local leagues.",
+    "website": "https://orrecparks.oakridgetn.gov/athletics/youth-sports/",
+    "contact": "(865) 425-3450 · Oak Ridge Recreation Center",
+    "featured": false
+  },
+  {
+    "id": "ayso-region-390-oak-ridge",
+    "name": "AYSO Region 390 – Oak Ridge",
+    "activities": [
+      "Soccer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth divisions (see region site)",
+    "seasons": [
+      "Fall",
+      "Spring"
+    ],
+    "seasonDisplay": "Fall season registration online (see site for spring)",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "Oak Ridge fields incl. First Presbyterian Church, LaSalle, Milt Dickens & Energy Solutions",
+    "description": "AYSO's volunteer-run recreational soccer region for Oak Ridge, built on everyone-plays, balanced teams and positive coaching.",
+    "website": "https://www.ayso390.org/",
+    "contact": "registrar@aysoregion390.org",
+    "featured": false
+  },
+  {
+    "id": "scor-soccer-oak-ridge",
+    "name": "Soccer Club of Oak Ridge (SCOR)",
+    "activities": [
+      "Soccer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 4–19 (Jr. Academy U5–U8, Academy U9–U12, U13–U19)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Club seasons (see tryouts page)",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "Oak Ridge, TN",
+    "description": "Youth soccer club for all levels of play, from an intro Jr. Academy through competitive local-league and state-league teams, focused on skill development, teamwork and sportsmanship.",
+    "website": "https://www.scorsoccer.org/",
+    "contact": "Via scorsoccer.org (club FAQ and tryouts pages)",
+    "featured": false
+  },
+  {
+    "id": "orya-baseball-softball",
+    "name": "ORYA – Oak Ridge Baseball & Softball",
+    "activities": [
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 3–18 (Blastball through 18U softball)",
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Spring & Fall",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "Oak Ridge Town Park and Oak Ridge Elementary School",
+    "description": "Recreational youth baseball and softball for all levels, from Blastball and girls' T-ball (Pony Tails) through coach-pitch, player-pitch and older softball divisions, with all-star opportunities for select players.",
+    "website": "https://www.orya.org/page/show/7261708-baseball",
+    "contact": "Registration and FAQ at orya.org",
+    "featured": false
+  },
+  {
+    "id": "girls-inc-tn-valley-softball",
+    "name": "Girls Inc. of the Tennessee Valley – Softball League (Oak Ridge)",
+    "activities": [
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Girls ages 5–14",
+    "seasons": [
+      "Fall",
+      "Spring"
+    ],
+    "seasonDisplay": "Fall & Spring",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "Local softball fields in the Tennessee Valley area (listed by Oak Ridge Recreation & Parks)",
+    "description": "Free girls' softball league with teams organized by age and skill, weekly practices and games, and coaching on hitting, pitching, fielding and base-running.",
+    "website": "https://www.girlsinctnv.org/softball",
+    "contact": "Contact Athletics via girlsinctnv.org",
+    "featured": false
+  },
+  {
+    "id": "boys-girls-club-oak-ridge",
+    "name": "Boys & Girls Club of Oak Ridge",
+    "activities": [
+      "Basketball",
+      "Baseball/Softball",
+      "Cheer",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 5–17",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "After school, summer & holiday breaks; seasonal athletics",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "102 South Jefferson Circle, Oak Ridge 37830",
+    "description": "Since 1958, an after-school and summer club with a long athletic tradition: basketball, baseball, cheerleading, cross country and football, plus social, craft and educational programs.",
+    "website": "https://bgcor.org/",
+    "contact": "(865) 482-4433 · info@bgcor.org",
+    "featured": false
+  },
+  {
+    "id": "oak-ridge-city-aquatics-orca",
+    "name": "ORCA – Oak Ridge City Aquatics Swim Team",
+    "activities": [
+      "Swimming"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 5–18",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "seasonDisplay": "Spring & fall/winter sessions plus summer meet season (GKAISA)",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "Oak Ridge Recreation Center pool, 1403 Oak Ridge Turnpike",
+    "description": "Youth swim team that teaches competitive strokes and fitness. Swimmers must be able to swim 50 yards unassisted; the summer program competes in GKAISA league 6.",
+    "website": "https://oakridgecityaquatics.swimtopia.com/about-orca",
+    "contact": "Via oakridgecityaquatics.swimtopia.com",
+    "featured": false
+  },
+  {
+    "id": "atomic-city-aquatic-club",
+    "name": "Atomic City Aquatic Club (ACAC)",
+    "activities": [
+      "Swimming"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Competitive training groups (see site)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round USA Swimming club",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "Oak Ridge (P.O. Box 4725, Oak Ridge 37831)",
+    "description": "Non-profit USA Swimming club providing competitive swim instruction since 1951, supported by families from Oak Ridge, Knoxville, Norris, Kingston, Lenoir City and nearby, and SafeSport certified.",
+    "website": "https://www.swim4acac.com/",
+    "contact": "membership@swimacac.org",
+    "featured": false
+  },
+  {
+    "id": "oak-ridge-civic-ballet",
+    "name": "Oak Ridge Civic Ballet Association (ORCBA)",
+    "activities": [
+      "Dance"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ballet dancers ages 6 & up (audition)",
+    "seasons": [
+      "Fall",
+      "Spring"
+    ],
+    "seasonDisplay": "Fall Nutcracker & spring productions",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "Oak Ridge, TN",
+    "description": "Non-profit that has staged twice-yearly ballets for 60 years, giving area dancers affordable performance opportunities. Dancers attend at least one ballet class a week at a studio of their choice.",
+    "website": "https://www.orcba.org/",
+    "contact": "Via orcba.org",
+    "featured": false
+  },
+  {
+    "id": "oak-ridge-academy-of-dance",
+    "name": "Oak Ridge Academy of Dance",
+    "activities": [
+      "Dance"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "All ages and levels",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "School-year classes",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "112 Jefferson Ct, Oak Ridge 37830",
+    "description": "Dance academy founded in 1975 offering classical training in ballet, jazz, tap, lyrical and hip-hop for every age group and level.",
+    "website": "https://www.oradance.com/",
+    "contact": "(865) 482-4900",
+    "featured": false
+  },
+  {
+    "id": "dance-centre-of-oak-ridge",
+    "name": "The Dance Centre of Oak Ridge",
+    "activities": [
+      "Dance"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Multiple age levels (see class schedule)",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "2026–27 season (35th) – school-year classes",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "Oak Ridge, TN",
+    "description": "Long-running studio with ballet technique, pre-pointe/pointe, musical theatre, tap, jazz, lyrical and hip-hop classes on a posted weekly schedule.",
+    "website": "https://dancecentrekor.weebly.com/classes.html",
+    "contact": "See website for contact details",
+    "featured": false
+  },
+  {
+    "id": "creative-edge-dance-oak-ridge",
+    "name": "Creative Edge Dance Studio – Oak Ridge",
+    "activities": [
+      "Dance"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "All ages and abilities",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "2026–27 season; second semester begins Jan 11",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "297 Oak Ridge Turnpike, Oak Ridge 37830",
+    "description": "Dance studio for all ages and abilities with semester registration, holiday and spring recitals and competition-team auditions.",
+    "website": "https://www.creativedanceor.com/",
+    "contact": "Wendie Aurin 865-567-6092 · Amanda Johnson 865-803-8597",
+    "featured": false
+  },
+  {
+    "id": "pma-oak-ridge",
+    "name": "Progressive Martial Arts Academy (PMA) – Oak Ridge & Farragut",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Kids programs incl. Lil' Dragons",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "Oak Ridge",
+      "Farragut"
+    ],
+    "location": "Locations in Oak Ridge and Farragut/Knoxville",
+    "description": "Family-oriented martial arts academy with supervised, age-appropriate kids classes that emphasize safety, character, focus and bully prevention.",
+    "website": "https://www.pmaoakridge.com/for-parents",
+    "contact": "See pmaoakridge.com",
+    "featured": false
+  },
+  {
+    "id": "resolute-martial-arts-oak-ridge",
+    "name": "Resolute Martial Arts & Fitness – Kids BJJ & Karate",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Kids BJJ ages 3–13; kids karate (see site)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "Oak Ridge Turnpike, Oak Ridge 37830",
+    "description": "Family-friendly academy offering kids Brazilian jiu-jitsu and kids karate that build confidence, discipline and self-defense skills.",
+    "website": "https://resolutemartialartsfitness.com/",
+    "contact": "Request info at resolutemartialartsfitness.com",
+    "featured": false
+  },
+  {
+    "id": "oak-ridge-playhouse-jr",
+    "name": "Oak Ridge Playhouse – Jr. Playhouse Youth Theatre",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth casts (see auditions page)",
+    "seasons": [
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "seasonDisplay": "Youth productions and summer theatre camp",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "Oak Ridge, TN",
+    "description": "The official state community theatre of Tennessee runs a Jr. Playhouse with youth auditions and productions and a summer theatre camp.",
+    "website": "https://www.orplayhouse.com/auditions/",
+    "contact": "See orplayhouse.com",
+    "featured": false
+  },
+  {
+    "id": "powell-youth-football-cheer",
+    "name": "Powell Youth Football & Cheer",
+    "activities": [
+      "Cheer",
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth divisions (see site)",
+    "seasons": [
+      "Fall"
+    ],
+    "seasonDisplay": "Fall (registration opens in March)",
+    "areas": [
+      "Powell"
+    ],
+    "location": "Powell Levi Park, Powell High School, John Tarleton Park & Tommy Schumpert Park; 7222 Martingale Drive, Powell 37849",
+    "description": "Community tackle football and cheerleading program for Powell families, supported by local sponsors.",
+    "website": "https://www.pyfootball.org/",
+    "contact": "info@pyfootball.org",
+    "featured": false
+  },
+  {
+    "id": "premier-martial-arts-powell",
+    "name": "Premier Martial Arts Powell",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Kids programs incl. Little Champions (ages 5–7)",
+    "seasons": [
+      "Year-round",
+      "Summer"
+    ],
+    "seasonDisplay": "Year-round classes and summer camps",
+    "areas": [
+      "Powell"
+    ],
+    "location": "Powell, TN",
+    "description": "Kids martial arts and karate classes by age group, summer camps, events and intro classes.",
+    "website": "https://premiermartialarts.com/tennessee-powell/camps/",
+    "contact": "(865) 291-5873",
+    "featured": false
+  },
+  {
+    "id": "wheeler-academy-powell",
+    "name": "The Wheeler Academy – Karate, Jiu-Jitsu & Kickboxing",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Kids, teens and adults",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round trial program",
+    "areas": [
+      "Powell",
+      "North Knox"
+    ],
+    "location": "3553 W Emory Road, Powell",
+    "description": "Martial arts academy offering karate, jiu-jitsu and kickboxing for kids and teens, with a trial program that includes an intro lesson and free uniform belt.",
+    "website": "https://www.wheeleracademy.com/",
+    "contact": "Trial program form at wheeleracademy.com",
+    "featured": false
+  },
+  {
+    "id": "clinton-parks-rec-community-center",
+    "name": "City of Clinton Parks & Recreation – Community Center",
+    "activities": [
+      "Parks & Rec",
+      "Swimming",
+      "Basketball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Swim lessons ages 4–17; other programs vary",
+    "seasons": [
+      "Year-round",
+      "Summer"
+    ],
+    "seasonDisplay": "Year-round; summer swim lessons (registration opens May 1)",
+    "areas": [
+      "Clinton",
+      "Oak Ridge"
+    ],
+    "location": "101 South Hicks Street, Clinton 37716",
+    "description": "City community center with an indoor heated pool, two indoor basketball courts, a softball field and a 10-lane bowling alley, plus summer swim lessons for ages 4–17.",
+    "website": "https://www.clintontn.net/o/recreation/page/community-center",
+    "contact": "(865) 457-0642",
+    "featured": false
+  },
+  {
+    "id": "clinton-baseball-inc",
+    "name": "Clinton Baseball Inc.",
+    "activities": [
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 4–14",
+    "seasons": [
+      "Spring"
+    ],
+    "seasonDisplay": "Recreational seasons (see site)",
+    "areas": [
+      "Clinton"
+    ],
+    "location": "Jaycee Park, Clinton",
+    "description": "Local baseball organization giving Clinton-area youth the chance to learn and play baseball on recreational teams.",
+    "website": "https://clubs.bluesombrero.com/clintontnbaseball",
+    "contact": "clintonbaseballinc@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "bgctnv-clinton-community-center",
+    "name": "Boys & Girls Clubs of the Tennessee Valley – Clinton Community Center",
+    "activities": [
+      "Other",
+      "Parks & Rec"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "School-age youth",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "After school & school-out days (summer registration Apr 1; fall Jul 1)",
+    "areas": [
+      "Clinton",
+      "Oak Ridge"
+    ],
+    "location": "101 S. Hicks Street, Clinton 37716 (also a school-based site at Lake City Elementary, Rocky Top)",
+    "description": "After-school and summer club with homework help, cooking and science clubs, gym games, DIY club, and access to the community center bowling alley and indoor pool.",
+    "website": "https://bgctnv.org/clinton-community-center/",
+    "contact": "(865) 356-9974 · info@bgctnv.org",
+    "featured": false
+  },
+  {
+    "id": "anderson-county-4h",
+    "name": "Anderson County 4-H Youth Development (UT Extension)",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Grades 4–12",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round clubs, camps & contests",
+    "areas": [
+      "Clinton",
+      "Oak Ridge"
+    ],
+    "location": "Anderson County UT Extension, Clinton",
+    "description": "4-H through school clubs, community clubs, special interest groups, after-school programs, judging teams, contests and camps.",
+    "website": "https://anderson.tennessee.edu/4-h-youth-development-2/",
+    "contact": "(865) 457-6246",
+    "featured": false
+  },
+  {
+    "id": "mad-science-judo-bjj-clinton",
+    "name": "Mad Science Judo & Jiu-Jitsu – Clinton",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth and adult programs",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round (evening classes Mon–Thu)",
+    "areas": [
+      "Clinton",
+      "Oak Ridge"
+    ],
+    "location": "Clinton, TN",
+    "description": "Judo, Brazilian jiu-jitsu and kickboxing school whose youth program uses game theory to build skills, confidence, self-defense and anti-bullying techniques.",
+    "website": "https://madsciencejudoandjiujitsu.com/",
+    "contact": "See madsciencejudoandjiujitsu.com",
+    "featured": false
+  },
+  {
+    "id": "dream-dance-studio-clinton",
+    "name": "Dream Dance Studio, Inc.",
+    "activities": [
+      "Dance"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "All ages and levels",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "School-year classes",
+    "areas": [
+      "Clinton"
+    ],
+    "location": "371 Market Street, Clinton 37716",
+    "description": "Clinton dance studio for more than 25 years, teaching dancers from first steps to experienced performers with an emphasis on discipline, confidence and the arts.",
+    "website": "http://www.dreamdancestudioinc.com/",
+    "contact": "(865) 457-7271 · dreamdancestudioinc1@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "sevierville-parks-rec-youth",
+    "name": "City of Sevierville Parks & Recreation – Youth Programs",
+    "activities": [
+      "Parks & Rec",
+      "Basketball",
+      "Swimming"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Varies (basketball clinic ages 9–12)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round; January youth basketball clinic; swim lessons",
+    "areas": [
+      "Sevierville"
+    ],
+    "location": "Sevierville Community Center, 200 Gary Wade Blvd, Sevierville 37862",
+    "description": "City recreation programs including a four-session January youth basketball clinic (ages 9–12), Red Cross swim lessons at Blalock Natatorium and the Family Aquatics Center, and registration through the city's online portal.",
+    "website": "https://www.seviervilletn.org/266/Youth-Sports",
+    "contact": "865-453-5441",
+    "featured": false
+  },
+  {
+    "id": "smoky-mountain-youth-baseball",
+    "name": "Smoky Mountain Youth Baseball & Softball (Sevierville & Pigeon Forge)",
+    "activities": [
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Ages 3–12 (Wee Ball to Major; softball 9–12)",
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "March–May and August–October",
+    "areas": [
+      "Sevierville"
+    ],
+    "location": "Sevierville City Park and Wear Farm Park area",
+    "description": "Joint league of the Sevierville and Pigeon Forge parks departments with Wee Ball, T-Ball, Coach Pitch, Minor and Major baseball plus softball.",
+    "website": "https://www.seviervilletn.org/266/Youth-Sports",
+    "contact": "865-453-6946 · Chris Betta, cbetta@seviervilletn.org",
+    "featured": false
+  },
+  {
+    "id": "one-knox-sevier",
+    "name": "One Knox Sevier (One Knoxville Sporting Club)",
+    "activities": [
+      "Soccer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Monsters ages 2–5; Futures ages 6–12; competitive teams",
+    "seasons": [
+      "Fall",
+      "Spring"
+    ],
+    "seasonDisplay": "Seasonal programs and tryouts (see site)",
+    "areas": [
+      "Sevierville"
+    ],
+    "location": "Sevier County (Seymour, Kodak and Sevierville sites)",
+    "description": "Local One Knox soccer pathway in Sevier County with fun intro classes for the youngest players and competitive teams, including recent TSSA State Cup winners.",
+    "website": "https://www.oneknoxsc.com/sevier/",
+    "contact": "laura@oneknoxsc.com",
+    "featured": false
+  },
+  {
+    "id": "bgc-smoky-mountains-sevierville",
+    "name": "Boys & Girls Club of the Smoky Mountains – Sevierville Branch",
+    "activities": [
+      "Other",
+      "Parks & Rec"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "School-age youth and teens",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "After school & school-out days",
+    "areas": [
+      "Sevierville"
+    ],
+    "location": "209 McMahan Ave, Sevierville 37862",
+    "description": "Sevier County club serving youth with art, education, health and physical fitness, social enrichment and teen programs.",
+    "website": "https://www.bgcsmoky.com/Club-locations",
+    "contact": "865-428-5437",
+    "featured": false
+  },
+  {
+    "id": "sevier-county-4h",
+    "name": "Sevier County 4-H Youth Development (UT Extension)",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Grades 4–12",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round clubs, camps & contests",
+    "areas": [
+      "Sevierville"
+    ],
+    "location": "752 Old Knoxville Highway, Sevierville 37862",
+    "description": "4-H clubs, after-school programs, camps and workshops, contests, and teams and sports with hands-on learning in animals, science, public speaking and leadership.",
+    "website": "https://sevier.tennessee.edu/4-h-youth-development/",
+    "contact": "865-453-3695",
+    "featured": false
+  },
+  {
+    "id": "seymour-youth-football-cheer",
+    "name": "Seymour Youth Football & Cheer (Sevier County)",
+    "activities": [
+      "Cheer",
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth divisions (see site)",
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Spring mini camps; fall season",
+    "areas": [
+      "Sevierville"
+    ],
+    "location": "Seymour area, Sevier County",
+    "description": "Football and cheerleading for kids who attend a Seymour-area school in Sevier County, playing in the English Mountain league.",
+    "website": "https://www.seymouryouthfootball.com/",
+    "contact": "seymouryouthfootball@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "g-force-cheer-athletics",
+    "name": "G Force Cheer & Athletics",
+    "activities": [
+      "Cheer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "All ages (Tiny Tumblers to advanced)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round classes Mon–Thu",
+    "areas": [
+      "Sevierville"
+    ],
+    "location": "Sevierville, TN",
+    "description": "Faith-based cheer and tumbling gym (since 2013) with tumbling classes from Tiny Tumblers to Level 5, group and co-ed stunting, and cheer classes.",
+    "website": "https://gforcecheerathletics.com/",
+    "contact": "See gforcecheerathletics.com",
+    "featured": false
+  },
+  {
+    "id": "elizabeth-williams-school-of-dance",
+    "name": "Elizabeth Williams School of Dance",
+    "activities": [
+      "Dance"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "All ages and levels",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round enrollment; first lesson free",
+    "areas": [
+      "Sevierville"
+    ],
+    "location": "126 Kilby Street, Sevierville 37862",
+    "description": "Established 1980 with five studios offering ballet, pointe, jazz, hip-hop, lyrical, contemporary, tumbling, clogging and tap.",
+    "website": "https://www.elizabethwilliamsschoolofdance.com/",
+    "contact": "See website",
+    "featured": false
+  },
+  {
+    "id": "mountain-movement-dance-center",
+    "name": "Mountain Movement Dance Center",
+    "activities": [
+      "Dance"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "All levels",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "2026–27 season (classes started Sept 14)",
+    "areas": [
+      "Sevierville"
+    ],
+    "location": "Sevierville, TN",
+    "description": "Dance studio with a wide range of dance classes and skill levels in a positive environment.",
+    "website": "https://www.mountainmovementdancetn.com/",
+    "contact": "See website",
     "featured": false
   }
 ];

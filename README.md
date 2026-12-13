@@ -1,6 +1,6 @@
 # Knox Kids Sports & Clubs
 
-A simple, zero-build directory of kids sports, clubs and activities in the Knoxville, TN area, including Farragut, Maryville and Alcoa (Blount County). Filter by **age group**, **activity**, **season** and **area**, or search by keyword.
+A simple, zero-build directory of kids sports, clubs and activities in the Knoxville, TN area, including Farragut, Maryville and Alcoa (Blount County), Oak Ridge and Clinton (Anderson County), Powell (north Knox County) and Sevierville (Sevier County). Filter by **age group**, **activity**, **season** and **area**, or search by keyword.
 
 ## Structure
 
@@ -29,7 +29,7 @@ Open `data/listings.js` and copy an existing object. Fields:
   ageDisplay: "Ages 6–12",         // shown on the card
   seasons: ["Spring", "Fall"],     // Spring, Summer, Fall, Winter, Year-round
   seasonDisplay: "Spring & Fall",
-  areas: ["West Knox"],            // West Knox, Farragut, North Knox, East Knox, City, Maryville, Alcoa
+  areas: ["West Knox"],            // West Knox, Farragut, North Knox, East Knox, City, Maryville, Alcoa, Oak Ridge, Powell, Clinton, Sevierville
   location: "Park or address",
   description: "One or two helpful sentences.",
   website: "https://official-site.example/registration",
