@@ -49,7 +49,7 @@
   //   (c) paste tracked links straight into "url" and set isAffiliate: true on that banner / retailer.
   // Affiliate links automatically get rel="sponsored noopener noreferrer" plus an FTC disclosure line.
   var affiliateConfig = {
-    amazonTag: "",
+    amazonTag: "knoxkidsports-20",
     dicksDeepLinkPrefix: "",
     academyDeepLinkPrefix: ""
   };
