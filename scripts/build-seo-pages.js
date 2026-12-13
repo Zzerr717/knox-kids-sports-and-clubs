@@ -694,7 +694,7 @@ function renderCard(item) {
   const href = safeUrl(item.website);
   const action = href
     ? '\n          <div class="card-actions"><a class="link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
-      esc("Visit the official site for " + item.name + " (opens in a new tab)") + '">Visit official site <span aria-hidden="true">&#8599;</span></a></div>'
+      esc("Visit official site: " + item.name + " (opens in a new tab)") + '">Visit official site <span aria-hidden="true">&#8599;</span></a></div>'
     : "";
   const where = (item.areas || []).join(", ");
 

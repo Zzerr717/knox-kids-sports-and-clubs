@@ -164,7 +164,7 @@
       a.href = href;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      a.setAttribute("aria-label", "Visit the official site for " + item.name + " (opens in a new tab)");
+      a.setAttribute("aria-label", "Visit official site: " + item.name + " (opens in a new tab)");
       actions.appendChild(a);
       card.appendChild(actions);
     }
@@ -397,6 +397,7 @@
     var frag = document.createDocumentFragment();
     results.slice(0, limit).forEach(function (item) { frag.appendChild(renderCard(item)); });
     els.list.textContent = "";
+    els.list.classList.remove("is-loading");
     els.list.appendChild(frag);
     els.empty.hidden = results.length !== 0;
     if (results.length === 0 && els.emptyTitle) {
