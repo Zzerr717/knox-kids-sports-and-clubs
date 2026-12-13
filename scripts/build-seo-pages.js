@@ -872,6 +872,7 @@ function buildPage(page, listings, sponsors) {
     '      <p>Know a program that should be listed? <a href="' + REPO_URL + '" rel="noopener noreferrer" target="_blank">Suggest it on GitHub</a> or email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a>.</p>",
     "    </div>",
     "  </footer>",
+    '  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "6babe36c0384481cbdd53ba42824a77b"}\'><\/script>',
     "</body>",
     "</html>",
     ""

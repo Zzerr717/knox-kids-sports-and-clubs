@@ -66,6 +66,10 @@ python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
+## Analytics
+
+Cloudflare Web Analytics (free, cookieless) is enabled for knoxkidsports.com. The beacon script is placed just before the closing body tag in the homepage and in the page template in the SEO build script, so every generated landing page gets it when the pages are regenerated. Stats are in the Cloudflare dashboard under **Analytics & Logs → Web Analytics**.
+
 ## Regenerate the SEO pages
 
 The static landing pages (for example `/soccer/`, `/farragut/`, `/summer-camps/`) and `sitemap.xml` are generated from `data/listings.js`. **Run this whenever you add, edit or remove listings, then commit the changes:**
