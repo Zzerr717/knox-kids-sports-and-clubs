@@ -3,7 +3,7 @@
  * Static SEO page generator for https://knoxkidsports.com
  *
  * Reads data/listings.js and writes:
- *   - <slug>/index.html  for every landing page defined in PAGES below (24 pages)
+ *   - <slug>/index.html  for every landing page defined in PAGES below (26 pages)
  *   - sitemap.xml        for the homepage plus every landing page
  *
  * No dependencies. Run from anywhere:   node scripts/build-seo-pages.js
@@ -311,6 +311,32 @@ const PAGES = [
     ],
     filter: ["area", "City"], match: byArea("City")
   },
+  {
+    slug: "maryville", group: "area", name: "Maryville", chip: "Maryville",
+    h1: "Kids Sports & Clubs in Maryville, TN",
+    title: "Kids Sports & Clubs in Maryville, TN | Youth Sports, Leagues & Activities",
+    description: "Youth sports, leagues and clubs in Maryville, TN and Blount County: parks and rec soccer, basketball and football, Little League baseball and softball, club and AYSO soccer, swim team, dance, gymnastics, martial arts and 4-H.",
+    lead: "Youth sports, leagues, studios and clubs in Maryville and Blount County.",
+    intro: [
+      "Maryville families have a full slate of kids programs, led by the Maryville-Alcoa-Blount County Parks & Recreation Commission, which runs youth soccer, basketball, flag and tackle football, swim lessons and seasonal classes.",
+      "You will also find Maryville Little League baseball and softball, Blount United club soccer and the Blount County AYSO region, the summer Flying Dolphins swim team, and local dance, gymnastics and martial arts studios.",
+      "Scouting, 4-H and Boys & Girls Club programs round out the options for kids who want activities beyond team sports."
+    ],
+    filter: ["area", "Maryville"], match: byArea("Maryville")
+  },
+  {
+    slug: "alcoa", group: "area", name: "Alcoa", chip: "Alcoa",
+    h1: "Kids Sports & Clubs in Alcoa, TN",
+    title: "Kids Sports & Clubs in Alcoa, TN | Youth Sports, Leagues & Activities",
+    description: "Youth sports, leagues and clubs in Alcoa, TN and Blount County: Alcoa Youth Sports baseball, basketball and football, parks and rec leagues, AYSO and club soccer, Springbrook Pool swim team, dance and martial arts.",
+    lead: "Youth sports, leagues, studios and clubs in Alcoa and Blount County.",
+    intro: [
+      "Alcoa shares the Maryville-Alcoa-Blount County Parks & Recreation Commission with its neighbor, so kids can join countywide soccer, basketball, football, swim lessons and classes at the Everett and Springbrook recreation centers.",
+      "Alcoa Youth Sports offers youth baseball, basketball, flag football and tackle football, while AYSO Region 1159, based in Alcoa, runs recreational soccer for Blount County.",
+      "Springbrook Pool in Alcoa is home to the Maryville-Alcoa Flying Dolphins summer swim team, and local dance studios, martial arts schools and the Boys & Girls Club in Alcoa add even more choices."
+    ],
+    filter: ["area", "Alcoa"], match: byArea("Alcoa")
+  },
 
   // ===== Seasons & ages =====
   {
@@ -378,7 +404,7 @@ const PAGES = [
 
 const GROUPS = [
   { key: "activity", heading: "Browse Other Sports", homeHeading: "Sports & Clubs" },
-  { key: "area", heading: "Browse by Knoxville Area", homeHeading: "Knoxville Areas" },
+  { key: "area", heading: "Browse by Area", homeHeading: "Areas" },
   { key: "season", heading: "Browse by Season & Age", homeHeading: "Seasons & Ages" }
 ];
 

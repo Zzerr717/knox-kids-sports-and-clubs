@@ -7,7 +7,7 @@
  *   activities : Soccer | Baseball/Softball | Basketball | Flag Football | Lacrosse | Hockey |
  *                Martial Arts | Swimming | Dance | Scouts | Parks & Rec | Golf | Cheer | Other
  *   seasons    : Spring | Summer | Fall | Winter | Year-round
- *   areas      : West Knox | Farragut | North Knox | East Knox | City
+ *   areas      : West Knox | Farragut | North Knox | East Knox | City | Maryville | Alcoa
  * Other fields: id (unique, kebab-case), name, ageDisplay, seasonDisplay, location,
  *   description, website (https URL), contact (phone/email/contact note),
  *   featured (true pins a listing to the top – reserved for future featured listings).
@@ -392,7 +392,9 @@ window.KNOX_LISTINGS = [
       "West Knox",
       "North Knox",
       "East Knox",
-      "Farragut"
+      "Farragut",
+      "Maryville",
+      "Alcoa"
     ],
     "location": "Neighborhood and club pools across the Knoxville area",
     "description": "The summer swim league that links local neighborhood and club teams. Find a member team to join through the league site.",
@@ -559,7 +561,9 @@ window.KNOX_LISTINGS = [
       "West Knox",
       "North Knox",
       "East Knox",
-      "Farragut"
+      "Farragut",
+      "Maryville",
+      "Alcoa"
     ],
     "location": "Council office: 1333 Old Weisgarber Rd, Knoxville 37909; packs and troops across East Tennessee",
     "description": "Local packs, troops, crews and ships for outdoor adventure, leadership and service, plus council summer camp.",
@@ -589,7 +593,9 @@ window.KNOX_LISTINGS = [
       "West Knox",
       "North Knox",
       "East Knox",
-      "Farragut"
+      "Farragut",
+      "Maryville",
+      "Alcoa"
     ],
     "location": "Troops and events across Knoxville and East Tennessee",
     "description": "Girl Scout troops, badge workshops, camp getaways and events; find a troop and join through the council site.",
@@ -2500,7 +2506,9 @@ window.KNOX_LISTINGS = [
       "Farragut",
       "North Knox",
       "East Knox",
-      "City"
+      "City",
+      "Maryville",
+      "Alcoa"
     ],
     "location": "Golf courses across Tennessee, including the Knoxville region",
     "description": "Tennessee's premier junior golf tour, a Tennessee Golf Foundation program in partnership with the Snedeker Family Foundation, giving young golfers competitive tournament experience across the state.",
@@ -2531,6 +2539,512 @@ window.KNOX_LISTINGS = [
     "description": "Golf lessons for juniors ages 6–17 with PGA/LPGA instructors at a Top 50 stand-alone driving range, with Trackman bays, putting greens and a short course on site.",
     "website": "https://fairwaysandgreens.com/golf-lessons/",
     "contact": "(865) 777-GOLF (4653)",
+    "featured": false
+  },
+  {
+    "id": "blount-parks-rec-youth-programs",
+    "name": "Maryville-Alcoa-Blount County Parks & Recreation – Youth Programs",
+    "activities": [
+      "Parks & Rec",
+      "Dance",
+      "Martial Arts",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 3–15 (varies by class)",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter",
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round classes, camps and seasonal leagues",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "316 S. Everett High Rd, Maryville 37804; Everett & Springbrook Recreation Centers and area parks",
+    "description": "The countywide parks commission serving Maryville, Alcoa and Blount County. Beyond youth soccer, basketball and football leagues, it runs tumbling and preschool gymnastics, Dance Stars and Dancing Tots, karate, musical theater, youth chess, junior tennis, disc golf and school-break camps.",
+    "website": "https://www.parksrec.com/recreation-program/youth-programs",
+    "contact": "865-983-9244 · info@parksrec.com",
+    "featured": false
+  },
+  {
+    "id": "blount-parks-rec-youth-soccer",
+    "name": "Blount County Parks & Rec – Youth Soccer",
+    "activities": [
+      "Soccer",
+      "Parks & Rec"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Soccer for Fun for 4-year-olds; Youth Soccer ages 5–16",
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Spring & Fall",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "Everett Athletic Complex (318 S. Everett High Rd, Maryville) and area parks",
+    "description": "Recreational soccer for boys and girls with all-boys/all-girls teams through age 12, small-sided play for ages 5–6, and a non-competitive Soccer for Fun program for 4-year-olds. Every participant plays in every game.",
+    "website": "https://www.parksrec.com/sports/youth-soccer",
+    "contact": "865-983-9244 · info@parksrec.com",
+    "featured": false
+  },
+  {
+    "id": "blount-parks-rec-youth-basketball",
+    "name": "Blount County Parks & Rec – Youth Basketball",
+    "activities": [
+      "Basketball",
+      "Parks & Rec"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Basketball for Fun for 5-year-olds; Youth Basketball ages 6–16",
+    "seasons": [
+      "Winter"
+    ],
+    "seasonDisplay": "Winter (registration in fall)",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "Everett and Springbrook Recreation Centers and area schools",
+    "description": "Winter basketball leagues for boys and girls, with all-boys/all-girls teams through age 12 and co-ed teams for ages 13–16, plus a low-key Basketball for Fun program for 5-year-olds. Teams are drafted and each child plays in every game.",
+    "website": "https://www.parksrec.com/sports/youth-basketball",
+    "contact": "865-983-9244 · info@parksrec.com",
+    "featured": false
+  },
+  {
+    "id": "blount-parks-rec-youth-football",
+    "name": "Blount County Parks & Rec – Youth Flag & Tackle Football",
+    "activities": [
+      "Flag Football",
+      "Other",
+      "Parks & Rec"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Flag football ages 6–12; tackle football ages 7–12 (Grasshoppers, Peewees, Midgets)",
+    "seasons": [
+      "Fall"
+    ],
+    "seasonDisplay": "Fall",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "Everett Athletic Complex, Maryville",
+    "description": "A coed flag football league for boys and girls ages 6–12 with Sunday afternoon games, plus three tackle football leagues (Grasshoppers, Peewees and Midgets) for ages 7–12.",
+    "website": "https://www.parksrec.com/sports/youth-football",
+    "contact": "865-983-9244 · info@parksrec.com",
+    "featured": false
+  },
+  {
+    "id": "blount-parks-rec-swim-lessons",
+    "name": "Blount County Parks & Rec – Swim Lessons (John Sevier Pool)",
+    "activities": [
+      "Swimming",
+      "Parks & Rec"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Right Start ages 3–5; Beginner ages 5+; Advanced ages 6+",
+    "seasons": [
+      "Summer"
+    ],
+    "seasonDisplay": "Summer (late May–early July)",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "John Sevier Pool & Springbrook Pool (636 Vose Rd, Alcoa)",
+    "description": "Summer swim lessons in two-week sessions: parent-assisted Right Start classes for ages 3–5, beginner learn-to-swim levels for ages 5 and up, and advanced classes for ages 6 and up. Pre-registration is required.",
+    "website": "https://www.parksrec.com/recreation-program/aquatic-programs",
+    "contact": "865-983-9244 · info@parksrec.com",
+    "featured": false
+  },
+  {
+    "id": "blount-united-soccer-club",
+    "name": "Blount United Rush Soccer Club & Academy",
+    "activities": [
+      "Soccer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Academy 5U–8U; competitive club teams",
+    "seasons": [
+      "Spring",
+      "Fall",
+      "Summer",
+      "Year-round"
+    ],
+    "seasonDisplay": "Competitive season July–May; spring academy",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "Vulcan Fields, 1850 S. Court St, Maryville 37803",
+    "description": "Nonprofit club soccer for Blount County youth, with a licensed-coach Academy for 5U–8U players and competitive club teams that hold placement tryouts each May and travel for tournaments.",
+    "website": "https://www.blountunited.com/programs",
+    "contact": "865-773-4747 · info@blountunited.com",
+    "featured": false
+  },
+  {
+    "id": "ayso-region-1159-blount",
+    "name": "AYSO Region 1159 – Blount County",
+    "activities": [
+      "Soccer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth divisions (see the region's 2026/2027 age guide)",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "Seasonal play, plus Winter Gymnasium Soccer",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "Blount County (region mailing address: PO Box 1073, Alcoa 37701)",
+    "description": "AYSO's volunteer-run recreational soccer region for Blount County, serving Maryville and Alcoa families, with seasonal registration and a Winter Gymnasium Soccer program.",
+    "website": "https://www.blountsoccer.org/",
+    "contact": "Contact via blountsoccer.org (Blount County AYSO Region 1159, PO Box 1073, Alcoa)",
+    "featured": false
+  },
+  {
+    "id": "maryville-little-league",
+    "name": "Maryville Little League – Baseball & Softball",
+    "activities": [
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "League ages 4–16 (baseball); girls softball through Junior League",
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Spring & Fall",
+    "areas": [
+      "Maryville"
+    ],
+    "location": "1400 Sevierville Rd, Maryville 37804 (next to Blount Memorial Hospital)",
+    "description": "Volunteer-run Little League with Wee Ball (league age 4), Tee Ball, Coach Pitch, Little League Minors/Majors and Junior/Senior baseball, plus matching softball divisions for girls. 2027 spring registration is open.",
+    "website": "https://www.maryvillelittleleague.com/",
+    "contact": "maryvillelittleleague@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "alcoa-youth-sports",
+    "name": "Alcoa Youth Sports – Baseball, Basketball & Football",
+    "activities": [
+      "Baseball/Softball",
+      "Basketball",
+      "Flag Football",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Baseball ages 4–12 (5U, 7U, 9U, 12U)",
+    "seasons": [
+      "Spring",
+      "Fall",
+      "Winter"
+    ],
+    "seasonDisplay": "Spring baseball; fall football; winter basketball",
+    "areas": [
+      "Alcoa"
+    ],
+    "location": "Alcoa, TN",
+    "description": "Community youth sports organization offering youth baseball for ages 4–12 (tee ball through 12U), plus basketball, flag football and tackle football.",
+    "website": "https://www.alcoayouthsports.com/",
+    "contact": "865-309-5457 · AlcoaYouthSports@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "outward-baseball-softball",
+    "name": "Outward Baseball & Softball (East Maryville Baptist Church)",
+    "activities": [
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Ages 4–13 (per Blount County Parks & Rec)",
+    "seasons": [
+      "Spring"
+    ],
+    "seasonDisplay": "Spring (registration opens around February)",
+    "areas": [
+      "Maryville"
+    ],
+    "location": "East Maryville Baptist Church, 1150 Brown School Rd, Maryville 37804",
+    "description": "Faith-based youth baseball and softball league focused on fundamentals, sportsmanship and character. Listed by Blount County Parks & Rec as one of the area's youth baseball and softball organizations.",
+    "website": "https://www.embc.us/outward",
+    "contact": "1150 Brown School Rd, Maryville · 865-982-4960 · info@embc.us",
+    "featured": false
+  },
+  {
+    "id": "maryville-alcoa-flying-dolphins",
+    "name": "Maryville-Alcoa Flying Dolphins (MAFD) Summer Swim Team",
+    "activities": [
+      "Swimming"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 6–18 who can swim 25 yards unassisted",
+    "seasons": [
+      "Summer"
+    ],
+    "seasonDisplay": "Summer",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "Springbrook Pool, 636 Vose Rd, Alcoa",
+    "description": "Summer club swim team founded in 1973 for Blount County swimmers, a GKAISA member operating with Parks & Rec. Flexible practice attendance, home meets at Springbrook Pool, and a trial week for new swimmers.",
+    "website": "https://www.flyingdolphins.org/",
+    "contact": "Register through Blount County Parks & Rec · 865-983-9244",
+    "featured": false
+  },
+  {
+    "id": "boys-girls-clubs-tn-valley-blount",
+    "name": "Boys & Girls Clubs of the Tennessee Valley – Blount County",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "School-age youth and teens",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "After school during the school year; summer when school is out",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "Alcoa Club, 819 Gilbert St, Alcoa 37701; school-based site at Eagleton College & Career Academy, Maryville",
+    "description": "After-school and summer youth development programs including homework help (Power Hour), robotics, gardening, music, nutrition and healthy habits, with transportation from many Maryville and Alcoa schools to the Alcoa Club.",
+    "website": "https://bgctnv.org/blount-county/",
+    "contact": "Alcoa Club (865) 232-1240 · main 865-232-1200 · info@bgctnv.org",
+    "featured": false
+  },
+  {
+    "id": "blount-county-4h",
+    "name": "Blount County 4-H Youth Development (UT Extension)",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Grades 4–12",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "Club meetings September–April/May",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "Blount County Extension Office and school/community clubs across Blount County",
+    "description": "4-H clubs and project groups for grades 4–12, from school clubs to evening community clubs, with projects such as livestock, horses, horticulture, food science, beekeeping and performing arts, plus speaking and demonstration contests. No dues or uniforms.",
+    "website": "https://blount.tennessee.edu/4-h-youth-development/",
+    "contact": "Blount County Extension Office (865) 982-6420 ext. 3",
+    "featured": false
+  },
+  {
+    "id": "new-era-martial-arts-alcoa",
+    "name": "New Era Martial Arts – Alcoa",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Kids, teens and adults (junior martial arts programs)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round classes",
+    "areas": [
+      "Alcoa",
+      "Maryville"
+    ],
+    "location": "New Midland Plaza (Inside the Square), 232 S. Calderwood St, Alcoa 37701",
+    "description": "Family-focused martial arts school with age-tailored junior programs that build self-defense skills, focus, discipline and confidence for kids in Alcoa, Maryville and Blount County.",
+    "website": "https://neweratn.com/",
+    "contact": "(865) 724-0069 · info@neweratn.com",
+    "featured": false
+  },
+  {
+    "id": "maryville-isshin-ryu-karate",
+    "name": "Maryville Isshin-Ryu Karate School (MIKS)",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth class ages 7–12; teen & adult class ages 12+",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Ongoing weekly classes; new students accepted anytime",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "Springbrook Recreation Center, 1537 Dalton St, Alcoa 37703",
+    "description": "Traditional Okinawan Isshin-Ryu karate school established in 1967, the oldest martial arts school in Blount County, with a youth class for ages 7–12 and no contracts or hidden fees.",
+    "website": "https://maryvilleisshinryu.com/",
+    "contact": "865-599-0452",
+    "featured": false
+  },
+  {
+    "id": "gym-counts-maryville",
+    "name": "Gym Counts (Gymnastics Counts) – Maryville",
+    "activities": [
+      "Other",
+      "Cheer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Toddlers (18 months–2) through 11+",
+    "seasons": [
+      "Year-round",
+      "Summer"
+    ],
+    "seasonDisplay": "Year-round classes; school-break camps",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "1824 Clydesdale St, Maryville 37801",
+    "description": "Maryville gymnastics gym offering recreational gymnastics, ninja, tumbling, preschool movement classes, camps and trial classes.",
+    "website": "https://www.gymnasticscounts.com/",
+    "contact": "(865) 984-6200",
+    "featured": false
+  },
+  {
+    "id": "van-metre-school-of-dance",
+    "name": "Van Metre School of Dance",
+    "activities": [
+      "Dance"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 3 and up",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "Dance season follows the school year (2026/2027 registration open)",
+    "areas": [
+      "Maryville"
+    ],
+    "location": "215 W. Broadway Ave, Maryville 37801",
+    "description": "Maryville dance school since 1958 and home of the Appalachian Ballet Company, offering ballet, tap, modern, jazz, hip-hop, creative movement, musical theatre and contemporary.",
+    "website": "https://www.vanmetreschoolofdance.org/",
+    "contact": "(865) 982-8463 · vanmetredance@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "artistic-dance-unlimited-alcoa",
+    "name": "Artistic Dance Unlimited – Alcoa",
+    "activities": [
+      "Dance"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "All ages and skill levels",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring",
+      "Summer"
+    ],
+    "seasonDisplay": "August–May dance year, plus summer camps and classes",
+    "areas": [
+      "Alcoa",
+      "Maryville"
+    ],
+    "location": "314 Gill St, Alcoa 37701",
+    "description": "Alcoa dance studio with professional instructors in a structured, welcoming setting for serious dancers and kids who just want to move, with a seasonal brochure and summer camp and classes.",
+    "website": "https://www.artisticdanceunlimited.com/",
+    "contact": "(865) 982-1993",
     "featured": false
   }
 ];
