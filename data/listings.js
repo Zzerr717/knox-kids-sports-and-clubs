@@ -4,7 +4,7 @@
  * Add or edit programs here; no build step needed. See README.md.
  * Allowed values (must match exactly):
  *   ageGroups  : "3-5" | "6-8" | "9-12" | "13-15"
- *   activities : Soccer | Baseball/Softball | Basketball | Flag Football | Lacrosse |
+ *   activities : Soccer | Baseball/Softball | Basketball | Flag Football | Lacrosse | Hockey |
  *                Martial Arts | Swimming | Dance | Scouts | Parks & Rec | Other
  *   seasons    : Spring | Summer | Fall | Winter | Year-round
  *   areas      : West Knox | Farragut | North Knox | East Knox | City
@@ -677,6 +677,1741 @@ window.KNOX_LISTINGS = [
     "description": "Girls' travel lacrosse and training for all skill levels, coached by collegiate coaches and players.",
     "website": "https://www.smokymountainshinelacrosse.com/",
     "contact": "coachshaver@smokymountainshinelacrosse.com · 810-893-2269",
+    "featured": false
+  },
+  {
+    "id": "kaha-youth-hockey",
+    "name": "Knoxville Amateur Hockey Association (KAHA) – Youth Hockey",
+    "activities": [
+      "Hockey"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 4–18 (Learn to Play to Midget U18)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round (rec leagues, spring & summer leagues, travel)",
+    "areas": [
+      "Farragut",
+      "West Knox"
+    ],
+    "location": "Cool Sports – Home of the Icearium, 110 S Watt Rd, Knoxville 37934",
+    "description": "The official youth hockey association for Cool Sports, serving East Tennessee since 1962. Recreational and competitive youth hockey from Learn to Play through Midget U18 travel, plus Stick & Puck sessions.",
+    "website": "https://www.wildhockeytn.com/",
+    "contact": "President kahapresident@gmail.com · Registrar kaharegistrar@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "kaha-little-preds-learn-to-play",
+    "name": "Little Preds Learn to Play Hockey (KAHA, Cool Sports & Nashville Predators)",
+    "activities": [
+      "Hockey"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Ages 4–9, new to hockey",
+    "seasons": [
+      "Winter"
+    ],
+    "seasonDisplay": "Winter (8-week session; check current dates)",
+    "areas": [
+      "Farragut",
+      "West Knox"
+    ],
+    "location": "Cool Sports, 110 S Watt Rd, Knoxville 37934",
+    "description": "Beginner-friendly 8-week program with on-ice instruction. No experience needed – a full equipment package, including a stick, is included to keep.",
+    "website": "https://www.wildhockeytn.com/program/little-preds-ltp-hockey/19102",
+    "contact": "Hockey Director Tim Sinasac · timsinasac@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "kaha-spring-hockey-league",
+    "name": "KAHA Spring Hockey League",
+    "activities": [
+      "Hockey"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "8U Mite, 10U Squirt, 12U Peewee & 14U+ Bantam/High School divisions",
+    "seasons": [
+      "Spring"
+    ],
+    "seasonDisplay": "Spring (8 weeks, late March to mid-May in the latest posting)",
+    "areas": [
+      "Farragut",
+      "West Knox"
+    ],
+    "location": "Cool Sports, 110 S Watt Rd, Knoxville 37934",
+    "description": "Eight-week weeknight league for all skill levels: skill instruction at the start of each ice session followed by scrimmage play.",
+    "website": "https://www.wildhockeytn.com/program/spring-league/18697",
+    "contact": "Hockey Director Tim Sinasac · timsinasac@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "cool-sports-hockey-learn-to-play",
+    "name": "Cool Sports – Hockey & Learn to Play 2.0",
+    "activities": [
+      "Hockey"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 4–14 (Learn to Play 2.0); youth leagues through age 18",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "Farragut",
+      "West Knox"
+    ],
+    "location": "Cool Sports – Home of the Icearium, 110 S Watt Rd, Knoxville 37934",
+    "description": "Hockey pathways for beginners to advanced players at Knoxville's NHL-sized indoor rink, including Learn to Play 2.0 for kids who can skate on their own and clinics. Youth rec leagues are run through KAHA.",
+    "website": "https://coolsportstn.com/learn-to-play/",
+    "contact": "(865) 218-4500",
+    "featured": false
+  },
+  {
+    "id": "cool-sports-learn-to-skate",
+    "name": "Cool Sports – Learn to Skate (U.S. Figure Skating)",
+    "activities": [
+      "Hockey",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Kids through teens; classes grouped by age and ability",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Multiple 8-week sessions each year",
+    "areas": [
+      "Farragut",
+      "West Knox"
+    ],
+    "location": "Cool Sports – Home of the Icearium, 110 S Watt Rd, Knoxville 37934",
+    "description": "U.S. Figure Skating Learn to Skate program, the starting point for both the figure skating and hockey pathways. Includes Family Skate Sundays and an end-of-session evaluation.",
+    "website": "https://coolsportstn.com/learn-to-skate/",
+    "contact": "(865) 218-4500",
+    "featured": false
+  },
+  {
+    "id": "knoxville-figure-skating-club",
+    "name": "Knoxville Figure Skating Club",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth skaters (see membership page)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "Farragut",
+      "West Knox"
+    ],
+    "location": "Cool Sports, 110 S Watt Rd, Knoxville 37934",
+    "description": "The only USFS-affiliated figure skating club in East Tennessee. Hosts competitions, exhibitions, shows and testing at its home rink.",
+    "website": "https://knoxvillefigureskatingclub.org/",
+    "contact": "Via the club website · rink (865) 218-4500",
+    "featured": false
+  },
+  {
+    "id": "camp-cool-kids",
+    "name": "Camp Cool Kids at Cool Sports",
+    "activities": [
+      "Hockey",
+      "Soccer",
+      "Lacrosse",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "School-age kids (confirm ages on the camp page)",
+    "seasons": [
+      "Summer"
+    ],
+    "seasonDisplay": "Summer",
+    "areas": [
+      "Farragut",
+      "West Knox"
+    ],
+    "location": "Cool Sports, 110 S Watt Rd, Knoxville 37934",
+    "description": "Multi-sport summer day camp with soccer, lacrosse, Learn to Skate, stick & puck and public skate sessions. Confirm this summer's dates and ages with Cool Sports.",
+    "website": "https://coolsportstn.com/camp-cool-kids/",
+    "contact": "(865) 218-4500",
+    "featured": false
+  },
+  {
+    "id": "ayso-region-124",
+    "name": "AYSO Region 124",
+    "activities": [
+      "Soccer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 4–14",
+    "seasons": [
+      "Spring",
+      "Fall",
+      "Winter"
+    ],
+    "seasonDisplay": "Spring & Fall (plus winter indoor)",
+    "areas": [
+      "City",
+      "North Knox"
+    ],
+    "location": "Powell Middle School & Northwest Middle School fields, Knoxville",
+    "description": "Knoxville's oldest AYSO program (chartered 1978), serving the City of Knoxville and Powell communities. Everyone-plays recreational soccer plus competitive Alliance teams.",
+    "website": "https://www.ayso124.com/",
+    "contact": "aysoregion124@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "ayso-region-279",
+    "name": "AYSO Region 279",
+    "activities": [
+      "Soccer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth recreational soccer; competitive ALLIANCE team by tryout (confirm ages on site)",
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Spring & Fall",
+    "areas": [
+      "West Knox",
+      "City"
+    ],
+    "location": "Lakeshore Park, 5930 Lyons View Pike, Knoxville 37919",
+    "description": "Volunteer-run AYSO region serving Bearden, West Hills, Fort Sanders and areas west of downtown, with an ALLIANCE competitive pathway for older, tryout-based players.",
+    "website": "https://www.ayso279.org/",
+    "contact": "ayso279@gmail.com · Commissioner Salem Sakalla",
+    "featured": false
+  },
+  {
+    "id": "ayso-region-337",
+    "name": "AYSO Region 337 – Sterchi Soccer",
+    "activities": [
+      "Soccer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 4–18",
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Three seasons a year (check site for dates)",
+    "areas": [
+      "North Knox"
+    ],
+    "location": "Sterchi Hills Soccer Complex, 2065 Rifle Range Rd, Knoxville",
+    "description": "Serves Halls, Gibbs, Fountain City, Blaine, Corryton, Luttrell and Union County kids since 1982. Fields are at the Knox County Sterchi Hills Soccer Complex next to Tommy Schumpert Park.",
+    "website": "https://www.ayso337.org/",
+    "contact": "aysosoccer337@gmail.com · 865-556-5705 (Kellie Gilliam)",
+    "featured": false
+  },
+  {
+    "id": "ayso-region-1390",
+    "name": "AYSO Region 1390",
+    "activities": [
+      "Soccer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth recreational soccer (confirm ages on site)",
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Spring & Fall",
+    "areas": [
+      "East Knox",
+      "City"
+    ],
+    "location": "Strawberry Plains Pike field (5428 Strawberry Plains Pike), Forks of the River Park & Gary Underwood Field",
+    "description": "AYSO soccer for the East and South Knoxville areas with open registration, balanced teams and everyone-plays rules.",
+    "website": "https://www.ayso1390.org/",
+    "contact": "ayso1390.soccer@gmail.com · 865-332-9829 (Chloe Keener)",
+    "featured": false
+  },
+  {
+    "id": "knox-crush-soccer-academy",
+    "name": "Knoxville Football Club – Knox Crush Soccer Academy",
+    "activities": [
+      "Soccer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8"
+    ],
+    "ageDisplay": "Ages 3–8 (Crushers & Futures)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round (indoor in winter, outdoor spring & fall)",
+    "areas": [
+      "City"
+    ],
+    "location": "Knoxville-area fields and indoor winter sessions (see club site)",
+    "description": "Introductory academy that teaches the basics of soccer, sportsmanship and teamwork in a relaxed setting, preparing players for more competitive teams.",
+    "website": "https://knoxvillefootballclub.ottosport.ai/academy-3-8-years/knox-crush-soccer-academy-ages-3-8-years",
+    "contact": "phuffaker@knoxvillefc.org · 865-408-7308 · info@kfccrush.com",
+    "featured": false
+  },
+  {
+    "id": "knoxville-soccer-club",
+    "name": "Knoxville Soccer Club (Knoxville Soccer Academy)",
+    "activities": [
+      "Soccer"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth club teams (confirm ages with the club)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "Johnny Long Training Academy, Knoxville",
+    "description": "Youth club soccer listed as a Knox County Parks & Recreation community soccer partner. Confirm teams, ages and tryouts with the club.",
+    "website": "https://www.knoxcounty.org/parks/team_partners.php",
+    "contact": "soccer@knoxvillesocceracademy.com · Derek Broadley",
+    "featured": false
+  },
+  {
+    "id": "emerald-youth-soccer",
+    "name": "Emerald Youth – Emerald Force Soccer Club",
+    "activities": [
+      "Soccer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "PreK–5th grade academy; competitive club teams for older youth",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "City"
+    ],
+    "location": "Inner-city Knoxville neighborhoods (Emerald Youth, 1014 Heiskell Ave)",
+    "description": "Academy (recreational) soccer for PreK–5th graders, pick-up soccer, school-sponsored teams and competitive club teams. Priority goes to youth in Five Points, Burlington, Mechanicsville, Lonsdale, Whittle Springs, Oakwood-Lincoln Park, Vestal and Woodlawn.",
+    "website": "https://www.emeraldyouth.org/soccer",
+    "contact": "etoler@emeraldyouth.org · (865) 637-3227",
+    "featured": false
+  },
+  {
+    "id": "soccer-shots-knoxville",
+    "name": "Soccer Shots Knoxville",
+    "activities": [
+      "Soccer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8"
+    ],
+    "ageDisplay": "Ages 18 months–8 years",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round (weekly sessions & leagues)",
+    "areas": [
+      "West Knox",
+      "Farragut",
+      "North Knox"
+    ],
+    "location": "Sites near Bearden, Farragut, Fountain City, Hardin Valley, Powell, Oak Ridge & Maryville",
+    "description": "Character-building soccer classes for toddlers, preschoolers and early elementary kids, with a winter league for ages 4½–8.",
+    "website": "https://www.soccershots.com/knoxville/",
+    "contact": "Knoxvilleadmin@soccershots.com · 865-310-4159",
+    "featured": false
+  },
+  {
+    "id": "upward-sports-knoxville",
+    "name": "Upward Sports – Church-Hosted Leagues (Knoxville area)",
+    "activities": [
+      "Basketball",
+      "Soccer",
+      "Flag Football",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Varies by church league",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Basketball, cheer, soccer, flag football, volleyball & more through the year",
+    "areas": [
+      "West Knox",
+      "Farragut",
+      "North Knox",
+      "East Knox",
+      "City"
+    ],
+    "location": "Local churches – search by zip code",
+    "description": "Upward leagues are hosted by local churches and open to the public. Use the finder to see basketball, cheerleading, flag football, soccer, volleyball, baseball and softball near you.",
+    "website": "https://play.upward.org/",
+    "contact": "Use the finder to contact the hosting church",
+    "featured": false
+  },
+  {
+    "id": "farragut-baseball-inc",
+    "name": "Farragut Baseball, Inc.",
+    "activities": [
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 3–18",
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Spring & Fall (Spring 2027 registration opens Jan 4)",
+    "areas": [
+      "Farragut",
+      "West Knox"
+    ],
+    "location": "Farragut Baseball Ballpark, off S Northshore Dr across from The Cove",
+    "description": "Non-profit recreational youth baseball since the mid-1990s serving about 1,300 boys and girls each year.",
+    "website": "https://www.farragutbaseballinc.org/",
+    "contact": "farragutbaseball@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "cbfo-sports",
+    "name": "CBFO – Cedar Bluff Farragut Optimist Youth Sports",
+    "activities": [
+      "Basketball",
+      "Baseball/Softball",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 4–19",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "Football (fall), basketball (winter), softball & volleyball (see site)",
+    "areas": [
+      "Farragut",
+      "West Knox"
+    ],
+    "location": "West Knoxville / Farragut",
+    "description": "Non-profit youth sports serving 1,500+ kids each year: boys' football, girls fast-pitch softball, girls volleyball, and boys & girls basketball, plus a scholarship program.",
+    "website": "https://cbfoclub.org/home/",
+    "contact": "Basketball: cbfo.basketball@gmail.com · 865-773-2446 · Softball: 865-300-7353 (Tim Seaton)",
+    "featured": false
+  },
+  {
+    "id": "farragut-youth-football",
+    "name": "Farragut Youth Football",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Elementary through 8th grade (MAC middle school teams)",
+    "seasons": [
+      "Fall"
+    ],
+    "seasonDisplay": "Fall",
+    "areas": [
+      "Farragut",
+      "West Knox"
+    ],
+    "location": "Farragut / West Knoxville",
+    "description": "Tackle football run under the CBFO umbrella, including MAC league 7th and 8th grade teams, with a positive-coaching approach.",
+    "website": "https://www.farragutyouthfootball.com/",
+    "contact": "Via the website",
+    "featured": false
+  },
+  {
+    "id": "powell-levi-recreation",
+    "name": "Powell Levi Recreation (Powell Youth Baseball & Softball)",
+    "activities": [
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth baseball & softball (see site for divisions)",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall"
+    ],
+    "seasonDisplay": "Spring, summer softball & fall",
+    "areas": [
+      "North Knox"
+    ],
+    "location": "Powell Levi Ballpark, Powell",
+    "description": "Community baseball and softball for Powell-area kids with online registration each season.",
+    "website": "https://www.powelllevi.org/",
+    "contact": "powellsports@comcast.net · 865-414-8464 (Joey Brewer)",
+    "featured": false
+  },
+  {
+    "id": "halls-youth-baseball",
+    "name": "Halls Youth Baseball",
+    "activities": [
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Multiple age divisions (up to 14U)",
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Spring & Fall",
+    "areas": [
+      "North Knox"
+    ],
+    "location": "Halls Community Park, 6900 Recreation Ln, Knoxville 37918",
+    "description": "Community baseball with schedules, standings and tournaments for all age groups at Halls Community Park and nearby fields.",
+    "website": "https://www.hometeamsonline.com/teams/?u=HALLSYOUTHBASEBALL1&s=baseball",
+    "contact": "Commissioner Danny Wallace · 865-207-6373",
+    "featured": false
+  },
+  {
+    "id": "halls-community-park",
+    "name": "Halls Community Park Youth Sports",
+    "activities": [
+      "Baseball/Softball",
+      "Basketball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth (see park site for divisions)",
+    "seasons": [
+      "Spring",
+      "Fall",
+      "Winter"
+    ],
+    "seasonDisplay": "Baseball spring & fall; basketball winter",
+    "areas": [
+      "North Knox"
+    ],
+    "location": "Halls Community Park, 6900 Recreation Ln, Knoxville 37918",
+    "description": "Home of Halls community youth baseball and basketball leagues, a Knox County Parks & Recreation community partner.",
+    "website": "https://leagues.bluesombrero.com/Default.aspx?tabid=1751424",
+    "contact": "hallscommunitypark@gmail.com · 865-621-1132",
+    "featured": false
+  },
+  {
+    "id": "gibbs-youth-sports",
+    "name": "Gibbs Youth Sports",
+    "activities": [
+      "Basketball",
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Basketball: Kindergarten–8th grade",
+    "seasons": [
+      "Winter",
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Basketball early Dec–mid Feb (draft in fall); baseball in season",
+    "areas": [
+      "North Knox"
+    ],
+    "location": "Gibbs community (Corryton / Gibbs area)",
+    "description": "Community association with a draft-based basketball league that keeps teams balanced and lets every child play. Baseball is listed as a Gibbs Knox County partner program.",
+    "website": "https://tshq.bluesombrero.com/Default.aspx?tabid=1718470",
+    "contact": "gibbsyouthsports@gmail.com · 865-556-9329 (Shannon Marsh)",
+    "featured": false
+  },
+  {
+    "id": "karns-youth-sports",
+    "name": "Karns Youth Sports",
+    "activities": [
+      "Basketball",
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Elementary-age basketball, football & cheer (confirm divisions)",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "seasonDisplay": "Fall football & cheer; winter basketball",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "Karns community, Knoxville",
+    "description": "Community youth sports association that runs basketball, football and cheer registration each season. Basketball commissioner listed by Knox County Parks & Rec.",
+    "website": "https://www.facebook.com/karnssports",
+    "contact": "Basketball commissioner Scott Ritter · 865-603-9262",
+    "featured": false
+  },
+  {
+    "id": "carter-youth-sports",
+    "name": "Carter Youth Sports",
+    "activities": [
+      "Baseball/Softball",
+      "Basketball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth baseball, softball & basketball",
+    "seasons": [
+      "Spring",
+      "Winter"
+    ],
+    "seasonDisplay": "Spring league; winter basketball",
+    "areas": [
+      "East Knox"
+    ],
+    "location": "Carter Sports Park, East Knox County",
+    "description": "Rebuilding community baseball and softball through a partnership between Sandlot Sports Authority and Knox County Parks & Recreation, plus Carter Youth Basketball.",
+    "website": "https://www.carteryouthsports.org/",
+    "contact": "sportsauthority2025@gmail.com · Basketball: carteryouthbasketball@gmail.com · 865-257-1535",
+    "featured": false
+  },
+  {
+    "id": "hardin-valley-youth-sports",
+    "name": "Hardin Valley Youth Sports",
+    "activities": [
+      "Flag Football",
+      "Basketball",
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Elementary ages (football/flag); cheer; basketball",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "seasonDisplay": "Football & cheer (fall); basketball (winter)",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "Hardin Valley, Knoxville",
+    "description": "Tackle or flag football for elementary ages, cheerleading and basketball for the Hardin Valley community.",
+    "website": "https://hvys.carrd.co/",
+    "contact": "Commissioner Keith Galloway · 423-653-8310",
+    "featured": false
+  },
+  {
+    "id": "bearden-mac-football-cheer",
+    "name": "Bearden MAC Football & Cheer",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Grades 6–8 zoned to Bearden High School",
+    "seasons": [
+      "Fall"
+    ],
+    "seasonDisplay": "Fall",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "Bearden area, Knoxville",
+    "description": "Middle school football and cheer club helping kids transition to high school-level play.",
+    "website": "https://leagues.bluesombrero.com/beardenmac",
+    "contact": "info@BeardenMAC.com",
+    "featured": false
+  },
+  {
+    "id": "ball-camp-baseball-softball",
+    "name": "Ball Camp Baseball & Softball",
+    "activities": [
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth baseball & softball",
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Spring & Fall",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "Ball Camp community, Knox County",
+    "description": "Community recreational baseball and softball listed by Knox County Parks & Recreation. Contact the commissioner for registration.",
+    "website": "https://www.knoxcounty.org/parks/youth_softball&baseball.php",
+    "contact": "Commissioner Jay Brock · 865-850-3098",
+    "featured": false
+  },
+  {
+    "id": "south-doyle-youth-basketball",
+    "name": "South Doyle Youth Basketball",
+    "activities": [
+      "Basketball"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Youth basketball (confirm divisions)",
+    "seasons": [
+      "Winter"
+    ],
+    "seasonDisplay": "Winter",
+    "areas": [
+      "City"
+    ],
+    "location": "South Knoxville / South-Doyle area",
+    "description": "Community youth basketball listed as a Knox County Parks & Rec partner.",
+    "website": "https://www.knoxcounty.org/parks/team_partners.php",
+    "contact": "Commissioner David Scott · 865-384-0039",
+    "featured": false
+  },
+  {
+    "id": "girlpower-flag-knoxville",
+    "name": "GirlPower Flag Football – Knoxville",
+    "activities": [
+      "Flag Football"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Girls, grades K–8",
+    "seasons": [
+      "Spring"
+    ],
+    "seasonDisplay": "Spring (2027 season starts Mar 21; register by Feb 28)",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "Webb School of Knoxville area, 9800 Webb School Dr, Knoxville 37923",
+    "description": "NFL FLAG-style girls-only flag football with divisions for K–1, 2–3, 4–5 and middle school.",
+    "website": "https://girlpowerflag.com/girlpower-knoxville/",
+    "contact": "von@girlpowerflag.com · 423-505-6996",
+    "featured": false
+  },
+  {
+    "id": "farragut-youth-lacrosse",
+    "name": "Farragut Youth Lacrosse",
+    "activities": [
+      "Lacrosse"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth boys & girls (see site for divisions)",
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Fall & Spring",
+    "areas": [
+      "Farragut",
+      "West Knox"
+    ],
+    "location": "Farragut / West Knoxville",
+    "description": "Non-profit youth lacrosse established in 2010 with fall and spring programs, summer clinics and an annual jamboree.",
+    "website": "https://farragutyouthlacrosse.com/about",
+    "contact": "farragutyouthlacrosse@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "knoxville-youth-rugby",
+    "name": "Knoxville Youth Rugby (Smoky Mountain Athletic Club)",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Elementary, middle & high school boys and girls (Rookie Rugby for beginners)",
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Check site for current seasons",
+    "areas": [
+      "City"
+    ],
+    "location": "Knoxville area",
+    "description": "Safe-tackling, footwork and teamwork development program registered with USA Rugby and the Tennessee Rugby Association.",
+    "website": "https://smacrugby.com/about/",
+    "contact": "youthrugbyknoxville@gmail.com · smacyouthrugby@gmail.com (Rookie Rugby)",
+    "featured": false
+  },
+  {
+    "id": "city-youth-baseball-softball",
+    "name": "City of Knoxville – Youth Baseball & Softball",
+    "activities": [
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth leagues (see city page)",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall"
+    ],
+    "seasonDisplay": "See city page",
+    "areas": [
+      "City"
+    ],
+    "location": "City of Knoxville ballfields",
+    "description": "City Parks & Recreation youth baseball and softball information and registration.",
+    "website": "https://www.knoxvilletn.gov/government/city_departments_offices/parks_and_recreation/sports/baseball/youth_baseball___softball",
+    "contact": "City Athletics · 865-215-4311 (or 311)",
+    "featured": false
+  },
+  {
+    "id": "knoxville-youth-athletics",
+    "name": "Knoxville Youth Athletics (KYA)",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 5–18",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round (outdoor & indoor track, cross country, running)",
+    "areas": [
+      "West Knox",
+      "Farragut",
+      "North Knox",
+      "East Knox",
+      "City"
+    ],
+    "location": "Meets and programs across the Knoxville area",
+    "description": "Track & field, cross country and running programs serving over 10,000 kids with 43 events and 9 instructional programs, at low cost.",
+    "website": "https://knoxvilleyouthathletics.org/about-us/",
+    "contact": "knoxvilleyouthathletics1@gmail.com · 865-385-6237",
+    "featured": false
+  },
+  {
+    "id": "first-tee-greater-knoxville",
+    "name": "First Tee – Greater Knoxville",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth (see schedule for levels)",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall"
+    ],
+    "seasonDisplay": "Seasonal sessions (see schedule)",
+    "areas": [
+      "City"
+    ],
+    "location": "Knoxville-area golf courses (see Knoxville Locations page)",
+    "description": "Youth golf and life-skills program teaching goal-setting, conflict resolution and core values through golf.",
+    "website": "https://firstteetennessee.org/knoxville/",
+    "contact": "mwhite@tngolf.org · 865.673.8584 (Micah White)",
+    "featured": false
+  },
+  {
+    "id": "play-tennis-knoxville-junior",
+    "name": "Play Tennis Knoxville – Junior Lessons (City of Knoxville)",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Ages 2–10+ (Little Hot Shots, Tots, Red Aces, Orange Crushers)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round classes & summer camps",
+    "areas": [
+      "City",
+      "West Knox"
+    ],
+    "location": "Tyson Family Tennis Center (Tyson Park) & West Hills Tennis Center (West Hills Park)",
+    "description": "Progressive junior tennis classes using scaled courts, low-compression balls and smaller racquets, plus junior summer camps.",
+    "website": "https://www.playtennisknoxville.org/junior-lessons.html",
+    "contact": "865-522-3303 · 865-357-0720",
+    "featured": false
+  },
+  {
+    "id": "k2-volleyball",
+    "name": "K2 Volleyball",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth club teams (10U–13U and up; see tryout info)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Club season (tryouts in fall)",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "Louisville, TN (Knoxville area)",
+    "description": "Club volleyball founded in 2009 with a large indoor and beach court facility, plus youth tryouts and boys' programs.",
+    "website": "https://www.k2volleyball.com/site/?slug=about-us",
+    "contact": "K2volleyball@gmail.com · (865) 982-8870",
+    "featured": false
+  },
+  {
+    "id": "club-unite-volleyball",
+    "name": "Club Unite Volleyball",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Girls club teams (see tryout info)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Club season (tryouts annually)",
+    "areas": [
+      "City"
+    ],
+    "location": "Knoxville location (also Morristown)",
+    "description": "Girls club volleyball with 39 travel teams in 2026, skill development and a team-culture approach.",
+    "website": "https://www.clubunitevolleyball.com/about/about-us/117274",
+    "contact": "info@clubunitevolleyball.com",
+    "featured": false
+  },
+  {
+    "id": "premier-athletics-knox-west",
+    "name": "Premier Athletics – Gymnastics & All-Star Cheer",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Gymnastics classes ages 6+; all-star cheer teams",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "11250 Gilbert Dr, Knoxville 37932",
+    "description": "Gymnastics classes and teams, all-star cheer and tumbling for boys and girls, with free trial evaluation classes.",
+    "website": "https://www.premierathleticsknoxwest.com/gymnastics",
+    "contact": "info@premierathletics.com · 865-671-6333",
+    "featured": false
+  },
+  {
+    "id": "gymtek-academy",
+    "name": "GymTek Academy",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Preschool through youth (see classes)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "City"
+    ],
+    "location": "5331 Western Ave, Knoxville 37921",
+    "description": "Gymnastics and tumbling training plus ninja classes in a positive, confidence-building environment.",
+    "website": "https://gymtekacademy.com/",
+    "contact": "865-375-0559 · hospitality@gymtekacademy.com",
+    "featured": false
+  },
+  {
+    "id": "heidis-gymnastics",
+    "name": "Heidi's Gymnastics",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "18 months–12 years",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "Farragut",
+      "West Knox"
+    ],
+    "location": "159 West End, Farragut 37934",
+    "description": "Gymnastics classes by age from toddler parent-and-child through elementary, serving the Knoxville area since 1999.",
+    "website": "https://heidisgymnastics.com/classes.html",
+    "contact": "(865) 671-4116",
+    "featured": false
+  },
+  {
+    "id": "tatarus-gymnastics",
+    "name": "Tataru's Gymnastics & Tumbling",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Preschool through elite",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "City"
+    ],
+    "location": "Knoxville (see website for address)",
+    "description": "Gymnastics and tumbling classes from preschool through elite level, open gyms and parents' night out events.",
+    "website": "https://tatarusgym.com/",
+    "contact": "tatarusgym@gmail.com · 865-675-5988",
+    "featured": false
+  },
+  {
+    "id": "knoxville-twisters-cheer",
+    "name": "Knoxville Twisters Cheer & Tumbling",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 4–18 (all-star cheer)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "North Knox"
+    ],
+    "location": "3720 Neal Dr, Knoxville 37918",
+    "description": "All-star competitive cheerleading from novice minis to senior level plus tumbling classes.",
+    "website": "https://www.knoxvilletwisters.com/cheerleading",
+    "contact": "knoxvilletwisters@outlook.com · 865-377-3783",
+    "featured": false
+  },
+  {
+    "id": "diamonds-all-stars",
+    "name": "Diamonds All Stars Cheer",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth all-star cheer (see site for levels)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "631 American Glass Way, Knoxville 37932",
+    "description": "USASF all-star cheerleading program in Knoxville.",
+    "website": "https://diamondsallstars.com/about/",
+    "contact": "info@diamondsallstars.com · 865-333-0023",
+    "featured": false
+  },
+  {
+    "id": "prime-aquatics",
+    "name": "Prime Aquatics",
+    "activities": [
+      "Swimming"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Age-group training groups (Junior group ages 11–14)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "City"
+    ],
+    "location": "Knoxville-area pools (see team site)",
+    "description": "USA Swimming club team with age-group and junior training groups and a masters program.",
+    "website": "https://www.gomotionapp.com/team/sepa/page/swim-team-information/junior",
+    "contact": "Head Coach Cameron Higdon · cameron.higdon.ch@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "tennessee-aquatics-tnaq",
+    "name": "Tennessee Aquatics (TNAQ) – Competitive Swimming & Tridents",
+    "activities": [
+      "Swimming"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Competitive ages 18 & under; TNAQ Tridents ages 6–18",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round (short-course fall/winter, long-course spring/summer)",
+    "areas": [
+      "City"
+    ],
+    "location": "Greater Knoxville",
+    "description": "The year-round competitive swim club for Greater Knoxville, plus TNAQ Tridents, a non-competitive program for kids with other activities.",
+    "website": "https://www.gomotionapp.com/team/sepac/page/about-tnaq/about-swimming",
+    "contact": "Via the TNAQ website",
+    "featured": false
+  },
+  {
+    "id": "national-fitness-center-sharks",
+    "name": "National Fitness Center Sharks (year-round recreational swim)",
+    "activities": [
+      "Swimming"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 5–18",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "National Fitness Center, West Knoxville",
+    "description": "Recreational non-USA year-round swim team with inner-squad and dual meets; no gym membership required.",
+    "website": "https://allknoxswim.com/swim-teams-knoxville-tn/",
+    "contact": "sharksnfc@gmail.com",
+    "featured": false
+  },
+  {
+    "id": "tn-youth-wrestling-region-1",
+    "name": "Tennessee Youth Wrestling (TNAAU) – Region 1 Club Directory",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth wrestlers (club-dependent)",
+    "seasons": [
+      "Winter"
+    ],
+    "seasonDisplay": "Winter",
+    "areas": [
+      "City",
+      "North Knox"
+    ],
+    "location": "East Tennessee clubs (see region page)",
+    "description": "Region 1 page for East Tennessee youth wrestling clubs, tournaments and membership/insurance requirements. Find a club near you here.",
+    "website": "https://www.tnyouthwrestling.com/page/show/2763699-region-1",
+    "contact": "Via the region page",
+    "featured": false
+  },
+  {
+    "id": "atomic-rowing-juniors",
+    "name": "Oak Ridge Rowing Association – Atomic Juniors",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "13-15"
+    ],
+    "ageDisplay": "Development ages 13–16 (no experience needed); Varsity team",
+    "seasons": [
+      "Fall",
+      "Spring"
+    ],
+    "seasonDisplay": "Fall & Spring racing seasons (Learn to Row days offered)",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "697 Melton Lake Dr, Oak Ridge 37830",
+    "description": "Junior rowing on Melton Lake with a development squad for new rowers and a performance-based varsity team. Located in Oak Ridge, a short drive west of Knoxville.",
+    "website": "https://orra.org/atomic-rowing/junior-programs/",
+    "contact": "info@orra.org · 865-482-6538",
+    "featured": false
+  },
+  {
+    "id": "onsight-rock-gym-youth",
+    "name": "Onsight Rock Gym – Youth Climbing",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth & teen programs (see site)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "City"
+    ],
+    "location": "5335 Western Ave, Knoxville 37921",
+    "description": "Indoor climbing gym with youth coaching, a youth team and school climbing leagues.",
+    "website": "https://www.onsightrockgym.com/icl",
+    "contact": "info@onsightrockgym.com · (865) 888-9123",
+    "featured": false
+  },
+  {
+    "id": "grace-youth-sports-archery",
+    "name": "Grace Youth Sports – Archery",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Grades 4–12 (Archery 101 for grades 4–8)",
+    "seasons": [
+      "Winter"
+    ],
+    "seasonDisplay": "Winter 2027 session",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "See registration page for location",
+    "description": "Beginner (101) and advanced (102) archery for boys and girls in a faith-based setting.",
+    "website": "https://teamsideline.com/GraceYouthSports",
+    "contact": "Via the registration page",
+    "featured": false
+  },
+  {
+    "id": "knox-bike-racing-juniors",
+    "name": "Knox Bike Racing – Junior Category",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Juniors (age-based categories for kids & teens)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Race events through the year (see calendar)",
+    "areas": [
+      "City"
+    ],
+    "location": "Trails and venues around Knoxville",
+    "description": "Affordable bike racing events with an age-based Juniors class for kids and teens, plus beginner categories.",
+    "website": "https://knoxbikeracing.com/",
+    "contact": "Via the website",
+    "featured": false
+  },
+  {
+    "id": "p3-sportsplex-martial-arts",
+    "name": "P3 Sportsplex – Kids Karate & Martial Arts",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Preschool to adult",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "Farragut",
+      "West Knox"
+    ],
+    "location": "11805 Kingston Pike, Knoxville 37934",
+    "description": "Taekwondo and Jiu-Jitsu classes with a free first class.",
+    "website": "https://p3sportsplex.com/martial-arts",
+    "contact": "(865) 272-4853",
+    "featured": false
+  },
+  {
+    "id": "stephen-strouss-taekwondo",
+    "name": "Stephen Strouss Taekwondo",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Preschool (ages 4–6) through youth",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "120 N Martinwood Rd, Knoxville 37923",
+    "description": "Taekwondo school with preschool martial arts and kids classes.",
+    "website": "https://sstaekwondo.com/",
+    "contact": "info@sstaekwondo.com · 865-240-1698",
+    "featured": false
+  },
+  {
+    "id": "emerald-youth-foundation",
+    "name": "Emerald Youth Foundation – Sports Ministry",
+    "activities": [
+      "Baseball/Softball",
+      "Basketball",
+      "Flag Football",
+      "Soccer",
+      "Swimming",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "PreK–teens",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round leagues, teams & clinics",
+    "areas": [
+      "City"
+    ],
+    "location": "1014 Heiskell Ave, Knoxville 37921",
+    "description": "Year-round leagues, teams and clinics in baseball, basketball, flag football, golf, soccer, softball, swimming, tennis, track, volleyball, wrestling and performance training for youth in inner-city neighborhoods (Five Points, Burlington, Mechanicsville, Lonsdale and others).",
+    "website": "https://www.emeraldyouth.org/sports",
+    "contact": "(865) 637-3227",
+    "featured": false
+  },
+  {
+    "id": "emerald-youth-basketball",
+    "name": "Emerald Force Basketball",
+    "activities": [
+      "Basketball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Boys & girls (recreational and AAU)",
+    "seasons": [
+      "Spring",
+      "Fall",
+      "Summer"
+    ],
+    "seasonDisplay": "AAU March–May; recreational leagues, clinics & summer camps",
+    "areas": [
+      "City"
+    ],
+    "location": "Inner-city Knoxville (Emerald Youth, 1014 Heiskell Ave)",
+    "description": "Recreational league, boys' and girls' AAU teams, clinics, the annual Basketball Bootcamp and the Elston Turner Basketball Camp.",
+    "website": "https://www.emeraldyouth.org/basketball",
+    "contact": "(865) 637-3227",
+    "featured": false
+  },
+  {
+    "id": "boys-girls-clubs-tn-valley-knox",
+    "name": "Boys & Girls Clubs of the Tennessee Valley – Knox County",
+    "activities": [
+      "Other",
+      "Parks & Rec"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Grades K–12",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "After school & summer (summer registration Apr 1; fall Jul 1)",
+    "areas": [
+      "North Knox"
+    ],
+    "location": "DeBusk Family Club, 1819 Dry Gap Pike, Knoxville 37918",
+    "description": "After-school and summer programs with arts, sports and youth development for kids and teens.",
+    "website": "https://bgctnv.org/knox-county/",
+    "contact": "info@bgctnv.org · (865) 232-1218 · main 865-232-1200",
+    "featured": false
+  },
+  {
+    "id": "knox-county-4h",
+    "name": "Knox County 4-H Youth Development (UT Extension)",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth (see 4-H Clubs page for grade levels)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round clubs & project groups",
+    "areas": [
+      "West Knox",
+      "Farragut",
+      "North Knox",
+      "East Knox",
+      "City"
+    ],
+    "location": "Knox County UT Extension office, Knoxville",
+    "description": "Volunteer-led 4-H clubs and project groups in leadership, agriculture, STEM and more, run by UT Extension agents.",
+    "website": "https://knox.tennessee.edu/4-h-home/",
+    "contact": "sadavis@tennessee.edu (Sharon Davis, 4-H agent)",
+    "featured": false
+  },
+  {
+    "id": "muse-knoxville-camps",
+    "name": "Muse Knoxville – Camp Muse",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8"
+    ],
+    "ageDisplay": "Ages 4–8 for the winter break camp (other camps vary)",
+    "seasons": [
+      "Winter",
+      "Summer"
+    ],
+    "seasonDisplay": "Winter break, MLK Day, Presidents' Day, fall break & summer camps",
+    "areas": [
+      "City"
+    ],
+    "location": "Muse Knoxville",
+    "description": "Hands-on STEAM day camps (science of snow, ice and engineering challenges) at Knoxville's children's science museum.",
+    "website": "https://themuseknoxville.org/camp-muse/",
+    "contact": "info@themuseknoxville.org · (865) 594-1494",
+    "featured": false
+  },
+  {
+    "id": "knoxville-symphony-youth-orchestras",
+    "name": "Knoxville Symphony Youth Orchestras (KSYO)",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Six ensembles; Chamber 6th grade+, Symphony 8th grade+ (ages 14–18)",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "School-year rehearsals & concerts",
+    "areas": [
+      "City"
+    ],
+    "location": "Knoxville",
+    "description": "Five string orchestras and a full symphony orchestra led by KSO musicians with weekly rehearsals; audition or placement through the youth orchestra manager.",
+    "website": "https://knoxvillesymphony.com/education-community/ksyo/",
+    "contact": "khart@knoxvillesymphony.com · 865.291.3310 (Kathy Hart)",
+    "featured": false
+  },
+  {
+    "id": "joy-of-music-school",
+    "name": "Joy of Music School",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 4–18 (group classes by age)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "City"
+    ],
+    "location": "Downtown Knoxville and partner sites across East Tennessee",
+    "description": "Tuition-free music lessons and instruments for underserved children and teens, taught by volunteer teachers.",
+    "website": "https://joyofmusicschool.org/group-classes/",
+    "contact": "See https://joyofmusicschool.org/contact-us/",
+    "featured": false
+  },
+  {
+    "id": "zoo-knoxville-camps",
+    "name": "Zoo Knoxville – Youth Camps",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Age-based camps (Safari Sprouts through Junior Zoo Crew)",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall"
+    ],
+    "seasonDisplay": "Summer camps plus spring & fall break camps",
+    "areas": [
+      "City"
+    ],
+    "location": "Zoo Knoxville",
+    "description": "Week-long day camps (9am–3pm) with age-appropriate animal and conservation programming.",
+    "website": "https://www.zooknoxville.org/",
+    "contact": "Via zooknoxville.org",
+    "featured": false
+  },
+  {
+    "id": "yo-stem-robotics",
+    "name": "YO-STEM – Youth Outreach in STEM (Robotics)",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Boys & girls (VEX robotics)",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "School year (Tue & Thu 4:00–5:30 pm)",
+    "areas": [
+      "City"
+    ],
+    "location": "2425 Martin Luther King Jr. Ave, Knoxville 37915",
+    "description": "VEX robotics club that teaches design, building, coding and driving, with teams competing across Tennessee.",
+    "website": "https://www.yostem.org/robotics",
+    "contact": "Via the YO-STEM website",
+    "featured": false
+  },
+  {
+    "id": "icode-knoxville",
+    "name": "iCode Knoxville – Coding & Robotics",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 5–15",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "After-school sessions & camps",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "108 N Peters Rd, Ste 13, Knoxville 37923 (inside Knox E-Sports)",
+    "description": "After-school programs and camps in programming, robotics, drones and AI.",
+    "website": "https://icodeschool.com/knoxville-tn/",
+    "contact": "knoxville@icodeschool.com · 865-213-2526",
+    "featured": false
+  },
+  {
+    "id": "tn-valley-robotics",
+    "name": "Tennessee Valley Robotics",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "K–12 students",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "School-year teams & competitions",
+    "areas": [
+      "West Knox",
+      "Farragut",
+      "North Knox",
+      "East Knox",
+      "City"
+    ],
+    "location": "Schools and teams across the Tennessee Valley",
+    "description": "Non-profit supporting hands-on robotics and STEM teams and competitions for students.",
+    "website": "https://www.tnvrobotics.org/",
+    "contact": "cwspencer@tnvrobotics.org",
     "featured": false
   }
 ];
