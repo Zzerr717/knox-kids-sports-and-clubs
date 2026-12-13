@@ -3,7 +3,7 @@
  * ------------------------------------------------------------
  * Controls the banner shown at the top of each AREA:
  *   - on the homepage, when a visitor picks an Area in the filter bar
- *   - on the 11 static area landing pages (e.g. /oak-ridge/, /powell/)
+ *   - on the 19 static area landing pages (e.g. /oak-ridge/, /powell/)
  *
  * If an active, in-date paid sponsor exists for that area in "areaSponsors",
  * the "Local Sponsor" banner is shown. Otherwise the fallback
@@ -23,7 +23,8 @@
  *
  * Area values (must match exactly):
  *   West Knox | Farragut | North Knox | East Knox | City | Maryville | Alcoa |
- *   Oak Ridge | Powell | Clinton | Sevierville
+ *   Oak Ridge | Powell | Clinton | Sevierville | Mascot | Strawberry Plains | Corryton |
+ *   Blaine | Dandridge | Jefferson City | Morristown | Newport
  *
  * Activity values (must match exactly):
  *   Soccer | Baseball/Softball | Basketball | Flag Football | Lacrosse | Hockey | Martial Arts |
@@ -64,7 +65,7 @@
     //
     // areaSponsors: [
     //   {
-    //     area: "Oak Ridge",                               // one of the 11 area values above
+    //     area: "Oak Ridge",                               // one of the 19 area values above
     //     businessName: "Example Family Dentistry",
     //     headline: "Gentle dental care for young athletes in Oak Ridge",
     //     logoUrl: "assets/sponsors/example-logo.png",     // optional; PNG/SVG, roughly 240x120. Leave "" for none

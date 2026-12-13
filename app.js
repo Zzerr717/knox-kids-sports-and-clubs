@@ -7,7 +7,7 @@
     age: ["3-5", "6-8", "9-12", "13-15"],
     activity: ["Soccer", "Baseball/Softball", "Basketball", "Flag Football", "Lacrosse", "Hockey", "Martial Arts", "Swimming", "Dance", "Scouts", "Parks & Rec", "Golf", "Cheer", "Outdoors", "Other"],
     season: ["Spring", "Summer", "Fall", "Winter", "Year-round"],
-    area: ["West Knox", "Farragut", "North Knox", "East Knox", "City", "Maryville", "Alcoa", "Oak Ridge", "Powell", "Clinton", "Sevierville"]
+    area: ["West Knox", "Farragut", "North Knox", "East Knox", "City", "Maryville", "Alcoa", "Oak Ridge", "Powell", "Clinton", "Sevierville", "Mascot", "Strawberry Plains", "Corryton", "Blaine", "Dandridge", "Jefferson City", "Morristown", "Newport"]
   };
   var LABELS = { age: "Age group", activity: "Activity", season: "Season", area: "Area" };
   // Which listing field each filter checks.

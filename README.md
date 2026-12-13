@@ -1,6 +1,6 @@
 # Knox Kids Sports & Clubs
 
-A simple, zero-build directory of kids sports, clubs and activities in the Knoxville, TN area, including Farragut, Maryville and Alcoa (Blount County), Oak Ridge and Clinton (Anderson County), Powell (north Knox County) and Sevierville (Sevier County). Filter by **age group**, **activity**, **season** and **area**, or search by keyword.
+A simple, zero-build directory of kids sports, clubs and activities in the Knoxville, TN area, including Farragut, Maryville and Alcoa (Blount County), Oak Ridge and Clinton (Anderson County), Powell (north Knox County) Sevierville (Sevier County), Morristown (Hamblen County), Dandridge and Jefferson City (Jefferson County), Newport (Cocke County), Blaine (Grainger County) and the east Knox County communities of Mascot, Strawberry Plains and Corryton. Filter by **age group**, **activity**, **season** and **area**, or search by keyword.
 
 ## Structure
 
@@ -30,7 +30,7 @@ Open `data/listings.js` and copy an existing object. Fields:
   ageDisplay: "Ages 6–12",         // shown on the card
   seasons: ["Spring", "Fall"],     // Spring, Summer, Fall, Winter, Year-round
   seasonDisplay: "Spring & Fall",
-  areas: ["West Knox"],            // West Knox, Farragut, North Knox, East Knox, City, Maryville, Alcoa, Oak Ridge, Powell, Clinton, Sevierville
+  areas: ["West Knox"],            // West Knox, Farragut, North Knox, East Knox, City, Maryville, Alcoa, Oak Ridge, Powell, Clinton, Sevierville, Mascot, Strawberry Plains, Corryton, Blaine, Dandridge, Jefferson City, Morristown, Newport
   location: "Park or address",
   description: "One or two helpful sentences.",
   website: "https://official-site.example/registration",
@@ -49,7 +49,7 @@ Rules of thumb:
 
 ## Area banners & sponsors
 
-When a visitor picks an **Area** on the homepage, and on each of the 11 area landing pages, a banner appears above the listings:
+When a visitor picks an **Area** on the homepage, and on each of the 19 area landing pages, a banner appears above the listings:
 
 - If `areaSponsors` in `data/sponsors.js` has an active, in-date sponsor for that area, the **Local Sponsor** banner is shown.
 - Otherwise the fallback **Youth Sports Gear** banner links to Dick's Sporting Goods, Academy Sports + Outdoors and Amazon, with a subtle "Sponsor [Area]" link.

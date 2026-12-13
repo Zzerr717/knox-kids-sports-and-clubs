@@ -8,7 +8,9 @@
  *                Martial Arts | Swimming | Dance | Scouts | Parks & Rec | Golf | Cheer | Outdoors | Other
  *   seasons    : Spring | Summer | Fall | Winter | Year-round
  *   areas      : West Knox | Farragut | North Knox | East Knox | City | Maryville | Alcoa |
- *                Oak Ridge | Powell | Clinton | Sevierville
+ *                Oak Ridge | Powell | Clinton | Sevierville |
+ *                Mascot | Strawberry Plains | Corryton | Blaine | Dandridge | Jefferson City |
+ *                Morristown | Newport
  * Other fields: id (unique, kebab-case), name, ageDisplay, seasonDisplay, location,
  *   description, website (https URL), contact (phone/email/contact note),
  *   featured (true pins a listing to the top – reserved for future featured listings).
@@ -248,7 +250,9 @@ window.KNOX_LISTINGS = [
     ],
     "seasonDisplay": "Winter basketball; Spring & Fall baseball/softball",
     "areas": [
-      "East Knox"
+      "East Knox",
+      "Mascot",
+      "Strawberry Plains"
     ],
     "location": "9315 Rutledge Pike, Mascot, TN 37806",
     "description": "Non-profit community association in east Knox County with Wee Ball through middle-school baseball and softball, plus winter basketball.",
@@ -282,7 +286,10 @@ window.KNOX_LISTINGS = [
       "Farragut",
       "North Knox",
       "East Knox",
-      "Powell"
+      "Powell",
+      "Mascot",
+      "Strawberry Plains",
+      "Corryton"
     ],
     "location": "County parks across Knox County (Ball Camp, Karns, Halls, Gibbs, Carter, Powell, Farragut & more)",
     "description": "Directory of the community associations that run county youth baseball, softball, basketball, soccer and more, with commissioner contacts for each.",
@@ -573,7 +580,15 @@ window.KNOX_LISTINGS = [
       "Oak Ridge",
       "Powell",
       "Clinton",
-      "Sevierville"
+      "Sevierville",
+      "Mascot",
+      "Strawberry Plains",
+      "Corryton",
+      "Blaine",
+      "Dandridge",
+      "Jefferson City",
+      "Morristown",
+      "Newport"
     ],
     "location": "Council office: 1333 Old Weisgarber Rd, Knoxville 37909; packs and troops across East Tennessee",
     "description": "Local packs, troops, crews and ships for outdoor adventure, leadership and service, plus council summer camp.",
@@ -610,7 +625,10 @@ window.KNOX_LISTINGS = [
       "Oak Ridge",
       "Powell",
       "Clinton",
-      "Sevierville"
+      "Sevierville",
+      "Mascot",
+      "Strawberry Plains",
+      "Corryton"
     ],
     "location": "Troops and events across Knoxville and East Tennessee",
     "description": "Girl Scout troops, badge workshops, camp getaways and events; find a troop and join through the council site.",
@@ -969,7 +987,8 @@ window.KNOX_LISTINGS = [
     ],
     "seasonDisplay": "Three seasons a year (check site for dates)",
     "areas": [
-      "North Knox"
+      "North Knox",
+      "Corryton"
     ],
     "location": "Sterchi Hills Soccer Complex, 2065 Rifle Range Rd, Knoxville",
     "description": "Serves Halls, Gibbs, Fountain City, Blaine, Corryton, Luttrell and Union County kids since 1982. Fields are at the Knox County Sterchi Hills Soccer Complex next to Tommy Schumpert Park.",
@@ -997,7 +1016,8 @@ window.KNOX_LISTINGS = [
     "seasonDisplay": "Spring & Fall",
     "areas": [
       "East Knox",
-      "City"
+      "City",
+      "Strawberry Plains"
     ],
     "location": "Strawberry Plains Pike field (5428 Strawberry Plains Pike), Forks of the River Park & Gary Underwood Field",
     "description": "AYSO soccer for the East and South Knoxville areas with open registration, balanced teams and everyone-plays rules.",
@@ -1133,7 +1153,9 @@ window.KNOX_LISTINGS = [
       "Farragut",
       "North Knox",
       "East Knox",
-      "City"
+      "City",
+      "Mascot",
+      "Strawberry Plains"
     ],
     "location": "Local churches – search by zip code",
     "description": "Upward leagues are hosted by local churches and open to the public. Use the finder to see basketball, cheerleading, flag football, soccer, volleyball, baseball and softball near you.",
@@ -1333,9 +1355,11 @@ window.KNOX_LISTINGS = [
     ],
     "seasonDisplay": "Basketball early Dec–mid Feb (draft in fall); baseball in season",
     "areas": [
-      "North Knox"
+      "North Knox",
+      "Corryton",
+      "Blaine"
     ],
-    "location": "Gibbs community (Corryton / Gibbs area)",
+    "location": "Gibbs Youth Sports, 7827 Tazewell Pike, Corryton 37721",
     "description": "Community association with a draft-based basketball league that keeps teams balanced and lets every child play. Baseball is listed as a Gibbs Knox County partner program.",
     "website": "https://tshq.bluesombrero.com/Default.aspx?tabid=1718470",
     "contact": "gibbsyouthsports@gmail.com · 865-556-9329 (Shannon Marsh)",
@@ -1388,7 +1412,8 @@ window.KNOX_LISTINGS = [
     ],
     "seasonDisplay": "Spring league; winter basketball",
     "areas": [
-      "East Knox"
+      "East Knox",
+      "Strawberry Plains"
     ],
     "location": "Carter Sports Park, East Knox County",
     "description": "Rebuilding community baseball and softball through a partnership between Sandlot Sports Authority and Knox County Parks & Recreation, plus Carter Youth Basketball.",
@@ -2254,7 +2279,10 @@ window.KNOX_LISTINGS = [
       "North Knox",
       "East Knox",
       "City",
-      "Powell"
+      "Powell",
+      "Mascot",
+      "Strawberry Plains",
+      "Corryton"
     ],
     "location": "Knox County UT Extension office, Knoxville",
     "description": "Volunteer-led 4-H clubs and project groups in leadership, agriculture, STEM and more, run by UT Extension agents.",
@@ -2535,7 +2563,15 @@ window.KNOX_LISTINGS = [
       "Oak Ridge",
       "Powell",
       "Clinton",
-      "Sevierville"
+      "Sevierville",
+      "Mascot",
+      "Strawberry Plains",
+      "Corryton",
+      "Blaine",
+      "Dandridge",
+      "Jefferson City",
+      "Morristown",
+      "Newport"
     ],
     "location": "Golf courses across Tennessee, including the Knoxville region",
     "description": "Tennessee's premier junior golf tour, a Tennessee Golf Foundation program in partnership with the Snedeker Family Foundation, giving young golfers competitive tournament experience across the state.",
@@ -3983,7 +4019,10 @@ window.KNOX_LISTINGS = [
       "East Knox",
       "West Knox",
       "Farragut",
-      "Powell"
+      "Powell",
+      "Mascot",
+      "Strawberry Plains",
+      "Corryton"
     ],
     "location": "John Sevier Hunter Education Center, 2327 Rifle Range Rd, Knoxville 37918 (TWRA also lists classes at other East Tennessee sites)",
     "description": "Free Tennessee Wildlife Resources Agency classroom-and-field course on firearm safety, hunter ethics, wildlife management and first aid. Required for youth hunters age 10+ and for scholastic shooting teams. Pre-registration required. TWRA also runs Young Sportsman hunts for ages 6–16.",
@@ -4150,7 +4189,15 @@ window.KNOX_LISTINGS = [
       "Oak Ridge",
       "Powell",
       "Clinton",
-      "Sevierville"
+      "Sevierville",
+      "Mascot",
+      "Strawberry Plains",
+      "Corryton",
+      "Blaine",
+      "Dandridge",
+      "Jefferson City",
+      "Morristown",
+      "Newport"
     ],
     "location": "East Tennessee lakes and regional trail ramps (see schedule)",
     "description": "Bassmaster-affiliated youth and high school tournament bass fishing with 167 school and community teams statewide and 30–36 tournaments a year on statewide and regional trails, including an East Tennessee region. Run by volunteers.",
@@ -4253,7 +4300,8 @@ window.KNOX_LISTINGS = [
     "areas": [
       "Sevierville",
       "Maryville",
-      "Alcoa"
+      "Alcoa",
+      "Newport"
     ],
     "location": "Park visitor centers; park headquarters at 107 Park Headquarters Rd, Gatlinburg 37738",
     "description": "Kids complete at least five activities and five experiences in the Junior Ranger Activity Guide (sold at visitor centers and online) and are sworn in as Junior Rangers at any park visitor center.",
@@ -4330,7 +4378,8 @@ window.KNOX_LISTINGS = [
     "seasonDisplay": "4-day camp in June (Mon–Thu, 9am–3pm; 2026 session)",
     "areas": [
       "Powell",
-      "North Knox"
+      "North Knox",
+      "Blaine"
     ],
     "location": "Big Ridge State Park, 1015 Big Ridge Park Rd, Maynardville, TN 37807 (Union County, about 30 minutes north of Powell)",
     "description": "Day camp with hikes, games, crafts and water activities at Big Ridge Lake, covering safety, flora, fauna, history and conservation. Registration required; $65 in 2026.",
@@ -4493,7 +4542,15 @@ window.KNOX_LISTINGS = [
       "Oak Ridge",
       "Powell",
       "Clinton",
-      "Sevierville"
+      "Sevierville",
+      "Mascot",
+      "Strawberry Plains",
+      "Corryton",
+      "Blaine",
+      "Dandridge",
+      "Jefferson City",
+      "Morristown",
+      "Newport"
     ],
     "location": "Teams across Tennessee, including East Tennessee; the program matches you with a nearby coach",
     "description": "Statewide youth shotgun program from the Tennessee Wildlife Federation covering trap, skeet and sporting clays. Hunter Education certification and team safety training are required. Fill in the form to be connected with the head coach of the team that fits you.",
@@ -4526,5 +4583,795 @@ window.KNOX_LISTINGS = [
     "website": "https://concordyachtclub.org/education/",
     "contact": "concordsail@gmail.com",
     "featured": false
+  },
+  {
+    "featured": false,
+    "id": "morristown-parks-rec-athletics",
+    "name": "City of Morristown Parks & Recreation – Youth Athletics",
+    "activities": [
+      "Parks & Rec",
+      "Basketball",
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Varies by sport (flag football ages 5–14, cheer ages 5–13)",
+    "seasons": [
+      "Winter",
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Basketball in winter, baseball & softball in spring, flag football & cheer in fall",
+    "areas": [
+      "Morristown"
+    ],
+    "location": "Athletics office: 415 W. Louise Ave, Morristown 37813; games at city parks and the Talley Ward Recreation Center (324 S. James St)",
+    "description": "The city's Athletics Department runs youth baseball and softball, a Challenger League, youth basketball, flag football and cheerleading. All registration is online through the city's RecDesk portal.",
+    "website": "https://www.mymorristown.com/departments/parks_and_recreation/athletics.php",
+    "contact": "Athletics: (423) 586-0260"
+  },
+  {
+    "featured": false,
+    "id": "morristown-little-league",
+    "name": "Morristown Little League Baseball (City Parks & Rec)",
+    "activities": [
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Minors 9–10, Little League 11–12, Junior 13–14, Senior 15–16 (see site for younger divisions)",
+    "seasons": [
+      "Spring"
+    ],
+    "seasonDisplay": "Registration opens the last Monday in January; practices start in March; games April–June",
+    "areas": [
+      "Morristown"
+    ],
+    "location": "City of Morristown ballfields; run by Morristown Parks & Recreation, 415 W. Louise Ave",
+    "description": "Chartered Little League program run by the city with multiple age divisions, an inclement-weather policy and all-star tournament play that can advance to district, state and regional tournaments.",
+    "website": "https://www.mymorristown.com/departments/parks_and_recreation/baseball_-_little_league.php",
+    "contact": "Parks & Rec: (423) 586-0260"
+  },
+  {
+    "featured": false,
+    "id": "morristown-flag-football",
+    "name": "Morristown Parks & Rec – Co-Ed Flag Football",
+    "activities": [
+      "Flag Football"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Boys & girls ages 5–14",
+    "seasons": [
+      "Fall"
+    ],
+    "seasonDisplay": "Late summer/early fall; registration in summer, practices start in July",
+    "areas": [
+      "Morristown"
+    ],
+    "location": "City of Morristown Parks & Recreation athletic fields",
+    "description": "Co-ed recreational flag football league run by the city, with posted schedules and standings during the season.",
+    "website": "https://www.mymorristown.com/departments/parks_and_recreation/flag_football.php",
+    "contact": "Parks & Rec: (423) 581-0100"
+  },
+  {
+    "featured": false,
+    "id": "morristown-parks-rec-cheer",
+    "name": "Morristown Parks & Rec – Cheerleading",
+    "activities": [
+      "Cheer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Girls ages 5–13",
+    "seasons": [
+      "Fall"
+    ],
+    "seasonDisplay": "Late July to October; registration begins in summer",
+    "areas": [
+      "Morristown"
+    ],
+    "location": "City of Morristown Parks & Recreation",
+    "description": "City cheer team that cheers at the Parks & Recreation flag football games throughout the fall season.",
+    "website": "https://www.mymorristown.com/departments/parks_and_recreation/cheerleading.php",
+    "contact": "Parks & Rec: (423) 581-0100"
+  },
+  {
+    "featured": false,
+    "id": "morristown-landing",
+    "name": "Morristown Landing – Swim Lessons & Summer Camp",
+    "activities": [
+      "Swimming",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Swim lessons age 3 and up (infant classes 6–36 months); Take Flight summer camp ages 6–12",
+    "seasons": [
+      "Summer",
+      "Year-round"
+    ],
+    "seasonDisplay": "Swim lessons year-round; 8-week summer camp",
+    "areas": [
+      "Morristown"
+    ],
+    "location": "Morristown Landing, 4355 Durham Landing, Morristown 37814",
+    "description": "Sports, fitness and aquatics center offering group, semi-private, private and adaptive swim lessons plus the Take Flight summer camp with sports challenges, water activities, crafts and science.",
+    "website": "https://morristownlanding.com/swim-lessons/",
+    "contact": "Contact form at morristownlanding.com"
+  },
+  {
+    "featured": false,
+    "id": "lakeway-soccer-club",
+    "name": "Lakeway Soccer Club",
+    "activities": [
+      "Soccer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth academy for ages 4+; team tryouts ages 8–17",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Academy programs through the year; team tryouts in early June",
+    "areas": [
+      "Morristown",
+      "Jefferson City",
+      "Dandridge",
+      "Newport",
+      "Blaine"
+    ],
+    "location": "5501 Air Park Blvd, Morristown 37813",
+    "description": "Lakeway-area club soccer since 1992 with a player-development academy and competitive teams. Players come from Hamblen, Jefferson, Cocke, Grainger and neighboring counties, and teams often have room to add players after tryouts.",
+    "website": "https://tshq.bluesombrero.com/lakewaysoccer",
+    "contact": "Contact form at lakewaysoccer"
+  },
+  {
+    "featured": false,
+    "id": "red-dragon-martial-arts-morristown",
+    "name": "Red Dragon Martial Arts & BJJ",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Kids martial arts ages 3–14; kids Brazilian Jiu-Jitsu ages 5–14",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round classes (first classes by appointment)",
+    "areas": [
+      "Morristown"
+    ],
+    "location": "284 S Daisy St, Morristown",
+    "description": "Serving the Lakeway area since 1999 with age-based kids teams (Tiny Tiger, Tiger, Dragon, Eagle) covering kenpo karate, boxing, kickboxing and self-defense, plus kids jiu-jitsu and family classes. Trial offer available.",
+    "website": "https://rdkarate.com/kids-martial-arts/",
+    "contact": "(423) 353-5799"
+  },
+  {
+    "featured": false,
+    "id": "summit-ata-morristown",
+    "name": "Summit ATA Martial Arts",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "ATA Tigers ages 4–6, Karate for Kids ages 7–12, teens 13+",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round classes",
+    "areas": [
+      "Morristown"
+    ],
+    "location": "Morristown, TN (see website for address)",
+    "description": "ATA taekwondo-based leadership academy with character-building kids programs, a trial-class web special and teen and adult classes.",
+    "website": "https://summitata.com/programs/children-martial-arts/karate-for-kids",
+    "contact": "423-307-8489"
+  },
+  {
+    "featured": false,
+    "id": "morristown-school-of-dance-arts",
+    "name": "The Morristown School of Dance Arts",
+    "activities": [
+      "Dance"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 3 and up",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "School-year dance season with an annual spring performance",
+    "areas": [
+      "Morristown"
+    ],
+    "location": "442 W 2nd N St (2nd floor), Morristown 37814",
+    "description": "Lakeway-area studio since 1973 teaching pointe, ballet, jazz, tap, lyrical, modern and children's dance, with competition teams and a yearly Nutcracker and spring show. Tuition ranges from about $30 to $160 per class.",
+    "website": "https://www.morristownschoolofdancearts.com/schedule",
+    "contact": "Call or text (423) 438-2777"
+  },
+  {
+    "featured": false,
+    "id": "dance-elite-morristown",
+    "name": "Dance Elite – Morristown",
+    "activities": [
+      "Dance",
+      "Cheer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Classes for all ages; Petite Elite team ages 6–9, Elite teams ages 8–19",
+    "seasons": [
+      "Summer",
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "Fall–spring season (starts Aug 2) plus summer classes June 14–July 23",
+    "areas": [
+      "Morristown"
+    ],
+    "location": "West Andrew Johnson Hwy, Morristown (recital at the Lakeway Performing Arts Center)",
+    "description": "Professional training in all genres of dance with online registration, a competition team program with auditions each July and an annual spring concert.",
+    "website": "https://www.danceelitemorristown.com/",
+    "contact": "Online registration; Facebook: DanceEliteMorristown"
+  },
+  {
+    "featured": false,
+    "id": "boys-girls-club-morristown",
+    "name": "Boys & Girls Club of Morristown",
+    "activities": [
+      "Other",
+      "Swimming",
+      "Basketball"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "School-age kids and teens (TEENSupreme evenings for teens)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "After school Mon–Fri; school holidays and summer 9am–4pm",
+    "areas": [
+      "Morristown"
+    ],
+    "location": "311 Sulphur Springs Rd, Morristown 37813",
+    "description": "Long-running club in a 40,000 sq ft building with a gymnasium, a heated indoor pool with beginner swim lessons, a travel swim team, a games room and a teen center.",
+    "website": "https://bgcmorristown.org/sports-fitness-and-recreation",
+    "contact": "(423) 586-2331"
+  },
+  {
+    "featured": false,
+    "id": "hamblen-county-4h",
+    "name": "Hamblen County 4-H Youth Development (UT Extension)",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Grades 4–12 (Clover Bud program for younger siblings at some meetings)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "School-year in-school clubs; homeschool club every 6 weeks; summer events",
+    "areas": [
+      "Morristown"
+    ],
+    "location": "Hamblen County UT Extension office, Morristown, and county schools",
+    "description": "In-school clubs at no cost, a homeschool club, animal projects including a horse club, and leadership and life-skills programs run by UT Extension.",
+    "website": "https://hamblen.tennessee.edu/4-h-youth-development/",
+    "contact": "Hamblen County Extension office"
+  },
+  {
+    "featured": false,
+    "id": "hamblen-4h-shooting-sports",
+    "name": "Hamblen County 4-H Shooting Sports (Archery, Rifle & Shotgun)",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Grades 4–12 (rifle BB grades 4–10; air rifle grades 5–12)",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "Archery Jan–May; rifle Nov–May; shotgun/trap Jan–May; signing day each fall",
+    "areas": [
+      "Morristown"
+    ],
+    "location": "Practices set by the volunteer instructors; start at the Hamblen County 4-H office",
+    "description": "Volunteer-led program teaching safety and technique in archery, rifle, shotgun/trap and hunting, with state 4-H jamborees each spring. Athletes in the trap program can also join the ATA AIM youth program.",
+    "website": "https://hamblen.tennessee.edu/hamblen-county-4-h-shooting-sports/",
+    "contact": "Hamblen County 4-H office (see page for coordinator)"
+  },
+  {
+    "featured": false,
+    "id": "panther-creek-state-park-junior-ranger",
+    "name": "Panther Creek State Park – Junior Ranger & Trails",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Junior Ranger program for kids (camp ages vary; see park)",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall"
+    ],
+    "seasonDisplay": "Free self-paced Junior Ranger guide year-round; camps scheduled by the park",
+    "areas": [
+      "Morristown"
+    ],
+    "location": "Panther Creek State Park, 2010 Panther Creek Park Rd, Morristown 37814 (Cherokee Lake)",
+    "description": "Tennessee State Parks Junior Rangers can pick up a free Adventure Guide at the park or attend a ranger camp. The 1,444-acre park has Cherokee Lake shoreline, 28+ miles of trails, a disc golf course and a playground.",
+    "website": "https://tnstateparks.com/parks/panther-creek",
+    "contact": "Park office (423) 587-7046"
+  },
+  {
+    "featured": false,
+    "id": "jefferson-city-parks-rec",
+    "name": "Jefferson City Parks & Recreation",
+    "activities": [
+      "Parks & Rec",
+      "Baseball/Softball",
+      "Basketball",
+      "Swimming"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Tee-ball, youth basketball and swim lessons (confirm ages with the Community Center)",
+    "seasons": [
+      "Spring",
+      "Winter",
+      "Year-round"
+    ],
+    "seasonDisplay": "Tee-ball in spring, basketball in winter, swim lessons through the year",
+    "areas": [
+      "Jefferson City"
+    ],
+    "location": "Jefferson City Community Center, 1247 N Hwy 92, Jefferson City 37760",
+    "description": "City-run youth athletics and aquatics, including tee-ball, youth basketball, swim lessons and an indoor pool. Register by turning in the player registration form at the Community Center.",
+    "website": "https://jeffersoncitytn.gov/city_services/parks_recreation/index.php",
+    "contact": "(865) 475-2924"
+  },
+  {
+    "featured": false,
+    "id": "carson-newman-baseball-camps",
+    "name": "Carson-Newman Baseball Camps",
+    "activities": [
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth camps (see the C-N baseball camp site for age ranges)",
+    "seasons": [
+      "Summer"
+    ],
+    "seasonDisplay": "June camps (2026: all-phase, hitting and catching camps; check for 2027 dates)",
+    "areas": [
+      "Jefferson City",
+      "Dandridge"
+    ],
+    "location": "Carson-Newman University, Jefferson City",
+    "description": "The Carson-Newman baseball staff runs multi-week June summer camps including an all-phase camp, a hitting camp and the Catch, Block, Throw catching camp.",
+    "website": "https://www.cneagles.com/sports/m-basebl/2025-26/releases/20260406okoy7w",
+    "contact": "Sign up at the C-N Baseball Camp website"
+  },
+  {
+    "featured": false,
+    "id": "jefferson-county-4h",
+    "name": "Jefferson County 4-H Youth Development (UT Extension)",
+    "activities": [
+      "Other",
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Grades 4–12",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Clubs through the school year; camps and trap shooting in season",
+    "areas": [
+      "Jefferson City",
+      "Dandridge"
+    ],
+    "location": "Jefferson County UT Extension office and county schools",
+    "description": "4-H for homeschool and public-school youth with animal science, leadership, life skills, camping and 4-H trap shooting programs.",
+    "website": "https://jefferson.tennessee.edu/4-h-youth-development/",
+    "contact": "Jefferson County Extension office"
+  },
+  {
+    "featured": false,
+    "id": "dandridge-field-of-dreams",
+    "name": "Town of Dandridge Parks & Recreation – Field of Dreams",
+    "activities": [
+      "Parks & Rec",
+      "Baseball/Softball",
+      "Basketball",
+      "Cheer",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Varies by league (Dandridge Broncos football & cheer ages 5–11)",
+    "seasons": [
+      "Spring",
+      "Fall",
+      "Winter"
+    ],
+    "seasonDisplay": "Baseball/softball in spring, football & cheer in fall, basketball and volleyball in winter",
+    "areas": [
+      "Dandridge"
+    ],
+    "location": "Grace Shrader Park, Field of Dreams Recreational Complex & Activity Center, Dandridge 37725",
+    "description": "Town recreation hub with baseball and softball diamonds, a football field that hosts the Dandridge Broncos youth football and cheerleading, and an indoor activity center with basketball and volleyball courts.",
+    "website": "https://dandridgetn.gov/field-of-dreams/",
+    "contact": "Activity Center (865) 397-7420"
+  },
+  {
+    "featured": false,
+    "id": "south-jefferson-little-league",
+    "name": "South Jefferson Little League",
+    "activities": [
+      "Baseball/Softball"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Little League divisions (confirm ages on site)",
+    "seasons": [
+      "Spring"
+    ],
+    "seasonDisplay": "Spring season; district tournaments in early summer",
+    "areas": [
+      "Dandridge"
+    ],
+    "location": "Dandridge Field of Dreams Activity Center, 1110 Treadway Dr, Dandridge 37725",
+    "description": "Little League Baseball and softball charter in Tennessee District 4, playing at the Field of Dreams in Dandridge.",
+    "website": "https://leagues.bluesombrero.com/southjeffersoncountyll",
+    "contact": "Contact through the league website"
+  },
+  {
+    "featured": false,
+    "id": "precision-dance-center-dandridge",
+    "name": "Precision Dance Center of the Arts",
+    "activities": [
+      "Dance",
+      "Cheer"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 2 through adult",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "School-year classes starting in August",
+    "areas": [
+      "Dandridge"
+    ],
+    "location": "880 TN-92 (Old Hwy 92), Dandridge 37725",
+    "description": "Ballet, tap, jazz, hip hop, acro/tumbling and pointe classes plus an award-winning competition team.",
+    "website": "https://www.precisiondancecenterofthearts.com/",
+    "contact": "Contact through the studio website"
+  },
+  {
+    "featured": false,
+    "id": "newport-parks-rec-basketball",
+    "name": "Newport Parks & Recreation – Youth Basketball",
+    "activities": [
+      "Basketball"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Elementary-age boys & girls (booster league for Newport Grammar School)",
+    "seasons": [
+      "Winter"
+    ],
+    "seasonDisplay": "Registration opens early September; evaluations early November",
+    "areas": [
+      "Newport"
+    ],
+    "location": "Newport Community Center, Prospect Ave, Newport 37821",
+    "description": "Open to Newport and Cocke County residents. The $50 fee includes insurance, uniform and game fees, and teams play other elementary booster programs at the Cocke County Rec Center.",
+    "website": "https://www.cityofnewport-tn.com/index.asp?Design=PrintView&SEC=%7B67E828DF-20B6-4638-9A6F-F5F4E54104D3%7D&Type=B_BASIC",
+    "contact": "Register online at newporttn.recdesk.com"
+  },
+  {
+    "featured": false,
+    "id": "newport-parks-rec",
+    "name": "Newport Parks & Recreation – Little League, Football & Aquatics",
+    "activities": [
+      "Parks & Rec",
+      "Baseball/Softball",
+      "Swimming",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Varies by program",
+    "seasons": [
+      "Spring",
+      "Fall",
+      "Year-round"
+    ],
+    "seasonDisplay": "Little League spring/summer, Roosters football fall, aquatics year-round",
+    "areas": [
+      "Newport"
+    ],
+    "location": "Newport Community Center (Prospect Ave) with a regulation gym and Olympic-size indoor pool; Newport City Park",
+    "description": "Home of Smoky Mountain Little League and the Newport Roosters Little League Football program, plus group fitness, aquatic programs and youth activities year-round.",
+    "website": "https://www.cityofnewport-tn.com/index.asp?SEC=E0F5CA3F-8BD8-4B12-9504-8A71BFB59DFC&Type=B_BASIC",
+    "contact": "Newport Parks & Rec office"
+  },
+  {
+    "featured": false,
+    "id": "cocke-county-recreation",
+    "name": "Cocke County Recreation Department & Cocke County United Youth Football",
+    "activities": [
+      "Basketball",
+      "Baseball/Softball",
+      "Flag Football",
+      "Cheer",
+      "Parks & Rec"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Basketball Pre-K–9th grade; football & cheer ages 5–11 (Aug 1 cutoff)",
+    "seasons": [
+      "Winter",
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Basketball Oct–Mar, little league softball in spring, flag football and youth football & cheer in fall",
+    "areas": [
+      "Newport"
+    ],
+    "location": "466 Learning Way, Newport 37821",
+    "description": "The county's main provider of youth athletics, with grade-based recreational basketball (including instructional Pre-K–K), spring softball, fall flag football and the new Cocke County United youth football and cheerleading program. Registration runs through the department's RecDesk site.",
+    "website": "https://www.cockecountytn.gov/recreation-department",
+    "contact": "(423) 623-6769"
+  },
+  {
+    "featured": false,
+    "id": "newport-dance-cheer-academy",
+    "name": "Newport Dance & Cheer Academy (Newport Arts & Athletics)",
+    "activities": [
+      "Dance",
+      "Cheer",
+      "Martial Arts",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "All ages",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Classes through the year",
+    "areas": [
+      "Newport"
+    ],
+    "location": "232 East Broadway, Newport 37821",
+    "description": "Dance, gymnastics, cheerleading, fitness and martial arts instruction for all ages, with a faith-based mission to help students succeed in their passion and in life.",
+    "website": "https://www.newportdancecheeracademyinc.com/",
+    "contact": "(423) 623-4113"
+  },
+  {
+    "featured": false,
+    "id": "cocke-county-4h",
+    "name": "Cocke County 4-H Youth Development (UT Extension)",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Grades 4–12",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "School and community clubs through the year; overnight camps each summer",
+    "areas": [
+      "Newport"
+    ],
+    "location": "Cocke County UT Extension office and county schools",
+    "description": "School 4-H clubs, community clubs, special-interest groups, after-school programs and overnight camps such as Junior Camp, Culinary Camp and Electric Camp.",
+    "website": "https://cocke.tennessee.edu/4-h-youth-development/",
+    "contact": "Cocke County Extension office"
+  },
+  {
+    "featured": false,
+    "id": "cocke-4h-angler-target-smart-camps",
+    "name": "Cocke County 4-H Camps – Angler Adventure & Target Smart",
+    "activities": [
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Angler Adventure grades 4–8; Target Smart grades 4–12",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "seasonDisplay": "Angler Adventure Apr 17–18, 2027; Target Smart May 31–Jun 4, 2027 (registration opens in March)",
+    "areas": [
+      "Newport"
+    ],
+    "location": "4-H overnight camps (see registration brochure for site)",
+    "description": "Hands-on outdoor camps from Cocke County 4-H: an Angler Adventure fishing camp and a Target Smart shooting-safety camp.",
+    "website": "https://cocke.tennessee.edu/4-h-camp/",
+    "contact": "Cocke County Extension office"
+  },
+  {
+    "featured": false,
+    "id": "grainger-county-parks-rec",
+    "name": "Grainger County Parks & Recreation",
+    "activities": [
+      "Parks & Rec",
+      "Basketball"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth basketball ages 4–14 (Pre-K–12th grade); Kids Camp in summer",
+    "seasons": [
+      "Winter",
+      "Summer"
+    ],
+    "seasonDisplay": "Winter basketball; seasonal Kids Camp",
+    "areas": [
+      "Blaine"
+    ],
+    "location": "Grainger County Courthouse, 8095 Rutledge Pike, Rutledge 37861; Grainger County Park near Cherokee Lake",
+    "description": "County recreation department with a youth basketball league (online registration form, boys and girls league charts), a seasonal Kids Camp, pavilions, a playground and community buildings.",
+    "website": "https://graingerparks.com/basketball/",
+    "contact": "(865) 828-9900"
+  },
+  {
+    "featured": false,
+    "id": "grainger-county-4h",
+    "name": "Grainger County 4-H Youth Development (UT Extension)",
+    "activities": [
+      "Other",
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "4-H club ages (see site)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Club meetings through the year; summer 4-H camps",
+    "areas": [
+      "Blaine"
+    ],
+    "location": "Grainger County UT Extension office, Rutledge",
+    "description": "Club meetings, honor club, 4-H camp, livestock and poultry, judging teams and shooting sports run by UT Extension.",
+    "website": "https://grainger.tennessee.edu/4-h-youth-development/",
+    "contact": "Grainger County Extension office"
+  },
+  {
+    "featured": false,
+    "id": "carter-youth-football-cheer",
+    "name": "Carter Youth Football Association (Football, Cheer & Basketball)",
+    "activities": [
+      "Cheer",
+      "Basketball",
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Youth divisions (see site)",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "seasonDisplay": "Football & cheer registration opens in March; basketball registration opens Aug 31",
+    "areas": [
+      "Strawberry Plains"
+    ],
+    "location": "Carter Youth Athletics Association, 1107 Cooper Rd, Strawberry Plains 37871",
+    "description": "Community football and cheer program for the Carter and Strawberry Plains area, with installment plans for football and a winter basketball season.",
+    "website": "https://leagues.bluesombrero.com/Default.aspx?tabid=2066849",
+    "contact": "865-602-8823"
   }
 ];

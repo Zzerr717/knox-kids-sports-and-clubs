@@ -3,7 +3,7 @@
  * Static SEO page generator for https://knoxkidsports.com
  *
  * Reads data/listings.js (and data/sponsors.js for the area and sport banners) and writes:
- *   - <slug>/index.html  for every landing page defined in PAGES below (31 pages)
+ *   - <slug>/index.html  for every landing page defined in PAGES below (39 pages)
  *   - sitemap.xml        for the homepage plus every landing page
  *
  * No dependencies. Run from anywhere:   node scripts/build-seo-pages.js
@@ -413,6 +413,110 @@ const PAGES = [
     filter: ["area", "Sevierville"], match: byArea("Sevierville")
   },
 
+  {
+    slug: "mascot", group: "area", name: "Mascot", chip: "Mascot",
+    h1: "Kids Sports & Clubs in Mascot, TN",
+    title: "Kids Sports & Clubs in Mascot, TN | Youth Sports, Leagues & Activities",
+    description: "Youth sports, leagues and clubs in Mascot, TN and east Knox County: East Knox Youth Sports baseball, softball and basketball, Knox County Parks community leagues, Scouts, Girl Scouts and 4-H.",
+    lead: "Youth leagues and clubs serving Mascot and east Knox County.",
+    intro: [
+      "Mascot families can sign up with East Knox Youth Sports, a volunteer-run association at 9315 Rutledge Pike that offers winter basketball plus spring and fall baseball and softball.",
+      "Knox County Parks & Recreation's community sports partners, Upward Sports church leagues, Great Smoky Mountain Council Scouting, Girl Scouts and Knox County 4-H also serve east Knox County.",
+      "Neighboring Strawberry Plains, Corryton and Carter have more leagues a short drive away."
+    ],
+    filter: ["area", "Mascot"], match: byArea("Mascot")
+  },
+  {
+    slug: "strawberry-plains", group: "area", name: "Strawberry Plains", chip: "Strawberry Plains",
+    h1: "Kids Sports & Clubs in Strawberry Plains, TN",
+    title: "Kids Sports & Clubs in Strawberry Plains, TN | Youth Sports, Leagues & Activities",
+    description: "Youth sports, leagues and clubs in Strawberry Plains, TN: Carter Youth Sports, Carter Youth Football and cheer, AYSO Region 1390 soccer, East Knox Youth Sports, Scouts, Girl Scouts and 4-H.",
+    lead: "Youth leagues, football, cheer and clubs in Strawberry Plains and the Carter community.",
+    intro: [
+      "Strawberry Plains kids can play baseball, softball and basketball with Carter Youth Sports, and football, cheer and basketball with the Carter Youth Football Association on Cooper Road.",
+      "AYSO Region 1390 plays recreational soccer on Strawberry Plains Pike, and East Knox Youth Sports in nearby Mascot adds baseball, softball and basketball.",
+      "Scouting, Girl Scouts, Knox County 4-H, Upward Sports church leagues and Knox County Parks community partners round out the options."
+    ],
+    filter: ["area", "Strawberry Plains"], match: byArea("Strawberry Plains")
+  },
+  {
+    slug: "corryton", group: "area", name: "Corryton", chip: "Corryton",
+    h1: "Kids Sports & Clubs in Corryton, TN",
+    title: "Kids Sports & Clubs in Corryton, TN | Youth Sports, Leagues & Activities",
+    description: "Youth sports, leagues and clubs in Corryton, TN: Gibbs Youth Sports basketball and baseball, AYSO Region 337 Sterchi soccer, Knox County Parks community leagues, Scouts, Girl Scouts and 4-H.",
+    lead: "Youth leagues and clubs serving Corryton, Gibbs and north-east Knox County.",
+    intro: [
+      "Corryton families can join Gibbs Youth Sports on Tazewell Pike, known for a draft-based basketball league that keeps teams balanced, and Gibbs-area baseball through Knox County Parks.",
+      "AYSO Region 337 runs Sterchi Soccer for Halls, Gibbs and Fountain City, and Knox County Parks community partners, Scouts, Girl Scouts and Knox County 4-H also serve the area.",
+      "Neighboring Halls, Powell and Strawberry Plains add more teams and clubs."
+    ],
+    filter: ["area", "Corryton"], match: byArea("Corryton")
+  },
+  {
+    slug: "blaine", group: "area", name: "Blaine", chip: "Blaine",
+    h1: "Kids Sports & Clubs in Blaine, TN",
+    title: "Kids Sports & Clubs in Blaine, TN | Youth Sports, Leagues & Activities",
+    description: "Youth sports, leagues and clubs near Blaine, TN: Grainger County Parks & Recreation basketball and Kids Camp, Grainger County 4-H, Gibbs Youth Sports, Lakeway Soccer, Scouts and Big Ridge State Park.",
+    lead: "Youth sports and clubs for Blaine, Grainger County and the Knox County line.",
+    intro: [
+      "Blaine sits on the Knox and Grainger County line. Grainger County Parks & Recreation runs a youth basketball league for ages 4 to 14 and a seasonal Kids Camp, and Grainger County 4-H offers clubs, camps and shooting sports.",
+      "Gibbs Youth Sports in nearby Corryton, Lakeway Soccer Club and Great Smoky Mountain Council Scouting also serve families in the area.",
+      "Big Ridge State Park's Junior Ranger Camp and the Tennessee BASS Nation youth bass fishing program add outdoor options near Norris Lake and East Tennessee's lakes."
+    ],
+    filter: ["area", "Blaine"], match: byArea("Blaine")
+  },
+  {
+    slug: "dandridge", group: "area", name: "Dandridge", chip: "Dandridge",
+    h1: "Kids Sports & Clubs in Dandridge, TN",
+    title: "Kids Sports & Clubs in Dandridge, TN | Youth Sports, Leagues & Activities",
+    description: "Youth sports, leagues and clubs in Dandridge, TN: Field of Dreams baseball, softball, football and cheer, South Jefferson Little League, Precision Dance Center, Jefferson County 4-H and Scouts.",
+    lead: "Youth leagues, dance and clubs in Dandridge and south Jefferson County.",
+    intro: [
+      "Dandridge's Field of Dreams complex at Grace Shrader Park hosts youth baseball and softball, the Dandridge Broncos football and cheerleading program for ages 5 to 11, and an indoor activity center with basketball and volleyball courts.",
+      "South Jefferson Little League plays at Field of Dreams, Precision Dance Center of the Arts teaches ballet, tap, jazz, hip hop and acro from age 2, and Jefferson County 4-H offers clubs, camps and trap shooting.",
+      "Lakeway Soccer Club, Scouting and Carson-Newman baseball camps in nearby Jefferson City add more choices."
+    ],
+    filter: ["area", "Dandridge"], match: byArea("Dandridge")
+  },
+  {
+    slug: "jefferson-city", group: "area", name: "Jefferson City", chip: "Jefferson City",
+    h1: "Kids Sports & Clubs in Jefferson City, TN",
+    title: "Kids Sports & Clubs in Jefferson City, TN | Youth Sports, Leagues & Activities",
+    description: "Youth sports, leagues and clubs in Jefferson City, TN: city Parks & Recreation tee-ball, basketball and swim lessons, Carson-Newman baseball camps, Jefferson County 4-H, Lakeway Soccer and Scouts.",
+    lead: "Youth sports, swim lessons and clubs in Jefferson City and Jefferson County.",
+    intro: [
+      "Jefferson City Parks & Recreation runs tee-ball, youth basketball and swim lessons out of the Community Center on North Highway 92, which also has an indoor pool.",
+      "Carson-Newman University's baseball staff hosts June youth camps, and Jefferson County 4-H, Lakeway Soccer Club and Great Smoky Mountain Council Scouting serve local families.",
+      "Dandridge to the south and Morristown to the east have more leagues, studios and teams within a short drive."
+    ],
+    filter: ["area", "Jefferson City"], match: byArea("Jefferson City")
+  },
+  {
+    slug: "morristown", group: "area", name: "Morristown", chip: "Morristown",
+    h1: "Kids Sports & Clubs in Morristown, TN",
+    title: "Kids Sports & Clubs in Morristown, TN | Youth Sports, Leagues & Activities",
+    description: "Youth sports, leagues and clubs in Morristown, TN: city Parks & Rec Little League, basketball, flag football and cheer, Lakeway Soccer Club, Morristown Landing swim lessons, martial arts, dance, Boys & Girls Club and 4-H.",
+    lead: "Youth leagues, swim, dance, martial arts and clubs in Morristown and Hamblen County.",
+    intro: [
+      "Morristown Parks & Recreation runs a chartered Little League, youth basketball, co-ed flag football, cheerleading and a Challenger League, with online registration.",
+      "Lakeway Soccer Club offers club and academy soccer, Morristown Landing teaches swim lessons and runs a summer camp, and the Boys & Girls Club has a gym and heated indoor pool.",
+      "Red Dragon Martial Arts, Summit ATA, The Morristown School of Dance Arts and Dance Elite cover martial arts and dance, while Hamblen County 4-H, 4-H shooting sports and Panther Creek State Park add outdoor and club options."
+    ],
+    filter: ["area", "Morristown"], match: byArea("Morristown")
+  },
+  {
+    slug: "newport", group: "area", name: "Newport", chip: "Newport",
+    h1: "Kids Sports & Clubs in Newport, TN",
+    title: "Kids Sports & Clubs in Newport, TN | Youth Sports, Leagues & Activities",
+    description: "Youth sports, leagues and clubs in Newport, TN and Cocke County: Newport Parks & Recreation, Smoky Mountain Little League, Roosters football, Cocke County Recreation, dance and cheer, 4-H and Scouts.",
+    lead: "Youth leagues, dance and clubs in Newport and Cocke County.",
+    intro: [
+      "Newport Parks & Recreation is home to Smoky Mountain Little League, the Newport Roosters Little League Football program and a youth basketball league, and runs the Community Center's gym and indoor pool.",
+      "The Cocke County Recreation Department offers grade-based basketball from Pre-K through 9th grade, spring softball, fall flag football and the new Cocke County United youth football and cheerleading program.",
+      "Newport Dance & Cheer Academy, Cocke County 4-H and its Angler Adventure and Target Smart camps, Lakeway Soccer Club and Great Smoky Mountain Council Scouting round out the choices."
+    ],
+    filter: ["area", "Newport"], match: byArea("Newport")
+  },
   // ===== Seasons & ages =====
   {
     slug: "spring-sports", group: "season", name: "Spring Sports", chip: "Spring",
@@ -515,7 +619,7 @@ function renderCard(item) {
 }
 
 // Banners on the area and activity landing pages (data/sponsors.js):
-//   - 11 area pages: active paid local sponsor, otherwise the fallback Youth Sports Gear banner,
+//   - 19 area pages: active paid local sponsor, otherwise the fallback Youth Sports Gear banner,
 //     with a "Sponsor [Area]" mailto.
 //   - 15 activity pages: active paid sport sponsor, otherwise the sport-specific Dick's / Academy / Amazon
 //     gear banner, with a "Sponsor [Activity]" mailto ("Sport Banner Sponsorship - [Activity]").
