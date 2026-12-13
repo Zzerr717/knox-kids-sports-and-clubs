@@ -906,6 +906,8 @@ function siteHeader() {
     '      <a class="brand" href="/" aria-label="Knox Kids Sports &amp; Clubs home"><img src="/assets/logo.svg" width="36" height="36" alt=""><span class="brand-name">Knox Kids <span>Sports &amp; Clubs</span></span></a>',
     '      <nav class="site-nav" aria-label="Site">',
     '        <a class="nav-link nav-hide-sm" href="/">All programs</a>',
+    '        <a class="nav-link nav-hide-sm" href="/sign-ups/">Sign-ups open</a>',
+    '        <a class="nav-link nav-hide-sm" href="/add-your-program/">Add your program</a>',
     '        <a class="nav-link nav-fav" href="/?mine=1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6s-7.6-4.7-9.4-9.1C1.3 8.3 3.3 4.6 6.9 4.6c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.3 6.9-1.8 4.4-9.4 9.1-9.4 9.1z"/></svg>My list<span class="fav-count" data-fav-count hidden></span></a>',
     "      </nav>",
     "    </div>",
@@ -965,7 +967,7 @@ function footerHtml() {
     '    <div class="wrap footer-inner">',
     '      <div class="footer-brand"><img src="/assets/logo.svg" width="32" height="32" alt=""><div><strong>Knox Kids Sports &amp; Clubs</strong><p>A free, family-run directory of kids sports, clubs and activities around Knoxville and East Tennessee.</p></div></div>',
     "      <p>Program details change often. Always confirm ages, dates and fees with the program before registering. Listings last reviewed " + esc(LASTMOD_LABEL) + ".</p>",
-    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Program submission - " + SITE_NAME) + '">Submit a program</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a></p>',
+    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a></p>',
     '      <p>Questions or corrections? Email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> or <a href="' + REPO_URL + '" rel="noopener noreferrer" target="_blank">suggest it on GitHub</a>.</p>',
     "    </div>",
     "  </footer>",
@@ -1155,3 +1157,5 @@ function main() {
 }
 
 main();
+// Sign-ups page, Add your program page, the index.html form and their sitemap entries.
+require("./build-signup-pages").build({ headHtml, siteHeader, footerHtml, breadcrumbHtml, breadcrumbJsonLd });

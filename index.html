@@ -98,6 +98,7 @@
 }
   </script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="signups.css">
 </head>
 <body>
   <a class="skip-link" href="#results">Skip to listings</a>
@@ -105,7 +106,8 @@
     <div class="wrap site-bar">
       <a class="brand" href="/" aria-label="Knox Kids Sports &amp; Clubs home"><img src="assets/logo.svg" width="36" height="36" alt=""><span class="brand-name">Knox Kids <span>Sports &amp; Clubs</span></span></a>
       <nav class="site-nav" aria-label="Site">
-        <button type="button" class="nav-link nav-hide-sm" data-open-dialog="submit-dialog">Submit a program</button>
+        <a class="nav-link nav-hide-sm" href="sign-ups/">Sign-ups open</a>
+        <button type="button" class="nav-link nav-hide-sm" data-open-dialog="submit-dialog">Add your program</button>
         <button type="button" class="nav-link nav-hide-sm" data-open-dialog="advertise-dialog">Advertise</button>
         <a class="nav-link nav-fav" id="nav-mine" href="/?mine=1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6s-7.6-4.7-9.4-9.1C1.3 8.3 3.3 4.6 6.9 4.6c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.3 6.9-1.8 4.4-9.4 9.1-9.4 9.1z"/></svg>My list<span class="fav-count" data-fav-count hidden></span></a>
       </nav>
@@ -171,6 +173,18 @@
       </div>
     </section>
 
+    <!-- Signing up now: verified registration windows from data/registrations.js, rendered by signups.js -->
+    <section id="signups" class="signups" aria-labelledby="signups-title" hidden>
+      <div class="signups-head">
+        <h2 id="signups-title" class="signups-title"><span class="signups-dot" aria-hidden="true"></span>Signing up now</h2>
+        <a class="signups-all" href="sign-ups/">All sign-ups &amp; deadlines &rarr;</a>
+      </div>
+      <p class="signups-intro">Registration windows checked on each program's official site. Follows your Age, Activity and Area filters.</p>
+      <p class="signups-status" data-signup-status role="status" aria-live="polite"></p>
+      <ul class="signup-grid" data-signup-list></ul>
+      <button type="button" class="btn btn-outline signups-more" data-signup-more hidden>Show more</button>
+    </section>
+
     <div id="list-note" class="list-note" hidden></div>
 
     <!-- Area banner: shown only when an Area filter is selected (see app.js + data/sponsors.js) -->
@@ -187,7 +201,7 @@
         <p id="empty-text">Try removing a filter, picking a nearby area or searching with fewer words.</p>
         <div class="empty-actions">
           <button id="empty-clear" class="btn" type="button">Clear filters</button>
-          <button type="button" class="btn btn-outline" data-open-dialog="submit-dialog">Suggest a program</button>
+          <button type="button" class="btn btn-outline" data-open-dialog="submit-dialog">Don't see your program? Add it free</button>
         </div>
       </div>
     </section>
@@ -259,7 +273,9 @@
       <div class="footer-brand"><img src="assets/logo.svg" width="32" height="32" alt=""><div><strong>Knox Kids Sports &amp; Clubs</strong><p>A free, family-run directory of kids sports, clubs and activities around Knoxville and East Tennessee.</p></div></div>
       <p>Program details change often. Always confirm ages, dates and fees with the program before registering. Listings last reviewed <span id="last-reviewed">December 13, 2026</span>.</p>
       <p class="footer-links">
-        <button type="button" class="footer-link" data-open-dialog="submit-dialog">Submit a Program</button>
+        <a class="footer-link" href="sign-ups/">Sign-ups Open Now</a>
+        <span aria-hidden="true">&middot;</span>
+        <button type="button" class="footer-link" data-open-dialog="submit-dialog">Add Your Program (free)</button>
         <span aria-hidden="true">&middot;</span>
         <button type="button" class="footer-link" data-open-dialog="advertise-dialog">Advertise / Feature Your Program</button>
       </p>
@@ -270,38 +286,37 @@
   <dialog id="submit-dialog" class="inquiry" aria-labelledby="submit-title">
     <div class="inquiry-inner">
       <div class="inquiry-head">
-        <h2 id="submit-title">Submit a Program</h2>
-        <button type="button" class="inquiry-close" data-close-dialog aria-label="Close Submit a Program">&times;</button>
+        <h2 id="submit-title">Add Your Program</h2>
+        <button type="button" class="inquiry-close" data-close-dialog aria-label="Close Add Your Program">&times;</button>
       </div>
-      <p class="inquiry-intro">Run a youth sports program, club or activity in the Knoxville area that isn't listed yet? Or spotted details that need an update? Send it our way and we'll review it for the directory.</p>
-      <form class="inquiry-form" data-compose="submit" novalidate>
-        <div class="field">
-          <label for="submit-name">Program name</label>
-          <input id="submit-name" name="name" type="text" autocomplete="organization">
+      <p class="inquiry-intro">Run a youth sports program, club, camp or activity in the Knoxville area that isn't listed yet? Add it here. Spotted a listing that needs fixing? Use its <strong>Report an update</strong> link. Prefer a full page? <a href="add-your-program/">Open the form on its own page</a>.</p>
+      <!-- program-form:start -->
+      <p class="program-free">Listings are free. We review every submission against your official website before it goes live.</p>
+      <form class="program-form" data-program-form novalidate>
+        <div class="field"><label for="dlg-program">Program name *</label><input id="dlg-program" name="program" type="text" data-required autocomplete="off"></div>
+        <div class="field"><label for="dlg-org">Organization / club</label><input id="dlg-org" name="org" type="text" autocomplete="organization"></div>
+        <div class="field"><label for="dlg-activity">Activity / sport *</label><select id="dlg-activity" name="activity" data-required><option value="">Choose one</option><option value="Soccer">Soccer</option><option value="Baseball/Softball">Baseball/Softball</option><option value="Basketball">Basketball</option><option value="Flag Football">Flag Football</option><option value="Lacrosse">Lacrosse</option><option value="Hockey">Hockey</option><option value="Martial Arts">Martial Arts</option><option value="Swimming">Swimming</option><option value="Dance">Dance</option><option value="Scouts">Scouts</option><option value="Parks &amp; Rec">Parks &amp; Rec</option><option value="Golf">Golf</option><option value="Cheer">Cheer</option><option value="Outdoors">Outdoors</option><option value="Other">Other (clubs, STEM, arts, gymnastics…)</option></select></div>
+        <div class="field"><label for="dlg-activityOther">Sport details</label><input id="dlg-activityOther" name="activityOther" type="text" placeholder="e.g. Rec soccer, competitive cheer"></div>
+        <fieldset><legend>Ages served</legend><div class="program-checks"><label for="dlg-ages-0"><input type="checkbox" id="dlg-ages-0" name="ages" value="3-5"> 3-5</label><label for="dlg-ages-1"><input type="checkbox" id="dlg-ages-1" name="ages" value="6-8"> 6-8</label><label for="dlg-ages-2"><input type="checkbox" id="dlg-ages-2" name="ages" value="9-12"> 9-12</label><label for="dlg-ages-3"><input type="checkbox" id="dlg-ages-3" name="ages" value="13-15"> 13-15</label></div><div class="field"><label for="dlg-ageDetail">Exact ages or grades</label><input id="dlg-ageDetail" name="ageDetail" type="text" placeholder="e.g. Ages 4-14 or Grades K-5"></div></fieldset>
+        <fieldset><legend>Areas served</legend><div class="program-checks"><label for="dlg-areas-0"><input type="checkbox" id="dlg-areas-0" name="areas" value="West Knox"> West Knox</label><label for="dlg-areas-1"><input type="checkbox" id="dlg-areas-1" name="areas" value="Farragut"> Farragut</label><label for="dlg-areas-2"><input type="checkbox" id="dlg-areas-2" name="areas" value="North Knox"> North Knox</label><label for="dlg-areas-3"><input type="checkbox" id="dlg-areas-3" name="areas" value="East Knox"> East Knox</label><label for="dlg-areas-4"><input type="checkbox" id="dlg-areas-4" name="areas" value="City"> Knoxville City</label><label for="dlg-areas-5"><input type="checkbox" id="dlg-areas-5" name="areas" value="Maryville"> Maryville</label><label for="dlg-areas-6"><input type="checkbox" id="dlg-areas-6" name="areas" value="Alcoa"> Alcoa</label><label for="dlg-areas-7"><input type="checkbox" id="dlg-areas-7" name="areas" value="Oak Ridge"> Oak Ridge</label><label for="dlg-areas-8"><input type="checkbox" id="dlg-areas-8" name="areas" value="Powell"> Powell</label><label for="dlg-areas-9"><input type="checkbox" id="dlg-areas-9" name="areas" value="Clinton"> Clinton</label><label for="dlg-areas-10"><input type="checkbox" id="dlg-areas-10" name="areas" value="Sevierville"> Sevierville</label><label for="dlg-areas-11"><input type="checkbox" id="dlg-areas-11" name="areas" value="Mascot"> Mascot</label><label for="dlg-areas-12"><input type="checkbox" id="dlg-areas-12" name="areas" value="Strawberry Plains"> Strawberry Plains</label><label for="dlg-areas-13"><input type="checkbox" id="dlg-areas-13" name="areas" value="Corryton"> Corryton</label><label for="dlg-areas-14"><input type="checkbox" id="dlg-areas-14" name="areas" value="Blaine"> Blaine</label><label for="dlg-areas-15"><input type="checkbox" id="dlg-areas-15" name="areas" value="Dandridge"> Dandridge</label><label for="dlg-areas-16"><input type="checkbox" id="dlg-areas-16" name="areas" value="Jefferson City"> Jefferson City</label><label for="dlg-areas-17"><input type="checkbox" id="dlg-areas-17" name="areas" value="Morristown"> Morristown</label><label for="dlg-areas-18"><input type="checkbox" id="dlg-areas-18" name="areas" value="Newport"> Newport</label></div><div class="field"><label for="dlg-areaOther">Other area</label><input id="dlg-areaOther" name="areaOther" type="text" placeholder="e.g. Halls, Karns, Seymour"></div></fieldset>
+        <fieldset><legend>Seasons</legend><div class="program-checks"><label for="dlg-seasons-0"><input type="checkbox" id="dlg-seasons-0" name="seasons" value="Spring"> Spring</label><label for="dlg-seasons-1"><input type="checkbox" id="dlg-seasons-1" name="seasons" value="Summer"> Summer</label><label for="dlg-seasons-2"><input type="checkbox" id="dlg-seasons-2" name="seasons" value="Fall"> Fall</label><label for="dlg-seasons-3"><input type="checkbox" id="dlg-seasons-3" name="seasons" value="Winter"> Winter</label><label for="dlg-seasons-4"><input type="checkbox" id="dlg-seasons-4" name="seasons" value="Year-round"> Year-round</label></div></fieldset>
+        <div class="field field-full"><label for="dlg-location">Where you play / meet</label><input id="dlg-location" name="location" type="text" placeholder="Park, gym or address"></div>
+        <div class="field"><label for="dlg-website">Official website *</label><input id="dlg-website" name="website" type="url" inputmode="url" placeholder="https://" data-required></div>
+        <div class="field"><label for="dlg-regUrl">Registration link</label><input id="dlg-regUrl" name="regUrl" type="url" inputmode="url" placeholder="https://"></div>
+        <div class="field"><label for="dlg-regOpens">Registration opens</label><input id="dlg-regOpens" name="regOpens" type="date"></div>
+        <div class="field"><label for="dlg-regCloses">Registration deadline</label><input id="dlg-regCloses" name="regCloses" type="date"></div>
+        <div class="field field-full"><label for="dlg-description">Short description</label><textarea id="dlg-description" name="description" rows="3" placeholder="What kids do, skill level, fees or scholarships"></textarea></div>
+        <div class="field"><label for="dlg-contactName">Your name *</label><input id="dlg-contactName" name="contactName" type="text" autocomplete="name" data-required><p class="program-hint">So we can follow up. Not published.</p></div>
+        <div class="field"><label for="dlg-role">Your role</label><input id="dlg-role" name="role" type="text" placeholder="e.g. Coach, director, parent"></div>
+        <div class="field field-full"><label for="dlg-publicContact">Public contact for parents (optional)</label><input id="dlg-publicContact" name="publicContact" type="text" placeholder="Phone, program email or contact page to show on the listing"></div>
+        <div class="program-actions">
+          <a class="btn" data-program-mailto href="mailto:hello@knoxkidsports.com">Email my listing to hello@knoxkidsports.com</a>
+          <button type="button" class="btn btn-outline" data-program-copy>Copy hello@knoxkidsports.com</button>
         </div>
-        <div class="field">
-          <label for="submit-activity">Activity / sport</label>
-          <input id="submit-activity" name="activity" type="text" placeholder="e.g. Soccer, Dance, Robotics">
-        </div>
-        <div class="field">
-          <label for="submit-ages">Ages &amp; season</label>
-          <input id="submit-ages" name="ages" type="text" placeholder="e.g. Ages 6-12, Spring and Fall">
-        </div>
-        <div class="field">
-          <label for="submit-website">Website URL</label>
-          <input id="submit-website" name="website" type="url" inputmode="url" placeholder="https://">
-        </div>
-        <div class="field field-full">
-          <label for="submit-notes">Optional notes</label>
-          <textarea id="submit-notes" name="notes" rows="3" placeholder="Location, registration dates, contact info or corrections"></textarea>
-        </div>
-        <div class="inquiry-actions">
-          <a class="btn" data-mailto href="mailto:hello@knoxkidsports.com">Send to hello@knoxkidsports.com</a>
-          <button type="button" class="btn btn-outline" data-copy="hello@knoxkidsports.com">Copy hello@knoxkidsports.com</button>
-        </div>
-        <p class="copy-status" role="status" aria-live="polite"></p>
-        <p class="inquiry-note">The send button opens your email app with your details filled in. No email app? Copy the address and send from any email account.</p>
+        <p class="program-status" data-program-status role="status" aria-live="polite"></p>
+        <p class="program-note">The button opens your email app with everything filled in, so you can review it and press Send. Nothing is sent or stored by this website.</p>
       </form>
+      <!-- program-form:end -->
     </div>
   </dialog>
 
@@ -356,8 +371,10 @@
   </dialog>
 
   <script src="data/listings.js"></script>
+  <script src="data/registrations.js"></script>
   <script src="data/sponsors.js"></script>
   <script src="favorites.js"></script>
+  <script src="signups.js"></script>
   <script src="app.js"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6babe36c0384481cbdd53ba42824a77b"}'></script>
 </body>

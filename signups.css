@@ -1,0 +1,59 @@
+/* Knox Kids Sports & Clubs – "Signing up now", registration badges and Add your program form.
+   Scoped to .signups / .reg-* / .program-* classes so it layers on top of styles.css. */
+.signups{background:var(--card,#fff);border:1px solid var(--line,#eadfd3);border-radius:var(--radius,14px);padding:1rem 1rem 1.1rem;margin:0 0 1.25rem;box-shadow:0 4px 14px rgba(124,45,18,.06)}
+.signups-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;margin-bottom:.35rem}
+.signups-title{margin:0;font-size:1.3rem;line-height:1.2}
+.signups-title .signups-dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#2b8a3e;margin-right:.45rem;vertical-align:middle;box-shadow:0 0 0 4px #d3f0db}
+.signups-all{font-weight:600;color:var(--orange-dark,#b8420a);text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.signups-all:hover{text-decoration:underline}
+.signups-intro{margin:0 0 .6rem;color:var(--muted,#52606d);font-size:.92rem}
+.signups-status{margin:0 0 .75rem;font-weight:600;font-size:.95rem}
+.signup-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:.75rem}
+.signup-grid > li[hidden]{display:none}
+.signup-card{height:100%;display:flex;flex-direction:column;gap:.35rem;padding:.85rem .9rem;border:1px solid var(--line,#eadfd3);border-radius:12px;background:#fffdfb}
+.signup-top{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem}
+.signup-season{font-size:.78rem;font-weight:600;color:var(--muted,#52606d)}
+.signup-name{margin:0;font-size:1.02rem;line-height:1.25}
+.signup-when{margin:0;font-weight:700;font-size:.9rem;color:#1e6b2e}
+.signup-when.is-urgent{color:#b42318}
+.signup-meta{margin:0;font-size:.82rem;color:var(--muted,#52606d)}
+.signup-note{margin:0;font-size:.85rem}
+.signup-actions{margin-top:auto;padding-top:.3rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem}
+.signup-register{min-height:44px}
+.signup-source{font-size:.78rem;color:var(--muted,#52606d)}
+.signups-more{margin-top:.75rem}
+.reg-badge{display:inline-block;padding:.15rem .6rem;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.01em}
+.reg-open{background:#d3f0db;color:#1e6b2e}
+.reg-closing{background:#fde2e1;color:#b42318}
+.reg-soon{background:#e6eefb;color:#254a8a}
+.card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
+.reg-link{background:#237a35}
+.reg-link:hover{background:#1e6b2e}
+.report-link{font-size:.82rem;color:var(--muted,#52606d);min-height:44px;display:inline-flex;align-items:center}
+.report-link:hover{color:var(--orange-dark,#b8420a)}
+.empty-add{margin-top:.75rem}
+.signups-page-group{margin:0 0 1.5rem}
+.signups-page-group > h2{margin:0 0 .6rem;font-size:1.2rem}
+/* Add your program form */
+.program-form{display:grid;grid-template-columns:1fr;gap:.8rem}
+.program-form fieldset{border:1px solid var(--line,#eadfd3);border-radius:12px;padding:.6rem .8rem .75rem;margin:0;min-width:0}
+.program-form legend{font-size:.8rem;font-weight:700;color:var(--muted,#52606d);padding:0 .3rem}
+.program-form textarea{font:inherit;color:inherit;padding:.5rem .75rem;border:1px solid #cbbfb2;border-radius:10px;background:#fff;width:100%;resize:vertical}
+.program-form [aria-invalid="true"]{border-color:#b42318;box-shadow:0 0 0 2px #fde2e1}
+.program-checks{display:flex;flex-wrap:wrap;gap:.25rem .9rem}
+.program-checks label{display:inline-flex;align-items:center;gap:.4rem;min-height:40px;font-size:.9rem;font-weight:500;color:var(--ink,#1f2933);cursor:pointer}
+.program-checks input{width:1.15rem;height:1.15rem;min-height:0;margin:0;accent-color:var(--orange,#e8590c)}
+.program-hint{margin:.1rem 0 0;font-size:.78rem;color:var(--muted,#52606d)}
+.program-free{margin:0 0 .8rem;padding:.6rem .8rem;border-radius:10px;background:#e3f4e8;color:#1e6b2e;font-size:.9rem;font-weight:600}
+.program-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.program-status{margin:0;min-height:1.2em;font-weight:600;font-size:.9rem}
+.program-note{margin:0;font-size:.82rem;color:var(--muted,#52606d)}
+.page-panel{background:var(--card,#fff);border:1px solid var(--line,#eadfd3);border-radius:var(--radius,14px);padding:1rem;margin:1rem 0 1.5rem}
+@media (min-width:600px){
+  .signup-grid{grid-template-columns:1fr 1fr}
+  .program-form{grid-template-columns:1fr 1fr}
+  .program-form .field-full,.program-form fieldset,.program-actions,.program-status,.program-note{grid-column:1/-1}
+}
+@media (min-width:960px){
+  .signup-grid{grid-template-columns:1fr 1fr 1fr}
+}

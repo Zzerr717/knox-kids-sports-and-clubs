@@ -168,6 +168,8 @@
       actions.appendChild(a);
       card.appendChild(actions);
     }
+    // Registration badge, Register link and "Report an update" (signups.js + data/registrations.js).
+    if (window.KNOX_REG && typeof window.KNOX_REG.decorateCard === "function") window.KNOX_REG.decorateCard(card, item);
     li.appendChild(card);
     return li;
   }
@@ -449,6 +451,8 @@
     els.clear.hidden = filters.length === 0 && !state.mine;
 
     renderAreaBanner();
+    // Keep the "Signing up now" section in sync with the Age / Activity / Area filters.
+    if (window.KNOX_REG && typeof window.KNOX_REG.onFilter === "function") window.KNOX_REG.onFilter(state);
   }
 
   function setFilter(key, value) {
