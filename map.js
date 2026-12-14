@@ -1,6 +1,6 @@
 /* Knox Kids Sports & Clubs – map view (Leaflet + OpenStreetMap tiles). Lazy-loaded by app.js only when Map is opened.
    Pins come from data/geo.js; popups are built by app.js. Nothing about the visitor's location is sent anywhere:
-   the map only ever shows the area around the programs, never recenters on the visitor. */
+   the map recenters on the visitor's home only when they chose a home + radius search; that stays in this browser. */
 (function () {
   "use strict";
   var map = null, cluster = null, userLayer = null, hint = null, hintTimer = null, wheelOn = false;
@@ -9,6 +9,10 @@
   var pinIcon = function () {
     return L.divIcon({ className: "kk-pin", html: "<span></span>", iconSize: [36, 40], iconAnchor: [18, 38], popupAnchor: [0, -34] });
   };
+
+  function homeIcon() {
+    return L.divIcon({ className: "kk-home", html: '<span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></span>', iconSize: [34, 34], iconAnchor: [17, 17] });
+  }
 
   function clusterIcon(c) {
     var n = c.getChildCount();
@@ -62,7 +66,7 @@
     }
   }
 
-  /* opts: { container, pins: [{ item, lat, lng }], buildPopup(item) -> Node, user: { lat, lng, label } | null } */
+  /* opts: { container, pins: [{ item, lat, lng }], buildPopup(item) -> Node, user: { lat, lng, label } | null, radiusMi: number | null } */
   function update(opts) {
     if (!map) init(opts.container);
     map.invalidateSize();
@@ -75,14 +79,22 @@
     });
     cluster.addLayers(markers);
     var bounds = markers.length ? cluster.getBounds() : null;
-    if (bounds) {
+    var homeFrame = !!(opts.user && opts.radiusMi);
+    if (bounds && !homeFrame) {
       if (markers.length === 1) map.setView(bounds.getCenter(), 14);
       else map.fitBounds(bounds.pad(0.12), { maxZoom: 15 });
     }
-    // Show the visitor's spot only when it already falls inside the view; never pan toward it.
-    if (opts.user && bounds && map.getBounds().contains([opts.user.lat, opts.user.lng])) {
-      L.circleMarker([opts.user.lat, opts.user.lng], { radius: 8, color: "#fff", weight: 3, fillColor: "#1c7ed6", fillOpacity: 1, interactive: true })
-        .bindTooltip(opts.user.label || "You are here", { direction: "top" }).addTo(userLayer);
+    var u = opts.user;
+    if (u && opts.radiusMi) {
+      // Home search: always show home and the radius circle, and frame the circle so nothing in range is cut off.
+      L.circle([u.lat, u.lng], { radius: opts.radiusMi * 1609.344, color: "#1c7ed6", weight: 2, opacity: 0.8, fillColor: "#1c7ed6", fillOpacity: 0.07, interactive: false }).addTo(userLayer);
+      L.marker([u.lat, u.lng], { icon: homeIcon(), title: u.label || "Home", alt: "Home: " + (u.label || ""), keyboard: false, zIndexOffset: 800 })
+        .bindTooltip(u.label || "Home", { direction: "top", offset: [0, -14] }).addTo(userLayer);
+      map.fitBounds(L.latLng(u.lat, u.lng).toBounds(opts.radiusMi * 1609.344 * 2).pad(0.04), { maxZoom: 15, animate: false });
+    } else if (u && bounds && map.getBounds().contains([u.lat, u.lng])) {
+      // Distance sort without a radius: show the visitor's spot only when it already falls inside the view; never pan toward it.
+      L.circleMarker([u.lat, u.lng], { radius: 8, color: "#fff", weight: 3, fillColor: "#1c7ed6", fillOpacity: 1, interactive: true })
+        .bindTooltip(u.label || "You are here", { direction: "top" }).addTo(userLayer);
     }
   }
 

@@ -32,7 +32,11 @@ const OVERRIDES = {
   "morristown-school-of-dance-arts": { lat: 36.21315, lng: -83.29781, p: "a" },
   "ut-arboretum-bug-camp": { lat: 35.99385, lng: -84.22047, p: "v" },
   "carter-youth-sports": { lat: 36.02309, lng: -83.72578, p: "v" },
-  "play-tennis-knoxville-junior": { lat: 35.95429, lng: -83.94604, p: "p" }
+  "play-tennis-knoxville-junior": { lat: 35.95429, lng: -83.94604, p: "p" },
+  // Dec 2026 pass: US Census house-number matches for official addresses (OSM only found the street)
+  "knox-county-4h": { lat: 35.96128, lng: -83.91732, p: "p" },
+  "mountain-movement-dance-center": { lat: 35.83834, lng: -83.56253, p: "a" },
+  "g-force-cheer-athletics": { lat: 35.86617, lng: -83.50596, p: "a" }
 };
 const STREET_TYPES = ["primary", "secondary", "tertiary", "residential", "trunk", "administrative"];
 const out = {};

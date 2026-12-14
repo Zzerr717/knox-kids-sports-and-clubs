@@ -475,8 +475,8 @@
   "primary": true
  },
  "powell-levi-recreation": {
-  "query": "Powell Levi Park, Powell, TN",
-  "kind": "venue",
+  "query": "7222 Martingale Dr, Powell, TN 37849",
+  "kind": "address",
   "primary": false
  },
  "clinton-baseball-inc": {
@@ -490,8 +490,8 @@
   "primary": false
  },
  "concord-sailing-center-sail-camp": {
-  "query": "Concord Sailing Center, Knoxville, TN",
-  "kind": "venue",
+  "query": "11600 S Northshore Dr, Knoxville, TN 37922",
+  "kind": "address",
   "primary": false
  },
  "alcoa-duck-pond-fishing-derby": {
@@ -525,7 +525,152 @@
   "primary": true
  },
  "farragut-baseball-inc": {
-  "query": "Farragut Baseball Park, Farragut, TN",
+  "query": "11719 S Northshore Dr, Knoxville, TN 37922",
+  "kind": "address",
+  "primary": false
+ },
+ "tatarus-gymnastics": {
+  "query": "11207 Outlet Dr, Knoxville, TN 37932",
+  "kind": "address",
+  "primary": false
+ },
+ "zoo-knoxville-camps": {
+  "query": "3500 Knoxville Zoo Dr, Knoxville, TN 37914",
+  "kind": "address",
+  "primary": false
+ },
+ "muse-knoxville-camps": {
+  "query": "516 N Beaman St, Knoxville, TN 37914",
+  "kind": "address",
+  "primary": false
+ },
+ "emerald-youth-soccer": {
+  "query": "1014 Heiskell Ave, Knoxville, TN 37921",
+  "kind": "address",
+  "primary": true
+ },
+ "emerald-youth-basketball": {
+  "query": "1014 Heiskell Ave, Knoxville, TN 37921",
+  "kind": "address",
+  "primary": true
+ },
+ "knox-county-4h": {
+  "query": "400 W Main St, Knoxville, TN 37902",
+  "kind": "address",
+  "primary": true
+ },
+ "gsmc-scouting-america": {
+  "query": "1333 Old Weisgarber Rd, Knoxville, TN 37909",
+  "kind": "address",
+  "primary": true
+ },
+ "k2-volleyball": {
+  "query": "3443 Louisville Rd, Louisville, TN 37777",
+  "kind": "address",
+  "primary": false
+ },
+ "summit-ata-morristown": {
+  "query": "2161 W Andrew Johnson Hwy, Morristown, TN 37814",
+  "kind": "address",
+  "primary": false
+ },
+ "mountain-movement-dance-center": {
+  "query": "238 Collier Dr, Sevierville, TN 37862",
+  "kind": "address",
+  "primary": false
+ },
+ "g-force-cheer-athletics": {
+  "query": "1628 Newport Hwy, Sevierville, TN 37876",
+  "kind": "address",
+  "primary": false
+ },
+ "dance-centre-of-oak-ridge": {
+  "query": "105 Broadway Ave, Oak Ridge, TN 37830",
+  "kind": "address",
+  "primary": false
+ },
+ "oak-ridge-playhouse-jr": {
+  "query": "227 Broadway Ave, Oak Ridge, TN 37830",
+  "kind": "address",
+  "primary": false
+ },
+ "resolute-martial-arts-oak-ridge": {
+  "query": "1135 Oak Ridge Turnpike, Oak Ridge, TN 37830",
+  "kind": "address",
+  "primary": false
+ },
+ "joy-of-music-school": {
+  "query": "1209 Euclid Ave, Knoxville, TN 37921",
+  "kind": "address",
+  "primary": true
+ },
+ "anderson-county-4h": {
+  "query": "100 N Main St, Clinton, TN 37716",
+  "kind": "address",
+  "primary": true
+ },
+ "hamblen-county-4h": {
+  "query": "511 W 2nd North St, Morristown, TN 37814",
+  "kind": "address",
+  "primary": true
+ },
+ "hamblen-4h-shooting-sports": {
+  "query": "511 W 2nd North St, Morristown, TN 37814",
+  "kind": "address",
+  "primary": true
+ },
+ "jefferson-county-4h": {
+  "query": "1111 Lake Dr, Dandridge, TN 37725",
+  "kind": "address",
+  "primary": true
+ },
+ "cocke-county-4h": {
+  "query": "141 Western Plaza Way, Newport, TN 37821",
+  "kind": "address",
+  "primary": true
+ },
+ "grainger-county-4h": {
+  "query": "460 Water St, Rutledge, TN 37861",
+  "kind": "address",
+  "primary": true
+ },
+ "blount-county-4h": {
+  "query": "1219 McArthur Rd, Maryville, TN 37804",
+  "kind": "address",
+  "primary": true
+ },
+ "morristown-little-league": {
+  "query": "415 W Louise Ave, Morristown, TN",
+  "kind": "address",
+  "primary": true
+ },
+ "morristown-flag-football": {
+  "query": "415 W Louise Ave, Morristown, TN",
+  "kind": "address",
+  "primary": true
+ },
+ "morristown-parks-rec-cheer": {
+  "query": "415 W Louise Ave, Morristown, TN",
+  "kind": "address",
+  "primary": true
+ },
+ "carson-newman-baseball-camps": {
+  "query": "Carson-Newman University, Jefferson City, TN",
+  "kind": "venue",
+  "primary": false
+ },
+ "orya-baseball-softball": {
+  "query": "Oak Ridge Town Park, Oak Ridge, TN",
+  "kind": "venue",
+  "primary": true
+ },
+ "tgf-knoxville-junior-leagues-camps": {
+  "query": "Concord Park Par 3 Golf Course, Knoxville, TN",
+  "kind": "venue",
+  "primary": true
+ },
+ "clinch-river-tu-kids-fish-free-day": {
+  "query": "Miller Island boat access, Norris, TN",
   "kind": "venue",
   "primary": false
  }

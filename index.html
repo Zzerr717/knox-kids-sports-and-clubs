@@ -173,19 +173,32 @@
         </div>
         <button type="button" id="near-btn" class="near-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span id="near-label">Near me</span></button>
       </div>
-      <p id="near-status" class="near-status" role="status" aria-live="polite" hidden></p>
-      <form id="near-panel" class="near-panel" autocomplete="off" hidden>
-        <p id="near-msg" class="near-msg">Sort programs by distance. Your location stays in your browser and is never sent anywhere.</p>
+      <div id="near-status" class="near-status" hidden>
+        <p id="near-summary" class="near-summary" role="status" aria-live="polite"></p>
+        <div class="near-tools">
+          <label class="near-radius-label" for="near-radius">Distance
+            <select id="near-radius"><option value="0">Any distance</option><option value="5">Within 5 mi</option><option value="10">Within 10 mi</option><option value="15">Within 15 mi</option><option value="25">Within 25 mi</option></select>
+          </label>
+          <button type="button" class="linkish" id="near-change">Change address</button>
+          <button type="button" class="linkish" id="near-forget">Forget my location</button>
+        </div>
+      </div>
+      <form id="near-panel" class="near-panel" autocomplete="on" hidden>
+        <h2 class="near-title">Find programs near home</h2>
+        <p id="near-msg" class="near-msg">Type your street address, ZIP code or town and pick a distance to see every matching program nearby.</p>
         <div class="near-row">
-          <label for="near-where" class="visually-hidden">ZIP code or town</label>
-          <input id="near-where" name="where" type="text" list="near-places" inputmode="text" placeholder="ZIP code or town" autocomplete="postal-code">
+          <label for="near-where" class="visually-hidden">Street address, ZIP code or town</label>
+          <input id="near-where" name="where" type="text" list="near-places" inputmode="text" placeholder="Street address, ZIP or town" autocomplete="street-address">
           <datalist id="near-places"></datalist>
-          <button type="submit" class="btn">Sort by distance</button>
+          <label for="near-radius-in" class="visually-hidden">Distance</label>
+          <select id="near-radius-in" name="radius"><option value="5">Within 5 mi</option><option value="10" selected>Within 10 mi</option><option value="15">Within 15 mi</option><option value="25">Within 25 mi</option><option value="0">Any distance</option></select>
+          <button type="submit" class="btn" id="near-go">Find programs</button>
         </div>
         <div class="near-row near-row-alt">
           <button type="button" class="btn btn-outline" id="near-gps">Use my location</button>
           <button type="button" class="btn btn-ghost" id="near-cancel">Cancel</button>
         </div>
+        <p class="near-privacy">Privacy: ZIP codes, towns and &ldquo;Use my location&rdquo; are worked out on your device. A street address is sent once, only when you press Find programs, to OpenStreetMap&rsquo;s free lookup service to get its map coordinates. We never see or store it. Your spot and distance are remembered only in this browser; &ldquo;Forget my location&rdquo; clears them. If you open the Map, it loads OpenStreetMap tiles for the area around your home.</p>
       </form>
     </section>
     <!-- Signing up now: verified registration windows from data/registrations.js, rendered by signups.js -->
@@ -201,6 +214,15 @@
       <button type="button" class="btn btn-outline signups-more" data-signup-more hidden>Show more</button>
     </section>
 
+    <!-- Weekend Quest: static link card; weekend.js upgrades it to a "This weekend near you" strip when the feed loads -->
+    <section id="weekend" class="weekend" aria-labelledby="weekend-title">
+      <div class="weekend-head">
+        <h2 id="weekend-title" class="weekend-title">Plan your weekend</h2>
+      </div>
+      <p id="weekend-sub" class="weekend-sub">After the game, find family adventures, events and free things to do around Knoxville on Knox Weekend Quest, our sister site.</p>
+      <ul id="weekend-list" class="weekend-list" hidden></ul>
+      <a id="weekend-cta" class="btn btn-outline weekend-cta" href="https://weekend.knoxkidsports.com">Plan this weekend</a>
+    </section>
     <div id="list-note" class="list-note" hidden></div>
 
     <!-- Area banner: shown only when an Area filter is selected (see app.js + data/sponsors.js) -->
@@ -399,6 +421,7 @@
   <script src="favorites.js"></script>
   <script src="signups.js"></script>
   <script src="app.js"></script>
+  <script defer src="weekend.js"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6babe36c0384481cbdd53ba42824a77b"}'></script>
 </body>
 </html>

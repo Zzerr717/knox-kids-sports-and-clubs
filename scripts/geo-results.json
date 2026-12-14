@@ -664,11 +664,6 @@
   "type": "address",
   "source": "census"
  },
- "powell-levi-recreation": {
-  "failed": true,
-  "note": "",
-  "hit": null
- },
  "clinton-baseball-inc": {
   "lat": 36.1114592,
   "lng": -84.1202898,
@@ -677,11 +672,6 @@
   "source": "osm"
  },
  "carter-youth-sports": {
-  "failed": true,
-  "note": "",
-  "hit": null
- },
- "concord-sailing-center-sail-camp": {
   "failed": true,
   "note": "",
   "hit": null
@@ -724,7 +714,220 @@
   "note": "",
   "hit": null
  },
+ "powell-levi-recreation": {
+  "lat": 36.011296029047,
+  "lng": -84.050735217316,
+  "display": "7222 MARTINGALE DR, POWELL, TN, 37849",
+  "type": "address",
+  "source": "census"
+ },
+ "concord-sailing-center-sail-camp": {
+  "lat": 35.8494334,
+  "lng": -84.1511357,
+  "display": "11600, South Northshore Drive, Concord, Knoxville, Knox County, East Tennessee, Tennessee, 37922, United States",
+  "type": "commercial",
+  "source": "osm"
+ },
  "farragut-baseball-inc": {
+  "lat": 35.8477133,
+  "lng": -84.1571534,
+  "display": "11719, South Northshore Drive, Knoxville, Knox County, East Tennessee, Tennessee, 37922, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "tatarus-gymnastics": {
+  "lat": 35.907188843501,
+  "lng": -84.152020613722,
+  "display": "11207 OUTLET DR, KNOXVILLE, TN, 37932",
+  "type": "address",
+  "source": "census"
+ },
+ "zoo-knoxville-camps": {
+  "lat": 35.9979809,
+  "lng": -83.8897769,
+  "display": "Zoo Knoxville, 3500, Knoxville Zoo Drive, Chilhowee Park, Knoxville, Knox County, East Tennessee, Tennessee, 37914, United States",
+  "type": "zoo",
+  "source": "osm"
+ },
+ "muse-knoxville-camps": {
+  "lat": 35.9976865,
+  "lng": -83.8854259,
+  "display": "The Muse Knoxville, 516, North Beaman Street, Chilhowee Park, Knoxville, Knox County, East Tennessee, Tennessee, 37914, United States",
+  "type": "museum",
+  "source": "osm"
+ },
+ "emerald-youth-soccer": {
+  "lat": 35.9900356,
+  "lng": -83.9534576,
+  "display": "1014, Heiskell Avenue, Lonsdale, Coster Yards, Lonsdale, Knoxville, Knox County, East Tennessee, Tennessee, 37921, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "emerald-youth-basketball": {
+  "lat": 35.9900356,
+  "lng": -83.9534576,
+  "display": "1014, Heiskell Avenue, Lonsdale, Coster Yards, Lonsdale, Knoxville, Knox County, East Tennessee, Tennessee, 37921, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "knox-county-4h": {
+  "lat": 35.9598368,
+  "lng": -83.9216927,
+  "display": "Main Street, Knoxville Central Business District, South Waterfront, Fort Sanders, Knoxville, Knox County, East Tennessee, Tennessee, 37902, United States",
+  "type": "secondary",
+  "source": "osm"
+ },
+ "gsmc-scouting-america": {
+  "lat": 35.9490282,
+  "lng": -84.0208319,
+  "display": "1333, Old Weisgarber Road, Dowell Springs, West Hills, Knoxville, Knox County, East Tennessee, Tennessee, 37909, United States",
+  "type": "yes",
+  "source": "osm"
+ },
+ "k2-volleyball": {
+  "lat": 35.8197086,
+  "lng": -84.0555591,
+  "display": "3443, Louisville Road, Pumpkin Center, Louisville, Blount County, East Tennessee, Tennessee, 37777, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "summit-ata-morristown": {
+  "lat": 36.2066733,
+  "lng": -83.3187629,
+  "display": "2161, West Andrew Johnson Highway, Morristown Plaza, Morristown, Hamblen County, East Tennessee, Tennessee, 37814, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "mountain-movement-dance-center": {
+  "lat": 35.8382838,
+  "lng": -83.5703068,
+  "display": "Collier Drive, Sevierville, Sevier County, East Tennessee, Tennessee, 37862, United States",
+  "type": "secondary",
+  "source": "osm"
+ },
+ "g-force-cheer-athletics": {
+  "lat": 35.8639374,
+  "lng": -83.5085686,
+  "display": "1628, Old Newport Highway, Sevierville, Sevier County, East Tennessee, Tennessee, 37876, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "dance-centre-of-oak-ridge": {
+  "lat": 36.0302152,
+  "lng": -84.2373847,
+  "display": "105, Broadway Avenue, Jackson Square, Oak Ridge, Anderson County, East Tennessee, Tennessee, 37830, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "oak-ridge-playhouse-jr": {
+  "lat": 36.0287408,
+  "lng": -84.2398535,
+  "display": "Oak Ridge Playhouse, 227, Broadway Avenue, Jackson Square, Oak Ridge, Anderson County, East Tennessee, Tennessee, 37830, United States",
+  "type": "theatre",
+  "source": "osm"
+ },
+ "resolute-martial-arts-oak-ridge": {
+  "lat": 36.0196851,
+  "lng": -84.2479284,
+  "display": "1135, Oak Ridge Turnpike, Oak Ridge, Anderson County, East Tennessee, Tennessee, 37830, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "joy-of-music-school": {
+  "lat": 35.9648,
+  "lng": -83.9355838,
+  "display": "1209, Euclid Avenue Northwest, Mechanicsville, Knoxville, Knox County, East Tennessee, Tennessee, 37921, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "anderson-county-4h": {
+  "lat": 36.1003823,
+  "lng": -84.1338642,
+  "display": "Anderson County Courthouse, 100, North Main Street, Clinton, Anderson County, East Tennessee, Tennessee, 37716, United States",
+  "type": "courthouse",
+  "source": "osm"
+ },
+ "hamblen-county-4h": {
+  "lat": 36.2125864,
+  "lng": -83.2986276,
+  "display": "511, West 2nd North Street, Morristown Central Business District, Morristown, Hamblen County, East Tennessee, Tennessee, 37814, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "hamblen-4h-shooting-sports": {
+  "lat": 36.2125864,
+  "lng": -83.2986276,
+  "display": "511, West 2nd North Street, Morristown Central Business District, Morristown, Hamblen County, East Tennessee, Tennessee, 37814, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "jefferson-county-4h": {
+  "lat": 36.0186239,
+  "lng": -83.4087089,
+  "display": "1111, Lake Drive, Dandridge, Jefferson County, East Tennessee, Tennessee, 37725, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "cocke-county-4h": {
+  "lat": 35.971896364284,
+  "lng": -83.207918506847,
+  "display": "141 WESTERN PLAZA DR, NEWPORT, TN, 37821",
+  "type": "address",
+  "source": "census"
+ },
+ "grainger-county-4h": {
+  "lat": 36.2806239,
+  "lng": -83.5101932,
+  "display": "460, Water Street, Rutledge, Grainger County, East Tennessee, Tennessee, 37861, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "blount-county-4h": {
+  "lat": 35.7908181,
+  "lng": -83.9583455,
+  "display": "1219, McArthur Road, Vose, Alcoa, Blount County, East Tennessee, Tennessee, 37804, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "morristown-little-league": {
+  "lat": 36.2066622,
+  "lng": -83.2923926,
+  "display": "415, West Louise Avenue, Sherwood-Lincoln Heights, Morristown, Hamblen County, East Tennessee, Tennessee, 37813, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "morristown-flag-football": {
+  "lat": 36.2066622,
+  "lng": -83.2923926,
+  "display": "415, West Louise Avenue, Sherwood-Lincoln Heights, Morristown, Hamblen County, East Tennessee, Tennessee, 37813, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "morristown-parks-rec-cheer": {
+  "lat": 36.2066622,
+  "lng": -83.2923926,
+  "display": "415, West Louise Avenue, Sherwood-Lincoln Heights, Morristown, Hamblen County, East Tennessee, Tennessee, 37813, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "carson-newman-baseball-camps": {
+  "lat": 36.1220632,
+  "lng": -83.4893263,
+  "display": "Carson-Newman University, Branner Avenue, University South - Mountcastle, Jefferson City, Jefferson County, East Tennessee, Tennessee, 37760, United States",
+  "type": "university",
+  "source": "osm"
+ },
+ "orya-baseball-softball": {
+  "failed": true,
+  "note": "",
+  "hit": null
+ },
+ "tgf-knoxville-junior-leagues-camps": {
+  "failed": true,
+  "note": "",
+  "hit": null
+ },
+ "clinch-river-tu-kids-fish-free-day": {
   "failed": true,
   "note": "",
   "hit": null

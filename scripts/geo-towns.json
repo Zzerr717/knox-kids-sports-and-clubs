@@ -17,7 +17,12 @@
   "type": "administrative",
   "d": "Powell, Knox County, East Tennessee, Tennessee, 37849, United States"
  },
- "Halls": null,
+ "Halls": {
+  "lat": 36.08226,
+  "lng": -83.92814,
+  "type": "administrative",
+  "d": "Halls Crossroads, Knox County, East Tennessee, Tennessee, 37938, United States"
+ },
  "Karns": {
   "lat": 35.9820243,
   "lng": -84.1138037,

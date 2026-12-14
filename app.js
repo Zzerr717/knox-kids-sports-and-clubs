@@ -18,7 +18,7 @@
     return a.name.localeCompare(b.name);
   });
 
-  var state = { q: "", age: "", activity: "", season: "", area: "", mine: false, shared: null, view: "list", sort: "" };
+  var state = { q: "", age: "", activity: "", season: "", area: "", mine: false, shared: null, view: "list", sort: "", radius: null, incUnpinned: false };
   var PAGE_SIZE = 24;
   var limit = PAGE_SIZE;
   var FAV = window.KKS_FAV || null;
@@ -59,7 +59,13 @@
     nearCancel: document.getElementById("near-cancel"),
     mapWrap: document.getElementById("map-wrap"),
     mapEl: document.getElementById("map"),
-    mapNote: document.getElementById("map-note")
+    mapNote: document.getElementById("map-note"),
+    nearSummary: document.getElementById("near-summary"),
+    nearRadius: document.getElementById("near-radius"),
+    nearRadiusIn: document.getElementById("near-radius-in"),
+    nearChange: document.getElementById("near-change"),
+    nearForget: document.getElementById("near-forget"),
+    nearGo: document.getElementById("near-go")
   };
 
   // Safe element helper: text is always set via textContent, never innerHTML.
@@ -414,7 +420,20 @@
 
   function render() {
     var results = listings.filter(matches);
-    if (state.sort === "distance" && pos && window.KNOX_GEO) results = sortByDistance(results);
+    lastGeo = null;
+    if (state.sort === "distance" && pos && window.KNOX_GEO) {
+      if (state.radius) {
+        var inRange = [], unpinned = [];
+        results.forEach(function (it) { var d = distanceOf(it); if (d == null) unpinned.push(it); else if (d <= state.radius) inRange.push(it); });
+        lastGeo = { unpinned: unpinned.length, inRange: inRange.length };
+        results = sortByDistance(inRange);
+        if (state.incUnpinned) results = results.concat(unpinned);
+      } else {
+        results = sortByDistance(results);
+        var noPin = results.filter(function (it) { return !pinOf(it); }).length;
+        lastGeo = { unpinned: noPin, inRange: results.length - noPin };
+      }
+    }
     var mapMode = state.view === "map";
     var frag = document.createDocumentFragment();
     if (!mapMode) results.slice(0, limit).forEach(function (item) { frag.appendChild(renderCard(item)); });
@@ -427,6 +446,9 @@
       if (state.mine && !activeFilters().length) {
         els.emptyTitle.textContent = "Nothing saved yet";
         els.emptyText.textContent = "Tap the heart on any program to add it to My list. It's saved on this device, no account needed.";
+      } else if (lastGeo && state.radius) {
+        els.emptyTitle.textContent = "No programs within " + state.radius + " mi";
+        els.emptyText.textContent = "Try a bigger radius or remove a filter." + (lastGeo.unpinned ? " " + lastGeo.unpinned + " matching program" + (lastGeo.unpinned === 1 ? " has" : "s have") + " no map location. Use “Show them” above to include " + (lastGeo.unpinned === 1 ? "it." : "them.") : "");
       } else {
         els.emptyTitle.textContent = "No programs match those filters";
         els.emptyText.textContent = "Try removing a filter, picking a nearby area or searching with fewer words.";
@@ -452,6 +474,7 @@
     ["age", "activity", "season", "area"].forEach(function (k) { els[k].classList.toggle("has-value", !!state[k]); });
     renderNote();
     syncUrl();
+    nearUi();
 
     var filters = activeFilters();
     els.pills.textContent = "";
@@ -739,8 +762,9 @@
   // Leaflet, map.js and data/geo.js are loaded only when Map or Near me is first used, so the homepage stays light.
   // The visitor's location lives only in the "pos" variable (never stored, never sent anywhere).
   var pos = null; // { lat, lng, label }
+  var lastGeo = null; // { unpinned, inRange } for the current distance view, set by render()
   var loaders = {};
-  var V = "?v=1";
+  var V = "?v=2";
 
   function loadOnce(key, make) {
     if (!loaders[key]) {
@@ -871,11 +895,12 @@
       var msg = pins.length
         ? "Showing " + pins.length + " program" + (pins.length === 1 ? "" : "s") + " on the map."
         : "None of these programs has a single fixed location to pin.";
+      if (lastGeo && state.radius && !state.incUnpinned && lastGeo.unpinned) msg += " +" + lastGeo.unpinned + " program" + (lastGeo.unpinned === 1 ? "" : "s") + " without a map location " + (lastGeo.unpinned === 1 ? "isn't" : "aren't") + " shown (tap “Show them” above to list " + (lastGeo.unpinned === 1 ? "it" : "them") + ").";
       if (missing) msg += " " + missing + " program" + (missing === 1 ? "" : "s") + " without a single location (regional, online or multi-site) " + (missing === 1 ? "isn't" : "aren't") + " shown. See them in List view.";
       els.mapNote.textContent = msg;
       els.mapEl.hidden = pins.length === 0;
       if (!pins.length) return;
-      window.KNOX_MAP.update({ container: els.mapEl, pins: pins, buildPopup: buildPopup, user: pos });
+      window.KNOX_MAP.update({ container: els.mapEl, pins: pins, buildPopup: buildPopup, user: state.sort === "distance" ? pos : null, radiusMi: state.sort === "distance" ? state.radius : null });
     }, function () {
       els.mapNote.textContent = "The map couldn't load. Check your connection and try again, or switch back to List.";
     });
@@ -893,22 +918,75 @@
     els.viewMap.addEventListener("click", function () { setView("map", true); });
   }
 
-  // ---- Near me ----
+  // ---- Near me / home search ----
+  // Home + radius are remembered in this browser only (localStorage). The only thing ever sent anywhere is a typed street
+  // address, once, when the visitor presses "Find programs", to OpenStreetMap Nominatim to look up coordinates.
+  var HOME_KEY = "kks.home.v1";
+  var nearKey = "";
+  var NOMINATIM = "https://nominatim.openstreetmap.org/search";
+  var addrCache = {};
+  var lookingUp = false;
+
+  function announceHome() {
+    try { document.dispatchEvent(new CustomEvent("kks:home")); } catch (e) { /* old browsers */ }
+  }
+  window.KNOX_HOME = { get: function () { return pos; } };
+
+  function saveHome() {
+    try {
+      if (!pos) { window.localStorage.removeItem(HOME_KEY); return; }
+      window.localStorage.setItem(HOME_KEY, JSON.stringify({
+        lat: Math.round(pos.lat * 1000) / 1000, lng: Math.round(pos.lng * 1000) / 1000,
+        label: String(pos.label || "home").slice(0, 60), radius: state.radius || 0
+      }));
+    } catch (e) { /* private mode: just don't remember */ }
+  }
+  function restoreHome() {
+    try {
+      var h = JSON.parse(window.localStorage.getItem(HOME_KEY) || "null");
+      if (!h || typeof h.lat !== "number" || typeof h.lng !== "number") return false;
+      if (h.lat < 34 || h.lat > 38 || h.lng < -86 || h.lng > -81) return false;
+      pos = { lat: h.lat, lng: h.lng, label: typeof h.label === "string" && h.label ? h.label.slice(0, 60) : "home" };
+      state.radius = [5, 10, 15, 25].indexOf(h.radius) !== -1 ? h.radius : null;
+      state.sort = "distance";
+      return true;
+    } catch (e) { return false; }
+  }
+
   function nearUi() {
+    if (!els.nearBtn) return;
     var on = state.sort === "distance" && !!pos;
     els.nearBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    els.nearLabel.textContent = on ? "Nearest first" : "Near me";
-    els.nearStatus.textContent = "";
+    var key = on ? [pos.label, state.radius, state.incUnpinned, lastGeo ? lastGeo.unpinned : "", lastGeo ? lastGeo.inRange : ""].join("|") : "off";
+    if (key === nearKey) return;
+    nearKey = key;
+    els.nearSummary.textContent = "";
     if (!on) { els.nearStatus.hidden = true; return; }
-    els.nearStatus.appendChild(document.createTextNode("Closest first, in straight-line miles from " + pos.label + ". Programs with no single location come last. "));
-    var change = el("button", "linkish", "Change");
-    change.type = "button";
-    change.addEventListener("click", function () { openNearPanel("Type a ZIP code or town, or use your location."); });
-    els.nearStatus.appendChild(change);
+    els.nearRadius.value = state.radius ? String(state.radius) : "0";
+    var where = pos.label;
+    var text = state.radius
+      ? "Programs within " + state.radius + " mi of " + where + ", closest first (straight-line miles)."
+      : "Closest first, in straight-line miles from " + where + ".";
+    els.nearSummary.appendChild(document.createTextNode(text));
+    if (lastGeo && lastGeo.unpinned) {
+      var n = lastGeo.unpinned;
+      if (state.radius) {
+        els.nearSummary.appendChild(document.createTextNode(state.incUnpinned
+          ? " Including " + n + " program" + (n === 1 ? "" : "s") + " without a map location (listed last). "
+          : " +" + n + " program" + (n === 1 ? "" : "s") + " without a map location can\u2019t be placed by distance. "));
+        var tog = el("button", "linkish", state.incUnpinned ? "Hide them" : "Show them");
+        tog.type = "button";
+        tog.addEventListener("click", function () { state.incUnpinned = !state.incUnpinned; limit = PAGE_SIZE; render(); });
+        els.nearSummary.appendChild(tog);
+      } else {
+        els.nearSummary.appendChild(document.createTextNode(" " + n + " program" + (n === 1 ? " has" : "s have") + " no map location and come last."));
+      }
+    }
     els.nearStatus.hidden = false;
   }
   function openNearPanel(msg) {
-    els.nearMsg.textContent = msg || "Sort programs by distance. Your location stays in your browser and is never sent anywhere.";
+    els.nearMsg.textContent = msg || "Type your street address, ZIP code or town and pick a distance to see every matching program nearby.";
+    els.nearRadiusIn.value = state.radius ? String(state.radius) : (pos ? "0" : "10");
     els.nearPanel.hidden = false;
     ensureGeo().then(fillPlaces, function () {});
     els.nearWhere.focus();
@@ -920,27 +998,31 @@
     placesFilled = true;
     Object.keys(window.KNOX_GEO.towns).forEach(function (t) { var o = document.createElement("option"); o.value = t; els.nearPlaces.appendChild(o); });
   }
-  function usePosition(p) {
+  function usePosition(p, radius) {
     pos = p;
     state.sort = "distance";
+    if (radius !== undefined) state.radius = radius;
+    state.incUnpinned = false;
     limit = PAGE_SIZE;
     closeNearPanel();
-    nearUi();
+    saveHome();
     render();
+    announceHome();
   }
+  function panelRadius() { var v = parseInt(els.nearRadiusIn.value, 10); return v > 0 ? v : null; }
+
   function requestLocation() {
-    if (!navigator.geolocation) { openNearPanel("Your browser can't share a location. Type a ZIP code or pick a town instead."); return; }
-    els.nearStatus.textContent = "Finding your location\u2026 (it stays in your browser)";
-    els.nearStatus.hidden = false;
+    if (!navigator.geolocation) { openNearPanel("Your browser can't share a location. Type an address, ZIP code or town instead."); return; }
+    els.nearMsg.textContent = "Finding your location\u2026 (it stays in your browser)";
+    var radius = panelRadius();
     var geoReady = ensureGeo();
     // Called directly from the tap so the browser's permission prompt is allowed.
     navigator.geolocation.getCurrentPosition(function (p) {
-      geoReady.then(function () { usePosition({ lat: p.coords.latitude, lng: p.coords.longitude, label: "your location" }); }, function () { openNearPanel("Couldn't load distances. Check your connection and try again."); });
+      geoReady.then(function () { usePosition({ lat: p.coords.latitude, lng: p.coords.longitude, label: "your location" }, radius); }, function () { openNearPanel("Couldn't load distances. Check your connection and try again."); });
     }, function (err) {
-      nearUi();
       openNearPanel(err && err.code === 1
-        ? "Location sharing is off, which is fine. Type a ZIP code or pick a town instead."
-        : "Couldn't find your location. Type a ZIP code or pick a town instead.");
+        ? "Location sharing is off, which is fine. Type an address, ZIP code or town instead."
+        : "Couldn't find your location. Type an address, ZIP code or town instead.");
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
   }
   function lookupPlace(text) {
@@ -951,24 +1033,73 @@
     var key = Object.keys(geo.towns).filter(function (k) { return k.toLowerCase() === t.toLowerCase(); })[0];
     return key ? { lat: geo.towns[key][0], lng: geo.towns[key][1], label: key } : null;
   }
+  // Street addresses only: one request per explicit submit, limited to East Tennessee and the US (Nominatim usage policy:
+  // no autocomplete, no bulk use, results cached for the session).
+  function geocodeAddress(text) {
+    var q = text.trim().replace(/\s+/g, " ").slice(0, 120);
+    var ck = q.toLowerCase();
+    if (addrCache[ck]) return Promise.resolve(addrCache[ck]);
+    if (!window.fetch) return Promise.reject(new Error("nofetch"));
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 10000) : 0;
+    var url = NOMINATIM + "?format=jsonv2&limit=1&countrycodes=us&bounded=1&viewbox=-84.8,36.5,-82.4,35.2&q=" + encodeURIComponent(q);
+    return fetch(url, { headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined, referrerPolicy: "strict-origin-when-cross-origin" })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (j) {
+        clearTimeout(timer);
+        var hit = j && j[0];
+        var lat = hit ? parseFloat(hit.lat) : NaN, lng = hit ? parseFloat(hit.lon) : NaN;
+        if (!isFinite(lat) || !isFinite(lng)) return null;
+        var label = q.length > 40 ? q.slice(0, 38) + "\u2026" : q;
+        var p = { lat: lat, lng: lng, label: label };
+        addrCache[ck] = p;
+        return p;
+      }, function (e) { clearTimeout(timer); throw e; });
+  }
+  function setLookingUp(on) {
+    lookingUp = on;
+    els.nearGo.disabled = on;
+    els.nearGo.textContent = on ? "Looking up\u2026" : "Find programs";
+  }
+
   if (els.nearBtn) {
     els.nearBtn.addEventListener("click", function () {
-      if (state.sort === "distance") { state.sort = ""; nearUi(); render(); return; }
-      if (pos) { usePosition(pos); return; }
-      requestLocation();
+      if (state.sort === "distance") { state.sort = ""; render(); announceHome(); return; }
+      if (pos) { ensureGeo().then(function () { usePosition(pos); }, function () { openNearPanel("Couldn't load distances. Check your connection and try again."); }); return; }
+      openNearPanel();
     });
     els.nearGps.addEventListener("click", requestLocation);
-    els.nearCancel.addEventListener("click", function () { closeNearPanel(); nearUi(); });
+    els.nearCancel.addEventListener("click", function () { closeNearPanel(); });
+    els.nearChange.addEventListener("click", function () { openNearPanel(); });
+    els.nearForget.addEventListener("click", function () {
+      pos = null; state.sort = ""; state.radius = null; state.incUnpinned = false;
+      saveHome(); limit = PAGE_SIZE; render(); announceHome();
+    });
+    els.nearRadius.addEventListener("change", function () {
+      state.radius = parseInt(els.nearRadius.value, 10) || null;
+      state.incUnpinned = false; limit = PAGE_SIZE; saveHome(); render();
+    });
     els.nearPanel.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (lookingUp) return;
       var text = els.nearWhere.value;
-      if (!text.trim()) { els.nearMsg.textContent = "Type a ZIP code or town first."; return; }
+      if (!text.trim()) { els.nearMsg.textContent = "Type a street address, ZIP code or town first."; return; }
+      var radius = panelRadius();
+      setLookingUp(true);
       ensureGeo().then(function () {
         var p = lookupPlace(text);
-        if (p) usePosition(p);
-        else els.nearMsg.textContent = "We don't have \u201c" + text.trim().slice(0, 40) + "\u201d. Try an East Tennessee ZIP code or pick a town from the list.";
-      }, function () { els.nearMsg.textContent = "Couldn't load distances. Check your connection and try again."; });
+        if (p) { setLookingUp(false); usePosition(p, radius); return; }
+        return geocodeAddress(text).then(function (hit) {
+          setLookingUp(false);
+          if (hit) usePosition(hit, radius);
+          else els.nearMsg.textContent = "We couldn\u2019t find \u201c" + text.trim().slice(0, 40) + "\u201d in East Tennessee. Add the town (for example \u201c123 Main St, Maryville\u201d) or use a ZIP code.";
+        });
+      }).catch(function () {
+        setLookingUp(false);
+        els.nearMsg.textContent = "Couldn\u2019t look that address up right now. A ZIP code or town works without a lookup, or try again in a moment.";
+      });
     });
+    if (restoreHome()) ensureGeo().then(function () { render(); announceHome(); }, function () {});
   }
 
   render();
