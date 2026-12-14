@@ -204,7 +204,7 @@ function legacyShell(o) {
     '  <footer class="footer">',
     '    <div class="wrap">',
     "      <p>Program details change often. Always confirm ages, dates and fees with the program before registering.</p>",
-    '      <p class="footer-links"><a href="../">All programs</a> <span aria-hidden="true">&middot;</span> <a href="../sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="../add-your-program/">Add your program (free)</a></p>',
+    '      <p class="footer-links"><a href="../">All programs</a> <span aria-hidden="true">&middot;</span> <a href="../sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="../add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://weekend.knoxkidsports.com">Weekend Quest: family adventures &amp; points</a></p>',
     '      <p>Questions or corrections? Email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a>.</p>",
     "    </div>",
     "  </footer>",
