@@ -14,6 +14,7 @@
   var AGE_RANGES = { "3-5": [3, 5], "6-8": [6, 8], "9-12": [9, 12], "13-15": [13, 15] };
   var root = document.getElementById("weekend");
   if (!root) return;
+  root.hidden = false; // shown after signups.js has laid out the page above it, so nothing shifts
   var listEl = document.getElementById("weekend-list");
   var titleEl = document.getElementById("weekend-title");
   var subEl = document.getElementById("weekend-sub");
