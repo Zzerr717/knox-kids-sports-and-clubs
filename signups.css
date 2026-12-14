@@ -20,7 +20,7 @@
 .signup-note{margin:0;font-size:.85rem}
 .signup-actions{margin-top:auto;padding-top:.3rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem}
 .signup-register{min-height:44px}
-.signup-source{font-size:.78rem;color:var(--muted,#52606d)}
+.signup-source{display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem;font-size:.78rem;color:var(--muted,#52606d)}
 .signups-more{margin-top:.75rem}
 .reg-badge{display:inline-block;padding:.15rem .6rem;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.01em}
 .reg-open{background:#d3f0db;color:#1e6b2e}
