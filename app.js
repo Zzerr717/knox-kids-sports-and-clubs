@@ -45,9 +45,6 @@
     navMine: document.getElementById("nav-mine"),
     note: document.getElementById("list-note"),
     filters: document.getElementById("filters"),
-    toggle: document.getElementById("filter-toggle"),
-    filterCount: document.getElementById("filter-count"),
-    filterDone: document.getElementById("filter-done"),
     stat: document.getElementById("stat-programs")
   };
 
@@ -427,9 +424,7 @@
       ? "All " + total + " programs"
       : results.length + " of " + total + " programs";
     if (els.mine) els.mine.setAttribute("aria-pressed", state.mine ? "true" : "false");
-    if (els.filterDone) els.filterDone.textContent = results.length ? "Show " + results.length + " program" + (results.length === 1 ? "" : "s") : "No matches yet";
     var selected = ["age", "activity", "season", "area"].filter(function (k) { return !!state[k]; }).length;
-    if (els.filterCount) { els.filterCount.textContent = selected ? String(selected) : ""; els.filterCount.hidden = !selected; }
     ["age", "activity", "season", "area"].forEach(function (k) { els[k].classList.toggle("has-value", !!state[k]); });
     renderNote();
     syncUrl();
@@ -505,30 +500,6 @@
   });
   if (FAV) FAV.onChange(function () { if (state.mine) render(); else renderNote(); });
 
-  // ---- Collapsible filters on phones ----
-  var narrow = window.matchMedia ? window.matchMedia("(max-width: 699px)") : null;
-  function setOpen(open) {
-    if (!els.filters) return;
-    els.filters.classList.toggle("is-open", open);
-    if (els.toggle) els.toggle.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-  function applyLayout() {
-    if (!els.filters) return;
-    var collapsible = !!(narrow && narrow.matches);
-    els.filters.classList.toggle("is-collapsible", collapsible);
-    setOpen(!collapsible);
-  }
-  applyLayout();
-  if (narrow) {
-    if (narrow.addEventListener) narrow.addEventListener("change", applyLayout);
-    else if (narrow.addListener) narrow.addListener(applyLayout);
-  }
-  if (els.toggle) els.toggle.addEventListener("click", function () { setOpen(!els.filters.classList.contains("is-open")); });
-  if (els.filterDone) els.filterDone.addEventListener("click", function () {
-    setOpen(false);
-    var results = document.getElementById("results");
-    if (results) results.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
   if (els.stat) els.stat.textContent = String(listings.length);
   els.clear.addEventListener("click", clearAll);
   els.emptyClear.addEventListener("click", clearAll);

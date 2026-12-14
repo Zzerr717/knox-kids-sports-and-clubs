@@ -8,7 +8,7 @@ A simple, zero-build directory of kids sports, clubs and activities in the Knoxv
 | --- | --- |
 | `index.html` | Page markup (header, filters, results, footer) |
 | `styles.css` | Mobile-first styling |
-| `app.js` | Filtering, search, "Show more" paging, My list view, collapsible phone filters and safe DOM rendering (vanilla JS) |
+| `app.js` | Filtering, search, "Show more" paging, My list view, always-visible filters (search + a 2×2 grid of selects on phones) and safe DOM rendering (vanilla JS) |
 | `favorites.js` | "My list" hearts shared by every page (localStorage, no account). Exposes `window.KKS_FAV` |
 | `assets/` | Logo (`logo.svg`), favicons, app icons and the 1200×630 share image `og-image.png` (source: `assets/src/og-image.html`) |
 | `404.html` | Friendly not-found page (GitHub Pages serves it automatically) |
