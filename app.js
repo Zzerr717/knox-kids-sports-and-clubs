@@ -475,6 +475,7 @@
     renderNote();
     syncUrl();
     nearUi();
+    if (state.age !== lastAge) { lastAge = state.age; announceHome(); }
 
     var filters = activeFilters();
     els.pills.textContent = "";
@@ -762,6 +763,7 @@
   // Leaflet, map.js and data/geo.js are loaded only when Map or Near me is first used, so the homepage stays light.
   // The visitor's location lives only in the "pos" variable (never stored, never sent anywhere).
   var pos = null; // { lat, lng, label }
+  var lastAge = "";
   var lastGeo = null; // { unpinned, inRange } for the current distance view, set by render()
   var loaders = {};
   var V = "?v=2";
@@ -930,7 +932,7 @@
   function announceHome() {
     try { document.dispatchEvent(new CustomEvent("kks:home")); } catch (e) { /* old browsers */ }
   }
-  window.KNOX_HOME = { get: function () { return pos; } };
+  window.KNOX_HOME = { get: function () { return pos; }, age: function () { return state.age; } };
 
   function saveHome() {
     try {

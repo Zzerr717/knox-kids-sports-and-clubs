@@ -1,79 +1,92 @@
 /* Knox Kids Sports & Clubs – "This weekend near you" strip.
-   Reads the public Knox Weekend Quest feed at runtime (https://weekend.knoxkidsports.com/data/weekend.json, CORS-open) and shows
-   a few upcoming picks that link out to Weekend Quest. Nothing from that site is copied into this repo. If the feed is missing,
-   empty or fails, the static "Plan your weekend" link card in index.html stays as it is.
-   The visitor's home (when set in Near me) is read from window.KNOX_HOME and never sent anywhere. */
+   Reads the public Knox Weekend Quest feed at runtime (https://weekend.knoxkidsports.com/data/weekend.json, CORS-open, owned by
+   the Weekend Quest site) and shows a few picks that link out to Weekend Quest: events that overlap the coming Saturday-Sunday
+   and activities that are in season now. Nothing from that site is copied into this repo. If the feed is missing, empty or
+   fails, the static "Plan your weekend" link card in index.html stays as it is.
+   Feed item fields used: type (event|activity), title, url, dates {start,end,display,tba,recurring} (events), months_in_season
+   (activities), town, area, lat, lng (null = no pin), age_min, age_max, cost_tier, setting, category.
+   The visitor's home and Age filter come from window.KNOX_HOME (set by app.js) and are never sent anywhere. */
 (function () {
   "use strict";
   var SITE = "https://weekend.knoxkidsports.com";
   var FEED = SITE + "/data/weekend.json";
-  var MAX = 6;
+  var MAX_EVENTS = 3, MAX = 6;
+  var AGE_RANGES = { "3-5": [3, 5], "6-8": [6, 8], "9-12": [9, 12], "13-15": [13, 15] };
   var root = document.getElementById("weekend");
   if (!root) return;
   var listEl = document.getElementById("weekend-list");
   var titleEl = document.getElementById("weekend-title");
   var subEl = document.getElementById("weekend-sub");
   var ctaEl = document.getElementById("weekend-cta");
-  var items = null;
+  var raw = null; // normalized feed items
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined && text !== null) n.textContent = text; return n; }
-  function pick(o, keys) { for (var i = 0; i < keys.length; i++) { var v = o[keys[i]]; if (v !== undefined && v !== null && v !== "") return v; } return null; }
   function num(v) { if (v === null || v === undefined || v === "") return null; var n = typeof v === "number" ? v : parseFloat(v); return isFinite(n) ? n : null; }
   function str(v) { return typeof v === "string" ? v.trim() : (typeof v === "number" ? String(v) : ""); }
-  function httpsUrl(u) {
-    try { var x = new URL(u, SITE); return x.protocol === "https:" ? x.href : null; } catch (e) { return null; }
+  function wqUrl(u) {
+    try { var x = new URL(u, SITE); return x.protocol === "https:" && /(^|\.)knoxkidsports\.com$/.test(x.hostname) ? x.href : SITE; } catch (e) { return SITE; }
   }
-  function toDate(v) {
+  function toDay(v) { // "YYYY-MM-DD" -> local noon, so timezone shifts never change the day
     if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}/.test(v)) return null;
-    var d = /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + "T12:00:00") : new Date(v);
+    var d = new Date(v.slice(0, 10) + "T12:00:00");
     return isNaN(d.getTime()) ? null : d;
   }
-  function fmtDay(d) { return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); }
+  function fmtDay(d) { return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
 
-  // Accepts a bare array or an object that wraps one (items / events / adventures / activities / ...).
   function listFrom(json) {
     if (Array.isArray(json)) return json;
-    if (json && typeof json === "object") {
-      var keys = ["items", "events", "adventures", "activities", "picks", "entries", "results", "data"];
-      for (var i = 0; i < keys.length; i++) if (Array.isArray(json[keys[i]])) return json[keys[i]];
-    }
+    if (json && typeof json === "object" && Array.isArray(json.items)) return json.items;
     return [];
   }
-
-  function normalize(raw) {
-    if (!raw || typeof raw !== "object") return null;
-    var title = str(pick(raw, ["title", "name"]));
+  function normalize(r) {
+    if (!r || typeof r !== "object") return null;
+    var title = str(r.title || r.name);
     if (!title) return null;
-    var out = { title: title.slice(0, 120) };
-    out.url = httpsUrl(str(pick(raw, ["url", "link", "href"])) || SITE) || SITE;
-    var dates = pick(raw, ["dates", "date", "when", "start"]);
-    var start = null, end = null, text = "";
-    if (typeof dates === "string") { text = dates; start = toDate(dates); }
-    else if (Array.isArray(dates)) { text = dates.map(str).filter(Boolean).slice(0, 2).join(", "); start = toDate(str(dates[0])); end = toDate(str(dates[dates.length - 1])); }
-    else if (dates && typeof dates === "object") { start = toDate(str(dates.start || dates.from)); end = toDate(str(dates.end || dates.to)) || start; text = str(dates.text || dates.label || dates.display); }
-    var ps = toDate(str(pick(raw, ["startDate", "start_date", "starts", "start"]))); if (ps && !start) start = ps;
-    var pe = toDate(str(pick(raw, ["endDate", "end_date", "ends", "end"]))); if (pe) end = pe;
-    if (!end) end = start;
-    if (!text && start) text = fmtDay(start) + (end && end.getTime() !== start.getTime() ? " \u2013 " + fmtDay(end) : "");
-    out.dates = text.slice(0, 60); out.start = start; out.end = end;
-    out.town = str(pick(raw, ["town", "city", "area", "location"])).slice(0, 40);
-    var lat = num(pick(raw, ["lat", "latitude"])), lng = num(pick(raw, ["lng", "lon", "long", "longitude"]));
-    var loc = raw.location && typeof raw.location === "object" ? raw.location : (raw.coords && typeof raw.coords === "object" ? raw.coords : null);
-    if (loc && lat === null) { lat = Array.isArray(loc) ? num(loc[0]) : num(pick(loc, ["lat", "latitude"])); lng = Array.isArray(loc) ? num(loc[1]) : num(pick(loc, ["lng", "lon", "longitude"])); }
-    out.lat = lat !== null && lat >= -90 && lat <= 90 ? lat : null;
-    out.lng = lng !== null && lng >= -180 && lng <= 180 ? lng : null;
-    if (out.lat === null || out.lng === null) { out.lat = null; out.lng = null; }
-    var ages = pick(raw, ["ageRange", "age_range", "ages", "age"]);
-    if (Array.isArray(ages)) ages = ages.length === 2 && num(ages[0]) !== null ? ages[0] + "\u2013" + ages[1] : ages.join(", ");
-    else if (ages && typeof ages === "object") ages = (ages.min !== undefined ? ages.min : "") + "\u2013" + (ages.max !== undefined ? ages.max : "");
-    out.ages = str(ages).slice(0, 24);
-    var cost = pick(raw, ["cost", "price", "priceLabel"]);
-    out.cost = typeof cost === "number" ? (cost === 0 ? "Free" : "$" + cost) : str(cost).slice(0, 30);
-    var setting = pick(raw, ["indoorOutdoor", "indoor_outdoor", "setting", "venue_type"]);
-    if (setting === null) { if (raw.outdoor === true) setting = "Outdoor"; else if (raw.indoor === true) setting = "Indoor"; }
-    out.setting = str(setting).slice(0, 20);
-    out.kind = str(pick(raw, ["category", "type"])).slice(0, 24);
-    return out;
+    var o = { title: title.slice(0, 120), type: r.type === "event" ? "event" : "activity", url: wqUrl(str(r.url)) };
+    var dates = r.dates && typeof r.dates === "object" ? r.dates : null;
+    o.start = dates ? toDay(dates.start) : null;
+    o.end = dates ? (toDay(dates.end) || o.start) : null;
+    o.dateText = dates ? str(dates.display || (dates.recurring ? dates.recurring : "")).slice(0, 80) : "";
+    o.months = Array.isArray(r.months_in_season) ? r.months_in_season.map(num).filter(function (m) { return m !== null; }) : null;
+    o.town = str(r.town || r.area).slice(0, 40);
+    var lat = num(r.lat), lng = num(r.lng);
+    o.lat = lat !== null && lng !== null && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180 ? lat : null;
+    o.lng = o.lat === null ? null : lng;
+    o.ageMin = num(r.age_min); o.ageMax = num(r.age_max);
+    var tier = str(r.cost_tier);
+    o.cost = tier === "free" ? "Free" : (tier === "$" || tier === "$$" ? tier : "");
+    var set = str(r.setting);
+    o.setting = set === "both" ? "Indoor & outdoor" : cap(set);
+    o.kind = str(r.category).slice(0, 24);
+    return o;
+  }
+
+  // The weekend we are planning: today's Sat-Sun if it is the weekend, otherwise the coming one.
+  function weekendSpan() {
+    var now = new Date(); now.setHours(12, 0, 0, 0);
+    var dow = now.getDay(); // 0 Sun .. 6 Sat
+    var sat = new Date(now.getTime());
+    if (dow === 0) sat.setDate(sat.getDate() - 1);
+    else if (dow !== 6) sat.setDate(sat.getDate() + (6 - dow));
+    var sun = new Date(sat.getTime()); sun.setDate(sun.getDate() + 1);
+    return { sat: sat, sun: sun, month: sat.getMonth() + 1 };
+  }
+  function ageOk(x, age) {
+    var rg = AGE_RANGES[age];
+    if (!rg) return true;
+    if (x.ageMin !== null && x.ageMin > rg[1]) return false;
+    if (x.ageMax !== null && x.ageMax < rg[0]) return false;
+    return true;
+  }
+  function day(d) { return d.getTime(); }
+  function eligible(x, span, age) {
+    if (!ageOk(x, age)) return false;
+    if (x.type === "event") {
+      if (!x.start) return true; // recurring or to-be-announced: shown with its own date text
+      return day(x.start) <= day(span.sun) && day(x.end || x.start) >= day(span.sat);
+    }
+    return !x.months || !x.months.length || x.months.indexOf(span.month) !== -1;
   }
 
   function miles(a, b) {
@@ -85,42 +98,50 @@
   }
   function fmtMi(d) { return d < 0.1 ? "<0.1 mi" : (d < 10 ? d.toFixed(1) : String(Math.round(d))) + " mi"; }
 
-  // Prefer what is on in the next ~10 days; if nothing there, show the next upcoming picks. Undated items are kept.
-  function chooseUpcoming(list) {
-    var now = new Date(); now.setHours(0, 0, 0, 0);
-    var horizon = new Date(now.getTime() + 10 * 86400000);
-    var upcoming = list.filter(function (x) { var last = x.end || x.start; return !last || last.getTime() + 86400000 > now.getTime(); });
-    var soon = upcoming.filter(function (x) { return !x.start || x.start.getTime() < horizon.getTime(); });
-    return soon.length ? soon : upcoming;
+  function order(rows, homeSet) {
+    // Dated events first, then recurring/TBA; nearest first when a home is set (no-coordinate items keep feed order, last).
+    rows.sort(function (a, b) {
+      if (homeSet) { var da = a.d === null ? Infinity : a.d, db = b.d === null ? Infinity : b.d; if (da !== db) return da - db; }
+      else if ((a.x.start ? 0 : 1) !== (b.x.start ? 0 : 1)) return (a.x.start ? 0 : 1) - (b.x.start ? 0 : 1);
+      return a.i - b.i;
+    });
+    return rows;
   }
 
   function render() {
-    if (!items || !items.length) return;
-    var homeSet = !!(window.KNOX_HOME && window.KNOX_HOME.get && window.KNOX_HOME.get());
-    var rows = items.map(function (x, i) { return { x: x, i: i, d: miles(x.lat, x.lng) }; });
-    if (homeSet) rows.sort(function (a, b) { var da = a.d === null ? Infinity : a.d, db = b.d === null ? Infinity : b.d; return da !== db ? da - db : a.i - b.i; });
+    if (!raw) return;
+    var home = window.KNOX_HOME && window.KNOX_HOME.get && window.KNOX_HOME.get();
+    var age = window.KNOX_HOME && window.KNOX_HOME.age ? window.KNOX_HOME.age() : "";
+    var span = weekendSpan();
+    var rows = [];
+    raw.forEach(function (x, i) { if (eligible(x, span, age)) rows.push({ x: x, i: i, d: miles(x.lat, x.lng) }); });
+    var events = order(rows.filter(function (r) { return r.x.type === "event"; }), !!home).slice(0, MAX_EVENTS);
+    var acts = order(rows.filter(function (r) { return r.x.type !== "event"; }), !!home).slice(0, MAX - events.length);
+    var shown = events.concat(acts);
+    if (!shown.length) { root.classList.remove("has-feed"); listEl.hidden = true; return; }
     listEl.textContent = "";
-    rows.slice(0, MAX).forEach(function (row) {
+    shown.forEach(function (row) {
       var x = row.x;
       var li = el("li", "wk-item");
       var a = el("a", "wk-card");
       a.href = x.url; a.target = "_blank"; a.rel = "noopener noreferrer";
       var top = el("div", "wk-top");
-      if (x.kind) top.appendChild(el("span", "badge badge-activity", x.kind));
+      top.appendChild(el("span", "badge badge-activity", x.type === "event" ? "Event" : "Activity"));
       if (row.d !== null) top.appendChild(el("span", "badge badge-dist", fmtMi(row.d)));
-      if (top.childNodes.length) a.appendChild(top);
+      a.appendChild(top);
       a.appendChild(el("h3", "wk-name", x.title));
-      var meta = [x.dates, x.town].filter(Boolean).join(" \u00b7 ");
+      var meta = [x.type === "event" ? x.dateText : "", x.town].filter(Boolean).join(" \u00b7 ");
       if (meta) a.appendChild(el("p", "wk-meta", meta));
-      var chips = [x.cost, x.ages ? "Ages " + x.ages : "", x.setting].filter(Boolean).join(" \u00b7 ");
+      var ages = x.ageMin !== null && x.ageMax !== null && x.type !== "event" ? "Ages " + x.ageMin + "\u2013" + x.ageMax : "";
+      var chips = [x.cost, ages, x.setting].filter(Boolean).join(" \u00b7 ");
       if (chips) a.appendChild(el("p", "wk-chips", chips));
       li.appendChild(a);
       listEl.appendChild(li);
     });
     titleEl.textContent = "This weekend near you";
-    subEl.textContent = homeSet
-      ? "Picks from Knox Weekend Quest, closest to your home first (miles are straight-line)."
-      : "Picks from Knox Weekend Quest. Set \u201cNear me\u201d above to see the closest first.";
+    subEl.textContent = fmtDay(span.sat) + "\u2013" + fmtDay(span.sun) + " picks from Knox Weekend Quest" +
+      (home ? ", closest to your home first (straight-line miles)." : ". Set \u201cNear me\u201d above to see the closest first.") +
+      (age ? " Matching Age " + age + "." : "");
     ctaEl.textContent = "See all on Weekend Quest";
     listEl.hidden = false;
     root.classList.add("has-feed");
@@ -130,12 +151,11 @@
     if (!window.fetch) return;
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, 8000) : 0;
-    fetch(FEED, { mode: "cors", credentials: "omit", cache: "no-cache", headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined })
+    fetch(FEED, { mode: "cors", credentials: "omit", headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
       .then(function (json) {
         clearTimeout(timer);
-        var list = listFrom(json).map(normalize).filter(Boolean);
-        items = chooseUpcoming(list);
+        raw = listFrom(json).map(normalize).filter(Boolean);
         render();
       })
       .catch(function () { clearTimeout(timer); /* keep the static "Plan your weekend" card */ });
