@@ -57,3 +57,6 @@
 @media (min-width:960px){
   .signup-grid{grid-template-columns:1fr 1fr 1fr}
 }
+.signups-updated{margin:-.15rem 0 .55rem;font-size:.8rem;color:var(--muted,#52606d);line-height:1.4}
+.signups-updated time{font-weight:600;color:inherit}
+.signups > .signups-updated{margin:.1rem 0 .2rem}

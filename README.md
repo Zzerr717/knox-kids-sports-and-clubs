@@ -99,6 +99,17 @@ Badges: **Open now** (green), **Closing soon** (red, deadline within 14 days), *
 
 **Rules:** only use dates you can see on the program's official site (or its official city/county page). Never guess, and use `null` when a date isn't posted. Always fill in `source` and `verified`. Don't put personal emails in notes; the only email allowed on the site is hello@knoxkidsports.com.
 
+**Updated date:** `window.KNOX_REGISTRATIONS_UPDATED = "2026-12-13";` at the top of `data/registrations.js` is the date the whole list was last re-checked. It shows as "Updated Dec 13, 2026" under the homepage "Signing up now" heading and on /sign-ups/ (written into the HTML by the build and refreshed by `signups.js` in the browser). Bump it on every refresh, even if nothing changed.
+
+**Weekly refresh** (once a week, or every other week):
+1. Re-verify each entry on its official `source` page (and the big leagues' sites for newly posted windows).
+2. Add new windows as programs post them, keyed by the listing `id`.
+3. Remove or adjust entries whose dates changed, were extended, closed early or ended.
+4. Update the `verified` date on every entry you re-checked.
+5. Bump `KNOX_REGISTRATIONS_UPDATED` to today's date.
+6. Run `node scripts/build-seo-pages.js` (it also rebuilds /sign-ups/ and the Updated labels).
+7. Commit and push to `main`.
+
 **Each season (roughly early Dec for spring, early May for fall, early Aug for winter):**
 1. Check each entry's `source` page. Update the dates, `season`, `note` and `verified`, or delete entries that are over.
 2. Add new programs as you find their windows (big leagues usually post spring sign-ups between November and January).

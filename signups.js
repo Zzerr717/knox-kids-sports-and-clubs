@@ -268,6 +268,20 @@
     actions.appendChild(rep);
   };
 
+  // "Updated Dec 13, 2026" from window.KNOX_REGISTRATIONS_UPDATED (homepage + /sign-ups/).
+  var updatedIso = root.KNOX_REGISTRATIONS_UPDATED;
+  var updatedTs = parse(updatedIso);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-signups-updated]"), function (node) {
+    if (updatedTs == null) { node.hidden = true; return; }
+    var um = updatedIso.split("-").map(Number);
+    // Local-date parts (year, month, day) so the label never shifts a day across time zones.
+    var ud = new Date(um[0], um[1] - 1, um[2]);
+    var t = node.querySelector("time") || node;
+    t.textContent = "Updated " + MONTHS[ud.getMonth()] + " " + ud.getDate() + ", " + ud.getFullYear();
+    t.setAttribute("datetime", updatedIso);
+    node.hidden = false;
+  });
+
   // Static pages (e.g. /sign-ups/) render cards at build time with data-reg-id; refresh them for today.
   Array.prototype.forEach.call(document.querySelectorAll("[data-reg-id]"), function (node) {
     var reg = regs[node.getAttribute("data-reg-id")];

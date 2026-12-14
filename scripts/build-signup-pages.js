@@ -239,7 +239,16 @@ function signupCardHtml(e, today) {
   ].filter(Boolean).join("\n");
 }
 
-function buildSignupsPage(listings, regs) {
+// "Updated Dec 13, 2026" built from the YYYY-MM-DD parts (local date, no UTC shift).
+function updatedLabel(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  if (!m) return null;
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return "Updated " + d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+function buildSignupsPage(listings, regs, updated) {
+  const label = updatedLabel(updated);
   const now = new Date();
   const today = REG.dayOf(now);
   const all = REG.active(listings, regs, now, true);
@@ -256,6 +265,7 @@ function buildSignupsPage(listings, regs) {
   const body = [
     '    <section class="intro" aria-label="About these sign-ups">',
     "      <p>These are the Knoxville-area youth sports, camps and activities with registration open right now or opening soon, with the deadline for each. Every date was checked on the program's official website. The page updates itself as dates pass, so expired sign-ups drop off automatically.</p>",
+    label ? '      <p class="signups-updated"><time data-signups-updated datetime="' + esc(updated) + '">' + esc(label) + "</time> · re-checked weekly against official program sites.</p>" : "",
     '      <p class="intro-actions"><a class="btn" href="../">Browse all programs</a> <a class="btn btn-outline" href="../add-your-program/">Add your program&#39;s sign-up dates</a></p>',
     "    </section>",
     open.length ? group("open-now", "Registration open now", open) : "",
@@ -323,6 +333,18 @@ function updateIndex() {
   return true;
 }
 
+function updateIndexLabel(updated) {
+  const file = path.join(ROOT, "index.html");
+  const html = fs.readFileSync(file, "utf8");
+  const label = updatedLabel(updated);
+  const re = /<p class="signups-updated" data-signups-updated[^>]*>(?:<time[^>]*>[^<]*<\/time>)?<\/p>/;
+  if (!re.test(html)) { console.warn("index.html: signups-updated placeholder not found, skipped"); return; }
+  const next = html.replace(re, label
+    ? '<p class="signups-updated" data-signups-updated><time datetime="' + esc(updated) + '">' + esc(label) + "</time></p>"
+    : '<p class="signups-updated" data-signups-updated hidden></p>');
+  if (next !== html) fs.writeFileSync(file, next);
+}
+
 function updateSitemap() {
   const file = path.join(ROOT, "sitemap.xml");
   if (!fs.existsSync(file)) return 0;
@@ -352,7 +374,9 @@ function build(helpers) {
     });
     if (!safeUrl(r.url) || !safeUrl(r.source)) throw new Error("data/registrations.js: url and source must be http(s) for " + id);
   });
-  const s = buildSignupsPage(listings, regs);
+  const updated = loadWindowData("data/registrations.js", "KNOX_REGISTRATIONS_UPDATED");
+  if (updated != null && REG.parse(updated) == null) throw new Error("data/registrations.js: KNOX_REGISTRATIONS_UPDATED must be YYYY-MM-DD");
+  const s = buildSignupsPage(listings, regs, updated);
   fs.mkdirSync(path.join(ROOT, "sign-ups"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "sign-ups", "index.html"), s.html);
   console.log("wrote sign-ups/index.html (" + s.open + " open, " + s.soon + " opening soon of " + Object.keys(regs).length + " verified windows)");
@@ -360,6 +384,7 @@ function build(helpers) {
   fs.writeFileSync(path.join(ROOT, "add-your-program", "index.html"), buildAddPage());
   console.log("wrote add-your-program/index.html");
   if (updateIndex()) console.log("refreshed Add your program form in index.html");
+  updateIndexLabel(updated);
   const count = updateSitemap();
   if (count) console.log("sitemap.xml now has " + count + " URLs");
 }

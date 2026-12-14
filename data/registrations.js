@@ -18,7 +18,14 @@
  *   note      : one short sentence for parents (season dates, fees, who it's for).
  *   verified  : "YYYY-MM-DD" date the dates were checked. Entries with no closes/hideAfter
  *               date stop showing 120 days after this date until they are re-verified.
+ *
+ * KNOX_REGISTRATIONS_UPDATED (below): "YYYY-MM-DD" – the date the WHOLE list was last
+ * re-checked. Shown to families as "Updated Dec 13, 2026" on the homepage
+ * "Signing up now" section and on /sign-ups/. Bump it on every weekly refresh,
+ * even if nothing changed.
  */
+window.KNOX_REGISTRATIONS_UPDATED = "2026-12-13";
+
 window.KNOX_REGISTRATIONS = {
   "ayso-region-128": {
     "status": "open",
