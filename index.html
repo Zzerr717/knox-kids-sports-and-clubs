@@ -201,6 +201,10 @@
         <p class="near-privacy">Privacy: ZIP codes, towns and &ldquo;Use my location&rdquo; are worked out on your device. A street address is sent once, only when you press Find programs, to OpenStreetMap&rsquo;s free lookup service to get its map coordinates. We never see or store it. Your spot and distance are remembered only in this browser; &ldquo;Forget my location&rdquo; clears them. If you open the Map, it loads OpenStreetMap tiles for the area around your home.</p>
       </form>
     </section>
+    <!-- Winter break guide on Knox Weekend Quest (sister site): shown only while the Season filter is Winter.
+         The inline script reveals it during parsing for /?season=Winter links, so nothing shifts; app.js keeps it in sync after that. -->
+    <p id="winter-guide" class="sister-note" hidden><span class="sister-note-label">Winter break plans?</span> See our sister site&rsquo;s <a href="https://weekend.knoxkidsports.com/guides/winter-break-activities-for-kids-in-knoxville/">Winter break activities for kids in Knoxville</a> guide.</p>
+    <script>(function(){try{if(new URLSearchParams(location.search).get("season")==="Winter")document.getElementById("winter-guide").hidden=false;}catch(e){}})();</script>
     <!-- Signing up now: verified registration windows from data/registrations.js, rendered by signups.js -->
     <section id="signups" class="signups" aria-labelledby="signups-title" hidden>
       <div class="signups-head">

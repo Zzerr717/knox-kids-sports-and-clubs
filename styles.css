@@ -317,4 +317,8 @@ textarea{font:inherit;color:inherit;padding:.5rem .75rem;border:1px solid #cbbfb
 .wk-name{margin:0;font-size:1rem;line-height:1.3;color:var(--orange-dark)}
 .wk-meta,.wk-chips{margin:0;font-size:.85rem;color:var(--muted)}
 .weekend-cta{min-height:44px}
-
+/* Sister-site pointer to Weekend Quest's winter break guide (/winter-sports/ and the homepage Winter season view) */
+.sister-note{margin:0 0 1.25rem;padding:.6rem .9rem;border-left:4px solid #3b82c4;border-radius:10px;background:#f1f7fc;font-size:.95rem;line-height:1.5}
+.sister-note[hidden]{display:none}
+.sister-note-label{font-weight:700}
+.sister-note a{font-weight:600}

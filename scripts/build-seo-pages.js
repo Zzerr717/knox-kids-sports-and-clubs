@@ -568,7 +568,8 @@ const PAGES = [
       "Winter is prime time for youth basketball, hockey, wrestling and other indoor programs in Knoxville, along with theatre, music and STEM clubs.",
       "Many winter leagues start registration in the fall, so check dates early."
     ],
-    filter: ["season", "Winter"], match: bySeason("Winter")
+    filter: ["season", "Winter"], match: bySeason("Winter"),
+    sisterGuide: true
   },
   {
     slug: "preschool-sports", group: "season", name: "Preschool & Toddler Sports", chip: "Preschool (Ages 3-5)",
@@ -977,6 +978,11 @@ function footerHtml() {
   ].join("\n");
 }
 
+// Sister-site pointer shown only on /winter-sports/: Weekend Quest's winter break guide.
+const SISTER_WINTER_GUIDE =
+  '    <p class="sister-note"><span class="sister-note-label">Winter break plans?</span> See our sister site\u2019s ' +
+  '<a href="https://weekend.knoxkidsports.com/guides/winter-break-activities-for-kids-in-knoxville/">Winter break activities for kids in Knoxville</a> guide.</p>';
+
 function pageHtml(o) {
   const count = o.matches.length;
   const countText = count + (count === 1 ? " program" : " programs");
@@ -1000,6 +1006,7 @@ function pageHtml(o) {
     '      <p class="intro-actions"><a class="btn" href="' + esc(o.deepLink) + '">Filter by age &amp; season</a> <a class="btn btn-outline" href="' + esc(o.deepLink) + '&amp;view=map">View on map</a> <a class="btn btn-outline" href="/">See all programs</a></p>',
     "    </section>",
     "",
+    ...(o.sisterGuide ? [SISTER_WINTER_GUIDE, ""] : []),
     ...(o.banner ? [o.banner, ""] : []),
     '    <section id="results" aria-labelledby="results-heading">',
     '      <h2 id="results-heading" class="results-heading">' + esc(countText) + "</h2>",
@@ -1054,6 +1061,7 @@ function buildPage(page, listings, sponsors, combos) {
     lead: page.lead,
     crumbs: crumbs,
     intro: page.intro.map(esc),
+    sisterGuide: page.sisterGuide === true,
     deepLink: deepLink([page.filter]),
     banner: renderBanner(page, sponsors),
     matches: matches,

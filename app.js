@@ -418,7 +418,12 @@
     try { window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash); } catch (e) { /* file:// etc. */ }
   }
 
+  // Sister-site winter break guide link: only on the Winter season view.
+  var winterGuide = document.getElementById("winter-guide");
+  function syncWinterGuide() { if (winterGuide) winterGuide.hidden = state.season !== "Winter"; }
+
   function render() {
+    syncWinterGuide();
     var results = listings.filter(matches);
     lastGeo = null;
     if (state.sort === "distance" && pos && window.KNOX_GEO) {
