@@ -166,8 +166,28 @@
         <button id="clear" class="btn btn-ghost" type="button" hidden>Clear filters</button>
         <ul id="pills" class="pills" aria-label="Active filters"></ul>
       </div>
+      <div class="view-bar" id="view-bar">
+        <div class="seg" role="group" aria-label="Show results as">
+          <button type="button" id="view-list" aria-pressed="true">List</button>
+          <button type="button" id="view-map" aria-pressed="false">Map</button>
+        </div>
+        <button type="button" id="near-btn" class="near-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span id="near-label">Near me</span></button>
+      </div>
+      <p id="near-status" class="near-status" role="status" aria-live="polite" hidden></p>
+      <form id="near-panel" class="near-panel" autocomplete="off" hidden>
+        <p id="near-msg" class="near-msg">Sort programs by distance. Your location stays in your browser and is never sent anywhere.</p>
+        <div class="near-row">
+          <label for="near-where" class="visually-hidden">ZIP code or town</label>
+          <input id="near-where" name="where" type="text" list="near-places" inputmode="text" placeholder="ZIP code or town" autocomplete="postal-code">
+          <datalist id="near-places"></datalist>
+          <button type="submit" class="btn">Sort by distance</button>
+        </div>
+        <div class="near-row near-row-alt">
+          <button type="button" class="btn btn-outline" id="near-gps">Use my location</button>
+          <button type="button" class="btn btn-ghost" id="near-cancel">Cancel</button>
+        </div>
+      </form>
     </section>
-
     <!-- Signing up now: verified registration windows from data/registrations.js, rendered by signups.js -->
     <section id="signups" class="signups" aria-labelledby="signups-title" hidden>
       <div class="signups-head">
@@ -187,6 +207,11 @@
     <div id="area-banner" class="area-banner-slot" hidden></div>
 
     <section id="results" aria-label="Listings">
+      <div id="map-wrap" class="map-wrap" hidden>
+        <p id="map-note" class="map-note" role="status" aria-live="polite"></p>
+        <div id="map" class="map" role="region" aria-label="Map of matching programs"></div>
+        <p class="map-foot">Pins mark each program's main address or venue. Programs that play at several sites show one primary site. Always check the program's page for where games and classes are held.</p>
+      </div>
       <ul id="listings" class="grid is-loading"></ul>
       <div id="more-row" class="more-row" hidden>
         <button id="show-more" class="btn btn-outline" type="button">Show more programs</button>

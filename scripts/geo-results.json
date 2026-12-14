@@ -1,0 +1,732 @@
+{
+ "east-knox-youth-sports": {
+  "lat": 36.084864963878,
+  "lng": -83.762783913497,
+  "display": "9315 RUTLEDGE PIKE, MASCOT, TN, 37806",
+  "type": "address",
+  "source": "census"
+ },
+ "farragut-parks-youth": {
+  "lat": 35.8829545,
+  "lng": -84.1639638,
+  "display": "239, Jamestowne Boulevard, Farragut, Knox County, East Tennessee, Tennessee, 37934, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "martial-arts-america-knoxville": {
+  "lat": 35.898723,
+  "lng": -84.128463,
+  "display": "10420, Kingston Pike, Knoxville, Knox County, East Tennessee, Tennessee, 37922, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "lepri-bjj-kids": {
+  "lat": 35.9499475,
+  "lng": -83.9738076,
+  "display": "Lucas Lepri Brazilian Jiu Jitsu Knoxville, 3325, Sutherland Avenue, Bearden, Knoxville, Knox County, East Tennessee, Tennessee, 37919, United States",
+  "type": "fitness_centre",
+  "source": "osm"
+ },
+ "dancers-studio": {
+  "lat": 35.941024,
+  "lng": -83.988624,
+  "display": "4216, Sutherland Avenue, Forest Heights-Marble City West-Pond Gap, Bearden, Knoxville, Knox County, East Tennessee, Tennessee, 37919, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "knox-dance-worx": {
+  "lat": 35.907320773776,
+  "lng": -84.151758756531,
+  "display": "11156 OUTLET DR, KNOXVILLE, TN, 37932",
+  "type": "address",
+  "source": "census"
+ },
+ "knoxville-childrens-theatre": {
+  "lat": 35.9647196468,
+  "lng": -83.926613476777,
+  "display": "747 WORLDS FAIR PARK DR, KNOXVILLE, TN, 37902",
+  "type": "address",
+  "source": "census"
+ },
+ "ijams-camps": {
+  "lat": 35.956482,
+  "lng": -83.8668541,
+  "display": "Ijams Nature Center, 2915, Island Home Avenue, South Haven, Island Home Park, South Knoxville, Knoxville, Knox County, East Tennessee, Tennessee, 37920, United States",
+  "type": "office",
+  "source": "osm"
+ },
+ "ijams-nature-preschool-play-club": {
+  "lat": 35.956482,
+  "lng": -83.8668541,
+  "display": "Ijams Nature Center, 2915, Island Home Avenue, South Haven, Island Home Park, South Knoxville, Knoxville, Knox County, East Tennessee, Tennessee, 37920, United States",
+  "type": "office",
+  "source": "osm"
+ },
+ "kaha-youth-hockey": {
+  "lat": 35.861112364017,
+  "lng": -84.219968301601,
+  "display": "110 S WATT RD, KNOXVILLE, TN, 37934",
+  "type": "address",
+  "source": "census"
+ },
+ "kaha-little-preds-learn-to-play": {
+  "lat": 35.861112364017,
+  "lng": -84.219968301601,
+  "display": "110 S WATT RD, KNOXVILLE, TN, 37934",
+  "type": "address",
+  "source": "census"
+ },
+ "kaha-spring-hockey-league": {
+  "lat": 35.861112364017,
+  "lng": -84.219968301601,
+  "display": "110 S WATT RD, KNOXVILLE, TN, 37934",
+  "type": "address",
+  "source": "census"
+ },
+ "cool-sports-hockey-learn-to-play": {
+  "lat": 35.861112364017,
+  "lng": -84.219968301601,
+  "display": "110 S WATT RD, KNOXVILLE, TN, 37934",
+  "type": "address",
+  "source": "census"
+ },
+ "cool-sports-learn-to-skate": {
+  "lat": 35.861112364017,
+  "lng": -84.219968301601,
+  "display": "110 S WATT RD, KNOXVILLE, TN, 37934",
+  "type": "address",
+  "source": "census"
+ },
+ "knoxville-figure-skating-club": {
+  "lat": 35.861112364017,
+  "lng": -84.219968301601,
+  "display": "110 S WATT RD, KNOXVILLE, TN, 37934",
+  "type": "address",
+  "source": "census"
+ },
+ "camp-cool-kids": {
+  "lat": 35.861112364017,
+  "lng": -84.219968301601,
+  "display": "110 S WATT RD, KNOXVILLE, TN, 37934",
+  "type": "address",
+  "source": "census"
+ },
+ "ayso-region-279": {
+  "lat": 35.9223887,
+  "lng": -83.9930029,
+  "display": "Lakeshore Park Conservancy, 5930, Lyons View Pike, Westmoreland Heights, Bearden, Knoxville, Knox County, East Tennessee, Tennessee, 37919, United States",
+  "type": "yes",
+  "source": "osm"
+ },
+ "ayso-region-337": {
+  "lat": 36.042958231019,
+  "lng": -83.953332457957,
+  "display": "2065 RIFLE RANGE RD, KNOXVILLE, TN, 37918",
+  "type": "address",
+  "source": "census"
+ },
+ "ayso-region-1390": {
+  "lat": 35.9794824,
+  "lng": -83.8309073,
+  "display": "5428, Strawberry Plains Pike, Wood Song, TDOT Region 1, Knoxville, Knox County, East Tennessee, Tennessee, 37914, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "halls-youth-baseball": {
+  "lat": 36.077255093074,
+  "lng": -83.920490439629,
+  "display": "6900 RECREATION LN, KNOXVILLE, TN, 37918",
+  "type": "address",
+  "source": "census"
+ },
+ "halls-community-park": {
+  "lat": 36.077255093074,
+  "lng": -83.920490439629,
+  "display": "6900 RECREATION LN, KNOXVILLE, TN, 37918",
+  "type": "address",
+  "source": "census"
+ },
+ "gibbs-youth-sports": {
+  "lat": 36.133624551596,
+  "lng": -83.854916887591,
+  "display": "7827 TAZEWELL PIKE, CORRYTON, TN, 37721",
+  "type": "address",
+  "source": "census"
+ },
+ "girlpower-flag-knoxville": {
+  "lat": 35.920612286986,
+  "lng": -84.116268371829,
+  "display": "9800 WEBB SCHOOL LN, KNOXVILLE, TN, 37923",
+  "type": "address",
+  "source": "census"
+ },
+ "premier-athletics-knox-west": {
+  "lat": 35.91166771446,
+  "lng": -84.15650388262,
+  "display": "11250 GILBERT DR, KNOXVILLE, TN, 37932",
+  "type": "address",
+  "source": "census"
+ },
+ "gymtek-academy": {
+  "lat": 35.9780893,
+  "lng": -84.0088306,
+  "display": "GymTek Academy, 5331, Western Avenue, Windsor Park, Knoxville, Knox County, East Tennessee, Tennessee, 37921, United States",
+  "type": "sports_hall",
+  "source": "osm"
+ },
+ "heidis-gymnastics": {
+  "lat": 35.8859171,
+  "lng": -84.1558761,
+  "display": "159, West End Avenue, West End Center, Farragut, Knox County, East Tennessee, Tennessee, 37934, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "knoxville-twisters-cheer": {
+  "lat": 36.070461817681,
+  "lng": -83.93200770498,
+  "display": "3720 NEAL DR, KNOXVILLE, TN, 37918",
+  "type": "address",
+  "source": "census"
+ },
+ "diamonds-all-stars": {
+  "lat": 35.908263462527,
+  "lng": -84.151475998743,
+  "display": "631 AMERICAN GLASS WAY, KNOXVILLE, TN, 37932",
+  "type": "address",
+  "source": "census"
+ },
+ "atomic-rowing-juniors": {
+  "lat": 36.0329739,
+  "lng": -84.1934281,
+  "display": "Oak Ridge Rowing Assocation, 697, Melton Lake Drive, Conasauga Heights, Oak Ridge, Anderson County, East Tennessee, Tennessee, 37830, United States",
+  "type": "sport",
+  "source": "osm"
+ },
+ "onsight-rock-gym-youth": {
+  "lat": 35.9767608,
+  "lng": -84.0089179,
+  "display": "Onsight Rock Gym, 5335, Western Avenue, Windsor Park, Knoxville, Knox County, East Tennessee, Tennessee, 37921, United States",
+  "type": "sports_centre",
+  "source": "osm"
+ },
+ "p3-sportsplex-martial-arts": {
+  "lat": 35.9321708,
+  "lng": -84.0060076,
+  "display": "Kingston Pike, Deane Hill, Bearden, Knoxville, Knox County, East Tennessee, Tennessee, 37934, United States",
+  "type": "primary",
+  "source": "osm"
+ },
+ "stephen-strouss-taekwondo": {
+  "lat": 35.9190198,
+  "lng": -84.0724518,
+  "display": "120, North Martinwood Road, Ten Mile Center, Ten Mile, Knoxville, Knox County, East Tennessee, Tennessee, 37923, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "emerald-youth-foundation": {
+  "lat": 35.9900356,
+  "lng": -83.9534576,
+  "display": "1014, Heiskell Avenue, Lonsdale, Coster Yards, Lonsdale, Knoxville, Knox County, East Tennessee, Tennessee, 37921, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "boys-girls-clubs-tn-valley-knox": {
+  "lat": 36.0175796,
+  "lng": -83.9757652,
+  "display": "Dry Gap Pike, Black Oak, Knoxville, Knox County, East Tennessee, Tennessee, 37918, United States",
+  "type": "tertiary",
+  "source": "osm"
+ },
+ "yo-stem-robotics": {
+  "lat": 35.9821356,
+  "lng": -83.8948203,
+  "display": "2425, Martin Luther King Jr Avenue, Burlington, Chilhowee Park, Knoxville, Knox County, East Tennessee, Tennessee, 37915, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "icode-knoxville": {
+  "lat": 35.9148125,
+  "lng": -84.0811053,
+  "display": "Knox Esports, 108, North Peters Road, Town and Country Center, Ten Mile, Knoxville, Knox County, East Tennessee, Tennessee, 37923, United States",
+  "type": "internet_cafe",
+  "source": "osm"
+ },
+ "fairways-and-greens-junior-lessons": {
+  "lat": 35.9137193,
+  "lng": -84.1375732,
+  "display": "Fairways and Greens Golf Center, 626, Simmons Road, Wakefield, Knoxville, Knox County, East Tennessee, Tennessee, 37932, United States",
+  "type": "golf_course",
+  "source": "osm"
+ },
+ "blount-parks-rec-youth-programs": {
+  "lat": 35.766943,
+  "lng": -83.95554,
+  "display": "316, South Everett High Road, Scenic Terrace, Maryville, Blount County, East Tennessee, Tennessee, 37804, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "blount-parks-rec-youth-soccer": {
+  "lat": 35.766752,
+  "lng": -83.955347,
+  "display": "318, South Everett High Road, Scenic Terrace, Maryville, Blount County, East Tennessee, Tennessee, 37804, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "blount-parks-rec-youth-football": {
+  "lat": 35.766752,
+  "lng": -83.955347,
+  "display": "318, South Everett High Road, Scenic Terrace, Maryville, Blount County, East Tennessee, Tennessee, 37804, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "blount-parks-rec-swim-lessons": {
+  "lat": 35.7940441,
+  "lng": -83.9778473,
+  "display": "636, Vose Road, West Springbrook, Springbrook, Duncan, Alcoa, Blount County, East Tennessee, Tennessee, 37701, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "maryville-alcoa-flying-dolphins": {
+  "lat": 35.7940441,
+  "lng": -83.9778473,
+  "display": "636, Vose Road, West Springbrook, Springbrook, Duncan, Alcoa, Blount County, East Tennessee, Tennessee, 37701, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "blount-united-soccer-club": {
+  "lat": 35.738168,
+  "lng": -83.9539778,
+  "display": "1850, South Court Street, Windsor Park, Creekwood, Maryville, Blount County, East Tennessee, Tennessee, 37803, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "maryville-little-league": {
+  "lat": 35.75861,
+  "lng": -83.955815,
+  "display": "1400, Sevierville Road, Sevier Heights, Maryville, Blount County, East Tennessee, Tennessee, 37804, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "outward-baseball-softball": {
+  "lat": 35.7711204,
+  "lng": -83.9346471,
+  "display": "1150, Brown School Road, Springfield, Maryville, Blount County, East Tennessee, Tennessee, 37804, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "boys-girls-clubs-tn-valley-blount": {
+  "lat": 35.797108,
+  "lng": -83.974556,
+  "display": "819, Gilbert Street, East Springbrook, Springbrook, Duncan, Alcoa, Blount County, East Tennessee, Tennessee, 37701, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "new-era-martial-arts-alcoa": {
+  "lat": 35.760718,
+  "lng": -83.976708,
+  "display": "232, South Calderwood Street, Hannum Addition, Alcoa, Blount County, East Tennessee, Tennessee, 37701, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "maryville-isshin-ryu-karate": {
+  "lat": 35.7985765,
+  "lng": -83.9772492,
+  "display": "1537, Dalton Street, East Springbrook, Springbrook, Duncan, Alcoa, Blount County, East Tennessee, Tennessee, 37701, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "gym-counts-maryville": {
+  "lat": 35.7563343,
+  "lng": -84.0254371,
+  "display": "1824, Clydesdale Street, Maryville, Blount County, East Tennessee, Tennessee, 37801, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "van-metre-school-of-dance": {
+  "lat": 35.754767,
+  "lng": -83.9727391,
+  "display": "Van Metre School of Dance, 215, West Broadway Avenue, Mountain View Addition, Maryville, Blount County, East Tennessee, Tennessee, 37801, United States",
+  "type": "dance",
+  "source": "osm"
+ },
+ "artistic-dance-unlimited-alcoa": {
+  "lat": 35.7609742,
+  "lng": -83.9737398,
+  "display": "314, Gill Street, Hannum Addition, Alcoa, Blount County, East Tennessee, Tennessee, 37701, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "oak-ridge-rec-parks-youth": {
+  "lat": 36.0128763,
+  "lng": -84.2604022,
+  "display": "Oak Ridge Recreation Center, 1403, Oak Ridge Turnpike, Oak Ridge, Anderson County, East Tennessee, Tennessee, 37830, United States",
+  "type": "yes",
+  "source": "osm"
+ },
+ "oak-ridge-city-aquatics-orca": {
+  "lat": 36.0128763,
+  "lng": -84.2604022,
+  "display": "Oak Ridge Recreation Center, 1403, Oak Ridge Turnpike, Oak Ridge, Anderson County, East Tennessee, Tennessee, 37830, United States",
+  "type": "yes",
+  "source": "osm"
+ },
+ "boys-girls-club-oak-ridge": {
+  "lat": 36.0064337,
+  "lng": -84.2821066,
+  "display": "102, South Jefferson Circle, Robertsville, Oak Ridge, Anderson County, East Tennessee, Tennessee, 37830, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "oak-ridge-academy-of-dance": {
+  "lat": 36.0079745,
+  "lng": -84.2838182,
+  "display": "112, Jefferson Court, Robertsville, Oak Ridge, Anderson County, East Tennessee, Tennessee, 37830, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "creative-edge-dance-oak-ridge": {
+  "lat": 36.0451102,
+  "lng": -84.2094911,
+  "display": "297, Oak Ridge Turnpike, Emory Heights, Oak Ridge, Anderson County, East Tennessee, Tennessee, 37830, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "powell-youth-football-cheer": {
+  "lat": 36.011296029047,
+  "lng": -84.050735217316,
+  "display": "7222 MARTINGALE DR, POWELL, TN, 37849",
+  "type": "address",
+  "source": "census"
+ },
+ "wheeler-academy-powell": {
+  "lat": 36.0197699,
+  "lng": -84.0510804,
+  "display": "3553, West Emory Road, Lakewood, Powell, Knox County, East Tennessee, Tennessee, 37849, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "clinton-parks-rec-community-center": {
+  "lat": 36.0989151,
+  "lng": -84.1357805,
+  "display": "South Hicks Street, Clinton, Anderson County, East Tennessee, Tennessee, 37716, United States",
+  "type": "tertiary",
+  "source": "osm"
+ },
+ "bgctnv-clinton-community-center": {
+  "lat": 36.0989151,
+  "lng": -84.1357805,
+  "display": "South Hicks Street, Clinton, Anderson County, East Tennessee, Tennessee, 37716, United States",
+  "type": "tertiary",
+  "source": "osm"
+ },
+ "dream-dance-studio-clinton": {
+  "lat": 36.1035285,
+  "lng": -84.1304355,
+  "display": "Dream Dance Studio, 371, Market Street, Clinton, Anderson County, East Tennessee, Tennessee, 37716, United States",
+  "type": "dance",
+  "source": "osm"
+ },
+ "sevierville-parks-rec-youth": {
+  "lat": 35.865514,
+  "lng": -83.5584791,
+  "display": "200, Gary R Wade Boulevard, Sevierville, Sevier County, East Tennessee, Tennessee, 37862, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "bgc-smoky-mountains-sevierville": {
+  "lat": 35.8629717,
+  "lng": -83.5543779,
+  "display": "McMahan Avenue, Sevierville, Sevier County, East Tennessee, Tennessee, 37862, United States",
+  "type": "residential",
+  "source": "osm"
+ },
+ "sevier-county-4h": {
+  "lat": 35.8775031,
+  "lng": -83.57904,
+  "display": "752, Old Knoxville Highway, Sevierville, Sevier County, East Tennessee, Tennessee, 37862, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "sevier-4h-smoky-mountain-archers": {
+  "lat": 35.8775031,
+  "lng": -83.57904,
+  "display": "752, Old Knoxville Highway, Sevierville, Sevier County, East Tennessee, Tennessee, 37862, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "sevier-4h-smoky-mountain-top-guns": {
+  "lat": 35.8775031,
+  "lng": -83.57904,
+  "display": "752, Old Knoxville Highway, Sevierville, Sevier County, East Tennessee, Tennessee, 37862, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "elizabeth-williams-school-of-dance": {
+  "lat": 35.8706427,
+  "lng": -83.5701939,
+  "display": "126, Kilby Street, Sevierville, Sevier County, East Tennessee, Tennessee, 37862, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "twra-hunter-education-knoxville": {
+  "lat": 36.046077023901,
+  "lng": -83.947389434141,
+  "display": "2327 RIFLE RANGE RD, KNOXVILLE, TN, 37918",
+  "type": "address",
+  "source": "census"
+ },
+ "knox-county-reel-fun-fishing-fest": {
+  "lat": 35.8585067,
+  "lng": -84.0732263,
+  "display": "South Northshore Drive, Knoxville, Knox County, East Tennessee, Tennessee, 37922, United States",
+  "type": "secondary",
+  "source": "osm"
+ },
+ "knoxville-botanical-garden-story-thyme": {
+  "lat": 35.9830686,
+  "lng": -83.8824412,
+  "display": "2743, Wimpole Avenue, Burlington, Knoxville, Knox County, East Tennessee, Tennessee, 37914, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "gsmit-tremont-youth-camps": {
+  "lat": 35.651261926869,
+  "lng": -83.696748652242,
+  "display": "9275 TREMONT RD, TOWNSEND, TN, 37882",
+  "type": "address",
+  "source": "census"
+ },
+ "seven-islands-youth-programs": {
+  "lat": 35.953840461293,
+  "lng": -83.686540488118,
+  "display": "2809 KELLY LN, KODAK, TN, 37764",
+  "type": "address",
+  "source": "census"
+ },
+ "norris-dam-junior-ranger-camp": {
+  "lat": 36.242535019577,
+  "lng": -84.102064028268,
+  "display": "125 VILLAGE GREEN CIR, ROCKY TOP, TN, 37769",
+  "type": "address",
+  "source": "census"
+ },
+ "big-ridge-junior-ranger-camp": {
+  "lat": 36.240235614262,
+  "lng": -83.932423828059,
+  "display": "1015 BIG RIDGE PARK RD, MAYNARDVILLE, TN, 37807",
+  "type": "address",
+  "source": "census"
+ },
+ "ut-arboretum-bug-camp": {
+  "lat": 36.0017361,
+  "lng": -84.2438324,
+  "display": "South Illinois Avenue, Oak Ridge, Anderson County, East Tennessee, Tennessee, 37830, United States",
+  "type": "trunk",
+  "source": "osm"
+ },
+ "morristown-parks-rec-athletics": {
+  "lat": 36.2066622,
+  "lng": -83.2923926,
+  "display": "415, West Louise Avenue, Sherwood-Lincoln Heights, Morristown, Hamblen County, East Tennessee, Tennessee, 37813, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "morristown-landing": {
+  "lat": 36.183278,
+  "lng": -83.3597903,
+  "display": "Durham Landing, Coulter, Morristown, Hamblen County, East Tennessee, Tennessee, 37814, United States",
+  "type": "residential",
+  "source": "osm"
+ },
+ "lakeway-soccer-club": {
+  "lat": 36.170442,
+  "lng": -83.385475,
+  "display": "5501, Air Park Boulevard, Bluegrass, Morristown, Hamblen County, East Tennessee, Tennessee, 37813, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "red-dragon-martial-arts-morristown": {
+  "lat": 36.2132741,
+  "lng": -83.2892653,
+  "display": "284, South Daisy Street, Morristown Central Business District, Morristown, Hamblen County, East Tennessee, Tennessee, 37813, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "morristown-school-of-dance-arts": {
+  "lat": 36.2139814,
+  "lng": -83.2948923,
+  "display": "Morristown, Hamblen County, East Tennessee, Tennessee, United States",
+  "type": "administrative",
+  "source": "osm"
+ },
+ "boys-girls-club-morristown": {
+  "lat": 36.205348,
+  "lng": -83.302237,
+  "display": "311, Sulphur Springs Road, Morristown Public Housing, Greenwood Acres, Morristown, Hamblen County, East Tennessee, Tennessee, 37813, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "panther-creek-state-park-junior-ranger": {
+  "lat": 36.21115068485,
+  "lng": -83.404762748478,
+  "display": "2010 PANTHER CREEK PARK RD, MORRISTOWN, TN, 37814",
+  "type": "address",
+  "source": "census"
+ },
+ "jefferson-city-parks-rec": {
+  "lat": 36.1145944,
+  "lng": -83.5118016,
+  "display": "West Old Andrew Johnson Highway, Jefferson City, Jefferson County, East Tennessee, Tennessee, 37760, United States",
+  "type": "primary",
+  "source": "osm"
+ },
+ "south-jefferson-little-league": {
+  "lat": 36.019694,
+  "lng": -83.441435,
+  "display": "1110, Treadway Drive, Dandridge, Jefferson County, East Tennessee, Tennessee, 37725, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "dandridge-field-of-dreams": {
+  "lat": 36.019694,
+  "lng": -83.441435,
+  "display": "1110, Treadway Drive, Dandridge, Jefferson County, East Tennessee, Tennessee, 37725, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "precision-dance-center-dandridge": {
+  "lat": 36.024549067713,
+  "lng": -83.427704521266,
+  "display": "880 HWY 92 S, DANDRIDGE, TN, 37725",
+  "type": "address",
+  "source": "census"
+ },
+ "cocke-county-recreation": {
+  "lat": 35.9599676,
+  "lng": -83.200122,
+  "display": "466, Learning Way, Jaybird, Newport, Cocke County, East Tennessee, Tennessee, 37821, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "newport-dance-cheer-academy": {
+  "lat": 35.9669843,
+  "lng": -83.1878667,
+  "display": "232, East Broadway Street, Jaybird, Newport, Cocke County, East Tennessee, Tennessee, 37821, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "grainger-county-parks-rec": {
+  "lat": 36.2811827,
+  "lng": -83.5143881,
+  "display": "Grainger County Courthouse, 8095, Rutledge Pike, Rutledge, Grainger County, East Tennessee, Tennessee, 37861, United States",
+  "type": "courthouse",
+  "source": "osm"
+ },
+ "carter-youth-football-cheer": {
+  "lat": 36.006317924769,
+  "lng": -83.719511348218,
+  "display": "1107 COOPER RD, STRAWBERRY PLAINS, TN, 37871",
+  "type": "address",
+  "source": "census"
+ },
+ "kys-baseball-softball": {
+  "lat": 35.9223887,
+  "lng": -83.9930029,
+  "display": "Lakeshore Park Conservancy, 5930, Lyons View Pike, Westmoreland Heights, Bearden, Knoxville, Knox County, East Tennessee, Tennessee, 37919, United States",
+  "type": "yes",
+  "source": "osm"
+ },
+ "kys-lacrosse": {
+  "lat": 35.9223887,
+  "lng": -83.9930029,
+  "display": "Lakeshore Park Conservancy, 5930, Lyons View Pike, Westmoreland Heights, Bearden, Knoxville, Knox County, East Tennessee, Tennessee, 37919, United States",
+  "type": "yes",
+  "source": "osm"
+ },
+ "kys-flag-football": {
+  "lat": 35.9552177,
+  "lng": -83.9582041,
+  "display": "3201, Division Street, Marble City, Knoxville, Knox County, East Tennessee, Tennessee, 37919, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "fc-alliance": {
+  "lat": 35.966281174677,
+  "lng": -84.123006719436,
+  "display": "2809 BALL CAMP BYINGTON RD, KNOXVILLE, TN, 37931",
+  "type": "address",
+  "source": "census"
+ },
+ "gsmnp-junior-ranger": {
+  "lat": 35.688400353169,
+  "lng": -83.537137763697,
+  "display": "107 PARK HEADQUARTERS RD, GATLINBURG, TN, 37738",
+  "type": "address",
+  "source": "census"
+ },
+ "powell-levi-recreation": {
+  "failed": true,
+  "note": "",
+  "hit": null
+ },
+ "clinton-baseball-inc": {
+  "lat": 36.1114592,
+  "lng": -84.1202898,
+  "display": "Clinton-Jaycee Park, Clinton, Anderson County, East Tennessee, Tennessee, United States",
+  "type": "park",
+  "source": "osm"
+ },
+ "carter-youth-sports": {
+  "failed": true,
+  "note": "",
+  "hit": null
+ },
+ "concord-sailing-center-sail-camp": {
+  "failed": true,
+  "note": "",
+  "hit": null
+ },
+ "alcoa-duck-pond-fishing-derby": {
+  "lat": 35.7912896,
+  "lng": -83.9755384,
+  "display": "Alcoa Duck Pond, Springbrook, Vose, Alcoa, Blount County, East Tennessee, Tennessee, United States",
+  "type": "pond",
+  "source": "osm"
+ },
+ "blount-just-get-outdoors-camp": {
+  "lat": 35.7964478,
+  "lng": -83.9791986,
+  "display": "Springbrook Park, Springbrook, Alcoa, Blount County, East Tennessee, Tennessee, United States",
+  "type": "park",
+  "source": "osm"
+ },
+ "newport-parks-rec-basketball": {
+  "lat": 35.9602864,
+  "lng": -83.1947739,
+  "display": "Newport Community Center, Prospect Avenue, Newport Housing Authority, Jaybird, Newport, Cocke County, East Tennessee, Tennessee, 37821, United States",
+  "type": "community_centre",
+  "source": "osm"
+ },
+ "newport-parks-rec": {
+  "lat": 35.9602864,
+  "lng": -83.1947739,
+  "display": "Newport Community Center, Prospect Avenue, Newport Housing Authority, Jaybird, Newport, Cocke County, East Tennessee, Tennessee, 37821, United States",
+  "type": "community_centre",
+  "source": "osm"
+ },
+ "knoxville-soccer-club": {
+  "failed": true,
+  "note": "",
+  "hit": null
+ },
+ "play-tennis-knoxville-junior": {
+  "failed": true,
+  "note": "",
+  "hit": null
+ },
+ "farragut-baseball-inc": {
+  "failed": true,
+  "note": "",
+  "hit": null
+ }
+}

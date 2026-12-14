@@ -18,7 +18,7 @@
     return a.name.localeCompare(b.name);
   });
 
-  var state = { q: "", age: "", activity: "", season: "", area: "", mine: false, shared: null };
+  var state = { q: "", age: "", activity: "", season: "", area: "", mine: false, shared: null, view: "list", sort: "" };
   var PAGE_SIZE = 24;
   var limit = PAGE_SIZE;
   var FAV = window.KKS_FAV || null;
@@ -45,7 +45,21 @@
     navMine: document.getElementById("nav-mine"),
     note: document.getElementById("list-note"),
     filters: document.getElementById("filters"),
-    stat: document.getElementById("stat-programs")
+    stat: document.getElementById("stat-programs"),
+    viewList: document.getElementById("view-list"),
+    viewMap: document.getElementById("view-map"),
+    nearBtn: document.getElementById("near-btn"),
+    nearLabel: document.getElementById("near-label"),
+    nearStatus: document.getElementById("near-status"),
+    nearPanel: document.getElementById("near-panel"),
+    nearMsg: document.getElementById("near-msg"),
+    nearWhere: document.getElementById("near-where"),
+    nearPlaces: document.getElementById("near-places"),
+    nearGps: document.getElementById("near-gps"),
+    nearCancel: document.getElementById("near-cancel"),
+    mapWrap: document.getElementById("map-wrap"),
+    mapEl: document.getElementById("map"),
+    mapNote: document.getElementById("map-note")
   };
 
   // Safe element helper: text is always set via textContent, never innerHTML.
@@ -135,6 +149,12 @@
     var badges = el("div", "badges");
     if (item.featured) badges.appendChild(el("span", "badge badge-featured", "Featured"));
     (item.activities || []).forEach(function (a) { badges.appendChild(el("span", "badge badge-activity", a)); });
+    var dist = distanceOf(item);
+    if (dist != null) {
+      var db = el("span", "badge badge-dist", fmtMiles(dist));
+      db.title = "Straight-line distance from " + pos.label;
+      badges.insertBefore(db, badges.firstChild);
+    }
     top.appendChild(badges);
     if (item.id) top.appendChild(favButton(item));
     card.appendChild(top);
@@ -386,6 +406,7 @@
     if (state.q) params.set("q", state.q);
     ["age", "activity", "season", "area"].forEach(function (k) { if (state[k]) params.set(k, state[k]); });
     if (state.mine) params.set("mine", "1");
+    if (state.view === "map") params.set("view", "map");
     if (state.shared) params.set("list", state.shared.join(","));
     var qs = params.toString();
     try { window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash); } catch (e) { /* file:// etc. */ }
@@ -393,11 +414,14 @@
 
   function render() {
     var results = listings.filter(matches);
+    if (state.sort === "distance" && pos && window.KNOX_GEO) results = sortByDistance(results);
+    var mapMode = state.view === "map";
     var frag = document.createDocumentFragment();
-    results.slice(0, limit).forEach(function (item) { frag.appendChild(renderCard(item)); });
+    if (!mapMode) results.slice(0, limit).forEach(function (item) { frag.appendChild(renderCard(item)); });
     els.list.textContent = "";
     els.list.classList.remove("is-loading");
     els.list.appendChild(frag);
+    els.list.hidden = mapMode;
     els.empty.hidden = results.length !== 0;
     if (results.length === 0 && els.emptyTitle) {
       if (state.mine && !activeFilters().length) {
@@ -410,7 +434,7 @@
     }
     if (els.moreRow) {
       var left = results.length - Math.min(limit, results.length);
-      els.moreRow.hidden = left <= 0;
+      els.moreRow.hidden = left <= 0 || mapMode;
       if (left > 0) {
         els.showMore.textContent = "Show " + Math.min(left, PAGE_SIZE) + " more programs";
         els.moreNote.textContent = "Showing " + Math.min(limit, results.length) + " of " + results.length;
@@ -446,6 +470,7 @@
     els.clear.hidden = filters.length === 0 && !state.mine;
 
     renderAreaBanner();
+    renderMapView(results, mapMode);
     // Keep the "Signing up now" section in sync with the Age / Activity / Area filters.
     if (window.KNOX_REG && typeof window.KNOX_REG.onFilter === "function") window.KNOX_REG.onFilter(state);
   }
@@ -520,6 +545,7 @@
       if (q) { state.q = q; els.q.value = q; }
     }
     if (params.get("mine") === "1") state.mine = true;
+    if (params.get("view") === "map") state.view = "map";
     var list = params.get("list");
     if (list) {
       var known = {};
@@ -708,6 +734,242 @@
       }
     });
   });
+
+  // ---- Map view + "Near me" distance sort ----
+  // Leaflet, map.js and data/geo.js are loaded only when Map or Near me is first used, so the homepage stays light.
+  // The visitor's location lives only in the "pos" variable (never stored, never sent anywhere).
+  var pos = null; // { lat, lng, label }
+  var loaders = {};
+  var V = "?v=1";
+
+  function loadOnce(key, make) {
+    if (!loaders[key]) {
+      loaders[key] = make().catch(function (e) { delete loaders[key]; throw e; });
+    }
+    return loaders[key];
+  }
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.async = false;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error("Could not load " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function loadCss(href) {
+    return new Promise(function (resolve) {
+      var l = document.createElement("link");
+      l.rel = "stylesheet";
+      l.href = href;
+      l.onload = resolve;
+      l.onerror = resolve;
+      document.head.appendChild(l);
+    });
+  }
+  function ensureGeo() {
+    if (window.KNOX_GEO) return Promise.resolve();
+    return loadOnce("geo", function () { return loadScript("data/geo.js" + V); });
+  }
+  function ensureMap() {
+    return loadOnce("map", function () {
+      return Promise.all([
+        ensureGeo(),
+        loadCss("assets/vendor/leaflet/leaflet.css" + V),
+        loadCss("assets/vendor/leaflet/MarkerCluster.css" + V),
+        loadScript("assets/vendor/leaflet/leaflet.js" + V)
+          .then(function () { return loadScript("assets/vendor/leaflet/leaflet.markercluster.js" + V); })
+          .then(function () { return loadScript("map.js" + V); })
+      ]);
+    });
+  }
+
+  function pinOf(item) {
+    var g = window.KNOX_GEO && window.KNOX_GEO.listings[item.id];
+    return g ? { lat: g[0], lng: g[1], p: g[2] } : null;
+  }
+  function distanceOf(item) {
+    if (!pos) return null;
+    var g = pinOf(item);
+    if (!g) return null;
+    var R = 3958.8, rad = Math.PI / 180;
+    var dLat = (g.lat - pos.lat) * rad, dLng = (g.lng - pos.lng) * rad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(pos.lat * rad) * Math.cos(g.lat * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+  function fmtMiles(d) {
+    if (d < 0.1) return "<0.1 mi";
+    return (d < 10 ? d.toFixed(1) : String(Math.round(d))) + " mi";
+  }
+  function sortByDistance(results) {
+    var keyed = results.map(function (item, i) { var d = distanceOf(item); return { item: item, d: d == null ? Infinity : d, i: i }; });
+    keyed.sort(function (a, b) { return a.d !== b.d ? a.d - b.d : a.i - b.i; });
+    return keyed.map(function (k) { return k.item; });
+  }
+
+  // Popup content for a map pin (DOM only, no innerHTML with listing data).
+  function buildPopup(item) {
+    var box = el("div", "pop");
+    var top = el("div", "pop-top");
+    var badges = el("div", "badges");
+    (item.activities || []).forEach(function (a) { badges.appendChild(el("span", "badge badge-activity", a)); });
+    var d = distanceOf(item);
+    if (d != null) badges.insertBefore(el("span", "badge badge-dist", fmtMiles(d)), badges.firstChild);
+    top.appendChild(badges);
+    if (item.id) {
+      var fav = favButton(item);
+      // Leaflet stops clicks inside popups from reaching document, so toggle here.
+      fav.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (FAV) FAV.toast(FAV.toggle(item.id) ? "Saved to My list" : "Removed from My list");
+      });
+      top.appendChild(fav);
+    }
+    box.appendChild(top);
+    box.appendChild(el("h3", "pop-name", item.name));
+    var dl = el("dl", "details");
+    detailRow(dl, "Ages", item.ageDisplay);
+    if ((item.areas || []).length) detailRow(dl, "Serves", item.areas.slice(0, 4).join(", ") + (item.areas.length > 4 ? " +" + (item.areas.length - 4) + " more" : ""));
+    detailRow(dl, "Where", item.location);
+    box.appendChild(dl);
+    var card = el("div", "pop-card");
+    card.appendChild(el("div", "badges"));
+    var href = safeUrl(item.website);
+    var actions = el("div", "card-actions");
+    if (href) {
+      var a = el("a", "link", "Visit official site \u2197");
+      a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.setAttribute("aria-label", "Visit official site: " + item.name + " (opens in a new tab)");
+      actions.appendChild(a);
+    }
+    card.appendChild(actions);
+    if (window.KNOX_REG && typeof window.KNOX_REG.decorateCard === "function") window.KNOX_REG.decorateCard(card, item);
+    // Keep the popup compact: registration badge goes up top, "Report an update" stays on the list cards.
+    var regBadge = card.querySelector(".badges .badge");
+    if (regBadge) badges.insertBefore(regBadge, badges.firstChild);
+    var rep = card.querySelector(".report-link");
+    if (rep && rep.parentNode) rep.parentNode.removeChild(rep);
+    box.appendChild(card.querySelector(".card-actions"));
+    return box;
+  }
+
+  var mapToken = 0;
+  function renderMapView(results, mapMode) {
+    if (!els.mapWrap) return;
+    els.viewList.setAttribute("aria-pressed", mapMode ? "false" : "true");
+    els.viewMap.setAttribute("aria-pressed", mapMode ? "true" : "false");
+    els.mapWrap.hidden = !mapMode || results.length === 0;
+    if (!mapMode || !results.length) return;
+    els.mapNote.textContent = "Loading map\u2026";
+    var token = ++mapToken;
+    ensureMap().then(function () {
+      if (token !== mapToken || state.view !== "map") return;
+      var pins = [];
+      results.forEach(function (item) { var g = pinOf(item); if (g) pins.push({ item: item, lat: g.lat, lng: g.lng }); });
+      var missing = results.length - pins.length;
+      var msg = pins.length
+        ? "Showing " + pins.length + " program" + (pins.length === 1 ? "" : "s") + " on the map."
+        : "None of these programs has a single fixed location to pin.";
+      if (missing) msg += " " + missing + " program" + (missing === 1 ? "" : "s") + " without a single location (regional, online or multi-site) " + (missing === 1 ? "isn't" : "aren't") + " shown. See them in List view.";
+      els.mapNote.textContent = msg;
+      els.mapEl.hidden = pins.length === 0;
+      if (!pins.length) return;
+      window.KNOX_MAP.update({ container: els.mapEl, pins: pins, buildPopup: buildPopup, user: pos });
+    }, function () {
+      els.mapNote.textContent = "The map couldn't load. Check your connection and try again, or switch back to List.";
+    });
+  }
+
+  function setView(view, scroll) {
+    if (state.view === view) return;
+    state.view = view;
+    limit = PAGE_SIZE;
+    render();
+    if (scroll && view === "map" && els.mapWrap && !els.mapWrap.hidden) els.mapWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  if (els.viewList) {
+    els.viewList.addEventListener("click", function () { setView("list"); });
+    els.viewMap.addEventListener("click", function () { setView("map", true); });
+  }
+
+  // ---- Near me ----
+  function nearUi() {
+    var on = state.sort === "distance" && !!pos;
+    els.nearBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    els.nearLabel.textContent = on ? "Nearest first" : "Near me";
+    els.nearStatus.textContent = "";
+    if (!on) { els.nearStatus.hidden = true; return; }
+    els.nearStatus.appendChild(document.createTextNode("Closest first, in straight-line miles from " + pos.label + ". Programs with no single location come last. "));
+    var change = el("button", "linkish", "Change");
+    change.type = "button";
+    change.addEventListener("click", function () { openNearPanel("Type a ZIP code or town, or use your location."); });
+    els.nearStatus.appendChild(change);
+    els.nearStatus.hidden = false;
+  }
+  function openNearPanel(msg) {
+    els.nearMsg.textContent = msg || "Sort programs by distance. Your location stays in your browser and is never sent anywhere.";
+    els.nearPanel.hidden = false;
+    ensureGeo().then(fillPlaces, function () {});
+    els.nearWhere.focus();
+  }
+  function closeNearPanel() { els.nearPanel.hidden = true; }
+  var placesFilled = false;
+  function fillPlaces() {
+    if (placesFilled || !window.KNOX_GEO) return;
+    placesFilled = true;
+    Object.keys(window.KNOX_GEO.towns).forEach(function (t) { var o = document.createElement("option"); o.value = t; els.nearPlaces.appendChild(o); });
+  }
+  function usePosition(p) {
+    pos = p;
+    state.sort = "distance";
+    limit = PAGE_SIZE;
+    closeNearPanel();
+    nearUi();
+    render();
+  }
+  function requestLocation() {
+    if (!navigator.geolocation) { openNearPanel("Your browser can't share a location. Type a ZIP code or pick a town instead."); return; }
+    els.nearStatus.textContent = "Finding your location\u2026 (it stays in your browser)";
+    els.nearStatus.hidden = false;
+    var geoReady = ensureGeo();
+    // Called directly from the tap so the browser's permission prompt is allowed.
+    navigator.geolocation.getCurrentPosition(function (p) {
+      geoReady.then(function () { usePosition({ lat: p.coords.latitude, lng: p.coords.longitude, label: "your location" }); }, function () { openNearPanel("Couldn't load distances. Check your connection and try again."); });
+    }, function (err) {
+      nearUi();
+      openNearPanel(err && err.code === 1
+        ? "Location sharing is off, which is fine. Type a ZIP code or pick a town instead."
+        : "Couldn't find your location. Type a ZIP code or pick a town instead.");
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+  }
+  function lookupPlace(text) {
+    var geo = window.KNOX_GEO;
+    var t = String(text || "").trim().replace(/,?\s*(tn|tennessee)\.?$/i, "").trim();
+    var zip = t.match(/^(\d{5})(-\d{4})?$/);
+    if (zip) { var z = geo.zips[zip[1]]; return z ? { lat: z[0], lng: z[1], label: "ZIP " + zip[1] } : null; }
+    var key = Object.keys(geo.towns).filter(function (k) { return k.toLowerCase() === t.toLowerCase(); })[0];
+    return key ? { lat: geo.towns[key][0], lng: geo.towns[key][1], label: key } : null;
+  }
+  if (els.nearBtn) {
+    els.nearBtn.addEventListener("click", function () {
+      if (state.sort === "distance") { state.sort = ""; nearUi(); render(); return; }
+      if (pos) { usePosition(pos); return; }
+      requestLocation();
+    });
+    els.nearGps.addEventListener("click", requestLocation);
+    els.nearCancel.addEventListener("click", function () { closeNearPanel(); nearUi(); });
+    els.nearPanel.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = els.nearWhere.value;
+      if (!text.trim()) { els.nearMsg.textContent = "Type a ZIP code or town first."; return; }
+      ensureGeo().then(function () {
+        var p = lookupPlace(text);
+        if (p) usePosition(p);
+        else els.nearMsg.textContent = "We don't have \u201c" + text.trim().slice(0, 40) + "\u201d. Try an East Tennessee ZIP code or pick a town from the list.";
+      }, function () { els.nearMsg.textContent = "Couldn't load distances. Check your connection and try again."; });
+    });
+  }
 
   render();
 })();

@@ -997,7 +997,7 @@ function pageHtml(o) {
     "",
     '    <section class="intro" aria-label="About these programs">',
     o.intro.map((p) => "      <p>" + p + "</p>").join("\n"),
-    '      <p class="intro-actions"><a class="btn" href="' + esc(o.deepLink) + '">Filter by age &amp; season</a> <a class="btn btn-outline" href="/">See all programs</a></p>',
+    '      <p class="intro-actions"><a class="btn" href="' + esc(o.deepLink) + '">Filter by age &amp; season</a> <a class="btn btn-outline" href="' + esc(o.deepLink) + '&amp;view=map">View on map</a> <a class="btn btn-outline" href="/">See all programs</a></p>',
     "    </section>",
     "",
     ...(o.banner ? [o.banner, ""] : []),

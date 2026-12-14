@@ -9,6 +9,8 @@ A simple, zero-build directory of kids sports, clubs and activities in the Knoxv
 | `index.html` | Page markup (header, filters, results, footer) |
 | `styles.css` | Mobile-first styling |
 | `app.js` | Filtering, search, "Show more" paging, My list view, always-visible filters (search + a 2×2 grid of selects on phones) and safe DOM rendering (vanilla JS) |
+| `map.js`, `assets/vendor/leaflet/` | Map view (Leaflet + OpenStreetMap tiles, self-hosted Leaflet and marker clustering). Lazy-loaded only when a visitor taps **Map** |
+| `data/geo.js` | Generated map coordinates (`window.KNOX_GEO`): per-listing lat/lng, ZIP and town centers. Lazy-loaded with the map or **Near me** |
 | `favorites.js` | "My list" hearts shared by every page (localStorage, no account). Exposes `window.KKS_FAV` |
 | `assets/` | Logo (`logo.svg`), favicons, app icons and the 1200×630 share image `og-image.png` (source: `assets/src/og-image.html`) |
 | `404.html` | Friendly not-found page (GitHub Pages serves it automatically) |
@@ -137,6 +139,15 @@ The footer line "Listings last reviewed …" on generated pages comes from `LAST
 ## My list (favorites)
 
 Every card has a heart button (`data-fav-id` = listing `id`). `favorites.js` saves ids in `localStorage` under `kks:favs:v1`, updates every heart and the `[data-fav-count]` badges, and shows a small toast. On the homepage, **My list** filters to saved programs, and **Share my list** opens the phone share sheet (or copies a `/?list=` link). Listing `id`s must stay stable and use only letters, numbers, `-` and `_`.
+
+## Map view and Near me
+
+The homepage has a **List / Map** toggle and a **Near me** button. Map and distances use the same filters and search as the list. Leaflet, `map.js` and `data/geo.js` load only when a visitor opens the map or taps Near me, so the default page stays light. `?view=map` opens the map directly (area and town+sport pages link to it).
+
+- Coordinates live in `data/geo.js` keyed by listing `id` with a precision code (`a` address, `v` venue, `s` street only, `p` primary site of a multi-site program). Programs with no single real address or venue are left unmapped on purpose; the map says how many are not shown.
+- To map a new listing: add `"listing-id": { "query": "street address or venue, City, TN", "kind": "address" }` to `scripts/geo-queries.json`, run `node scripts/geocode-listings.js` (OpenStreetMap Nominatim, then the US Census geocoder; 1 request per second), eyeball the result in `scripts/geo-results.json`, then run `node scripts/build-geo.js`.
+- **Near me** uses the browser's location only after the visitor taps it (with a ZIP or town fallback). The position is kept in memory for the page visit, used for straight-line distance in the browser, and never stored or sent anywhere. The map never recenters on the visitor, so tile requests don't reveal where they are.
+- Map tiles come from OpenStreetMap (attribution shown on the map). Please keep traffic modest or switch to a tile provider if the site grows.
 
 ## Brand assets
 

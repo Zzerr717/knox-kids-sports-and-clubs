@@ -1,0 +1,105 @@
+{
+ "Knoxville": {
+  "lat": 35.9603948,
+  "lng": -83.9210261,
+  "type": "administrative",
+  "d": "Knoxville, Knox County, East Tennessee, Tennessee, United States"
+ },
+ "Farragut": {
+  "lat": 35.8845238,
+  "lng": -84.1535261,
+  "type": "administrative",
+  "d": "Farragut, Knox County, East Tennessee, Tennessee, 37934, United States"
+ },
+ "Powell": {
+  "lat": 36.0317472,
+  "lng": -84.0279677,
+  "type": "administrative",
+  "d": "Powell, Knox County, East Tennessee, Tennessee, 37849, United States"
+ },
+ "Halls": null,
+ "Karns": {
+  "lat": 35.9820243,
+  "lng": -84.1138037,
+  "type": "administrative",
+  "d": "Karns, Knox County, East Tennessee, Tennessee, United States"
+ },
+ "Maryville": {
+  "lat": 35.7564719,
+  "lng": -83.9704593,
+  "type": "administrative",
+  "d": "Maryville, Blount County, East Tennessee, Tennessee, 37802, United States"
+ },
+ "Alcoa": {
+  "lat": 35.7847143,
+  "lng": -83.986599,
+  "type": "administrative",
+  "d": "Alcoa, Blount County, East Tennessee, Tennessee, 37701, United States"
+ },
+ "Oak Ridge": {
+  "lat": 36.0103562,
+  "lng": -84.2696449,
+  "type": "administrative",
+  "d": "Oak Ridge, Anderson County, East Tennessee, Tennessee, United States"
+ },
+ "Clinton": {
+  "lat": 36.1034126,
+  "lng": -84.1318632,
+  "type": "administrative",
+  "d": "Clinton, Anderson County, East Tennessee, Tennessee, 37716, United States"
+ },
+ "Sevierville": {
+  "lat": 35.8672932,
+  "lng": -83.5657167,
+  "type": "administrative",
+  "d": "Sevierville, Sevier County, East Tennessee, Tennessee, United States"
+ },
+ "Mascot": {
+  "lat": 36.0637362,
+  "lng": -83.7429026,
+  "type": "village",
+  "d": "Mascot, Knox County, East Tennessee, Tennessee, 37806, United States"
+ },
+ "Strawberry Plains": {
+  "lat": 36.0631414,
+  "lng": -83.686011,
+  "type": "town",
+  "d": "Strawberry Plains, Jefferson County, East Tennessee, Tennessee, 37871, United St"
+ },
+ "Corryton": {
+  "lat": 36.1536937,
+  "lng": -83.7824062,
+  "type": "village",
+  "d": "Corryton, Knox County, East Tennessee, Tennessee, 37779, United States"
+ },
+ "Blaine": {
+  "lat": 36.1542508,
+  "lng": -83.7040704,
+  "type": "administrative",
+  "d": "Blaine, Grainger County, East Tennessee, Tennessee, 37709, United States"
+ },
+ "Dandridge": {
+  "lat": 36.0153693,
+  "lng": -83.4148895,
+  "type": "administrative",
+  "d": "Dandridge, Jefferson County, East Tennessee, Tennessee, United States"
+ },
+ "Jefferson City": {
+  "lat": 36.122311,
+  "lng": -83.4923961,
+  "type": "administrative",
+  "d": "Jefferson City, Jefferson County, East Tennessee, Tennessee, 37760, United State"
+ },
+ "Morristown": {
+  "lat": 36.2139814,
+  "lng": -83.2948923,
+  "type": "administrative",
+  "d": "Morristown, Hamblen County, East Tennessee, Tennessee, United States"
+ },
+ "Newport": {
+  "lat": 35.9670412,
+  "lng": -83.1876578,
+  "type": "administrative",
+  "d": "Newport, Cocke County, East Tennessee, Tennessee, 37821, United States"
+ }
+}
