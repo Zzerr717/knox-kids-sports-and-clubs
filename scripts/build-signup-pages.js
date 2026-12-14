@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// Dates are Knoxville-local so countdowns and sitemap dates don't jump a day after 7 PM Eastern.
+process.env.TZ = "America/New_York";
 /**
  * Builds the registration + "Add your program" pieces of knoxkidsports.com:
  *   - sign-ups/index.html          "Kids Sports Registration Open Now in Knoxville"
