@@ -240,14 +240,17 @@ const PAGES = [
   },
   {
     slug: "cheer", group: "activity", name: "Cheer & Tumbling", chip: "Cheer & Tumbling",
-    h1: "Youth Cheerleading & Tumbling in Knoxville",
-    title: "Youth Cheerleading & Tumbling in Knoxville, TN",
-    description: "Youth cheerleading and tumbling in Knoxville, Karns, Bearden, Hardin Valley and North Knox County: community football cheer, all-star cheer and gymnastics gyms.",
-    lead: "Community cheer, all-star teams and tumbling gyms.",
+    h1: "Kids Cheerleading Classes & Teams in Knoxville",
+    // Search-result title without the site-name suffix, kept to ~50-60 characters.
+    title: "Cheerleading Classes & Kids Cheer Teams in Knoxville, TN",
+    titleSuffix: false,
+    description: "Find {count} kids cheerleading programs near Knoxville: community football cheer, all-star cheer and tumbling classes. Compare ages, towns and seasons.",
+    lead: "{count} kids cheer and tumbling programs across the Knoxville area.",
     intro: [
-      "Knoxville kids can cheer with community football programs in the fall or join all-star cheer and tumbling gyms that train year-round.",
-      "Gym-based programs usually have classes for ages 4 and up, and many community clubs pair cheer with their youth football and basketball seasons."
+      "Looking for cheerleading classes near you? This page lists {count} kids cheer and tumbling programs around Knoxville and nearby towns, from community football and basketball cheer squads to all-star cheer teams and gym tumbling classes.",
+      "Community clubs often pair cheer with their fall football or winter basketball seasons, while all-star gyms and tumbling classes usually train year-round. Each listing shows ages, seasons, location and a link to the program's own website."
     ],
+    faq: cheerFaq,
     filter: ["activity", "Cheer"], match: byActivity("Cheer")
   },
   {
@@ -680,6 +683,101 @@ function comboMeta(combo) {
   return { phrase, place, h1, title, description, intro, lead: n + " programs near " + place + ", side by side." };
 }
 
+// ---------- Cheer page FAQ (built only from the cheer listings) ----------
+// Each fact is checked against data/listings.js; if a listing changes so a statement no longer holds,
+// the build fails instead of publishing an outdated answer.
+function cheerFaq(matches) {
+  const byId = {};
+  matches.forEach((m) => { byId[m.id] = m; });
+  const text = (m) => [m.name, m.ageDisplay, m.seasonDisplay, m.description].join(" ");
+  function expect(id, re) {
+    const m = byId[id];
+    if (!m || !re.test(text(m))) throw new Error("Cheer FAQ: listing " + id + " no longer matches " + re);
+    return m;
+  }
+  function expectSeason(id, season) {
+    const m = byId[id];
+    if (!m || (m.seasons || []).indexOf(season) === -1) throw new Error("Cheer FAQ: listing " + id + " no longer lists season " + season);
+    return m;
+  }
+  const n = matches.length;
+  const countGroup = (g) => matches.filter((m) => (m.ageGroups || []).indexOf(g) !== -1).length;
+
+  // Towns: area tags mapped to the site's area page names.
+  const areaLabels = [
+    ["West Knox", "West Knoxville"], ["Farragut", "Farragut"], ["North Knox", "North Knoxville"],
+    ["East Knox", "East Knoxville"], ["City", "Knoxville City & South Knoxville"], ["Powell", "Powell"],
+    ["Maryville", "Maryville"], ["Alcoa", "Alcoa"], ["Oak Ridge", "Oak Ridge"], ["Sevierville", "Sevierville"],
+    ["Mascot", "Mascot"], ["Strawberry Plains", "Strawberry Plains"], ["Dandridge", "Dandridge"],
+    ["Morristown", "Morristown"], ["Newport", "Newport"]
+  ];
+  const towns = areaLabels.filter((a) => matches.some((m) => (m.areas || []).indexOf(a[0]) !== -1)).map((a) => a[1]);
+
+  // Ages
+  expect("knoxville-twisters-cheer", /Ages 4–18/);
+  expect("morristown-parks-rec-cheer", /Girls ages 5–13/);
+  expect("dandridge-field-of-dreams", /Dandridge Broncos football & cheer ages 5–11/);
+  expect("cocke-county-recreation", /football & cheer ages 5–11/);
+  expect("bearden-mac-football-cheer", /Grades 6–8/);
+  expect("g-force-cheer-athletics", /Tiny Tumblers/);
+  const young = countGroup("3-5");
+  const teen = countGroup("13-15");
+
+  // All-star vs community
+  const allStar = matches.filter((m) => /all[- ]star/i.test(m.name + " " + m.description + " " + m.ageDisplay));
+  ["premier-athletics-knox-west", "knoxville-twisters-cheer", "diamonds-all-stars"].forEach((id) => {
+    if (!allStar.some((m) => m.id === id)) throw new Error("Cheer FAQ: " + id + " is no longer an all-star listing");
+  });
+  allStar.forEach((m) => expectSeason(m.id, "Year-round"));
+  const community = ["karns-youth-sports", "hardin-valley-youth-sports", "powell-youth-football-cheer",
+    "seymour-youth-football-cheer", "carter-youth-football-cheer"].map((id) => expect(id, /cheer/i));
+
+  // Classes
+  expect("g-force-cheer-athletics", /cheer classes/);
+  expect("knoxville-twisters-cheer", /tumbling classes/);
+  expect("premier-athletics-knox-west", /free trial evaluation classes/);
+  expect("newport-dance-cheer-academy", /cheerleading/);
+
+  // Seasons
+  ["powell-youth-football-cheer", "morristown-parks-rec-cheer", "dandridge-field-of-dreams"].forEach((id) => expectSeason(id, "Fall"));
+  expect("powell-youth-football-cheer", /registration opens in March/);
+  expect("carter-youth-football-cheer", /Football & cheer registration opens in March/);
+  expect("morristown-parks-rec-cheer", /registration begins in summer/);
+
+  return [
+    {
+      q: "Where can I find cheerleading classes near me in the Knoxville area?",
+      a: "We list " + n + " kids cheer and tumbling programs across the Knoxville area. Together, their area tags cover " + listJoin(towns) +
+        ". Use the \u201cView on map\u201d link on this page, or the Near me search on the homepage, to see which programs are closest to home."
+    },
+    {
+      q: "What ages can join kids cheerleading in Knoxville?",
+      a: "It depends on the program. " + young + " of the " + n + " listings are tagged for ages 3\u20135 and " + teen +
+        " are tagged for ages 13\u201315. For example, Knoxville Twisters lists all-star cheer for ages 4\u201318, Morristown Parks & Rec cheer is for girls ages 5\u201313, " +
+        "Dandridge Broncos and Cocke County football and cheer are for ages 5\u201311, Bearden MAC Football & Cheer is for grades 6\u20138, " +
+        "and G Force Cheer & Athletics offers tumbling from Tiny Tumblers to advanced levels. Check each program's own site for current age cutoffs."
+    },
+    {
+      q: "What is the difference between community cheer and all-star cheer?",
+      a: "Community cheer usually goes with a youth football or basketball season. Examples include " + listJoin(community.map((m) => m.name.replace(/ \(.*\)$/, ""))) +
+        ". All-star cheer is gym-based and competitive; " + allStar.length + " listings describe all-star programs (" + listJoin(allStar.map((m) => m.name)) +
+        "), and all of them list year-round training."
+    },
+    {
+      q: "Which programs offer cheer or tumbling classes?",
+      a: "Gym and studio programs are the main place to find classes. G Force Cheer & Athletics in Sevierville offers cheer classes and tumbling from Tiny Tumblers to Level 5, " +
+        "Knoxville Twisters Cheer & Tumbling offers tumbling classes, Premier Athletics offers gymnastics classes and free trial evaluation classes, " +
+        "and Newport Dance & Cheer Academy teaches cheerleading for all ages."
+    },
+    {
+      q: "When is cheer season, and when does registration open?",
+      a: "Many community football cheer programs, such as Powell Youth Football & Cheer, Morristown Parks & Rec cheer and the Dandridge Broncos, run in the fall, " +
+        "while all-star gyms list year-round training. Powell Youth Football & Cheer and the Carter Youth Football Association say football and cheer registration opens in March, " +
+        "and Morristown Parks & Rec says cheer registration begins in summer. Dates change, so confirm with each program."
+    }
+  ];
+}
+
 // ---------- HTML builders ----------
 const PHONE_RE = /(\(?\b\d{3}\)?[-.\s]\d{3}[-.]\d{4}\b)/g;
 // Contact text with phone numbers turned into tap-to-call links (text is escaped first).
@@ -983,6 +1081,31 @@ const SISTER_WINTER_GUIDE =
   '    <p class="sister-note"><span class="sister-note-label">Winter break plans?</span> See our sister site\u2019s ' +
   '<a href="https://weekend.knoxkidsports.com/guides/winter-break-activities-for-kids-in-knoxville/">Winter break activities for kids in Knoxville</a> guide.</p>';
 
+function faqHtml(faq) {
+  const lines = [
+    '    <section class="faq" aria-labelledby="faq-heading">',
+    '      <h2 id="faq-heading">Kids Cheerleading FAQ</h2>'
+  ];
+  faq.forEach((f) => {
+    lines.push("      <h3>" + esc(f.q) + "</h3>");
+    lines.push("      <p>" + esc(f.a) + "</p>");
+  });
+  lines.push("    </section>");
+  return lines.join("\n");
+}
+
+function faqJsonLd(faq) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a }
+    }))
+  };
+}
+
 function pageHtml(o) {
   const count = o.matches.length;
   const countText = count + (count === 1 ? " program" : " programs");
@@ -1015,6 +1138,7 @@ function pageHtml(o) {
     "      </ul>",
     "    </section>",
     "",
+    ...(o.faq && o.faq.length ? [faqHtml(o.faq), ""] : []),
     '    <section class="browse" aria-label="More Knoxville kids sports and activities">',
     o.browse.filter(Boolean).join("\n"),
     "    </section>",
@@ -1031,6 +1155,9 @@ function buildPage(page, listings, sponsors, combos) {
   const url = SITE + "/" + page.slug + "/";
   const matches = listings.filter(page.match);
   if (matches.length === 0) throw new Error("No listings for " + page.slug);
+  const fill = (t) => String(t).replace(/\{count\}/g, String(matches.length));
+  const description = fill(page.description);
+  const faq = typeof page.faq === "function" ? page.faq(matches) : null;
   const crumbs = [{ name: "Home", path: "/" }, { name: page.name, path: "/" + page.slug + "/" }];
 
   // Town + sport combo links for this area or activity page.
@@ -1052,15 +1179,17 @@ function buildPage(page, listings, sponsors, combos) {
 
   return pageHtml({
     url: url,
-    title: page.title + " | " + SITE_NAME,
-    ogTitle: page.h1,
-    description: page.description,
-    jsonLd: [collectionJsonLd(url, page.h1, page.description, matches), breadcrumbJsonLd(crumbs, page.name + " breadcrumb")],
+    title: page.titleSuffix === false ? fill(page.title) : fill(page.title) + " | " + SITE_NAME,
+    ogTitle: page.titleSuffix === false ? fill(page.title) : page.h1,
+    description: description,
+    jsonLd: [collectionJsonLd(url, page.h1, description, matches), breadcrumbJsonLd(crumbs, page.name + " breadcrumb")]
+      .concat(faq ? [faqJsonLd(faq)] : []),
     eyebrow: page.group === "area" ? "Kids activities near you" : "Knoxville & East Tennessee",
     h1: page.h1,
-    lead: page.lead,
+    lead: fill(page.lead),
+    faq: faq,
     crumbs: crumbs,
-    intro: page.intro.map(esc),
+    intro: page.intro.map((p) => esc(fill(p))),
     sisterGuide: page.sisterGuide === true,
     deepLink: deepLink([page.filter]),
     banner: renderBanner(page, sponsors),

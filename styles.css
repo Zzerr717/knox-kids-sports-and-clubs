@@ -322,3 +322,9 @@ textarea{font:inherit;color:inherit;padding:.5rem .75rem;border:1px solid #cbbfb
 .sister-note[hidden]{display:none}
 .sister-note-label{font-weight:700}
 .sister-note a{font-weight:600}
+
+/* Landing page FAQ (e.g. /cheer/) */
+.faq{max-width:48rem;margin:2rem 0 0}
+.faq h2{margin:0 0 .5rem;font-size:1.2rem}
+.faq h3{margin:1rem 0 .25rem;font-size:1rem}
+.faq p{margin:.25rem 0}
