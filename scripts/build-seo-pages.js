@@ -129,8 +129,9 @@ const PAGES = [
   {
     slug: "flag-football", group: "activity", name: "Football / Flag Football", chip: "Football / Flag Football",
     h1: "Youth Football & Flag Football in Knoxville, TN",
-    title: "Youth Football & Flag Football in Knoxville, TN | Tackle & Flag Leagues",
-    description: "Youth tackle and flag football in Knoxville, Knox County and nearby towns: community football and cheer clubs, parks and rec leagues, Knox Youth Sports and girls-only flag football.",
+    title: "Knoxville Flag Football & Youth Football: {count} Kids Leagues",
+    titleSuffix: false,
+    description: "Youth flag football and tackle football in Knoxville and nearby towns: {count} kids leagues, including Knox Youth Sports flag and girls-only flag football.",
     lead: "Tackle and flag football leagues for kids around Knoxville.",
     intro: [
       "Knoxville-area kids can play football in two main ways: tackle football through community youth football and cheer clubs, and flag football, a low-contact way to learn the basics with leagues for elementary-age boys and girls and a girls-only option for grades K to 8.",
@@ -153,16 +154,21 @@ const PAGES = [
   },
   {
     slug: "hockey", group: "activity", name: "Hockey & Ice Skating", chip: "Hockey & Skating",
-    h1: "Kids Hockey & Ice Skating in Knoxville, TN",
-    title: "Kids Hockey & Ice Skating in Knoxville, TN | Learn to Play & Skate",
-    description: "Youth hockey, learn-to-play, learn-to-skate and figure skating for kids in Knoxville and Farragut, from ages 4 and up. Compare KAHA, Cool Sports and camps.",
-    lead: "Learn to skate, learn to play and youth hockey leagues.",
+    h1: "Kids Ice Hockey, Learn to Play & Ice Skating in Knoxville",
+    // Search-result title without the site-name suffix, kept to ~50-60 characters. "Ice" is deliberate:
+    // every hockey listing on this page is ice hockey or ice skating (no field, deck or roller hockey listed).
+    title: "Kids Ice Hockey & Learn to Skate in Knoxville: {count} Programs",
+    titleSuffix: false,
+    description: "Youth ice hockey, Learn to Play, learn-to-skate and hockey camps for kids in Knoxville and Farragut, from age 4. Compare KAHA, Cool Sports and skating.",
+    lead: "{count} ice hockey, learn-to-play, learn-to-skate and figure skating programs.",
     intro: [
-      "Knoxville's ice rink scene centers on West Knoxville and Farragut, where kids can take learn-to-skate classes, try learn-to-play hockey, or join a youth hockey league.",
-      "Programs begin around age 4 and run through high school, with winter, spring and summer camp options.",
+      "Looking for ice hockey or skating classes near you? Knoxville's ice rink scene centers on West Knoxville and Farragut at Cool Sports (110 S Watt Rd), home of the Icearium, where kids can take learn-to-skate classes, try beginner Learn to Play hockey, or join a youth hockey league.",
+      "Programs begin around age 4 and run through high school, with winter, spring and summer camp options. The {count} programs on this page are ice hockey and ice skating; we do not currently list any field hockey, deck hockey or roller hockey programs in the Knoxville area.",
       "Rental gear is often available for beginners, so you can try it out before buying equipment."
     ],
     iceGuide: true,
+    faq: hockeyFaq,
+    faqHeading: "Kids Ice Hockey & Skating FAQ",
     filter: ["activity", "Hockey"],
     match: (i) => has(i, "activities", "Hockey") || /skating/i.test(i.name)
   },
@@ -181,8 +187,9 @@ const PAGES = [
   {
     slug: "swimming", group: "activity", name: "Swimming", chip: "Swimming",
     h1: "Kids Swim Lessons & Swim Teams in Knoxville",
-    title: "Kids Swim Lessons & Swim Teams in Knoxville, TN",
-    description: "Swim lessons, year-round swim teams and summer league swimming for kids in Knoxville, West Knoxville and Knox County, from infants to age 18.",
+    title: "Kids Swim Lessons & Swim Teams in Knoxville: {count} Programs",
+    titleSuffix: false,
+    description: "{count} swim lesson and swim team programs for kids in Knoxville, West Knoxville and Knox County: baby and toddler lessons, summer league and year-round teams.",
     lead: "Lessons, summer league and year-round competitive swimming.",
     intro: [
       "From first swim lessons to competitive age-group teams, Knoxville families have options for kids of every comfort level in the water.",
@@ -230,8 +237,9 @@ const PAGES = [
   {
     slug: "parks-and-rec", group: "activity", name: "Parks & Rec", chip: "Parks & Rec",
     h1: "City of Knoxville, Knox County & Farragut Parks & Rec Youth Sports",
-    title: "Parks & Rec Youth Sports in Knoxville, Knox County & Farragut",
-    description: "Youth sports and classes from City of Knoxville, Knox County and Town of Farragut parks and recreation departments, plus community clubs that use public parks.",
+    title: "Parks & Rec Kids Sports in Knoxville & Knox County ({count})",
+    titleSuffix: false,
+    description: "Rec sports for kids near Knoxville: {count} parks and rec programs, including city youth basketball from age 5, plus county, Farragut and nearby town leagues.",
     lead: "Public parks and recreation programs for kids.",
     intro: [
       "City, county and town parks and recreation departments are often the most affordable way to try a new sport in Knoxville.",
@@ -242,8 +250,9 @@ const PAGES = [
   {
     slug: "golf", group: "activity", name: "Golf", chip: "Golf",
     h1: "Junior Golf Programs, Leagues & Lessons in Knoxville",
-    title: "Junior Golf Programs, Leagues & Lessons in Knoxville, TN",
-    description: "Junior golf in Knoxville and Knox County: First Tee, TN Golf Foundation leagues and summer camps, junior lessons, tournaments and kids-play-free programs.",
+    title: "Youth Golf Lessons & Junior Golf in Knoxville: {count} Programs",
+    titleSuffix: false,
+    description: "Kids golf lessons and junior golf near Knoxville: First Tee, junior lessons ages 6-17, TN Golf Foundation leagues, summer camps and kids-play-free rounds.",
     lead: "Lessons, leagues, camps and junior tournaments.",
     intro: [
       "Junior golf in Knoxville is very accessible, with beginner programs, school-age leagues and statewide junior tournaments.",
@@ -253,11 +262,11 @@ const PAGES = [
   },
   {
     slug: "cheer", group: "activity", name: "Cheer & Tumbling", chip: "Cheer & Tumbling",
-    h1: "Kids Cheerleading Classes & Teams in Knoxville",
+    h1: "Cheerleading Classes for Kids in Knoxville",
     // Search-result title without the site-name suffix, kept to ~50-60 characters.
-    title: "Cheerleading Classes & Kids Cheer Teams in Knoxville, TN",
+    title: "Cheerleading Classes for Kids Near Knoxville: {count} Programs",
     titleSuffix: false,
-    description: "Find {count} kids cheerleading programs near Knoxville: community football cheer, all-star cheer and tumbling classes. Compare ages, towns and seasons.",
+    description: "Looking for cheerleading classes near you? Compare {count} kids cheer programs around Knoxville: rec cheer squads, all-star teams and tumbling classes.",
     lead: "{count} kids cheer and tumbling programs across the Knoxville area.",
     intro: [
       "Looking for cheerleading classes near you? This page lists {count} kids cheer and tumbling programs around Knoxville and nearby towns, from community football and basketball cheer squads to all-star cheer teams and gym tumbling classes.",
@@ -320,7 +329,8 @@ const PAGES = [
   {
     slug: "north-knoxville", group: "area", name: "North Knoxville", chip: "North Knoxville",
     h1: "Kids Sports & Clubs in North Knoxville (Halls, Powell, Fountain City, Gibbs)",
-    title: "Kids Sports & Clubs in North Knoxville | Halls, Powell, Fountain City, Gibbs",
+    title: "Kids Sports in North Knoxville: Halls, Powell & Gibbs ({count})",
+    titleSuffix: false,
     description: "Youth sports and clubs in North Knox County, including Halls, Powell, Fountain City and Gibbs: baseball, softball, basketball, soccer, cheer and community programs.",
     lead: "Halls, Powell, Fountain City, Gibbs and the north county.",
     intro: [
@@ -344,7 +354,8 @@ const PAGES = [
   {
     slug: "knoxville-city", group: "area", name: "Knoxville City & South Knoxville", chip: "Knoxville City & South",
     h1: "Kids Sports & Clubs in Knoxville City & South Knoxville",
-    title: "Kids Sports & Clubs in Knoxville City & South Knoxville",
+    title: "Kids Sports & Clubs in Knoxville City & South Knox ({count})",
+    titleSuffix: false,
     description: "Youth sports, camps and clubs in the city of Knoxville and South Knoxville, including Sequoyah Hills and South Doyle: soccer, swimming, theatre, nature camps and more.",
     lead: "In-town and South Knoxville programs, camps and clubs.",
     intro: [
@@ -541,8 +552,9 @@ const PAGES = [
   {
     slug: "spring-sports", group: "season", name: "Spring Sports", chip: "Spring",
     h1: "Spring Youth Sports & Leagues in Knoxville",
-    title: "Spring Youth Sports & Leagues in Knoxville, TN",
-    description: "Spring youth sports in Knoxville, Farragut and Knox County: baseball, softball, soccer, lacrosse, flag football and more. Registration often opens in winter.",
+    title: "Spring Youth Sports & Leagues in Knoxville: {count} Programs",
+    titleSuffix: false,
+    description: "{count} spring youth sports programs in Knoxville, Farragut and Knox County: baseball, softball, soccer, lacrosse and flag football. Sign-ups often open in winter.",
     lead: "Baseball, softball, soccer, lacrosse and more for spring.",
     intro: [
       "Spring is the big season for youth baseball, softball, soccer and lacrosse in Knoxville, and registration often opens in the winter.",
@@ -553,8 +565,9 @@ const PAGES = [
   {
     slug: "summer-camps", group: "season", name: "Summer Camps", chip: "Summer Camps",
     h1: "Summer Sports & Kids Camps in Knoxville",
-    title: "Summer Sports & Kids Camps in Knoxville, TN",
-    description: "Summer sports, camps and swim leagues for kids in Knoxville, Farragut and Knox County: golf, hockey, nature, zoo, museum and STEM camps. Plan your summer early.",
+    title: "Summer Camps in Knoxville, TN for Kids: {count} Programs",
+    titleSuffix: false,
+    description: "{count} summer camps and summer sports for kids in Knoxville, Farragut and Knox County: sports, golf, hockey, swim, nature, zoo, museum and STEM camps.",
     lead: "Summer leagues, camps and swim teams.",
     intro: [
       "Knoxville summers are full of options, from swim league and golf camps to nature, zoo, museum and sports camps.",
@@ -566,7 +579,8 @@ const PAGES = [
   {
     slug: "fall-sports", group: "season", name: "Fall Sports", chip: "Fall",
     h1: "Fall Youth Sports & Leagues in Knoxville",
-    title: "Fall Youth Sports & Leagues in Knoxville, TN",
+    title: "Fall Youth Sports & Leagues in Knoxville: {count} Programs",
+    titleSuffix: false,
     description: "Fall youth sports in Knoxville, Farragut and Knox County: soccer, baseball, flag football, cheer, lacrosse and more. Compare leagues and registration.",
     lead: "Soccer, football, baseball, cheer and more for fall.",
     intro: [
@@ -578,8 +592,9 @@ const PAGES = [
   {
     slug: "winter-sports", group: "season", name: "Winter Sports", chip: "Winter",
     h1: "Winter Youth Sports & Indoor Programs in Knoxville",
-    title: "Winter Youth Sports & Indoor Programs in Knoxville, TN",
-    description: "Winter youth sports and indoor programs in Knoxville: basketball, hockey, wrestling, archery, theatre, music and more across Knox County.",
+    title: "Winter Youth Sports & Indoor Programs in Knoxville ({count})",
+    titleSuffix: false,
+    description: "{count} winter youth sports and indoor programs in Knoxville: basketball, hockey, ice skating, wrestling, archery, theatre, music and more across Knox County.",
     lead: "Basketball, hockey and indoor activities for cooler months.",
     intro: [
       "Winter is prime time for youth basketball, hockey, wrestling and other indoor programs in Knoxville, along with theatre, music and STEM clubs.",
@@ -591,8 +606,9 @@ const PAGES = [
   {
     slug: "preschool-sports", group: "season", name: "Preschool & Toddler Sports", chip: "Preschool (Ages 3-5)",
     h1: "Preschool & Toddler Sports & Activities (Ages 3–5) in Knoxville",
-    title: "Preschool & Toddler Sports & Activities (Ages 3-5) in Knoxville",
-    description: "Sports and activities for toddlers and preschoolers ages 3 to 5 in Knoxville: tee ball, soccer, gymnastics, dance, swim lessons, karate and learn-to-skate.",
+    title: "Toddler & Preschool Sports in Knoxville: {count} Programs",
+    titleSuffix: false,
+    description: "Toddler and preschool sports in Knoxville, some starting at 18 months or age 2: soccer, tee ball, gymnastics, dance, swim lessons, karate and skating.",
     lead: "First sports and activities for ages 3 to 5.",
     intro: [
       "The first sports experience should be fun and low-pressure, and Knoxville has plenty of programs designed for ages 3 to 5, from tee ball and soccer to gymnastics, dance and swim lessons.",
@@ -789,6 +805,58 @@ function cheerFaq(matches) {
       a: "Many community football cheer programs, such as Powell Youth Football & Cheer, Morristown Parks & Rec cheer and the Dandridge Broncos, run in the fall, " +
         "while all-star gyms list year-round training. Powell Youth Football & Cheer and the Carter Youth Football Association say football and cheer registration opens in March, " +
         "and Morristown Parks & Rec says cheer registration begins in summer. Dates change, so confirm with each program."
+    }
+  ];
+}
+
+// ---------- Hockey page FAQ (built only from the hockey listings) ----------
+// Same safety rule as the cheer FAQ: every fact is checked against data/listings.js and the build fails
+// if a statement no longer holds. No dates are included, so answers do not go stale between seasons.
+function hockeyFaq(matches) {
+  const byId = {};
+  matches.forEach((m) => { byId[m.id] = m; });
+  const text = (m) => [m.name, m.ageDisplay, m.seasonDisplay, m.location, m.description].join(" ");
+  function expect(id, re) {
+    const m = byId[id];
+    if (!m || !re.test(text(m))) throw new Error("Hockey FAQ: listing " + id + " no longer matches " + re);
+    return m;
+  }
+  expect("kaha-little-preds-learn-to-play", /Ages 4–9, new to hockey/);
+  expect("kaha-little-preds-learn-to-play", /No experience needed/);
+  expect("kaha-little-preds-learn-to-play", /full equipment package/);
+  expect("cool-sports-hockey-learn-to-play", /Learn to Play 2\.0 for kids who can skate on their own/);
+  expect("kaha-youth-hockey", /Ages 4–18/);
+  expect("kaha-youth-hockey", /Recreational and competitive/);
+  expect("cool-sports-learn-to-skate", /U\.S\. Figure Skating Learn to Skate/);
+  expect("knoxville-figure-skating-club", /figure skating club/i);
+  expect("camp-cool-kids", /Learn to Skate, stick & puck/);
+  expect("kaha-spring-hockey-league", /8U Mite/);
+  matches.forEach((m) => {
+    if (!/Cool Sports/.test(m.location || "")) throw new Error("Hockey FAQ: " + m.id + " is no longer located at Cool Sports");
+  });
+  const other = matches.filter((m) => /field hockey|deck hockey|roller|inline|street hockey/i.test(text(m)));
+  if (other.length) throw new Error("Hockey FAQ: a listing now mentions non-ice hockey; update the ice-only wording: " + other.map((m) => m.id).join(", "));
+  const n = matches.length;
+  return [
+    {
+      q: "Where can kids take ice hockey or skating classes near Knoxville?",
+      a: "All " + n + " programs on this page are at Cool Sports, 110 S Watt Rd, Knoxville 37934, in the West Knoxville and Farragut area. " +
+        "They include KAHA youth hockey, Little Preds Learn to Play, the KAHA Spring Hockey League, Cool Sports Learn to Play 2.0, Cool Sports Learn to Skate, the Knoxville Figure Skating Club and Camp Cool Kids."
+    },
+    {
+      q: "What age can my child start hockey, and do they need experience?",
+      a: "Little Preds Learn to Play is for ages 4–9 who are new to hockey, and it says no experience is needed; a full equipment package, including a stick, is included. " +
+        "Cool Sports Learn to Play 2.0 is for kids who can already skate on their own, and KAHA youth hockey runs from Learn to Play through Midget U18, ages 4–18."
+    },
+    {
+      q: "Does this page list field hockey, deck hockey or roller hockey?",
+      a: "No. The " + n + " programs here are ice hockey and ice skating. We do not currently list any field hockey, deck hockey or roller hockey programs in the Knoxville area. " +
+        "If you run one, you can add it for free from the Add your program page."
+    },
+    {
+      q: "Where can my child learn to skate or try figure skating?",
+      a: "Cool Sports runs the U.S. Figure Skating Learn to Skate program, which it describes as the starting point for both the figure skating and hockey pathways. " +
+        "The Knoxville Figure Skating Club is the local figure skating club, and Camp Cool Kids includes Learn to Skate, stick & puck and public skate sessions in summer."
     }
   ];
 }
@@ -1112,10 +1180,10 @@ const SISTER_WINTER_GUIDES =
   '<a href="https://weekend.knoxkidsports.com/guides/winter-break-activities-for-kids-in-knoxville/">Winter break activities for kids in Knoxville</a> guide' +
   ', or find rinks in the <a href="https://weekend.knoxkidsports.com/guides/ice-skating-in-knoxville-with-kids/">ice skating in Knoxville with kids</a> guide.</p>';
 
-function faqHtml(faq) {
+function faqHtml(faq, heading) {
   const lines = [
     '    <section class="faq" aria-labelledby="faq-heading">',
-    '      <h2 id="faq-heading">Kids Cheerleading FAQ</h2>'
+    '      <h2 id="faq-heading">' + esc(heading || "Kids Cheerleading FAQ") + "</h2>"
   ];
   faq.forEach((f) => {
     lines.push("      <h3>" + esc(f.q) + "</h3>");
@@ -1169,7 +1237,7 @@ function pageHtml(o) {
     "      </ul>",
     "    </section>",
     "",
-    ...(o.faq && o.faq.length ? [faqHtml(o.faq), ""] : []),
+    ...(o.faq && o.faq.length ? [faqHtml(o.faq, o.faqHeading), ""] : []),
     '    <section class="browse" aria-label="More Knoxville kids sports and activities">',
     o.browse.filter(Boolean).join("\n"),
     "    </section>",
@@ -1219,6 +1287,7 @@ function buildPage(page, listings, sponsors, combos) {
     h1: page.h1,
     lead: fill(page.lead),
     faq: faq,
+    faqHeading: page.faqHeading,
     crumbs: crumbs,
     intro: page.intro.map((p) => esc(fill(p))),
     sisterGuide: page.sisterGuide === true ? SISTER_WINTER_GUIDES : page.iceGuide === true ? SISTER_ICE_SKATING_GUIDE : null,
