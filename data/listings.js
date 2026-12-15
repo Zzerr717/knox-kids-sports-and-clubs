@@ -5391,5 +5391,736 @@ window.KNOX_LISTINGS = [
     "description": "Community football and cheer program for the Carter and Strawberry Plains area, with installment plans for football and a winter basketball season.",
     "website": "https://leagues.bluesombrero.com/Default.aspx?tabid=2066849",
     "contact": "865-602-8823"
+  },
+  {
+    "id": "premier-athletics-knox-north",
+    "name": "Premier Athletics Knoxville North – Gymnastics, Cheer & Dance",
+    "activities": [
+      "Gymnastics",
+      "Cheer",
+      "Dance",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Preschool through teens (classes by age and level)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round classes, camps and clinics",
+    "areas": [
+      "North Knox"
+    ],
+    "location": "906 Callahan Dr, Knoxville 37912",
+    "description": "Gymnastics, preschool classes, tumbling, ninja, cheerleading and dance classes plus all-star cheer and dance teams for kids of all ages.",
+    "website": "https://www.premierathleticsknoxnorth.com/gymnastics",
+    "contact": "865-588-2105",
+    "featured": false
+  },
+  {
+    "id": "one-knox-adaptive-soccer",
+    "name": "One Knox SC – Adaptive Soccer (TOPSoccer & Power Soccer)",
+    "activities": [
+      "Soccer",
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "TOPSoccer ages 5–18; power wheelchair soccer team",
+    "seasons": [
+      "Fall"
+    ],
+    "seasonDisplay": "TOPSoccer fall season",
+    "areas": [
+      "City"
+    ],
+    "location": "UTK Rec Fields, 3620 Sutherland Ave, Knoxville",
+    "description": "TOPSoccer gives young athletes with physical or intellectual disabilities a supportive way to play soccer; One Knox also fields the Dynamos power wheelchair soccer team.",
+    "website": "https://www.oneknoxsc.com/adaptive-soccer/",
+    "contact": "See oneknoxsc.com/adaptive-soccer",
+    "featured": false
+  },
+  {
+    "id": "star-therapeutic-riding",
+    "name": "Shangri-La Therapeutic Academy of Riding (STAR)",
+    "activities": [
+      "Other",
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Children and adults with disabilities or special challenges",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Lessons and programs through the year",
+    "areas": [
+      "Farragut"
+    ],
+    "location": "11800 Highway 11 E, Lenoir City 37772 (near Farragut)",
+    "description": "Nonprofit therapeutic riding center offering equine-assisted lessons and activities for people with disabilities or other special challenges.",
+    "website": "https://www.rideatstar.org/",
+    "contact": "865-988-4711",
+    "featured": false
+  },
+  {
+    "id": "catalyst-sports-knoxville",
+    "name": "Catalyst Sports Knoxville – Adaptive Climbing, Biking & Kayaking",
+    "activities": [
+      "Outdoors",
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth and adults with physical disabilities",
+    "seasons": [
+      "Summer",
+      "Fall"
+    ],
+    "seasonDisplay": "Monthly sessions (2026 dates June–December)",
+    "areas": [
+      "City",
+      "West Knox"
+    ],
+    "location": "River Sports, 2918 Sutherland Ave; Baker Creek Preserve; Concord Park",
+    "description": "Adaptive adventure sports for people with physical disabilities: monthly adaptive climbing clinics (plus a paraclimbing team), adaptive mountain biking at Baker Creek and adaptive kayaking at Concord Park.",
+    "website": "https://www.catalystsports.org/knoxville",
+    "contact": "knoxville@catalystsports.org",
+    "featured": false
+  },
+  {
+    "id": "knoxville-opera-childrens-choir",
+    "name": "Knoxville Opera Children's Choir",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Grades 3–5",
+    "seasons": [
+      "Fall",
+      "Spring"
+    ],
+    "seasonDisplay": "Fall and spring sessions; Saturdays 10–11:30 am",
+    "areas": [
+      "City"
+    ],
+    "location": "Knoxville Opera, 612 E. Depot Ave, Knoxville 37917",
+    "description": "Tuition-free, inclusive children's choir where 3rd–5th graders explore their voices and musical heritage. Spring 2027 enrollment opens in January 2027.",
+    "website": "https://www.knoxvilleopera.org/childrens-choir",
+    "contact": "See knoxvilleopera.org (interest form)",
+    "featured": false
+  },
+  {
+    "id": "orya-girls-lacrosse",
+    "name": "Oak Ridge Youth Association – Girls Lacrosse",
+    "activities": [
+      "Lacrosse"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Grades 3–8 (elementary and middle school teams)",
+    "seasons": [
+      "Spring"
+    ],
+    "seasonDisplay": "Spring",
+    "areas": [
+      "Oak Ridge"
+    ],
+    "location": "Oak Ridge",
+    "description": "Oak Ridge Youth Association girls lacrosse for elementary (grades 3–5) and middle school (grades 6–8) players.",
+    "website": "https://www.orya.org/page/show/7262073-girls-lacrosse",
+    "contact": "See orya.org",
+    "featured": false
+  },
+  {
+    "id": "angela-floyd-schools",
+    "name": "Angela Floyd Schools for Dance & Music",
+    "activities": [
+      "Dance",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Preschool (ages 3–5) through teens",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round classes and lessons",
+    "areas": [
+      "Powell",
+      "Farragut"
+    ],
+    "location": "6732 Jubilee Center Way, Knoxville 37912 and 10845 Kingston Pike, Knoxville 37934",
+    "description": "Dance classes for preschool through teens, music lessons and a preschool program for ages 3–5, at Powell and Farragut locations.",
+    "website": "https://www.angelafloydschools.com/",
+    "contact": "865-947-9894 · 865-675-9894",
+    "featured": false
+  },
+  {
+    "id": "backstage-dance-company",
+    "name": "Backstage Dance Company",
+    "activities": [
+      "Dance"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Children and teens of all ages and levels",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "2026–27 season classes; performance teams",
+    "areas": [
+      "North Knox"
+    ],
+    "location": "5548 Washington Pike, Knoxville 37918",
+    "description": "Dance training for children and teens from absolute beginner to advanced, plus performance teams.",
+    "website": "https://www.backstagedanceco.net/",
+    "contact": "865-524-2300 · dance@backstagedanceco.net",
+    "featured": false
+  },
+  {
+    "id": "studio-arts-for-dancers",
+    "name": "Studio Arts for Dancers",
+    "activities": [
+      "Dance"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Children's program ages 3–7; youth ages 8–13; pre-professional ages 14–18",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "1234 Rocky Hill Rd, Knoxville 37919",
+    "description": "Ballet-centered dance school with a children's program (ages 3–7), youth program (ages 8–13) and pre-professional program (ages 14–18).",
+    "website": "https://www.studioartsfordancers.com/programs",
+    "contact": "See studioartsfordancers.com",
+    "featured": false
+  },
+  {
+    "id": "revolution-dance-knoxville",
+    "name": "Revolution Dance",
+    "activities": [
+      "Dance"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 3 and up (classes by age and grade)",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "School-year classes start mid-August; registration opens in June",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "201 Sherway Rd, Knoxville 37922",
+    "description": "Dance studio offering classes from age 3 up through grade-level classes; registration opens in June for classes starting mid-August.",
+    "website": "https://www.revolutiondance.net/",
+    "contact": "hello@revolutiondance.net",
+    "featured": false
+  },
+  {
+    "id": "tennessee-taekwondo-judo-college",
+    "name": "Tennessee Taekwondo Judo College",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Children, teens and adults",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "West Knox",
+      "City",
+      "Powell"
+    ],
+    "location": "400 N Winston Rd, Knoxville 37909; 616 Jessamine St, Knoxville 37917; 7540 Dannaher Dr, Powell 37849",
+    "description": "Taekwondo and judo classes for children, teens and adults at West Knoxville, Jessamine Street and Powell locations.",
+    "website": "https://www.defenseking.com/",
+    "contact": "865-694-7777",
+    "featured": false
+  },
+  {
+    "id": "knoxville-martial-arts-academy-chapman",
+    "name": "Knoxville Martial Arts Academy – Little Dragons & Youth BJJ/MMA",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12"
+    ],
+    "ageDisplay": "Little Dragons ages 3–5; Youth BJJ & MMA ages 6–12",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "City"
+    ],
+    "location": "6514 Chapman Hwy, Knoxville 37920",
+    "description": "South Knoxville academy with Little Dragons classes for ages 3–5 and youth Brazilian jiu-jitsu and MMA for ages 6–12.",
+    "website": "https://knoxmma.com/",
+    "contact": "(865) 771-9775",
+    "featured": false
+  },
+  {
+    "id": "knoxville-academy-of-martial-arts-farragut",
+    "name": "Knoxville Academy of Martial Arts (Farragut)",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Classes for ages 3–5, 5–10, 6–10 and 11–15",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "Farragut"
+    ],
+    "location": "10961 Kingston Pike, Knoxville 37934",
+    "description": "Kids martial arts classes grouped by age, from preschool Little Dragons through teens.",
+    "website": "https://rbkama.com/classes/Kids-Martial-Arts",
+    "contact": "865-675-4499",
+    "featured": false
+  },
+  {
+    "id": "premier-martial-arts-hardin-valley",
+    "name": "Premier Martial Arts Hardin Valley",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Kids, teens and adults",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "10845 Hardin Valley Rd, Knoxville 37932",
+    "description": "Kids classes blending karate, taekwondo, Krav Maga and kickboxing, plus adult martial arts and self-defense.",
+    "website": "https://premiermartialarts.com/tennessee-hardinvalley/",
+    "contact": "See premiermartialarts.com",
+    "featured": false
+  },
+  {
+    "id": "premier-martial-arts-west-town",
+    "name": "Premier Martial Arts Knoxville (West Town)",
+    "activities": [
+      "Martial Arts"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Kids, teens and adults",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "8231 Kingston Pike, Knoxville 37919",
+    "description": "Kids classes blending karate, taekwondo, Krav Maga and kickboxing, plus adult martial arts and self-defense.",
+    "website": "https://premiermartialarts.com/tennessee-knoxville-west-town/",
+    "contact": "See premiermartialarts.com",
+    "featured": false
+  },
+  {
+    "id": "topline-equestrian",
+    "name": "Topline Equestrian – Riding Lessons, Camps & IEA Team",
+    "activities": [
+      "Other",
+      "Outdoors"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Lessons for all ages; summer camps from age 3; IEA team grades 4–12",
+    "seasons": [
+      "Year-round",
+      "Summer"
+    ],
+    "seasonDisplay": "Lessons year-round; summer camps",
+    "areas": [
+      "West Knox"
+    ],
+    "location": "1413 Cooper Ln, Knoxville 37932 (Hardin Valley)",
+    "description": "Equestrian facility in Hardin Valley offering riding lessons for all ages, summer camps from age 3 and an Interscholastic Equestrian Association (IEA) team for grades 4–12.",
+    "website": "https://www.toplineeq.com/",
+    "contact": "321-303-2105",
+    "featured": false
+  },
+  {
+    "id": "blount-parks-rec-youth-tennis",
+    "name": "Maryville-Alcoa-Blount County Parks & Rec – Youth Tennis",
+    "activities": [
+      "Other",
+      "Parks & Rec"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 6–17",
+    "seasons": [
+      "Fall"
+    ],
+    "seasonDisplay": "Fall sessions (Sept–Oct 2026 at John Sevier and Sandy Springs)",
+    "areas": [
+      "Maryville",
+      "Alcoa"
+    ],
+    "location": "John Sevier Park and Sandy Springs Park, Maryville",
+    "description": "Youth tennis instruction for ages 6–17 from Maryville-Alcoa-Blount County Parks & Recreation.",
+    "website": "https://www.parksrec.com/sports/youth-tennis",
+    "contact": "See parksrec.com",
+    "featured": false
+  },
+  {
+    "id": "fountain-city-recreation-commission",
+    "name": "Fountain City Recreation Commission",
+    "activities": [
+      "Baseball/Softball",
+      "Basketball",
+      "Flag Football",
+      "Cheer",
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Basketball ages 3–18; other sports by age division",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "seasonDisplay": "Seasonal leagues (baseball, softball, football, cheer, basketball, cross country)",
+    "areas": [
+      "North Knox"
+    ],
+    "location": "Fountain City Ballpark, 3701 Ludo Rd, Knoxville 37918",
+    "description": "Community youth sports at the Fountain City Ballpark: baseball, softball, football, cheer, basketball (ages 3–18) and cross country.",
+    "website": "https://fountaincitysports.org/",
+    "contact": "info@fountaincitysports.org",
+    "featured": false
+  },
+  {
+    "id": "sevier-aquatic-club",
+    "name": "Sevier Aquatic Club (SAC)",
+    "activities": [
+      "Swimming"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 4–18, all ability levels",
+    "seasons": [
+      "Year-round",
+      "Summer"
+    ],
+    "seasonDisplay": "Year-round USA Swimming; GKAISA summer league",
+    "areas": [
+      "Sevierville"
+    ],
+    "location": "Sevierville Family Aquatic Center, 1005 Park Rd, Sevierville 37862",
+    "description": "Nonprofit year-round competitive swim team for novice to advanced swimmers, competing in USA Swimming and the GKAISA summer league.",
+    "website": "https://sevieraquatic.swimtopia.com/about-us",
+    "contact": "See sevieraquatic.swimtopia.com",
+    "featured": false
+  },
+  {
+    "id": "knoxville-dynamic-recreation",
+    "name": "City of Knoxville – Dynamic Recreation (Adaptive Programs)",
+    "activities": [
+      "Parks & Rec",
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Youth and adults with disabilities (program-specific)",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall"
+    ],
+    "seasonDisplay": "Seasonal sessions (e.g., spring softball, summer wheelchair basketball)",
+    "areas": [
+      "City",
+      "North Knox"
+    ],
+    "location": "Inskip-Norwood Community Center, 301 W Inskip Dr, Knoxville 37912; Caswell Park; Christenberry Community Center",
+    "description": "City recreation for people with disabilities: adaptive softball, wheelchair basketball (with a youth skill-development session) and power soccer, plus monthly social programs.",
+    "website": "https://www.knoxvilletn.gov/573/Dynamic-Recreation-Program",
+    "contact": "865-687-6321",
+    "featured": false
+  },
+  {
+    "id": "girls-on-the-run-greater-knoxville",
+    "name": "Girls on the Run Greater Knoxville",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Girls in grades 3–5 (GOTR) and 6–8 (Heart & Sole)",
+    "seasons": [
+      "Spring",
+      "Fall"
+    ],
+    "seasonDisplay": "Seasonal program; spring 2027 registration opens Feb 1 and ends with a 5K on May 8",
+    "areas": [
+      "West Knox",
+      "City",
+      "North Knox",
+      "Maryville",
+      "Oak Ridge",
+      "Clinton",
+      "Sevierville"
+    ],
+    "location": "School and community sites in Knox, Anderson, Blount, Loudon and Sevier counties",
+    "description": "Running and life-skills program for girls led by volunteer coaches, ending with a season-culminating 5K. Maximum fee $150.",
+    "website": "https://www.gotrknoxville.org/3rd-5th-grade-program-details",
+    "contact": "info@gotrknoxville.org · (865) 309-5173",
+    "featured": false
+  },
+  {
+    "id": "knoxville-museum-of-art-summer-art-academy",
+    "name": "Knoxville Museum of Art – Summer Art Academy",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Morning classes ages 3–12; afternoon workshops for teens 13+",
+    "seasons": [
+      "Summer"
+    ],
+    "seasonDisplay": "Summer",
+    "areas": [
+      "City"
+    ],
+    "location": "1050 World's Fair Park Dr, Knoxville 37916",
+    "description": "Summer art classes at the museum: morning classes for ages 3–12 and afternoon classes for teens 13 and up.",
+    "website": "https://knoxart.org/kids-families/",
+    "contact": "See knoxart.org",
+    "featured": false
+  },
+  {
+    "id": "british-swim-school-maryville",
+    "name": "British Swim School at National Fitness Center – Maryville",
+    "activities": [
+      "Swimming"
+    ],
+    "ageGroups": [
+      "3-5",
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Babies through adults",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round indoor lessons",
+    "areas": [
+      "Maryville"
+    ],
+    "location": "National Fitness Center, 1644 W Broadway Ave, Maryville",
+    "description": "Year-round swim lessons for babies, kids and adults at the National Fitness Center pool in Maryville.",
+    "website": "https://britishswimschool.com/smoky-mountains/location/national-fitness-center-maryville/",
+    "contact": "See britishswimschool.com/smoky-mountains",
+    "featured": false
+  },
+  {
+    "id": "knoxville-symphony-youth-choir",
+    "name": "Knoxville Symphony Youth Choir (KSYC)",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Grades 3–12",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "School-year season (auditions; late auditions by request)",
+    "areas": [
+      "City"
+    ],
+    "location": "Knoxville",
+    "description": "Auditioned youth choir of the Knoxville Symphony for singers in grades 3–12, separate from the KSO youth orchestras.",
+    "website": "https://knoxvillesymphony.com/youth-ensembles/youth-choir/",
+    "contact": "ejohnson@knoxvillesymphony.com",
+    "featured": false
+  },
+  {
+    "id": "special-olympics-tn-greater-knoxville",
+    "name": "Special Olympics Tennessee – Greater Knoxville (Area 5)",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Athletes with intellectual disabilities (see eligibility)",
+    "seasons": [
+      "Year-round"
+    ],
+    "seasonDisplay": "Year-round sports calendar",
+    "areas": [
+      "City",
+      "West Knox",
+      "North Knox",
+      "Oak Ridge",
+      "Clinton"
+    ],
+    "location": "Knox County, Anderson County and Oak Ridge",
+    "description": "Year-round sports training and competition for athletes with intellectual disabilities across Knox County, Anderson County and Oak Ridge.",
+    "website": "https://www.specialolympicstn.org/get-involved/find-special-olympics-near-you",
+    "contact": "See specialolympicstn.org (Greater Knoxville – Area 5)",
+    "featured": false
+  },
+  {
+    "id": "fuzion-school-of-the-arts",
+    "name": "Fuzion School of the Arts",
+    "activities": [
+      "Dance"
+    ],
+    "ageGroups": [
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Classes by age (e.g., Ballet I ages 9–10, Ballet I/II ages 9–13; teen/adult)",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
+    "seasonDisplay": "School-year classes",
+    "areas": [
+      "Jefferson City"
+    ],
+    "location": "280 W Old Andrew Johnson Hwy, Jefferson City 37760",
+    "description": "Arts school in Jefferson City offering ballet, hip hop and other dance classes by age and level.",
+    "website": "https://www.fuzionschool.com/",
+    "contact": "See fuzionschool.com",
+    "featured": false
+  },
+  {
+    "id": "knoxville-ultimate-youth",
+    "name": "Knoxville Ultimate – Youth Ultimate Frisbee",
+    "activities": [
+      "Other"
+    ],
+    "ageGroups": [
+      "13-15"
+    ],
+    "ageDisplay": "Middle and high school players (fall league grades 9–12)",
+    "seasons": [
+      "Fall"
+    ],
+    "seasonDisplay": "Fall league (Sept); middle school pickup night",
+    "areas": [
+      "City"
+    ],
+    "location": "Parks around Knoxville",
+    "description": "Independent 5v5 youth ultimate frisbee fall league for high school players (grades 9–12), with a middle school pickup night.",
+    "website": "https://knoxvilleultimate.com/2026-youth-fall-league/",
+    "contact": "See knoxvilleultimate.com",
+    "featured": false
   }
 ];

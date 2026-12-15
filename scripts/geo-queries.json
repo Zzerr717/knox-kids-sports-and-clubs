@@ -673,5 +673,65 @@
   "query": "Miller Island boat access, Norris, TN",
   "kind": "venue",
   "primary": false
+ },
+ "premier-athletics-knox-north": {
+  "query": "906 Callahan Dr, Knoxville, TN 37912",
+  "kind": "address",
+  "primary": false
+ },
+ "backstage-dance-company": {
+  "query": "5548 Washington Pike, Knoxville, TN 37918",
+  "kind": "address",
+  "primary": false
+ },
+ "studio-arts-for-dancers": {
+  "query": "1234 Rocky Hill Rd, Knoxville, TN 37919",
+  "kind": "address",
+  "primary": false
+ },
+ "knoxville-martial-arts-academy-chapman": {
+  "query": "6514 Chapman Hwy, Knoxville, TN 37920",
+  "kind": "address",
+  "primary": false
+ },
+ "knoxville-academy-of-martial-arts-farragut": {
+  "query": "10961 Kingston Pike, Knoxville, TN 37934",
+  "kind": "address",
+  "primary": false
+ },
+ "premier-martial-arts-hardin-valley": {
+  "query": "10845 Hardin Valley Rd, Knoxville, TN 37932",
+  "kind": "address",
+  "primary": false
+ },
+ "premier-martial-arts-west-town": {
+  "query": "8231 Kingston Pike, Knoxville, TN 37919",
+  "kind": "address",
+  "primary": false
+ },
+ "fountain-city-recreation-commission": {
+  "query": "3701 Ludo Rd, Knoxville, TN 37918",
+  "kind": "address",
+  "primary": false
+ },
+ "sevier-aquatic-club": {
+  "query": "1005 Park Rd, Sevierville, TN 37862",
+  "kind": "address",
+  "primary": false
+ },
+ "knoxville-museum-of-art-summer-art-academy": {
+  "query": "1050 World's Fair Park Dr, Knoxville, TN 37916",
+  "kind": "address",
+  "primary": false
+ },
+ "fuzion-school-of-the-arts": {
+  "query": "280 W Old Andrew Johnson Hwy, Jefferson City, TN 37760",
+  "kind": "address",
+  "primary": false
+ },
+ "knoxville-dynamic-recreation": {
+  "query": "301 W Inskip Dr, Knoxville, TN 37912",
+  "kind": "address",
+  "primary": false
  }
 }

@@ -27,6 +27,28 @@
 window.KNOX_REGISTRATIONS_UPDATED = "2026-12-14";
 
 window.KNOX_REGISTRATIONS = {
+  "girls-on-the-run-greater-knoxville": {
+    "status": "upcoming",
+    "season": "Spring 2027",
+    "opens": "2027-02-01",
+    "closes": null,
+    "hideAfter": "2027-05-08",
+    "url": "https://www.gotrknoxville.org/3rd-5th-grade-program-details",
+    "source": "https://www.gotrknoxville.org/3rd-5th-grade-program-details",
+    "note": "Spring 2027 season for girls in grades 3-8 ends with a 5K on Sat, May 8 at Victor Ashe Park. Max fee $150.",
+    "verified": "2026-12-15"
+  },
+  "dance-elite-morristown": {
+    "status": "upcoming",
+    "season": "Summer 2027 & 2027-28 season",
+    "opens": "2027-04-01",
+    "closes": null,
+    "hideAfter": "2027-08-02",
+    "url": "https://www.danceelitemorristown.com/",
+    "source": "https://www.danceelitemorristown.com/",
+    "note": "Summer classes June 14 - July 23; the 2027-28 season begins Aug 2. Combo classes ages 4-5.",
+    "verified": "2026-12-15"
+  },
   "ayso-region-128": {
     "status": "open",
     "season": "Spring 2027",

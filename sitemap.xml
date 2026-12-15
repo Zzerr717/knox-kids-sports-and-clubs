@@ -271,6 +271,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://knoxkidsports.com/west-knoxville/lacrosse/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://knoxkidsports.com/west-knoxville/martial-arts/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -343,6 +349,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://knoxkidsports.com/farragut/martial-arts/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://knoxkidsports.com/farragut/outdoors/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -368,6 +380,18 @@
   </url>
   <url>
     <loc>https://knoxkidsports.com/north-knoxville/basketball/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://knoxkidsports.com/north-knoxville/parks-and-rec/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://knoxkidsports.com/north-knoxville/cheer/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -410,6 +434,12 @@
   </url>
   <url>
     <loc>https://knoxkidsports.com/knoxville-city/flag-football/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://knoxkidsports.com/knoxville-city/martial-arts/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -595,6 +625,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://knoxkidsports.com/powell/martial-arts/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://knoxkidsports.com/powell/clubs-and-activities/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://knoxkidsports.com/clinton/scouts/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -602,6 +644,12 @@
   </url>
   <url>
     <loc>https://knoxkidsports.com/clinton/outdoors/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://knoxkidsports.com/clinton/clubs-and-activities/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

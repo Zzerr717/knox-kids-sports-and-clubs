@@ -931,5 +931,89 @@
   "failed": true,
   "note": "",
   "hit": null
+ },
+ "premier-athletics-knox-north": {
+  "lat": 36.0200423,
+  "lng": -84.0050227,
+  "display": "906, Callahan Drive, Dante, Knoxville, Knox County, East Tennessee, Tennessee, 37912, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "backstage-dance-company": {
+  "lat": 36.0390375,
+  "lng": -83.8816761,
+  "display": "5548, Washington Pike, Knoxville, Knox County, East Tennessee, Tennessee, 37918, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "studio-arts-for-dancers": {
+  "lat": 35.906665,
+  "lng": -84.021239,
+  "display": "1234, Rocky Hill Road, Hickory Hills-Rothwood, Rocky Hill, Knoxville, Knox County, East Tennessee, Tennessee, 37919, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "knoxville-martial-arts-academy-chapman": {
+  "lat": 35.9212588,
+  "lng": -83.8655936,
+  "display": "6514, Chapman Highway, Lake Forest, Knoxville, Knox County, East Tennessee, Tennessee, 37920, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "knoxville-academy-of-martial-arts-farragut": {
+  "lat": 35.8911083,
+  "lng": -84.1473548,
+  "display": "10961, Kingston Pike, Knoxville, Knox County, East Tennessee, Tennessee, 37934, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "premier-martial-arts-hardin-valley": {
+  "lat": 35.945439316041,
+  "lng": -84.163146126565,
+  "display": "10845 HARDIN VALLEY RD, KNOXVILLE, TN, 37932",
+  "type": "address",
+  "source": "census"
+ },
+ "premier-martial-arts-west-town": {
+  "lat": 35.9243999,
+  "lng": -84.0547906,
+  "display": "8231, Kingston Pike, Montvue, Bearden, Knoxville, Knox County, East Tennessee, Tennessee, 37919, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "fountain-city-recreation-commission": {
+  "lat": 36.048623,
+  "lng": -83.923347,
+  "display": "3701, Ludo Road, Highland Park-Shannondale-Beverly Acres, Highland Park, Knoxville, Knox County, East Tennessee, Tennessee, 37918, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "sevier-aquatic-club": {
+  "lat": 35.8524221,
+  "lng": -83.561807,
+  "display": "1005, Park Road, Sevierville, Sevier County, East Tennessee, Tennessee, 37862, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "knoxville-museum-of-art-summer-art-academy": {
+  "lat": 35.962714589452,
+  "lng": -83.925760607263,
+  "display": "1050 WORLDS FAIR PARK DR, KNOXVILLE, TN, 37916",
+  "type": "address",
+  "source": "census"
+ },
+ "fuzion-school-of-the-arts": {
+  "lat": 36.1224746,
+  "lng": -83.501625,
+  "display": "280, West Old Andrew Johnson Highway, Old Towne South, Jefferson City, Jefferson County, East Tennessee, Tennessee, 37760, United States",
+  "type": "house",
+  "source": "osm"
+ },
+ "knoxville-dynamic-recreation": {
+  "lat": 36.006172,
+  "lng": -83.969199,
+  "display": "301, West Inskip Drive, West Inskip, Inskip, Norwood, Knoxville, Knox County, East Tennessee, Tennessee, 37912, United States",
+  "type": "house",
+  "source": "osm"
  }
 }
