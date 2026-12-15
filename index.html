@@ -110,7 +110,7 @@
         <button type="button" class="nav-link nav-hide-sm" data-open-dialog="submit-dialog">Add your program</button>
         <a class="nav-link nav-hide-sm" href="https://weekend.knoxkidsports.com">Weekend Quest</a>
         <button type="button" class="nav-link nav-hide-sm" data-open-dialog="advertise-dialog">Advertise</button>
-        <a class="nav-link nav-fav" id="nav-mine" href="/?mine=1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6s-7.6-4.7-9.4-9.1C1.3 8.3 3.3 4.6 6.9 4.6c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.3 6.9-1.8 4.4-9.4 9.1-9.4 9.1z"/></svg>My list<span class="fav-count" data-fav-count hidden></span></a>
+        <a class="nav-link nav-fav" id="nav-my-programs" href="/my-programs/" data-saved-nav><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg>My Programs<span class="fav-count" data-fav-count hidden></span></a>
       </nav>
     </div>
   </header>
@@ -162,7 +162,7 @@
       </form>
       <div class="status-row">
         <p id="count" class="count" role="status" aria-live="polite"></p>
-        <button type="button" id="mine-toggle" class="mine-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6s-7.6-4.7-9.4-9.1C1.3 8.3 3.3 4.6 6.9 4.6c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.3 6.9-1.8 4.4-9.4 9.1-9.4 9.1z"/></svg>My list<span class="fav-count" data-fav-count hidden></span></button>
+        <button type="button" id="mine-toggle" class="mine-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg>Saved only<span class="fav-count" data-fav-count hidden></span></button>
         <button id="clear" class="btn btn-ghost" type="button" hidden>Clear filters</button>
         <ul id="pills" class="pills" aria-label="Active filters"></ul>
       </div>
@@ -322,6 +322,8 @@
       <p class="footer-links">
         <a class="footer-link" href="sign-ups/">Sign-ups Open Now</a>
         <span aria-hidden="true">&middot;</span>
+        <a class="footer-link" href="my-programs/">My Programs</a>
+        <span aria-hidden="true">&middot;</span>
         <button type="button" class="footer-link" data-open-dialog="submit-dialog">Add Your Program (free)</button>
         <span aria-hidden="true">&middot;</span>
         <a class="footer-link" href="https://weekend.knoxkidsports.com">Weekend Quest: family adventures &amp; points</a>
@@ -422,7 +424,7 @@
   <script src="data/listings.js"></script>
   <script src="data/registrations.js"></script>
   <script src="data/sponsors.js"></script>
-  <script src="favorites.js"></script>
+  <script src="saved.js"></script>
   <script src="signups.js"></script>
   <script src="app.js"></script>
   <script defer src="weekend.js"></script>

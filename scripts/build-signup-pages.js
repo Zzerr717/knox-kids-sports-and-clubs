@@ -226,7 +226,8 @@ function signupCardHtml(e, today) {
   return [
     '        <li data-reg-id="' + esc(item.id) + '">',
     '          <article class="signup-card">',
-    '            <div class="signup-top"><span class="' + cls + '" data-reg-badge>' + esc(s.label) + "</span>" + (reg.season ? '<span class="signup-season">' + esc(reg.season) + "</span>" : "") + "</div>",
+    '            <div class="signup-top"><span class="' + cls + '" data-reg-badge>' + esc(s.label) + "</span>" + (reg.season ? '<span class="signup-season">' + esc(reg.season) + "</span>" : "") +
+      '<button type="button" class="fav-btn" data-fav-id="' + esc(item.id) + '" data-fav-name="' + esc(item.name) + '" aria-pressed="false" aria-label="' + esc("Save " + item.name + " to My Programs") + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg><span class="fav-text">Save</span></button></div>',
     '            <h3 class="signup-name">' + esc(item.name) + "</h3>",
     '            <p class="signup-when' + (s.closing ? " is-urgent" : "") + '" data-reg-when>' + esc(s.detail) + "</p>",
     meta ? '            <p class="signup-meta">' + esc(meta) + "</p>" : "",

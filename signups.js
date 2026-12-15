@@ -158,6 +158,7 @@
     var top = el("div", "signup-top");
     top.appendChild(el("span", badgeClass(s), s.label));
     if (reg.season) top.appendChild(el("span", "signup-season", reg.season));
+    if (root.KKS_SAVED && item.id) top.appendChild(root.KKS_SAVED.button(item.id, item.name));
     card.appendChild(top);
     card.appendChild(el("h3", "signup-name", item.name));
     card.appendChild(el("p", "signup-when" + (s.closing ? " is-urgent" : ""), s.detail));

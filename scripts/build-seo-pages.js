@@ -802,7 +802,7 @@ function renderCard(item) {
     '          <article class="card' + (item.featured ? " is-featured" : "") + '">',
     '          <div class="card-top"><div class="badges">' + badges.join("") + "</div>" +
       '<button type="button" class="fav-btn" data-fav-id="' + esc(item.id) + '" data-fav-name="' + esc(item.name) + '" aria-pressed="false" aria-label="' +
-      esc("Save " + item.name + " to My list") + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6s-7.6-4.7-9.4-9.1C1.3 8.3 3.3 4.6 6.9 4.6c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.3 6.9-1.8 4.4-9.4 9.1-9.4 9.1z"/></svg></button></div>',
+      esc("Save " + item.name + " to My Programs") + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg><span class="fav-text">Save</span></button></div>',
     "          <h3>" + esc(item.name) + "</h3>",
     '          <p class="desc">' + esc(item.description) + "</p>",
     '          <dl class="details">',
@@ -969,6 +969,7 @@ function headHtml(opts) {
     '  <meta name="viewport" content="width=device-width, initial-scale=1">',
     "  <title>" + esc(opts.title) + "</title>",
     '  <meta name="description" content="' + esc(opts.description) + '">',
+    opts.robots ? '  <meta name="robots" content="' + esc(opts.robots) + '">' : "",
     '  <link rel="canonical" href="' + esc(opts.url) + '">',
     '  <meta name="theme-color" content="#c2410c">',
     '  <link rel="icon" href="/favicon.ico" sizes="any">',
@@ -1008,7 +1009,7 @@ function siteHeader() {
     '        <a class="nav-link nav-hide-sm" href="/sign-ups/">Sign-ups open</a>',
     '        <a class="nav-link nav-hide-sm" href="/add-your-program/">Add your program</a>',
     '        <a class="nav-link nav-hide-sm" href="https://weekend.knoxkidsports.com">Weekend Quest</a>',
-    '        <a class="nav-link nav-fav" href="/?mine=1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6s-7.6-4.7-9.4-9.1C1.3 8.3 3.3 4.6 6.9 4.6c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.3 6.9-1.8 4.4-9.4 9.1-9.4 9.1z"/></svg>My list<span class="fav-count" data-fav-count hidden></span></a>',
+    '        <a class="nav-link nav-fav" href="/my-programs/" data-saved-nav><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg>My Programs<span class="fav-count" data-fav-count hidden></span></a>',
     "      </nav>",
     "    </div>",
     "  </header>"
@@ -1067,11 +1068,11 @@ function footerHtml() {
     '    <div class="wrap footer-inner">',
     '      <div class="footer-brand"><img src="/assets/logo.svg" width="32" height="32" alt=""><div><strong>Knox Kids Sports &amp; Clubs</strong><p>A free, family-run directory of kids sports, clubs and activities around Knoxville and East Tennessee.</p></div></div>',
     "      <p>Program details change often. Always confirm ages, dates and fees with the program before registering. Listings last reviewed " + esc(LASTMOD_LABEL) + ".</p>",
-    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://weekend.knoxkidsports.com">Weekend Quest: family adventures &amp; points</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a></p>',
+    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/my-programs/">My Programs</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://weekend.knoxkidsports.com">Weekend Quest: family adventures &amp; points</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a></p>',
     '      <p>Questions or corrections? Email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> or <a href="' + REPO_URL + '" rel="noopener noreferrer" target="_blank">suggest it on GitHub</a>.</p>',
     "    </div>",
     "  </footer>",
-    '  <script src="/favorites.js" defer></' + "script>",
+    '  <script src="/saved.js" defer></' + "script>",
     "  " + BEACON
   ].join("\n");
 }
@@ -1238,6 +1239,68 @@ function buildComboPage(combo, combos, sponsors) {
   });
 }
 
+// /my-programs/: the shell is static; my-programs.js fills it from this browser's saved list (localStorage).
+// noindex and deliberately NOT in sitemap.xml.
+function buildMyProgramsPage() {
+  const url = SITE + "/my-programs/";
+  const title = "My Programs | " + SITE_NAME;
+  const description = "Your saved kids sports, clubs and activities in Knoxville, with registration dates and gear links. Saved on this device only.";
+  return [
+    headHtml({ title: title, description: description, url: url, jsonLd: [], robots: "noindex, follow" })
+      .replace("</head>", '  <script src="/data/listings.js" defer></' + "script>\n  <script src=\"/data/registrations.js\" defer></" + "script>\n  <script src=\"/data/sponsors.js\" defer></" + "script>\n  <script src=\"/signups.js\" defer></" + "script>\n  <script src=\"/my-programs.js\" defer></" + "script>\n</head>"),
+    "<body>",
+    siteHeader(),
+    '  <section class="hero hero-page">',
+    '    <div class="wrap">',
+    '      <p class="eyebrow">Knoxville &amp; East Tennessee</p>',
+    "      <h1>My Programs</h1>",
+    '      <p class="lead">The sports, leagues and clubs you are watching or already in, with their registration dates in one place.</p>',
+    "    </div>",
+    "  </section>",
+    "",
+    '  <main class="wrap" id="results">',
+    breadcrumbHtml([{ name: "Home", path: "/" }, { name: "My Programs", path: "/my-programs/" }]),
+    '    <div id="mp-root" class="mp-root">',
+    '      <h2 id="mp-heading" class="visually-hidden" tabindex="-1">Your saved programs</h2>',
+    '      <p id="mp-live" class="visually-hidden" role="status" aria-live="polite"></p>',
+    '      <noscript><p class="page-panel">My Programs needs JavaScript to show the programs saved in this browser.</p></noscript>',
+    '      <section id="mp-empty" class="page-panel mp-empty" aria-labelledby="mp-empty-title">',
+    '        <h2 id="mp-empty-title">Nothing saved yet</h2>',
+    '        <p>Tap <strong>Save</strong> (the star) on any program to keep it here. Mark the ones your child is already in as <strong>We&#39;re in this</strong>, and keep an eye on the rest while you wait for registration. It&#39;s saved on this device, no account needed.</p>',
+    '        <p><a class="btn" href="/">Browse all programs</a> <a class="btn btn-outline" href="/sign-ups/">See sign-ups open now</a></p>',
+    "      </section>",
+    '      <section id="mp-enrolled" aria-labelledby="mp-enrolled-title" hidden>',
+    '        <h2 id="mp-enrolled-title" class="results-heading">We&#39;re in this <span id="mp-enrolled-count" class="mp-count"></span></h2>',
+    '        <ul id="mp-enrolled-list" class="grid"></ul>',
+    "      </section>",
+    '      <section id="mp-interested" aria-labelledby="mp-interested-title" hidden>',
+    '        <h2 id="mp-interested-title" class="results-heading">Interested <span id="mp-interested-count" class="mp-count"></span></h2>',
+    '        <ul id="mp-interested-list" class="grid"></ul>',
+    "      </section>",
+    '      <section id="mp-gear" class="mp-gear" aria-labelledby="mp-gear-title" hidden>',
+    '        <h2 id="mp-gear-title" class="results-heading">Gear for your player</h2>',
+    '        <p id="mp-gear-disclosure" class="area-banner-disclosure mp-gear-disclosure"></p>',
+    '        <div id="mp-gear-list" class="mp-gear-list"></div>',
+    "      </section>",
+    '      <p class="mp-soon">Coming soon: get an email when registration opens.</p>',
+    '      <section class="page-panel mp-privacy" aria-labelledby="mp-privacy-title">',
+    '        <h2 id="mp-privacy-title">Your list stays on this device</h2>',
+    "        <p>Saved programs are stored only in this browser on this device. We have no accounts and never see your list. Clearing your browser data removes it, and it won&#39;t show up on your other phone or computer.</p>",
+    '        <div id="mp-tools" hidden>',
+    '          <button type="button" id="mp-clear" class="btn btn-ghost">Clear all</button>',
+    '          <p id="mp-confirm" class="mp-confirm" role="alertdialog" aria-label="Confirm clearing all saved programs" hidden>Remove every saved program from this browser? <button type="button" id="mp-confirm-yes" class="btn">Yes, clear all</button> <button type="button" id="mp-confirm-no" class="btn btn-outline">Cancel</button></p>',
+    "        </div>",
+    "      </section>",
+    "    </div>",
+    "  </main>",
+    "",
+    footerHtml(),
+    "</body>",
+    "</html>",
+    ""
+  ].join("\n");
+}
+
 function buildSitemap(combos) {
   const urls = [{ loc: SITE + "/", changefreq: "weekly", priority: "1.0" }]
     .concat(PAGES.map((p) => ({ loc: SITE + "/" + p.slug + "/", changefreq: "weekly", priority: "0.8" })))
@@ -1288,6 +1351,10 @@ function main() {
     fs.writeFileSync(path.join(dir, "index.html"), buildComboPage(combo, combos, sponsors));
   });
   console.log("wrote " + combos.length + " town + sport combo pages");
+
+  fs.mkdirSync(path.join(ROOT, "my-programs"), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, "my-programs", "index.html"), buildMyProgramsPage());
+  console.log("wrote my-programs/index.html (noindex, not in sitemap)");
 
   const sitemap = buildSitemap(combos);
   fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap.xml);

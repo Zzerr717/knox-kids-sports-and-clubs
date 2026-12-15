@@ -22,7 +22,7 @@
   var PAGE_SIZE = 24;
   var limit = PAGE_SIZE;
   var FAV = window.KKS_FAV || null;
-  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6s-7.6-4.7-9.4-9.1C1.3 8.3 3.3 4.6 6.9 4.6c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.6 3.7 4.3 6.9-1.8 4.4-9.4 9.1-9.4 9.1z"/></svg>';
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg>';
 
   var els = {
     q: document.getElementById("q"),
@@ -42,7 +42,7 @@
     showMore: document.getElementById("show-more"),
     moreNote: document.getElementById("more-note"),
     mine: document.getElementById("mine-toggle"),
-    navMine: document.getElementById("nav-mine"),
+    navMine: null, // the header "My Programs" link goes to /my-programs/
     note: document.getElementById("list-note"),
     filters: document.getElementById("filters"),
     stat: document.getElementById("stat-programs"),
@@ -142,8 +142,8 @@
     var on = !!(FAV && FAV.has(item.id));
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     if (on) btn.classList.add("is-on");
-    btn.setAttribute("aria-label", (on ? "Remove " : "Save ") + item.name + (on ? " from" : " to") + " My list");
-    btn.innerHTML = HEART; // static markup constant, no listing data
+    btn.setAttribute("aria-label", on ? "Saved: " + item.name + ". Remove from My Programs" : "Save " + item.name + " to My Programs");
+    btn.innerHTML = STAR + '<span class="fav-text">' + (on ? "Saved" : "Save") + "</span>"; // static markup constant, no listing data
     return btn;
   }
 
@@ -359,18 +359,18 @@
     var actions = [];
     if (state.shared) {
       p.textContent = "You're viewing a list of " + state.shared.length + " program" + (state.shared.length === 1 ? "" : "s") + " someone shared with you.";
-      actions.push(noteButton("Save all to My list", "btn", function () {
+      actions.push(noteButton("Save all to My Programs", "btn", function () {
         if (!FAV) return;
         var current = FAV.get();
         state.shared.forEach(function (id) { if (current.indexOf(id) === -1) current.push(id); });
         FAV.set(current);
-        FAV.toast("Saved to My list");
+        FAV.toast("Saved to My Programs");
       }));
     } else {
       var n = FAV ? FAV.get().length : 0;
       p.textContent = n
-        ? "Your saved programs (" + n + "). Your list stays on this device."
-        : "Your list is empty. Tap the heart on any program to save it here.";
+        ? "Your saved programs (" + n + "). They stay on this device. See dates and gear on My Programs."
+        : "Nothing saved yet. Tap Save on any program to keep it here.";
       if (n) actions.push(noteButton("Share my list", "btn", shareList));
     }
     actions.push(noteButton("Show all programs", "btn btn-outline", function () {
@@ -450,7 +450,7 @@
     if (results.length === 0 && els.emptyTitle) {
       if (state.mine && !activeFilters().length) {
         els.emptyTitle.textContent = "Nothing saved yet";
-        els.emptyText.textContent = "Tap the heart on any program to add it to My list. It's saved on this device, no account needed.";
+        els.emptyText.textContent = "Tap Save on any program to add it to My Programs. It's saved on this device, no account needed.";
       } else if (lastGeo && state.radius) {
         els.emptyTitle.textContent = "No programs within " + state.radius + " mi";
         els.emptyText.textContent = "Try a bigger radius or remove a filter." + (lastGeo.unpinned ? " " + lastGeo.unpinned + " matching program" + (lastGeo.unpinned === 1 ? " has" : "s have") + " no map location. Use “Show them” above to include " + (lastGeo.unpinned === 1 ? "it." : "them.") : "");
@@ -853,7 +853,7 @@
       // Leaflet stops clicks inside popups from reaching document, so toggle here.
       fav.addEventListener("click", function (e) {
         e.stopPropagation();
-        if (FAV) FAV.toast(FAV.toggle(item.id) ? "Saved to My list" : "Removed from My list");
+        if (FAV) FAV.toast(FAV.toggle(item.id) ? "Saved to My Programs" : "Removed from My Programs");
       });
       top.appendChild(fav);
     }
