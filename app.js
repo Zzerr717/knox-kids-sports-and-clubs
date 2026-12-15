@@ -25,6 +25,8 @@
     return a.name.localeCompare(b.name);
   });
 
+  function motionOk() { return !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+
   var state = { q: "", age: "", activity: "", season: "", area: "", mine: false, shared: null, view: "list", sort: "", radius: null, incUnpinned: false };
   var PAGE_SIZE = 24;
   var limit = PAGE_SIZE;
@@ -313,7 +315,7 @@
       var li = el("li");
       var a = externalLink("retailer-link" + (r.featured ? " is-featured" : ""), href, r.rel);
       a.appendChild(el("span", "retailer-name", r.name));
-      if (r.tagline) a.appendChild(el("span", "retailer-tagline", r.tagline));
+      if (r.tagline) { a.appendChild(document.createTextNode(" ")); a.appendChild(el("span", "retailer-tagline", r.tagline)); }
       a.setAttribute("aria-label", r.name + (r.tagline ? " \u2013 " + r.tagline : "") + " (opens in a new tab)");
       li.appendChild(a);
       list.appendChild(li);
@@ -580,7 +582,7 @@
   if (els.navMine) els.navMine.addEventListener("click", function (e) {
     e.preventDefault();
     showMine(true);
-    if (els.filters) els.filters.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (els.filters) els.filters.scrollIntoView({ behavior: motionOk() ? "smooth" : "auto", block: "start" });
   });
   if (FAV) FAV.onChange(function () { if (state.mine) render(); else renderNote(); });
 
@@ -948,7 +950,7 @@
     state.view = view;
     limit = PAGE_SIZE;
     render();
-    if (scroll && view === "map" && els.mapWrap && !els.mapWrap.hidden) els.mapWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (scroll && view === "map" && els.mapWrap && !els.mapWrap.hidden) els.mapWrap.scrollIntoView({ behavior: motionOk() ? "smooth" : "auto", block: "start" });
   }
   if (els.viewList) {
     els.viewList.addEventListener("click", function () { setView("list"); });
@@ -1028,7 +1030,12 @@
     ensureGeo().then(fillPlaces, function () {});
     els.nearWhere.focus();
   }
-  function closeNearPanel() { els.nearPanel.hidden = true; }
+  function closeNearPanel() {
+    // Keep keyboard focus on the page: if it was inside the panel being hidden, send it back to the Near me button.
+    var hadFocus = els.nearPanel.contains(document.activeElement);
+    els.nearPanel.hidden = true;
+    if (hadFocus && els.nearBtn) els.nearBtn.focus();
+  }
   var placesFilled = false;
   function fillPlaces() {
     if (placesFilled || !window.KNOX_GEO) return;
@@ -1111,6 +1118,7 @@
     els.nearForget.addEventListener("click", function () {
       pos = null; state.sort = ""; state.radius = null; state.incUnpinned = false;
       saveHome(); limit = PAGE_SIZE; render(); announceHome();
+      if (els.nearBtn) els.nearBtn.focus(); // the Forget button just disappeared; keep focus on the page
     });
     els.nearRadius.addEventListener("change", function () {
       state.radius = parseInt(els.nearRadius.value, 10) || null;

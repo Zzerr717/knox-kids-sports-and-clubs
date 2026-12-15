@@ -101,6 +101,7 @@
   <link rel="stylesheet" href="signups.css">
 </head>
 <body>
+  <a class="skip-link" href="#filters">Skip to filters</a>
   <a class="skip-link" href="#results">Skip to listings</a>
   <header class="site-header">
     <div class="wrap site-bar">
@@ -115,13 +116,14 @@
     </div>
   </header>
 
+  <main id="main-content">
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">Knoxville &amp; East Tennessee</p>
       <h1>Find the right sport, club or camp for your kid</h1>
       <p class="lead">Compare youth leagues, clubs, classes and camps across Knoxville and nearby towns, then sign up on each program's official site.</p>
       <ul class="hero-stats" aria-label="Directory at a glance">
-        <li><strong id="stat-programs">194</strong>&nbsp;programs</li>
+        <li><strong id="stat-programs">221</strong>&nbsp;programs</li>
         <li><strong>19</strong>&nbsp;towns &amp; areas</li>
         <li>Ages 3&ndash;15</li>
         <li>Free for families</li>
@@ -129,15 +131,15 @@
     </div>
   </section>
 
-  <main class="wrap">
-    <section class="filters" id="filters" aria-label="Filter listings">
+  <div class="wrap">
+    <section class="filters" id="filters" aria-label="Filter listings" tabindex="-1">
       <form id="filter-form" autocomplete="off" role="search">
         <div class="filter-top">
           <div class="field field-search">
             <label for="q" class="visually-hidden">Search programs</label>
             <div class="search-wrap">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6" stroke-linecap="round"/></svg>
-              <input id="q" name="q" type="search" enterkeyhint="search" placeholder="Search programs, e.g. &#39;swim&#39; or &#39;YMCA&#39;">
+              <input id="q" name="q" type="search" enterkeyhint="search" placeholder="Search, e.g. swim or YMCA">
             </div>
           </div>
         </div>
@@ -232,7 +234,7 @@
     <!-- Area banner: shown only when an Area filter is selected (see app.js + data/sponsors.js) -->
     <div id="area-banner" class="area-banner-slot" hidden></div>
 
-    <section id="results" aria-label="Listings">
+    <section id="results" aria-label="Listings" tabindex="-1">
       <div id="map-wrap" class="map-wrap" hidden>
         <p id="map-note" class="map-note" role="status" aria-live="polite"></p>
         <div id="map" class="map" role="region" aria-label="Map of matching programs"></div>
@@ -314,6 +316,7 @@
         </ul>
       </div>
     </section>
+  </div>
   </main>
 
   <footer class="footer">
@@ -331,7 +334,7 @@
         <span aria-hidden="true">&middot;</span>
         <button type="button" class="footer-link" data-open-dialog="advertise-dialog">Advertise / Feature Your Program</button>
       </p>
-      <p>Questions or corrections? Email <a href="mailto:hello@knoxkidsports.com">hello@knoxkidsports.com</a> or <a href="https://github.com/Zzerr717/knox-kids-sports-and-clubs" rel="noopener noreferrer" target="_blank">suggest it on GitHub</a>.</p>
+      <p>Questions or corrections? Email <a href="mailto:hello@knoxkidsports.com">hello@knoxkidsports.com</a> or <a href="https://github.com/Zzerr717/knox-kids-sports-and-clubs" rel="noopener noreferrer" target="_blank">suggest it on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
     </div>
   </footer>
 

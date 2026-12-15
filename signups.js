@@ -348,6 +348,7 @@
   Array.prototype.forEach.call(document.querySelectorAll("form[data-program-form]"), function (form) {
     var link = form.querySelector("[data-program-mailto]");
     var msg = form.querySelector("[data-program-status]");
+    Array.prototype.forEach.call(form.querySelectorAll("[data-required]"), function (f) { f.setAttribute("aria-required", "true"); });
     function refresh() { if (link) link.href = programMailto(form); }
     refresh();
     form.addEventListener("input", refresh);
@@ -356,6 +357,7 @@
     if (link) link.addEventListener("click", function (e) {
       var missing = [];
       Array.prototype.forEach.call(form.querySelectorAll("[data-required]"), function (f) {
+        f.setAttribute("aria-required", "true");
         var empty = !String(f.value || "").trim();
         f.setAttribute("aria-invalid", empty ? "true" : "false");
         if (empty) missing.push(f);

@@ -147,12 +147,18 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-fav-count]"), function (node) {
       var t = n ? String(n) : "";
-      if (node.textContent !== t) node.textContent = t;
+      // In the header link, add a screen-reader-only " saved" so it reads "My Programs 3 saved" while the visible text stays "My Programs 3".
+      var inNav = !!(node.closest && node.closest("[data-saved-nav]"));
+      var key = t + (inNav ? "|nav" : "");
+      if (node.getAttribute("data-shown") !== key) {
+        node.setAttribute("data-shown", key);
+        node.textContent = t;
+        if (inNav && n) { var sr = document.createElement("span"); sr.className = "visually-hidden"; sr.textContent = " saved"; node.appendChild(sr); }
+      }
       node.hidden = !n;
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-saved-nav]"), function (a) {
-      var label = n ? "My Programs, " + n + " saved" : "My Programs";
-      if (a.getAttribute("aria-label") !== label) a.setAttribute("aria-label", label);
+      if (a.hasAttribute("aria-label")) a.removeAttribute("aria-label"); // name comes from the visible text, so voice control matches what is on screen
     });
   }
 

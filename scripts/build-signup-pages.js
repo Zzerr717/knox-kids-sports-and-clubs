@@ -110,6 +110,7 @@ function sharedShell(o) {
     H.headHtml({ title: o.title + " | " + SITE_NAME, description: o.description, url: url, jsonLd: jsonLd }).replace("</head>", '  <link rel="stylesheet" href="/signups.css">\n</head>'),
     "<body>",
     H.siteHeader(),
+    '  <main id="main-content">',
     '  <section class="hero hero-page">',
     '    <div class="wrap">',
     '      <p class="eyebrow">Knoxville &amp; East Tennessee</p>',
@@ -118,9 +119,10 @@ function sharedShell(o) {
     "    </div>",
     "  </section>",
     "",
-    '  <main class="wrap" id="results">',
+    '  <div class="wrap" id="results" tabindex="-1">',
     H.breadcrumbHtml(crumbs),
     o.body.replace(/href="\.\.\//g, 'href="/'),
+    "  </div>",
     "  </main>",
     "",
     (o.scripts || []).map((s) => '  <script src="' + s.replace(/^\.\.\//, "/") + '"></' + "script>").join("\n"),
@@ -234,7 +236,7 @@ function signupCardHtml(e, today) {
     reg.note ? '            <p class="signup-note">' + esc(reg.note) + "</p>" : "",
     '            <div class="signup-actions">' +
       (href ? '<a class="btn signup-register" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="Register for ' + esc(item.name) + ' (opens in a new tab)">Register</a>' : "") +
-      (src ? '<a class="signup-source" href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">Checked ' + esc(REG.fmt(REG.parse(reg.verified), today)) + "</a>" : "") +
+      (src ? '<a class="signup-source" href="' + esc(src) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc("Checked " + REG.fmt(REG.parse(reg.verified), today) + ": official source for " + item.name + " dates (opens in a new tab)") + '">Checked ' + esc(REG.fmt(REG.parse(reg.verified), today)) + "</a>" : "") +
       (s.opens != null || s.closes != null ? '<button type="button" class="cal-btn" data-cal-id="' + esc(item.id) + '" data-cal-name="' + esc(item.name) + '">Add to calendar</button>' : "") + "</div>",
     "          </article>",
     "        </li>"

@@ -109,8 +109,9 @@
 
   function slug(id) { return String(id).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 60) || "program"; }
 
+  // Accessible name starts with the visible button text ("Add to calendar") so voice-control users can say what they see.
   function label(list) {
-    return list.length === 2 ? "Add open & close dates to calendar" : list[0].type === "opens" ? "Add opening date to calendar" : "Add deadline to calendar";
+    return "Add to calendar: " + (list.length === 2 ? "open and close dates" : list[0].type === "opens" ? "opening date" : "deadline");
   }
 
   function button(id, name, className) {
@@ -122,7 +123,7 @@
     b.setAttribute("data-cal-id", id);
     b.setAttribute("data-cal-name", name);
     b.textContent = "Add to calendar";
-    b.setAttribute("aria-label", label(list) + ": " + name + " (downloads a calendar file)");
+    b.setAttribute("aria-label", label(list) + " for " + name + " (downloads a calendar file)");
     return b;
   }
 
@@ -131,7 +132,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-cal-id]"), function (b) {
       var list = events(b.getAttribute("data-cal-id"), b.getAttribute("data-cal-name") || "");
       b.hidden = !list.length;
-      if (list.length) b.setAttribute("aria-label", label(list) + ": " + (b.getAttribute("data-cal-name") || "") + " (downloads a calendar file)");
+      if (list.length) b.setAttribute("aria-label", label(list) + " for " + (b.getAttribute("data-cal-name") || "") + " (downloads a calendar file)");
     });
   }
 

@@ -200,7 +200,7 @@
           var rel = r.isAffiliate ? "sponsored nofollow noopener" : r.rel;
           var a = extLink("retailer-link" + (r.featured ? " is-featured" : ""), href, "", r.name + (r.tagline ? " \u2013 " + r.tagline : "") + " (opens in a new tab)", rel);
           a.appendChild(el("span", "retailer-name", r.name));
-          if (r.tagline) a.appendChild(el("span", "retailer-tagline", r.tagline));
+          if (r.tagline) { a.appendChild(document.createTextNode(" ")); a.appendChild(el("span", "retailer-tagline", r.tagline)); }
           li.appendChild(a);
           ul.appendChild(li);
         });

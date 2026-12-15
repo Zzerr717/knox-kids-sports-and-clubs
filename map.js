@@ -4,6 +4,7 @@
 (function () {
   "use strict";
   var map = null, cluster = null, userLayer = null, hint = null, hintTimer = null, wheelOn = false;
+  function motionOk() { return !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
   var coarse = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
   var pinIcon = function () {
@@ -17,7 +18,7 @@
   function clusterIcon(c) {
     var n = c.getChildCount();
     var size = n < 10 ? "s" : n < 30 ? "m" : "l";
-    return L.divIcon({ className: "kk-cluster kk-cluster-" + size, html: "<div><span>" + n + "</span></div>", iconSize: L.point(44, 44) });
+    return L.divIcon({ className: "kk-cluster kk-cluster-" + size, html: '<div><span>' + n + '<span class="visually-hidden"> programs here. Press Enter to zoom in.</span></span></div>', iconSize: L.point(44, 44) });
   }
 
   function showHint(container) {
@@ -38,7 +39,9 @@
       center: [35.96, -83.92], zoom: 10, minZoom: 7, maxZoom: 18,
       zoomControl: true, scrollWheelZoom: false,
       // On phones one finger scrolls the page (no scroll trap); two fingers pan and pinch the map.
-      dragging: !coarse, tap: false
+      dragging: !coarse, tap: false,
+      // Honor "reduce motion": no animated zooms or fades.
+      zoomAnimation: motionOk(), fadeAnimation: motionOk(), markerZoomAnimation: motionOk()
     });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
