@@ -203,6 +203,18 @@ const PAGES = [
     filter: ["activity", "Dance"], match: byActivity("Dance")
   },
   {
+    slug: "gymnastics", group: "activity", name: "Gymnastics & Tumbling", chip: "Gymnastics & Tumbling",
+    h1: "Kids Gymnastics & Tumbling Classes in Knoxville",
+    title: "Kids Gymnastics & Tumbling Classes in Knoxville, TN",
+    description: "Kids gymnastics and tumbling classes in Knoxville, Farragut, West Knoxville and Maryville: preschool movement classes, recreational gymnastics, ninja and competitive teams.",
+    lead: "Preschool movement, recreational gymnastics, tumbling and teams.",
+    intro: [
+      "Knoxville-area gymnastics gyms offer classes for toddlers through teens, from parent-and-child and preschool movement classes to recreational gymnastics, tumbling, ninja and competitive teams.",
+      "Most gymnastics programs run year-round, and many gyms also host school-break camps, open gyms and birthday parties. Each listing shows ages, seasons, location and a link to the program's own website."
+    ],
+    filter: ["activity", "Gymnastics"], match: byActivity("Gymnastics")
+  },
+  {
     slug: "scouts", group: "activity", name: "Scouts & Youth Organizations", chip: "Scouts & Youth Orgs",
     h1: "Scouts & Youth Organizations in Knoxville & East Tennessee",
     title: "Scouts & Youth Organizations in Knoxville & East Tennessee",
@@ -616,6 +628,7 @@ const ACTIVITY_PHRASE = {
   "Martial Arts": "Kids Martial Arts",
   "Swimming": "Kids Swim Lessons & Swim Teams",
   "Dance": "Kids Dance Classes",
+  "Gymnastics": "Kids Gymnastics & Tumbling",
   "Scouts": "Scouts & Youth Organizations",
   "Parks & Rec": "Parks & Rec Youth Programs",
   "Golf": "Junior Golf",
@@ -791,7 +804,7 @@ function contactHtml(text) {
 const SPONSORS_FOR_LABELS = loadSponsors();
 function activityLabel(a) {
   // Only the football tag gets a new display name here; other card tags keep their stored names.
-  if (a === "Flag Football" && SPONSORS_FOR_LABELS && typeof SPONSORS_FOR_LABELS.activityLabel === "function") return SPONSORS_FOR_LABELS.activityLabel(a);
+  if ((a === "Flag Football" || a === "Gymnastics") && SPONSORS_FOR_LABELS && typeof SPONSORS_FOR_LABELS.activityLabel === "function") return SPONSORS_FOR_LABELS.activityLabel(a);
   return a;
 }
 

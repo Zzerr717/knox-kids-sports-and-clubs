@@ -28,7 +28,7 @@
  *
  * Activity values (must match exactly):
  *   Soccer | Baseball/Softball | Basketball | Flag Football | Lacrosse | Hockey | Martial Arts |
- *   Swimming | Dance | Scouts | Parks & Rec | Golf | Cheer | Outdoors | Other
+ *   Swimming | Dance | Gymnastics | Scouts | Parks & Rec | Golf | Cheer | Outdoors | Other
  */
 (function (root) {
   "use strict";
@@ -244,6 +244,25 @@
           { name: "Amazon", tagline: "Kids' dance shoes & leotards", url: "https://www.amazon.com/s?k=girls+dance+shoes+leotard" }
         ]
       },
+      "Gymnastics": {
+        label: "Youth Sports Gear",
+        headline: "Leotards, grips, and gear for gymnastics and tumbling classes.",
+        retailers: [
+          // Destira: CJ Affiliate partner (approved Dec 15, 2026). Deep link to its leotard collection.
+          // Featured first in the gymnastics gear banners. Text-only button (no Destira logos or images).
+          {
+            name: "Destira",
+            tagline: "Gymnastics leotards for girls & toddlers",
+            url: "https://www.kqzyfj.com/click-101958197-15736292?url=https%3A%2F%2Fdestira.com%2Fcollections%2Fleotard",
+            isAffiliate: true,
+            featured: true,
+            rel: "sponsored nofollow noopener"
+          },
+          { name: "Dick's Sporting Goods", tagline: "Dancewear", url: "https://www.dickssportinggoods.com/f/dancewear" },
+          { name: "Academy Sports + Outdoors", tagline: "Dance + gymnastics gear", url: "https://www.academy.com/c/sports/dance-and-gymnastics" },
+          { name: "Amazon", tagline: "Kids' dance shoes & leotards", url: "https://www.amazon.com/s?k=girls+dance+shoes+leotard" }
+        ]
+      },
       "Scouts": {
         label: "Youth Sports Gear",
         headline: "Camping, hiking, and outdoor gear for troop adventures.",
@@ -361,7 +380,7 @@
   };
 
   // ---- Display names ----
-  var ACTIVITY_LABELS = { "Baseball/Softball": "Baseball & Softball", "Flag Football": "Football / Flag Football", "Other": "Clubs & Activities" };
+  var ACTIVITY_LABELS = { "Baseball/Softball": "Baseball & Softball", "Flag Football": "Football / Flag Football", "Other": "Clubs & Activities", "Gymnastics": "Gymnastics & Tumbling" };
   var ACTIVITY_TITLE_PHRASES = { "Parks & Rec": "Parks & Rec Programs", "Outdoors": "Outdoor Adventures", "Flag Football": "Football & Flag Football" };
   var AREA_LABELS = { "West Knox": "West Knoxville", "East Knox": "East Knoxville", "North Knox": "North Knoxville", "City": "Knoxville" };
 

@@ -61,6 +61,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://knoxkidsports.com/gymnastics/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://knoxkidsports.com/scouts/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -283,6 +289,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://knoxkidsports.com/west-knoxville/gymnastics/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://knoxkidsports.com/west-knoxville/golf/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -404,6 +416,12 @@
   </url>
   <url>
     <loc>https://knoxkidsports.com/knoxville-city/swimming/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://knoxkidsports.com/knoxville-city/gymnastics/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

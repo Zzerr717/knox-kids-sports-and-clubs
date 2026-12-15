@@ -5,7 +5,7 @@
  * Allowed values (must match exactly):
  *   ageGroups  : "3-5" | "6-8" | "9-12" | "13-15"
  *   activities : Soccer | Baseball/Softball | Basketball | Flag Football (shown as "Football / Flag Football") | Lacrosse | Hockey |
- *                Martial Arts | Swimming | Dance | Scouts | Parks & Rec | Golf | Cheer | Outdoors | Other
+ *                Martial Arts | Swimming | Dance | Gymnastics | Scouts | Parks & Rec | Golf | Cheer | Outdoors | Other
  *   seasons    : Spring | Summer | Fall | Winter | Year-round
  *   areas      : West Knox | Farragut | North Knox | East Knox | City | Maryville | Alcoa |
  *                Oak Ridge | Powell | Clinton | Sevierville |
@@ -422,6 +422,7 @@ window.KNOX_LISTINGS = [
       "Soccer",
       "Martial Arts",
       "Dance",
+      "Gymnastics",
       "Other"
     ],
     "ageGroups": [
@@ -1772,6 +1773,7 @@ window.KNOX_LISTINGS = [
     "name": "Premier Athletics – Gymnastics & All-Star Cheer",
     "activities": [
       "Cheer",
+      "Gymnastics",
       "Other"
     ],
     "ageGroups": [
@@ -1797,6 +1799,7 @@ window.KNOX_LISTINGS = [
     "id": "gymtek-academy",
     "name": "GymTek Academy",
     "activities": [
+      "Gymnastics",
       "Other"
     ],
     "ageGroups": [
@@ -1823,6 +1826,7 @@ window.KNOX_LISTINGS = [
     "id": "heidis-gymnastics",
     "name": "Heidi's Gymnastics",
     "activities": [
+      "Gymnastics",
       "Other"
     ],
     "ageGroups": [
@@ -1849,6 +1853,7 @@ window.KNOX_LISTINGS = [
     "id": "tatarus-gymnastics",
     "name": "Tataru's Gymnastics & Tumbling",
     "activities": [
+      "Gymnastics",
       "Other"
     ],
     "ageGroups": [
@@ -2615,6 +2620,7 @@ window.KNOX_LISTINGS = [
       "Parks & Rec",
       "Dance",
       "Martial Arts",
+      "Gymnastics",
       "Other"
     ],
     "ageGroups": [
@@ -3031,6 +3037,7 @@ window.KNOX_LISTINGS = [
     "id": "gym-counts-maryville",
     "name": "Gym Counts (Gymnastics Counts) – Maryville",
     "activities": [
+      "Gymnastics",
       "Other",
       "Cheer"
     ],
@@ -5233,6 +5240,7 @@ window.KNOX_LISTINGS = [
       "Dance",
       "Cheer",
       "Martial Arts",
+      "Gymnastics",
       "Other"
     ],
     "ageGroups": [

@@ -5,14 +5,14 @@
   function actLabel(a) {
     var SP = window.KNOX_SPONSORS || {};
     // Only the football tag gets a new display name on cards and filter pills; the stored value stays "Flag Football".
-    if (a === "Flag Football" && typeof SP.activityLabel === "function") return SP.activityLabel(a);
+    if ((a === "Flag Football" || a === "Gymnastics") && typeof SP.activityLabel === "function") return SP.activityLabel(a);
     return a;
   }
 
   // Filter options. Values here must match the values used in data/listings.js exactly.
   var OPTIONS = {
     age: ["3-5", "6-8", "9-12", "13-15"],
-    activity: ["Soccer", "Baseball/Softball", "Basketball", "Flag Football", "Lacrosse", "Hockey", "Martial Arts", "Swimming", "Dance", "Scouts", "Parks & Rec", "Golf", "Cheer", "Outdoors", "Other"],
+    activity: ["Soccer", "Baseball/Softball", "Basketball", "Flag Football", "Lacrosse", "Hockey", "Martial Arts", "Swimming", "Dance", "Gymnastics", "Scouts", "Parks & Rec", "Golf", "Cheer", "Outdoors", "Other"],
     season: ["Spring", "Summer", "Fall", "Winter", "Year-round"],
     area: ["West Knox", "Farragut", "North Knox", "East Knox", "City", "Maryville", "Alcoa", "Oak Ridge", "Powell", "Clinton", "Sevierville", "Mascot", "Strawberry Plains", "Corryton", "Blaine", "Dandridge", "Jefferson City", "Morristown", "Newport"]
   };
@@ -89,7 +89,7 @@
     var SP = window.KNOX_SPONSORS || {};
     OPTIONS[key].forEach(function (value) {
       // Show friendly names (e.g. "Football / Flag Football") but keep the stored value for links and data.
-      var text = key === "activity" && value === "Flag Football" && typeof SP.activityLabel === "function" ? SP.activityLabel(value) : value;
+      var text = key === "activity" && (value === "Flag Football" || value === "Gymnastics") && typeof SP.activityLabel === "function" ? SP.activityLabel(value) : value;
       select.appendChild(new Option(text, value));
     });
   }
