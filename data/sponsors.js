@@ -210,6 +210,16 @@
         label: "Youth Sports Gear",
         headline: "Goggles, swimsuits, and swim bags for lessons and swim team.",
         retailers: [
+          // Destira: CJ Affiliate partner (approved Dec 15, 2026, 12% content commission). Deep link to its swim collection.
+          // Featured first in the swim gear banners. Text-only button (no Destira logos or images).
+          {
+            name: "Destira",
+            tagline: "Girls' swimsuits & swim team suits",
+            url: "https://www.jdoqocy.com/click-101958197-15736292?url=https%3A%2F%2Fdestira.com%2Fcollections%2Fall-swim",
+            isAffiliate: true,
+            featured: true,
+            rel: "sponsored nofollow noopener"
+          },
           { name: "Dick's Sporting Goods", tagline: "Kids' swimwear", url: "https://www.dickssportinggoods.com/f/kids-swimwear" },
           { name: "Academy Sports + Outdoors", tagline: "Kids' swim goggles", url: "https://www.academy.com/c/home-backyard/pools/swim-goggles--1/kids-goggles" },
           { name: "Amazon", tagline: "Kids' swim goggles & swimsuits", url: "https://www.amazon.com/s?k=kids+swim+goggles+swimsuit" }
@@ -219,6 +229,16 @@
         label: "Youth Sports Gear",
         headline: "Dancewear, shoes, and bags for the studio and recital season.",
         retailers: [
+          // Destira: CJ Affiliate partner (approved Dec 15, 2026, 12% content commission). Deep link to its dancewear collection.
+          // Featured first in the dance gear banners. Text-only button (no Destira logos or images).
+          {
+            name: "Destira",
+            tagline: "Leotards, tights & dancewear for your young dancer",
+            url: "https://www.anrdoezrs.net/click-101958197-15736292?url=https%3A%2F%2Fdestira.com%2Fcollections%2Fdance-wear",
+            isAffiliate: true,
+            featured: true,
+            rel: "sponsored nofollow noopener"
+          },
           { name: "Dick's Sporting Goods", tagline: "Dancewear", url: "https://www.dickssportinggoods.com/f/dancewear" },
           { name: "Academy Sports + Outdoors", tagline: "Dance + gymnastics gear", url: "https://www.academy.com/c/sports/dance-and-gymnastics" },
           { name: "Amazon", tagline: "Kids' dance shoes & leotards", url: "https://www.amazon.com/s?k=girls+dance+shoes+leotard" }
