@@ -2,6 +2,13 @@
 (function () {
   "use strict";
 
+  function actLabel(a) {
+    var SP = window.KNOX_SPONSORS || {};
+    // Only the football tag gets a new display name on cards and filter pills; the stored value stays "Flag Football".
+    if (a === "Flag Football" && typeof SP.activityLabel === "function") return SP.activityLabel(a);
+    return a;
+  }
+
   // Filter options. Values here must match the values used in data/listings.js exactly.
   var OPTIONS = {
     age: ["3-5", "6-8", "9-12", "13-15"],
@@ -79,8 +86,11 @@
   function fillSelect(key) {
     var select = els[key];
     select.appendChild(new Option("Any " + LABELS[key].toLowerCase(), ""));
+    var SP = window.KNOX_SPONSORS || {};
     OPTIONS[key].forEach(function (value) {
-      select.appendChild(new Option(value, value));
+      // Show friendly names (e.g. "Football / Flag Football") but keep the stored value for links and data.
+      var text = key === "activity" && value === "Flag Football" && typeof SP.activityLabel === "function" ? SP.activityLabel(value) : value;
+      select.appendChild(new Option(text, value));
     });
   }
 
@@ -174,7 +184,7 @@
     var top = el("div", "card-top");
     var badges = el("div", "badges");
     if (item.featured) badges.appendChild(el("span", "badge badge-featured", "Featured"));
-    (item.activities || []).forEach(function (a) { badges.appendChild(el("span", "badge badge-activity", a)); });
+    (item.activities || []).forEach(function (a) { badges.appendChild(el("span", "badge badge-activity", actLabel(a))); });
     var dist = distanceOf(item);
     if (dist != null) {
       var db = el("span", "badge badge-dist", fmtMiles(dist));
@@ -220,7 +230,7 @@
   function activeFilters() {
     var out = [];
     ["age", "activity", "season", "area"].forEach(function (k) {
-      if (state[k]) out.push({ key: k, label: LABELS[k] + ": " + state[k] });
+      if (state[k]) out.push({ key: k, label: LABELS[k] + ": " + (k === "activity" ? actLabel(state[k]) : state[k]) });
     });
     if (state.q) out.push({ key: "q", label: "Search: \u201c" + state.q + "\u201d" });
     if (state.shared) out.push({ key: "shared", label: "Shared list" });
@@ -864,7 +874,7 @@
     var box = el("div", "pop");
     var top = el("div", "pop-top");
     var badges = el("div", "badges");
-    (item.activities || []).forEach(function (a) { badges.appendChild(el("span", "badge badge-activity", a)); });
+    (item.activities || []).forEach(function (a) { badges.appendChild(el("span", "badge badge-activity", actLabel(a))); });
     var d = distanceOf(item);
     if (d != null) badges.insertBefore(el("span", "badge badge-dist", fmtMiles(d)), badges.firstChild);
     top.appendChild(badges);

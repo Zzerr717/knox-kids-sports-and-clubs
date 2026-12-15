@@ -60,7 +60,7 @@ function programFormHtml(prefix, indent) {
     '  <div class="field"><label for="' + p + '-program">Program name *</label><input id="' + p + '-program" name="program" type="text" data-required autocomplete="off"></div>',
     '  <div class="field"><label for="' + p + '-org">Organization / club</label><input id="' + p + '-org" name="org" type="text" autocomplete="organization"></div>',
     '  <div class="field"><label for="' + p + '-activity">Activity / sport *</label><select id="' + p + '-activity" name="activity" data-required><option value="">Choose one</option>' +
-      ACTIVITIES.map((a) => '<option value="' + esc(a) + '">' + esc(a === "Other" ? "Other (clubs, STEM, arts, gymnastics…)" : a) + "</option>").join("") + "</select></div>",
+      ACTIVITIES.map((a) => '<option value="' + esc(a) + '">' + esc(a === "Other" ? "Other (clubs, STEM, arts, gymnastics…)" : a === "Flag Football" ? "Football / Flag Football" : a) + "</option>").join("") + "</select></div>",
     '  <div class="field"><label for="' + p + '-activityOther">Sport details</label><input id="' + p + '-activityOther" name="activityOther" type="text" placeholder="e.g. Rec soccer, competitive cheer"></div>',
     '  <fieldset><legend>Ages served</legend>' + checks("ages", AGES, p) +
       '<div class="field"><label for="' + p + '-ageDetail">Exact ages or grades</label><input id="' + p + '-ageDetail" name="ageDetail" type="text" placeholder="e.g. Ages 4-14 or Grades K-5"></div></fieldset>',

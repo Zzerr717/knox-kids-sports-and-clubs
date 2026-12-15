@@ -127,15 +127,15 @@ const PAGES = [
     filter: ["activity", "Basketball"], match: byActivity("Basketball")
   },
   {
-    slug: "flag-football", group: "activity", name: "Flag Football", chip: "Flag Football",
-    h1: "Youth Flag Football in Knoxville, TN",
-    title: "Youth Flag Football in Knoxville, TN | Leagues for Boys & Girls",
-    description: "Youth flag football in Knoxville and Knox County, including Knox Youth Sports, Hardin Valley, Upward church leagues and girls-only flag football for grades K-8.",
-    lead: "A low-contact way for kids to start playing football.",
+    slug: "flag-football", group: "activity", name: "Football / Flag Football", chip: "Football / Flag Football",
+    h1: "Youth Football & Flag Football in Knoxville, TN",
+    title: "Youth Football & Flag Football in Knoxville, TN | Tackle & Flag Leagues",
+    description: "Youth tackle and flag football in Knoxville, Knox County and nearby towns: community football and cheer clubs, parks and rec leagues, Knox Youth Sports and girls-only flag football.",
+    lead: "Tackle and flag football leagues for kids around Knoxville.",
     intro: [
-      "Flag football gives Knoxville kids a low-contact way to learn football basics, with leagues for elementary-age boys and girls and a girls-only option for grades K to 8.",
-      "Most flag seasons run in the fall, with a spring option for girls, and games are usually played on weekends at neighborhood fields.",
-      "Looking for tackle football? Many community sports clubs in West Knoxville, Farragut and the north county also offer youth football and cheer."
+      "Knoxville-area kids can play football in two main ways: tackle football through community youth football and cheer clubs, and flag football, a low-contact way to learn the basics with leagues for elementary-age boys and girls and a girls-only option for grades K to 8.",
+      "Most football and flag seasons run in the fall, with a spring flag option for girls, and games are usually played on weekends at neighborhood fields.",
+      "Community sports clubs in West Knoxville, Farragut, Powell, Bearden and the north and east county offer youth tackle football and cheer, and several parks and recreation departments run flag or tackle leagues."
     ],
     filter: ["activity", "Flag Football"], match: byActivity("Flag Football")
   },
@@ -608,7 +608,7 @@ const ACTIVITY_PHRASE = {
   "Soccer": "Youth Soccer",
   "Baseball/Softball": "Youth Baseball & Softball",
   "Basketball": "Youth Basketball",
-  "Flag Football": "Youth Flag Football",
+  "Flag Football": "Youth Football & Flag Football",
   "Lacrosse": "Youth Lacrosse",
   "Hockey": "Kids Hockey & Ice Skating",
   "Martial Arts": "Kids Martial Arts",
@@ -785,10 +785,18 @@ function contactHtml(text) {
   return esc(text).replace(PHONE_RE, (m) => '<a href="tel:+1' + m.replace(/\D/g, "") + '">' + m + "</a>");
 }
 
+// Display name for an activity tag (e.g. "Flag Football" is shown as "Football / Flag Football").
+const SPONSORS_FOR_LABELS = loadSponsors();
+function activityLabel(a) {
+  // Only the football tag gets a new display name here; other card tags keep their stored names.
+  if (a === "Flag Football" && SPONSORS_FOR_LABELS && typeof SPONSORS_FOR_LABELS.activityLabel === "function") return SPONSORS_FOR_LABELS.activityLabel(a);
+  return a;
+}
+
 function renderCard(item) {
   const badges = [];
   if (item.featured) badges.push('<span class="badge badge-featured">Featured</span>');
-  (item.activities || []).forEach((a) => badges.push('<span class="badge badge-activity">' + esc(a) + "</span>"));
+  (item.activities || []).forEach((a) => badges.push('<span class="badge badge-activity">' + esc(activityLabel(a)) + "</span>"));
 
   const href = safeUrl(item.website);
   const action = href
@@ -1211,7 +1219,7 @@ function buildComboPage(combo, combos, sponsors) {
   ];
   const intro = meta.intro.map(esc);
   intro.push('See every program in <a href="/' + A.slug + '/">' + esc(A.name) + '</a>, or compare <a href="/' + B.slug + '/">' +
-    esc(B.name.toLowerCase()) + " across the Knoxville area</a>.");
+    esc(B.slug === "flag-football" ? B.name : B.name.toLowerCase()) + " across the Knoxville area</a>.");
   const sameArea = combos.filter((c) => c.area.slug === A.slug && c.slug !== combo.slug)
     .map((c) => '<li><a class="chip" href="/' + c.slug + '/">' + esc(c.activity.chip) + "</a></li>").join("\n          ");
   const sameAct = combos.filter((c) => c.activity.slug === B.slug && c.slug !== combo.slug)

@@ -341,8 +341,8 @@
   };
 
   // ---- Display names ----
-  var ACTIVITY_LABELS = { "Baseball/Softball": "Baseball & Softball", "Other": "Clubs & Activities" };
-  var ACTIVITY_TITLE_PHRASES = { "Parks & Rec": "Parks & Rec Programs", "Outdoors": "Outdoor Adventures" };
+  var ACTIVITY_LABELS = { "Baseball/Softball": "Baseball & Softball", "Flag Football": "Football / Flag Football", "Other": "Clubs & Activities" };
+  var ACTIVITY_TITLE_PHRASES = { "Parks & Rec": "Parks & Rec Programs", "Outdoors": "Outdoor Adventures", "Flag Football": "Football & Flag Football" };
   var AREA_LABELS = { "West Knox": "West Knoxville", "East Knox": "East Knoxville", "North Knox": "North Knoxville", "City": "Knoxville" };
 
   // Short name for buttons / email subjects: "Soccer", "Baseball & Softball", "Clubs & Activities".

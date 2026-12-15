@@ -4,7 +4,7 @@
  * Add or edit programs here; no build step needed. See README.md.
  * Allowed values (must match exactly):
  *   ageGroups  : "3-5" | "6-8" | "9-12" | "13-15"
- *   activities : Soccer | Baseball/Softball | Basketball | Flag Football | Lacrosse | Hockey |
+ *   activities : Soccer | Baseball/Softball | Basketball | Flag Football (shown as "Football / Flag Football") | Lacrosse | Hockey |
  *                Martial Arts | Swimming | Dance | Scouts | Parks & Rec | Golf | Cheer | Outdoors | Other
  *   seasons    : Spring | Summer | Fall | Winter | Year-round
  *   areas      : West Knox | Farragut | North Knox | East Knox | City | Maryville | Alcoa |
@@ -1197,6 +1197,7 @@ window.KNOX_LISTINGS = [
     "activities": [
       "Basketball",
       "Baseball/Softball",
+      "Flag Football",
       "Cheer",
       "Other"
     ],
@@ -1227,6 +1228,7 @@ window.KNOX_LISTINGS = [
     "id": "farragut-youth-football",
     "name": "Farragut Youth Football",
     "activities": [
+      "Flag Football",
       "Other"
     ],
     "ageGroups": [
@@ -1370,6 +1372,7 @@ window.KNOX_LISTINGS = [
     "name": "Karns Youth Sports",
     "activities": [
       "Basketball",
+      "Flag Football",
       "Cheer",
       "Other"
     ],
@@ -1453,6 +1456,7 @@ window.KNOX_LISTINGS = [
     "id": "bearden-mac-football-cheer",
     "name": "Bearden MAC Football & Cheer",
     "activities": [
+      "Flag Football",
       "Cheer",
       "Other"
     ],
@@ -3251,6 +3255,7 @@ window.KNOX_LISTINGS = [
     "activities": [
       "Basketball",
       "Baseball/Softball",
+      "Flag Football",
       "Cheer",
       "Other"
     ],
@@ -3523,6 +3528,7 @@ window.KNOX_LISTINGS = [
     "id": "powell-youth-football-cheer",
     "name": "Powell Youth Football & Cheer",
     "activities": [
+      "Flag Football",
       "Cheer",
       "Other"
     ],
@@ -3895,6 +3901,7 @@ window.KNOX_LISTINGS = [
     "id": "seymour-youth-football-cheer",
     "name": "Seymour Youth Football & Cheer (Sevier County)",
     "activities": [
+      "Flag Football",
       "Cheer",
       "Other"
     ],
@@ -5051,6 +5058,7 @@ window.KNOX_LISTINGS = [
       "Parks & Rec",
       "Baseball/Softball",
       "Basketball",
+      "Flag Football",
       "Cheer",
       "Other"
     ],
@@ -5161,6 +5169,7 @@ window.KNOX_LISTINGS = [
       "Parks & Rec",
       "Baseball/Softball",
       "Swimming",
+      "Flag Football",
       "Other"
     ],
     "ageGroups": [
@@ -5352,6 +5361,7 @@ window.KNOX_LISTINGS = [
     "id": "carter-youth-football-cheer",
     "name": "Carter Youth Football Association (Football, Cheer & Basketball)",
     "activities": [
+      "Flag Football",
       "Cheer",
       "Basketball",
       "Other"

@@ -192,7 +192,7 @@
 
   function filterLabel() {
     var parts = [];
-    if (filters.activity) parts.push(filters.activity);
+    if (filters.activity) parts.push(root.KNOX_SPONSORS && root.KNOX_SPONSORS.activityLabel ? root.KNOX_SPONSORS.activityLabel(filters.activity) : filters.activity);
     if (filters.age) parts.push("ages " + filters.age);
     if (filters.area) parts.push(filters.area);
     return parts.join(", ");
