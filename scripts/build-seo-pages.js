@@ -162,6 +162,7 @@ const PAGES = [
       "Programs begin around age 4 and run through high school, with winter, spring and summer camp options.",
       "Rental gear is often available for beginners, so you can try it out before buying equipment."
     ],
+    iceGuide: true,
     filter: ["activity", "Hockey"],
     match: (i) => has(i, "activities", "Hockey") || /skating/i.test(i.name)
   },
@@ -301,6 +302,7 @@ const PAGES = [
       "Farragut families have a strong lineup of local leagues, including baseball, lacrosse and community sports clubs, plus programs from the Town of Farragut Parks and Recreation.",
       "Nearby ice rinks, gymnastics gyms and studios mean many other activities are close to home, too."
     ],
+    iceGuide: true,
     filter: ["area", "Farragut"], match: byArea("Farragut")
   },
   {
@@ -1085,10 +1087,17 @@ function footerHtml() {
   ].join("\n");
 }
 
-// Sister-site pointer shown only on /winter-sports/: Weekend Quest's winter break guide.
-const SISTER_WINTER_GUIDE =
+// Sister-site pointer to Knox Weekend Quest's ice skating guide: shown on /hockey/ and the Farragut hub /farragut/.
+const SISTER_ICE_SKATING_GUIDE =
+  '    <p class="sister-note"><span class="sister-note-label">Just want to try ice skating?</span> See our family guide to ' +
+  '<a href="https://weekend.knoxkidsports.com/guides/ice-skating-in-knoxville-with-kids/">ice skating in Knoxville with kids</a>' +
+  ', with public skate times at Cool Sports in Farragut.</p>';
+
+// Winter sports gets both sister-site guides.
+const SISTER_WINTER_GUIDES =
   '    <p class="sister-note"><span class="sister-note-label">Winter break plans?</span> See our sister site\u2019s ' +
-  '<a href="https://weekend.knoxkidsports.com/guides/winter-break-activities-for-kids-in-knoxville/">Winter break activities for kids in Knoxville</a> guide.</p>';
+  '<a href="https://weekend.knoxkidsports.com/guides/winter-break-activities-for-kids-in-knoxville/">Winter break activities for kids in Knoxville</a> guide' +
+  ', or find rinks in the <a href="https://weekend.knoxkidsports.com/guides/ice-skating-in-knoxville-with-kids/">ice skating in Knoxville with kids</a> guide.</p>';
 
 function faqHtml(faq) {
   const lines = [
@@ -1138,7 +1147,7 @@ function pageHtml(o) {
     '      <p class="intro-actions"><a class="btn" href="' + esc(o.deepLink) + '">Filter by age &amp; season</a> <a class="btn btn-outline" href="' + esc(o.deepLink) + '&amp;view=map">View on map</a> <a class="btn btn-outline" href="/">See all programs</a></p>',
     "    </section>",
     "",
-    ...(o.sisterGuide ? [SISTER_WINTER_GUIDE, ""] : []),
+    ...(o.sisterGuide ? [o.sisterGuide, ""] : []),
     ...(o.banner ? [o.banner, ""] : []),
     '    <section id="results" aria-labelledby="results-heading">',
     '      <h2 id="results-heading" class="results-heading">' + esc(countText) + "</h2>",
@@ -1199,7 +1208,7 @@ function buildPage(page, listings, sponsors, combos) {
     faq: faq,
     crumbs: crumbs,
     intro: page.intro.map((p) => esc(fill(p))),
-    sisterGuide: page.sisterGuide === true,
+    sisterGuide: page.sisterGuide === true ? SISTER_WINTER_GUIDES : page.iceGuide === true ? SISTER_ICE_SKATING_GUIDE : null,
     deepLink: deepLink([page.filter]),
     banner: renderBanner(page, sponsors),
     matches: matches,
