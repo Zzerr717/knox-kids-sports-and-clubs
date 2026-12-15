@@ -722,11 +722,18 @@
     if (first) first.focus();
   }
 
+  // Menu items (phone header menu) are hidden once the menu closes; send focus to the Menu button instead.
+  function focusOpener(o) {
+    var target = o;
+    if (!o.offsetParent && o.getClientRects && !o.getClientRects().length) target = document.getElementById("menu-btn") || o;
+    target.focus();
+  }
+
   function closeDialog(dlg) {
     if (typeof dlg.close === "function") dlg.close();
     else {
       dlg.removeAttribute("open");
-      if (lastOpener) lastOpener.focus();
+      if (lastOpener) focusOpener(lastOpener);
     }
   }
 
@@ -750,7 +757,7 @@
       if (e.key === "Escape" && typeof dlg.showModal !== "function") closeDialog(dlg);
     });
     dlg.addEventListener("close", function () {
-      if (lastOpener) { lastOpener.focus(); lastOpener = null; }
+      if (lastOpener) { focusOpener(lastOpener); lastOpener = null; }
     });
   });
 

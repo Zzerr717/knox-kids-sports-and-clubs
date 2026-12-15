@@ -136,11 +136,15 @@
     <div class="wrap site-bar">
       <a class="brand" href="/" aria-label="Knox Kids Sports &amp; Clubs home"><img src="/assets/logo.svg" width="36" height="36" alt=""><span class="brand-name">Knox Kids <span>Sports &amp; Clubs</span></span></a>
       <nav class="site-nav" aria-label="Site">
-        <a class="nav-link nav-hide-sm" href="/">All programs</a>
-        <a class="nav-link nav-hide-sm" href="/sign-ups/">Sign-ups open</a>
-        <a class="nav-link nav-hide-sm" href="/add-your-program/">Add your program</a>
-        <a class="nav-link nav-hide-sm" href="https://weekend.knoxkidsports.com">Weekend Quest</a>
-        <a class="nav-link nav-fav" href="/my-programs/" data-saved-nav><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg>My Programs<span class="fav-count" data-fav-count hidden></span></a>
+        <button type="button" class="nav-link menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="menu-label">Menu</span></button>
+        <div class="site-menu" id="site-menu">
+          <a class="nav-link" href="/">All programs</a>
+          <a class="nav-link" href="/sign-ups/">Sign-ups open</a>
+          <a class="nav-link" href="/add-your-program/">Add your program</a>
+          <a class="nav-link" href="https://weekend.knoxkidsports.com/">Weekend Quest</a>
+          <a class="nav-link" href="mailto:hello@knoxkidsports.com?subject=Advertising%20inquiry%20-%20Knox%20Kids%20Sports%20%26%20Clubs">Advertise</a>
+        </div>
+        <a class="nav-link nav-fav" href="/my-programs/" data-saved-nav><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg><span class="nav-label">My Programs</span><span class="fav-count" data-fav-count hidden></span></a>
       </nav>
     </div>
   </header>
@@ -416,7 +420,10 @@
       <p>Questions or corrections? Email <a href="mailto:hello@knoxkidsports.com">hello@knoxkidsports.com</a> or <a href="https://github.com/Zzerr717/knox-kids-sports-and-clubs" rel="noopener noreferrer" target="_blank">suggest it on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
     </div>
   </footer>
+  <script src="/data/registrations.js" defer></script>
+  <script src="/signups.js" defer></script>
   <script src="/saved.js" defer></script>
+  <script src="/menu.js" defer></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6babe36c0384481cbdd53ba42824a77b"}'></script>
 </body>
 </html>

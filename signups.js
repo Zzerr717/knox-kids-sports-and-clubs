@@ -108,7 +108,25 @@
     return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
-  var api = { status: status, active: active, fmt: fmt, parse: parse, dayOf: dayOf, reportMailto: reportMailto, SOON_DAYS: SOON_DAYS, CLOSING_DAYS: CLOSING_DAYS, STALE_DAYS: STALE_DAYS };
+  // Register button logic for directory cards. Only for windows that are open now, or open within 14 days on a known date.
+  // Dates come from data/registrations.js (verified on official sites); status is recomputed from today in the browser.
+  var CARD_SOON_DAYS = 14;
+  function cardReg(reg, now) {
+    if (!reg || !(reg.opens || reg.closes || reg.hideAfter)) return null; // no verified date: keep the plain "Visit official site" link
+    var s = status(reg, now);
+    var t = dayOf(now);
+    if (s.state === "open") {
+      // hideAfter is only when we stop listing it (event date), not a registration deadline, so only "closes" is stated.
+      var line = s.closes != null ? "Registration open, closes " + fmt(s.closes, t) : "Registration open";
+      return { open: true, closing: !!s.closing, line: line, s: s };
+    }
+    if (s.state === "soon" && s.opens != null && s.daysToOpen != null && s.daysToOpen <= CARD_SOON_DAYS) {
+      return { open: false, closing: false, line: "Opens " + fmt(s.opens, t), s: s };
+    }
+    return null;
+  }
+
+  var api = { status: status, active: active, cardReg: cardReg, fmt: fmt, parse: parse, dayOf: dayOf, reportMailto: reportMailto, SOON_DAYS: SOON_DAYS, CLOSING_DAYS: CLOSING_DAYS, STALE_DAYS: STALE_DAYS };
   if (typeof module === "object" && module.exports) { module.exports = api; return; }
   root.KNOX_REG = api;
   if (typeof document === "undefined") return;
@@ -250,9 +268,43 @@
   };
 
   // Called by app.js for each listing card: registration badge, Register link, Report an update.
+  // Prominent Register button + status line (cardReg above). Returns true when added.
+  function addRegisterBlock(card, item, cr, reg) {
+    if (card.getAttribute("data-reg-done")) return false;
+    var regHref = safeUrl(reg.url) || safeUrl(item.website);
+    if (!regHref) return false;
+    card.setAttribute("data-reg-done", "1");
+    var block = el("div", "card-reg");
+    var line = el("p", "reg-status" + (cr.open ? (cr.closing ? " is-urgent" : "") : " is-soon"), cr.line);
+    line.id = "reg-status-" + String(item.id).replace(/[^A-Za-z0-9_-]/g, "");
+    var text = cr.open ? "Register" : "Registration info";
+    var a = extLink("btn reg-btn", regHref, text, text + " for " + item.name + " (opens in a new tab)");
+    a.setAttribute("aria-describedby", line.id);
+    block.appendChild(line);
+    block.appendChild(a);
+    var actions = card.querySelector(".card-actions");
+    if (actions) {
+      card.insertBefore(block, actions);
+      // The Register button already goes to the official site: do not show the same destination twice.
+      var visit = actions.querySelector("a.link");
+      if (visit && visit.href === regHref) visit.parentNode.removeChild(visit);
+    } else card.appendChild(block);
+    return true;
+  }
+
   api.decorateCard = function (card, item) {
     var reg = regs[item.id];
     var s = status(reg, NOW);
+    var cr = cardReg(reg, NOW);
+    if (cr && addRegisterBlock(card, item, cr, reg)) {
+      var repA = card.querySelector(".card-actions") || el("div", "card-actions");
+      if (!repA.parentNode) card.appendChild(repA);
+      var rep0 = el("a", "report-link", "Report an update");
+      rep0.href = reportMailto(item);
+      rep0.setAttribute("aria-label", "Report an update for " + item.name + " by email");
+      repA.appendChild(rep0);
+      return;
+    }
     if (s.state === "open" || s.state === "soon" || s.state === "upcoming") {
       var badges = card.querySelector(".badges");
       var b = el("span", "badge " + badgeClass(s), s.short);
@@ -270,6 +322,20 @@
     rep.setAttribute("aria-label", "Report an update for " + item.name + " by email");
     actions.appendChild(rep);
   };
+
+  // Static landing pages (sport / town pages): cards are written at build time, so add the Register block at load time.
+  if (!document.getElementById("listings") && !document.getElementById("mp-root")) {
+    Array.prototype.forEach.call(document.querySelectorAll("article.card"), function (card) {
+      var fav = card.querySelector("[data-fav-id]");
+      if (!fav) return;
+      var id = fav.getAttribute("data-fav-id");
+      var reg = regs[id];
+      var cr = cardReg(reg, NOW);
+      if (!cr) return;
+      var visit = card.querySelector(".card-actions a.link");
+      addRegisterBlock(card, { id: id, name: fav.getAttribute("data-fav-name") || "", website: visit ? visit.href : "" }, cr, reg);
+    });
+  }
 
   // "Updated Dec 13, 2026" from window.KNOX_REGISTRATIONS_UPDATED (homepage + /sign-ups/).
   var updatedIso = root.KNOX_REGISTRATIONS_UPDATED;
