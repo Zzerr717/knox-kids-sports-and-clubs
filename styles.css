@@ -228,12 +228,17 @@ textarea{font:inherit;color:inherit;padding:.5rem .75rem;border:1px solid #cbbfb
 .area-banner-sponsor{margin-left:auto;min-height:44px;padding:.3rem .25rem;border:0;background:none;color:var(--muted);font:inherit;font-size:.85rem;font-weight:600;text-decoration:underline;cursor:pointer}
 .area-banner-sponsor-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 .9rem;margin-left:auto}
 .area-banner-sponsor-actions .area-banner-sponsor{margin-left:0}
+.retailer-link.is-featured{background:var(--orange);border-color:var(--orange-dark);color:#fff}
+.retailer-link.is-featured .retailer-name{color:#fff}
+.retailer-link.is-featured .retailer-tagline,.retailer-link.is-featured:hover .retailer-tagline{color:#fff4ec}
+.retailer-link.is-featured:hover{background:var(--orange-dark)}
 .area-banner-sponsor:hover{color:var(--orange-dark)}
 .area-banner-sponsor:focus-visible,.retailer-link:focus-visible{outline:3px solid #f59f00;outline-offset:2px}
 .area-banner-cta{justify-self:start;white-space:nowrap}
 .area-banner.is-paid{border-left-color:var(--orange);background:linear-gradient(180deg,#fffaf6,#fff)}
 @media (min-width:560px){
   .retailer-list{grid-template-columns:repeat(3,1fr)}
+  .retailer-list.is-four{grid-template-columns:repeat(2,1fr)}
 }
 @media (min-width:860px){
   .area-banner.is-gear{grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);align-items:center;column-gap:1.25rem}

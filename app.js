@@ -276,12 +276,12 @@
     body.appendChild(text);
     box.appendChild(body);
 
-    var list = el("ul", "retailer-list");
+    var list = el("ul", "retailer-list" + (prepared.retailers.length === 4 ? " is-four" : ""));
     prepared.retailers.forEach(function (r) {
       var href = safeUrl(r.url);
       if (!href) return;
       var li = el("li");
-      var a = externalLink("retailer-link", href, r.rel);
+      var a = externalLink("retailer-link" + (r.featured ? " is-featured" : ""), href, r.rel);
       a.appendChild(el("span", "retailer-name", r.name));
       if (r.tagline) a.appendChild(el("span", "retailer-tagline", r.tagline));
       a.setAttribute("aria-label", r.name + (r.tagline ? " \u2013 " + r.tagline : "") + " (opens in a new tab)");

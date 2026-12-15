@@ -135,8 +135,18 @@
     sportGearBanners: {
       "Soccer": {
         label: "Youth Sports Gear",
-        headline: "Cleats, shin guards, balls, and practice gear for the season.",
+        headline: "Soccer cleats, shin guards & balls for your young player, plus more gear for the season.",
         retailers: [
+          // SoccerGarage.com: CJ Affiliate partner (approved Dec 14, 2026, 7% per sale). Homepage text link only;
+          // this advertiser does not allow deep links. Featured first in the soccer gear banners.
+          {
+            name: "SoccerGarage.com",
+            tagline: "Soccer cleats, shin guards & balls",
+            url: "https://www.jdoqocy.com/click-101958197-10479704",
+            isAffiliate: true,
+            featured: true,
+            rel: "sponsored nofollow noopener"
+          },
           { name: "Dick's Sporting Goods", tagline: "Kids' soccer cleats", url: "https://www.dickssportinggoods.com/f/soccer-cleats-for-kids" },
           { name: "Academy Sports + Outdoors", tagline: "Kids' soccer gear & packages", url: "https://www.academy.com/c/kids/kids-sports/kids-soccer" },
           { name: "Amazon", tagline: "Soccer starter kits & goals", url: "https://www.amazon.com/s?k=youth+soccer+gear+shin+guards" }
@@ -392,14 +402,18 @@
         : isHost(url, "academy.com") ? cfg.academyDeepLinkPrefix : "";
       if (prefix && /^https:\/\//.test(prefix)) { url = prefix + encodeURIComponent(url); affiliate = true; }
     }
-    return {
+    var out = {
       name: retailer.name,
       tagline: retailer.tagline || "",
       url: url,
       isAffiliate: affiliate,
       amazon: sponsors.isAmazonUrl(url),
-      rel: affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"
+      rel: affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer",
+      featured: retailer.featured === true
     };
+    // Optional per-retailer rel override (only plain rel tokens are accepted).
+    if (typeof retailer.rel === "string" && /^[a-z]+( [a-z]+)*$/.test(retailer.rel.trim())) out.rel = retailer.rel.trim();
+    return out;
   };
 
   // Resolves a whole gear banner: { label, headline, retailers[], disclosure } where disclosure is "" unless

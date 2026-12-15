@@ -860,7 +860,7 @@ function renderGearBanner(sponsors, gear, opts) {
     if (!href) return "";
     return [
       "        <li>",
-      '          <a class="retailer-link" href="' + esc(href) + '" target="_blank" rel="' + esc(r.rel) + '" aria-label="' +
+      '          <a class="retailer-link' + (r.featured ? " is-featured" : "") + '" href="' + esc(href) + '" target="_blank" rel="' + esc(r.rel) + '" aria-label="' +
         esc(r.name + (r.tagline ? " \u2013 " + r.tagline : "") + " (opens in a new tab)") + '">',
       '            <span class="retailer-name">' + esc(r.name) + "</span>",
       r.tagline ? '            <span class="retailer-tagline">' + esc(r.tagline) + "</span>" : "",
@@ -879,7 +879,7 @@ function renderGearBanner(sponsors, gear, opts) {
     prepared.headline ? '          <p class="area-banner-headline">' + esc(prepared.headline) + "</p>" : "",
     "        </div>",
     "      </div>",
-    '      <ul class="retailer-list">',
+    '      <ul class="retailer-list' + (prepared.retailers.length === 4 ? " is-four" : "") + '">',
     retailers,
     "      </ul>",
     '      <div class="area-banner-foot">',
