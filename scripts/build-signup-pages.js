@@ -234,7 +234,8 @@ function signupCardHtml(e, today) {
     reg.note ? '            <p class="signup-note">' + esc(reg.note) + "</p>" : "",
     '            <div class="signup-actions">' +
       (href ? '<a class="btn signup-register" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="Register for ' + esc(item.name) + ' (opens in a new tab)">Register</a>' : "") +
-      (src ? '<a class="signup-source" href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">Checked ' + esc(REG.fmt(REG.parse(reg.verified), today)) + "</a>" : "") + "</div>",
+      (src ? '<a class="signup-source" href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">Checked ' + esc(REG.fmt(REG.parse(reg.verified), today)) + "</a>" : "") +
+      (s.opens != null || s.closes != null ? '<button type="button" class="cal-btn" data-cal-id="' + esc(item.id) + '" data-cal-name="' + esc(item.name) + '">Add to calendar</button>' : "") + "</div>",
     "          </article>",
     "        </li>"
   ].filter(Boolean).join("\n");
@@ -291,7 +292,7 @@ function buildSignupsPage(listings, regs, updated) {
       description: "Youth sports, camps and activities in Knoxville, Farragut, Maryville, Oak Ridge, Sevierville and East Tennessee with registration open now or opening soon, plus each sign-up deadline.",
       lead: "Spring leagues, camps and classes signing up now, with deadlines, in Knoxville and the surrounding East Tennessee towns.",
       body: body,
-      scripts: ["../data/registrations.js", "../signups.js"]
+      scripts: ["../data/registrations.js", "../signups.js", "../calendar.js"]
     }),
     open: open.length, soon: soon.length
   };

@@ -123,6 +123,8 @@
     if (regUrl) actions.appendChild(extLink("btn", regUrl, row.reg.s.state === "open" ? "Register" : "Registration info",
       (row.reg.s.state === "open" ? "Register for " : "Registration info for ") + item.name + " (opens in a new tab)"));
     if (site) actions.appendChild(extLink("link", site, "Official site \u2197", "Official site: " + item.name + " (opens in a new tab)"));
+    var cal = window.KKS_CAL ? window.KKS_CAL.button(item.id, item.name, "cal-btn") : null;
+    if (cal) actions.appendChild(cal);
     art.appendChild(actions);
 
     var controls = el("div", "mp-controls");
@@ -210,6 +212,24 @@
     block.hidden = !host.children.length;
   }
 
+  // "Add all to calendar": every upcoming verified open/close date among saved programs, in one .ics file.
+  function allEvents(all) {
+    if (!window.KKS_CAL) return [];
+    var list = [];
+    all.forEach(function (r) { if (r.item) list = list.concat(window.KKS_CAL.events(r.item.id, r.item.name)); });
+    return list;
+  }
+  function calAll(all) {
+    var wrap = $("mp-cal-wrap");
+    if (!wrap) return;
+    var list = allEvents(all);
+    var progs = {};
+    list.forEach(function (e) { progs[e.id] = true; });
+    var n = Object.keys(progs).length;
+    wrap.hidden = !list.length;
+    $("mp-cal-note").textContent = list.length ? list.length + " registration date" + (list.length === 1 ? "" : "s") + " for " + n + " program" + (n === 1 ? "" : "s") + ", each with a reminder 2 days before." : "";
+  }
+
   var live = $("mp-live");
   function say(msg) { live.textContent = msg; }
 
@@ -224,6 +244,7 @@
     $("mp-empty").hidden = all.length !== 0;
     $("mp-tools").hidden = all.length === 0;
     $("mp-confirm").hidden = true;
+    calAll(all);
     gear(all);
     if (focusSel) {
       var f = root.querySelector(focusSel);
@@ -247,6 +268,9 @@
       render();
       say(nm + " removed from My Programs.");
       var h = $("mp-heading"); if (h) h.focus();
+    } else if (t.id === "mp-cal-all") {
+      var list = allEvents(rows());
+      if (list.length && window.KKS_CAL.download(list, "knox-kids-registration-dates.ics")) say("Calendar file downloaded with " + list.length + " dates. Open it to add them to your calendar.");
     } else if (t.id === "mp-clear") {
       $("mp-confirm").hidden = false;
       $("mp-confirm-yes").focus();

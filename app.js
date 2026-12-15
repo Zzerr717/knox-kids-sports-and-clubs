@@ -84,6 +84,27 @@
     });
   }
 
+  // Search text: name, description, place, ages, season, activities and towns (plus their display names,
+  // e.g. "West Knoxville", "Baseball & Softball"), and the program's website name (e.g. "ymca").
+  var searchCache = {};
+  function normalize(s) {
+    return String(s || "").toLowerCase().replace(/[\u2018\u2019'\u201c\u201d"]/g, "").replace(/[\u2013\u2014&,.()/:;!?]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function searchText(item) {
+    var key = item.id || item.name;
+    if (searchCache[key]) return searchCache[key];
+    var S = window.KNOX_SPONSORS || {};
+    var extra = [];
+    (item.activities || []).forEach(function (a) { if (S.activityLabel) extra.push(S.activityLabel(a)); });
+    (item.areas || []).forEach(function (a) { if (S.areaLabel) extra.push(S.areaLabel(a)); });
+    var host = "";
+    try { host = new URL(item.website).hostname.replace(/^www\./, ""); } catch (e) { /* no website */ }
+    var text = " " + normalize([item.name, item.description, item.location, item.ageDisplay, item.seasonDisplay, host]
+      .concat(item.activities || [], item.areas || [], extra).join(" ")) + " ";
+    searchCache[key] = text;
+    return text;
+  }
+
   function matches(item) {
     if (state.shared && state.shared.indexOf(item.id) === -1) return false;
     if (state.mine && !(FAV && FAV.has(item.id))) return false;
@@ -93,9 +114,8 @@
       if (state[k] && (item[FIELDS[k]] || []).indexOf(state[k]) === -1) return false;
     }
     if (state.q) {
-      var haystack = [item.name, item.description, item.location, item.ageDisplay, item.seasonDisplay]
-        .concat(item.activities || [], item.areas || []).join(" ").toLowerCase();
-      var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      var haystack = searchText(item);
+      var words = normalize(state.q).split(/\s+/).filter(Boolean);
       for (var j = 0; j < words.length; j++) {
         if (haystack.indexOf(words[j]) === -1) return false;
       }

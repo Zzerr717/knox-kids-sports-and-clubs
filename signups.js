@@ -176,6 +176,8 @@
       var checked = "Checked " + fmt(v, dayOf(NOW));
       actions.appendChild(extLink("signup-source", src, checked, checked + ": official source for " + item.name + " dates (opens in a new tab)"));
     }
+    var cal = root.KKS_CAL ? root.KKS_CAL.button(item.id, item.name, "cal-btn") : null;
+    if (cal) actions.appendChild(cal);
     card.appendChild(actions);
     li.appendChild(card);
     return li;

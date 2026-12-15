@@ -34,6 +34,7 @@
   <script src="/data/registrations.js" defer></script>
   <script src="/data/sponsors.js" defer></script>
   <script src="/signups.js" defer></script>
+  <script src="/calendar.js" defer></script>
   <script src="/my-programs.js" defer></script>
 </head>
 <body>
@@ -68,6 +69,7 @@
     <div id="mp-root" class="mp-root">
       <h2 id="mp-heading" class="visually-hidden" tabindex="-1">Your saved programs</h2>
       <p id="mp-live" class="visually-hidden" role="status" aria-live="polite"></p>
+      <p id="mp-cal-wrap" class="mp-cal" hidden><button type="button" id="mp-cal-all" class="btn">Add all dates to calendar</button> <span id="mp-cal-note" class="mp-cal-note"></span></p>
       <noscript><p class="page-panel">My Programs needs JavaScript to show the programs saved in this browser.</p></noscript>
       <section id="mp-empty" class="page-panel mp-empty" aria-labelledby="mp-empty-title">
         <h2 id="mp-empty-title">Nothing saved yet</h2>

@@ -1247,7 +1247,7 @@ function buildMyProgramsPage() {
   const description = "Your saved kids sports, clubs and activities in Knoxville, with registration dates and gear links. Saved on this device only.";
   return [
     headHtml({ title: title, description: description, url: url, jsonLd: [], robots: "noindex, follow" })
-      .replace("</head>", '  <script src="/data/listings.js" defer></' + "script>\n  <script src=\"/data/registrations.js\" defer></" + "script>\n  <script src=\"/data/sponsors.js\" defer></" + "script>\n  <script src=\"/signups.js\" defer></" + "script>\n  <script src=\"/my-programs.js\" defer></" + "script>\n</head>"),
+      .replace("</head>", '  <script src="/data/listings.js" defer></' + "script>\n  <script src=\"/data/registrations.js\" defer></" + "script>\n  <script src=\"/data/sponsors.js\" defer></" + "script>\n  <script src=\"/signups.js\" defer></" + "script>\n  <script src=\"/calendar.js\" defer></" + "script>\n  <script src=\"/my-programs.js\" defer></" + "script>\n</head>"),
     "<body>",
     siteHeader(),
     '  <section class="hero hero-page">',
@@ -1263,6 +1263,7 @@ function buildMyProgramsPage() {
     '    <div id="mp-root" class="mp-root">',
     '      <h2 id="mp-heading" class="visually-hidden" tabindex="-1">Your saved programs</h2>',
     '      <p id="mp-live" class="visually-hidden" role="status" aria-live="polite"></p>',
+    '      <p id="mp-cal-wrap" class="mp-cal" hidden><button type="button" id="mp-cal-all" class="btn">Add all dates to calendar</button> <span id="mp-cal-note" class="mp-cal-note"></span></p>',
     '      <noscript><p class="page-panel">My Programs needs JavaScript to show the programs saved in this browser.</p></noscript>',
     '      <section id="mp-empty" class="page-panel mp-empty" aria-labelledby="mp-empty-title">',
     '        <h2 id="mp-empty-title">Nothing saved yet</h2>',

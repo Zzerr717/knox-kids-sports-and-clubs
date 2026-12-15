@@ -13,6 +13,7 @@ A simple, zero-build directory of kids sports, clubs and activities in the Knoxv
 | `data/geo.js` | Generated map coordinates (`window.KNOX_GEO`): per-listing lat/lng, ZIP and town centers. Lazy-loaded with the map or **Near me** |
 | `saved.js` | **Save** stars and the header **My Programs** badge, shared by every page (localStorage `kks.saved.v1`, no account). Exposes `window.KKS_SAVED` (alias `KKS_FAV`). `favorites.js` is now a tiny stub that loads it |
 | `my-programs.js` | Renders `/my-programs/` from the saved list + `data/listings.js`, `data/registrations.js` and `data/sponsors.js` |
+| `calendar.js` | **Add to calendar** (.ics download) on My Programs, /sign-ups/ and the homepage sign-up cards. Uses only upcoming verified `opens` / `closes` dates from `data/registrations.js` (all-day events, official link, reminder 2 days before); no button when there is no date |
 | `assets/` | Logo (`logo.svg`), favicons, app icons and the 1200×630 share image `og-image.png` (source: `assets/src/og-image.html`) |
 | `404.html` | Friendly not-found page (GitHub Pages serves it automatically) |
 | `data/listings.js` | All listings, as `window.KNOX_LISTINGS = [...]` |
