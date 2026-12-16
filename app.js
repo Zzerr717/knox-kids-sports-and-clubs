@@ -179,6 +179,24 @@
     return btn;
   }
 
+  function programPath(item) { return "/programs/" + encodeURIComponent(item.id) + "/"; }
+  function nameLink(item, quick) {
+    var a = el("a", "card-name", item.name);
+    a.href = programPath(item);
+    if (quick) {
+      a.setAttribute("data-qv", item.id);
+      a.setAttribute("data-site", safeUrl(item.website) || "");
+      if (typeof window.HTMLDialogElement === "function") a.setAttribute("aria-haspopup", "dialog");
+    }
+    return a;
+  }
+  function detailLink(item) {
+    var a = el("a", "detail-link", "Program details");
+    a.href = programPath(item);
+    a.appendChild(el("span", "visually-hidden", ": " + item.name));
+    return a;
+  }
+
   function renderCard(item) {
     var li = el("li");
     var card = el("article", "card" + (item.featured ? " is-featured" : ""));
@@ -197,7 +215,10 @@
     if (item.id) top.appendChild(favButton(item));
     card.appendChild(top);
 
-    card.appendChild(el("h2", "", item.name));
+    // Name links to the program page; quickview.js turns a plain click into the quick view dialog.
+    var h = el("h2");
+    h.appendChild(nameLink(item, true));
+    card.appendChild(h);
     card.appendChild(el("p", "desc", item.description));
 
     var dl = el("dl", "details");
@@ -210,8 +231,8 @@
     card.appendChild(dl);
 
     var href = safeUrl(item.website);
+    var actions = el("div", "card-actions");
     if (href) {
-      var actions = el("div", "card-actions");
       var a = el("a", "link", "Visit official site ");
       var arrow = el("span", "", "\u2197");
       arrow.setAttribute("aria-hidden", "true");
@@ -221,8 +242,9 @@
       a.rel = "noopener noreferrer";
       a.setAttribute("aria-label", "Visit official site: " + item.name + " (opens in a new tab)");
       actions.appendChild(a);
-      card.appendChild(actions);
     }
+    actions.appendChild(detailLink(item));
+    card.appendChild(actions);
     // Registration badge, Register link and "Report an update" (signups.js + data/registrations.js).
     if (window.KNOX_REG && typeof window.KNOX_REG.decorateCard === "function") window.KNOX_REG.decorateCard(card, item);
     li.appendChild(card);
@@ -897,7 +919,9 @@
       top.appendChild(fav);
     }
     box.appendChild(top);
-    box.appendChild(el("h3", "pop-name", item.name));
+    var pn = el("h3", "pop-name");
+    pn.appendChild(nameLink(item, false));
+    box.appendChild(pn);
     var dl = el("dl", "details");
     detailRow(dl, "Ages", item.ageDisplay);
     if ((item.areas || []).length) detailRow(dl, "Serves", item.areas.slice(0, 4).join(", ") + (item.areas.length > 4 ? " +" + (item.areas.length - 4) + " more" : ""));
@@ -920,6 +944,8 @@
     if (regBadge) badges.insertBefore(regBadge, badges.firstChild);
     var rep = card.querySelector(".report-link");
     if (rep && rep.parentNode) rep.parentNode.removeChild(rep);
+    var dlk = card.querySelector(".detail-link");
+    if (dlk && dlk.parentNode) dlk.parentNode.removeChild(dlk);
     box.appendChild(card.querySelector(".card-actions"));
     return box;
   }

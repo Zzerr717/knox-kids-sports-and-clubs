@@ -882,10 +882,11 @@ function renderCard(item) {
   (item.activities || []).forEach((a) => badges.push('<span class="badge badge-activity">' + esc(activityLabel(a)) + "</span>"));
 
   const href = safeUrl(item.website);
+  const details = '<a class="detail-link" href="/programs/' + esc(item.id) + '/">Program details<span class="visually-hidden">: ' + esc(item.name) + '</span></a>';
   const action = href
     ? '\n          <div class="card-actions"><a class="link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
-      esc("Visit official site: " + item.name + " (opens in a new tab)") + '">Visit official site <span aria-hidden="true">&#8599;</span></a></div>'
-    : "";
+      esc("Visit official site: " + item.name + " (opens in a new tab)") + '">Visit official site <span aria-hidden="true">&#8599;</span></a>' + details + '</div>'
+    : '\n          <div class="card-actions">' + details + '</div>';
   const where = (item.areas || []).join(", ");
 
   return [
@@ -894,7 +895,7 @@ function renderCard(item) {
     '          <div class="card-top"><div class="badges">' + badges.join("") + "</div>" +
       '<button type="button" class="fav-btn" data-fav-id="' + esc(item.id) + '" data-fav-name="' + esc(item.name) + '" aria-pressed="false" aria-label="' +
       esc("Save " + item.name + " to My Programs") + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg><span class="fav-text">Save</span></button></div>',
-    "          <h3>" + esc(item.name) + "</h3>",
+    '          <h3><a class="card-name" href="/programs/' + esc(item.id) + '/" data-qv="' + esc(item.id) + '" data-site="' + esc(href || "") + '">' + esc(item.name) + "</a></h3>",
     '          <p class="desc">' + esc(item.description) + "</p>",
     '          <dl class="details">',
     "            <dt>Ages</dt><dd>" + esc(item.ageDisplay) + "</dd>",
@@ -1252,7 +1253,7 @@ function pageHtml(o) {
     "  </div>",
     "  </main>",
     "",
-    footerHtml().replace('  <script src="/saved.js" defer>', '  <script src="/data/registrations.js" defer></' + 'script>\n  <script src="/signups.js" defer></' + 'script>\n  <script src="/saved.js" defer>'),
+    footerHtml().replace('  <script src="/saved.js" defer>', '  <script src="/data/registrations.js" defer></' + 'script>\n  <script src="/signups.js" defer></' + 'script>\n  <script src="/calendar.js" defer></' + 'script>\n  <script src="/quickview.js" defer></' + 'script>\n  <script src="/saved.js" defer>'),
     "</body>",
     "</html>",
     ""
@@ -1412,17 +1413,290 @@ function buildMyProgramsPage() {
   ].join("\n");
 }
 
-function buildSitemap(combos) {
+
+// ---------- Program detail pages (/programs/<listing id>/) ----------
+// One page per listing in data/listings.js. Static facts come from the listing; registration status is computed in the
+// browser (quickview.js + signups.js) from the verified dates in data/registrations.js, like the cards.
+const PROGRAM_LASTMOD = "2026-12-15";
+const SPORT_ACTIVITIES = ["Soccer", "Baseball/Softball", "Basketball", "Flag Football", "Lacrosse", "Hockey", "Martial Arts", "Swimming", "Gymnastics", "Golf", "Cheer"];
+const TITLE_ACT = {
+  "Soccer": "Soccer", "Baseball/Softball": "Baseball & Softball", "Basketball": "Basketball", "Flag Football": "Football",
+  "Lacrosse": "Lacrosse", "Hockey": "Hockey & Skating", "Martial Arts": "Martial Arts", "Swimming": "Swimming", "Dance": "Dance",
+  "Gymnastics": "Gymnastics", "Scouts": "Scouts", "Parks & Rec": "Parks & Rec Programs", "Golf": "Golf", "Cheer": "Cheer",
+  "Outdoors": "Outdoor Programs", "Other": "Clubs & Activities"
+};
+const AREA_TOWN = { "West Knox": "West Knoxville", "North Knox": "North Knoxville", "East Knox": "East Knoxville", "City": "Knoxville" };
+const KNOX_AREAS = ["West Knox", "Farragut", "North Knox", "East Knox", "City", "Powell", "Mascot", "Strawberry Plains", "Corryton"];
+
+function loadGeo() {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "data", "geo.js"), "utf8"), sandbox);
+  return (sandbox.window.KNOX_GEO && sandbox.window.KNOX_GEO.listings) || {};
+}
+function loadRegs() {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "data", "registrations.js"), "utf8"), sandbox);
+  return sandbox.window.KNOX_REGISTRATIONS || {};
+}
+function programTown(item) {
+  const areas = item.areas || [];
+  if (!areas.length) return "Knoxville";
+  if (areas.length > 3 && areas.some((a) => KNOX_AREAS.indexOf(a) !== -1)) return "Knoxville";
+  return AREA_TOWN[areas[0]] || areas[0];
+}
+function primaryActivityPage(item) {
+  const acts = item.activities || [];
+  for (let i = 0; i < acts.length; i++) {
+    const p = PAGES.find((pg) => pg.group === "activity" && pg.filter[1] === acts[i]);
+    if (p) return p;
+  }
+  return PAGES.find((pg) => pg.slug === "clubs-and-activities");
+}
+function areaPage(area) { return PAGES.find((pg) => pg.group === "area" && pg.filter[1] === area); }
+function clip(text, max) {
+  const s = String(text).replace(/\s+/g, " ").trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(" ") > 40 ? cut.lastIndexOf(" ") : cut.length).replace(/[,;:.\u2013\u2014-]+$/, "") + "\u2026";
+}
+function milesBetween(a, b) {
+  const R = 3958.8, toR = Math.PI / 180;
+  const dLat = (b[0] - a[0]) * toR, dLng = (b[1] - a[1]) * toR;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * toR) * Math.cos(b[0] * toR) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function programTitle(item) {
+  const act = TITLE_ACT[(item.activities || [])[0]] || "Activities";
+  const word = act.split(/[ &]/)[0].toLowerCase();
+  // "Ball Camp Baseball & Softball for Kids in ..." rather than repeating the sport.
+  const tail = (item.name.toLowerCase().indexOf(word) !== -1 ? "" : " \u2013 " + act) + " for Kids in " + programTown(item) + ", TN";
+  let name = item.name;
+  // Long names: drop parentheticals in the title only (the page keeps the full name).
+  if ((name + tail).length > 70) name = name.replace(/\s*\([^)]*\)/g, "").trim() || item.name;
+  return name + tail;
+}
+function programDescription(item) {
+  return clip(item.name + " in " + programTown(item) + ", TN: " + item.ageDisplay + ", " + item.seasonDisplay + ". " + item.description, 158);
+}
+function nearbyPrograms(item, listings, geo, sportPage) {
+  const mine = geo[item.id];
+  return listings.filter((x) => x.id !== item.id && sportPage.match(x)).map((x) => {
+    const g = geo[x.id];
+    const shared = (x.areas || []).filter((a) => (item.areas || []).indexOf(a) !== -1).length;
+    return { item: x, shared: shared, miles: mine && g ? milesBetween(mine, g) : null };
+  }).sort((a, b) => {
+    if ((a.shared > 0) !== (b.shared > 0)) return a.shared > 0 ? -1 : 1;
+    const am = a.miles == null ? 1e9 : a.miles, bm = b.miles == null ? 1e9 : b.miles;
+    if (am !== bm) return am - bm;
+    return a.item.name.localeCompare(b.item.name);
+  }).slice(0, 6);
+}
+function programJsonLd(item, url, geo) {
+  const sporty = (item.activities || []).some((a) => SPORT_ACTIVITIES.indexOf(a) !== -1);
+  const org = {
+    "@context": "https://schema.org",
+    "@type": sporty ? "SportsOrganization" : "Organization",
+    "@id": url + "#organization",
+    name: item.name,
+    description: item.description,
+    mainEntityOfPage: url
+  };
+  const site = safeUrl(item.website);
+  if (site) org.url = site;
+  if (sporty) org.sport = (item.activities || []).filter((a) => SPORT_ACTIVITIES.indexOf(a) !== -1).map(activityLabel);
+  if ((item.areas || []).length) org.areaServed = item.areas.map((a) => ({ "@type": "Place", name: (AREA_TOWN[a] || a) + ", TN" }));
+  const g = geo[item.id];
+  if (g) {
+    const place = { "@type": "Place", name: item.location };
+    if (g[2] === "a" || g[2] === "v") place.geo = { "@type": "GeoCoordinates", latitude: g[0], longitude: g[1] };
+    org.location = place;
+  }
+  const phone = String(item.contact || "").match(/\(?\b\d{3}\)?[-.\s]\d{3}[-.]\d{4}\b/);
+  if (phone) org.telephone = "+1-" + phone[0].replace(/\D/g, "").replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
+  return org;
+}
+const PIN_NOTE = { a: "Pin is at the street address.", v: "Pin is at the named venue or park.", s: "Pin shows the street, not an exact address.", p: "Pin shows the main site; this program also uses other locations." };
+
+function buildProgramPage(item, ctx) {
+  const url = SITE + "/programs/" + item.id + "/";
+  const sport = primaryActivityPage(item);
+  const town = programTown(item);
+  const title = programTitle(item);
+  const description = programDescription(item);
+  const crumbs = [{ name: "Home", path: "/" }, { name: sport.name, path: "/" + sport.slug + "/" }, { name: item.name, path: "/programs/" + item.id + "/" }];
+  const g = ctx.geo[item.id];
+  const reg = ctx.regs[item.id];
+  const site = safeUrl(item.website);
+  const actLabels = (item.activities || []).map(activityLabel);
+  const badges = (item.featured ? ['<span class="badge badge-featured">Featured</span>'] : [])
+    .concat(actLabels.map((a) => '<span class="badge badge-activity">' + esc(a) + "</span>")).join("");
+  const star = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg>';
+  const fav = '<button type="button" class="fav-btn" data-fav-id="' + esc(item.id) + '" data-fav-name="' + esc(item.name) + '" aria-pressed="false" aria-label="' +
+    esc("Save " + item.name + " to My Programs") + '">' + star + '<span class="fav-text">Save</span></button>';
+
+  // Registration: static fallback (no JavaScript); quickview.js replaces it with the live status, Register and Add to calendar.
+  const regHref = reg ? safeUrl(reg.url) : null;
+  const fallbackHref = regHref || site;
+  const fallback = [
+    reg && reg.season ? '        <p class="reg-season">' + esc(reg.season) + "</p>" : "",
+    '        <p class="reg-status is-none">' + (reg ? "Registration dates for this program are posted on its official page." : "Check the official site for the next sign-up dates.") + "</p>",
+    fallbackHref ? '        <p class="program-reg-actions"><a class="btn reg-btn" href="' + esc(fallbackHref) + '" target="_blank" rel="noopener noreferrer">' + (regHref ? "Registration info" : "Visit official site") +
+      '<span class="visually-hidden"> for ' + esc(item.name) + " (opens in a new tab)</span></a></p>" : ""
+  ].filter(Boolean).join("\n");
+
+  const serves = (item.areas || []).map((a) => {
+    const p = areaPage(a);
+    return p ? '<a href="/' + p.slug + '/">' + esc(p.name) + "</a>" : esc(a);
+  }).join(", ");
+
+  const mapBlock = g ? [
+    '      <section class="program-section" aria-labelledby="where-heading">',
+    '        <h2 id="where-heading">Where</h2>',
+    "        <p>" + esc(item.location) + "</p>",
+    '        <div class="program-map" id="program-map" data-lat="' + g[0] + '" data-lng="' + g[1] + '" data-name="' + esc(item.name) + '" role="region" aria-label="' + esc("Map of " + item.name) + '"></div>',
+    '        <p class="program-note">' + esc(PIN_NOTE[g[2]] || "") + ' <a href="https://www.openstreetmap.org/?mlat=' + g[0] + "&amp;mlon=" + g[1] + "#map=16/" + g[0] + "/" + g[1] +
+      '" target="_blank" rel="noopener noreferrer">Open in OpenStreetMap<span class="visually-hidden"> (opens in a new tab)</span></a> <span aria-hidden="true">&middot;</span> <a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + g[0] + "," + g[1] +
+      '" target="_blank" rel="noopener noreferrer">Directions<span class="visually-hidden"> to ' + esc(item.name) + " (opens Google Maps in a new tab)</span></a></p>",
+    "      </section>"
+  ].join("\n") : "";
+
+  const near = nearbyPrograms(item, ctx.listings, ctx.geo, sport);
+  const nearHtml = near.length ? [
+    '    <section class="program-nearby" aria-labelledby="nearby-heading">',
+    '      <h2 id="nearby-heading">More ' + esc(sport.name) + " programs nearby</h2>",
+    '      <ul class="nearby-list">',
+    near.map((n) => {
+      const meta = [n.item.ageDisplay, (n.item.areas || []).slice(0, 2).map((a) => AREA_TOWN[a] || a).join(", ") + ((n.item.areas || []).length > 2 ? " +" + (n.item.areas.length - 2) : "")];
+      if (n.miles != null) meta.push("about " + (n.miles < 1 ? "1" : Math.round(n.miles)) + " mi away");
+      return '        <li><a href="/programs/' + esc(n.item.id) + '/">' + esc(n.item.name) + '<span class="nearby-meta">' + esc(meta.filter(Boolean).join(" \u00b7 ")) + "</span></a></li>";
+    }).join("\n"),
+    "      </ul>",
+    "    </section>"
+  ].join("\n") : "";
+
+  const linkChips = [];
+  (item.activities || []).forEach((a) => {
+    const p = PAGES.find((pg) => pg.group === "activity" && pg.filter[1] === a);
+    if (p && !linkChips.some((c) => c.href === "/" + p.slug + "/")) linkChips.push({ href: "/" + p.slug + "/", text: "All " + p.chip });
+  });
+  (item.areas || []).forEach((a) => {
+    const p = areaPage(a);
+    if (p) linkChips.push({ href: "/" + p.slug + "/", text: "Programs in " + p.chip });
+  });
+  ctx.combos.filter((c) => (item.areas || []).indexOf(c.area.filter[1]) !== -1 && (item.activities || []).indexOf(c.activity.filter[1]) !== -1)
+    .forEach((c) => linkChips.push({ href: "/" + c.slug + "/", text: c.activity.chip + " in " + c.area.chip }));
+  const chips = linkChips.map((c) => '<li><a class="chip" href="' + esc(c.href) + '">' + esc(c.text) + "</a></li>").join("\n          ");
+
+  const reportHref = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Listing update: " + item.name + " - " + SITE_NAME);
+  const regSource = reg && safeUrl(reg.source) && reg.verified ? '        <p class="program-note">Registration dates checked on <a href="' + esc(safeUrl(reg.source)) + '" target="_blank" rel="noopener noreferrer">the official site<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>' : "";
+
+  let head = headHtml({ title: title, ogTitle: item.name, description: description, url: url, jsonLd: [programJsonLd(item, url, ctx.geo), breadcrumbJsonLd(crumbs, item.name + " breadcrumb")] });
+  if (g) head = head.replace('  <link rel="stylesheet" href="/styles.css">', '  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/styles.css">');
+
+  return [
+    head,
+    "<body>",
+    siteHeader().replace('<a class="skip-link" href="#results">Skip to listings</a>', '<a class="skip-link" href="#program">Skip to program details</a>'),
+    '  <main id="main-content">',
+    '  <section class="hero hero-page">',
+    '    <div class="wrap">',
+    '      <p class="eyebrow">' + esc(actLabels.slice(0, 2).join(" \u00b7 ") + " \u00b7 " + town) + "</p>",
+    "      <h1>" + esc(item.name) + "</h1>",
+    '      <p class="lead">' + esc(item.ageDisplay + " \u00b7 " + item.seasonDisplay) + "</p>",
+    "    </div>",
+    "  </section>",
+    "",
+    '  <div class="wrap">',
+    breadcrumbHtml(crumbs),
+    '    <div class="program-layout" id="program" tabindex="-1">',
+    '      <article class="program-main" aria-labelledby="about-heading">',
+    '        <div class="program-top"><div class="badges">' + badges + "</div>" + fav + "</div>",
+    '        <h2 id="about-heading" class="visually-hidden">About ' + esc(item.name) + "</h2>",
+    '        <p class="program-desc">' + esc(item.description) + "</p>",
+    '        <section class="program-section" aria-labelledby="reg-heading">',
+    '          <h2 id="reg-heading">Registration</h2>',
+    '          <div class="program-reg" data-program-reg data-id="' + esc(item.id) + '" data-name="' + esc(item.name) + '" data-site="' + esc(site || "") + '">',
+    fallback,
+    "          </div>",
+    regSource,
+    "        </section>",
+    '        <section class="program-section" aria-labelledby="details-heading">',
+    '          <h2 id="details-heading">Program details</h2>',
+    '          <dl class="details">',
+    "            <dt>Activity</dt><dd>" + esc(actLabels.join(", ")) + "</dd>",
+    "            <dt>Ages</dt><dd>" + esc(item.ageDisplay) + "</dd>",
+    "            <dt>Season</dt><dd>" + esc(item.seasonDisplay) + "</dd>",
+    serves ? "            <dt>Serves</dt><dd>" + serves + "</dd>" : "",
+    "            <dt>Where</dt><dd>" + esc(item.location) + "</dd>",
+    "            <dt>Contact</dt><dd>" + contactHtml(item.contact) + "</dd>",
+    site ? '            <dt>Website</dt><dd><a href="' + esc(site) + '" target="_blank" rel="noopener noreferrer">' + esc(site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + '<span class="visually-hidden"> (official site, opens in a new tab)</span></a></dd>' : "",
+    "          </dl>",
+    "        </section>",
+    mapBlock,
+    '        <p class="program-note">Details were checked on the program&#39;s official website and can change. Always confirm ages, dates and fees with the program. Something out of date? <a href="' + esc(reportHref) + '">Report an update</a>.</p>',
+    "      </article>",
+    "    </div>",
+    "",
+    renderSportGear(ctx.sponsors, sport.filter[1], ""),
+    nearHtml,
+    "",
+    '    <section class="browse" aria-label="More Knoxville kids sports and activities">',
+    chipSection("program-links", "Explore more", chips),
+    "    </section>",
+    "  </div>",
+    "  </main>",
+    "",
+    footerHtml().replace('  <script src="/saved.js" defer>',
+      '  <script src="/data/registrations.js" defer></' + 'script>\n  <script src="/signups.js" defer></' + 'script>\n  <script src="/calendar.js" defer></' + 'script>\n' +
+      (g ? '  <script src="/assets/vendor/leaflet/leaflet.js" defer></' + 'script>\n' : "") +
+      '  <script src="/quickview.js" defer></' + 'script>\n  <script src="/saved.js" defer>'),
+    "</body>",
+    "</html>",
+    ""
+  ].filter((l) => l !== "").join("\n");
+}
+
+function buildProgramPages(listings, sponsors, combos) {
+  const ctx = { listings: listings, sponsors: sponsors, combos: combos, geo: loadGeo(), regs: loadRegs() };
+  const root = path.join(ROOT, "programs");
+  fs.mkdirSync(root, { recursive: true });
+  const ids = new Set();
+  const titles = new Map();
+  listings.forEach((item) => {
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(item.id)) throw new Error("Listing id is not URL-safe: " + item.id);
+    if (ids.has(item.id)) throw new Error("Duplicate listing id: " + item.id);
+    ids.add(item.id);
+    const t = programTitle(item);
+    if (titles.has(t)) throw new Error("Duplicate program title: " + t + " (" + item.id + ", " + titles.get(t) + ")");
+    titles.set(t, item.id);
+    const dir = path.join(root, item.id);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), buildProgramPage(item, ctx));
+  });
+  // Remove program folders whose listing no longer exists (only the index.html this script wrote).
+  fs.readdirSync(root).forEach((name) => {
+    if (ids.has(name)) return;
+    const f = path.join(root, name, "index.html");
+    if (fs.existsSync(f)) { fs.rmSync(f); try { fs.rmdirSync(path.join(root, name)); } catch (e) { /* not empty */ } console.log("removed stale program " + name + "/"); }
+  });
+  console.log("wrote " + ids.size + " program pages in programs/");
+  return Array.from(ids);
+}
+
+function buildSitemap(combos, programIds) {
   const urls = [{ loc: SITE + "/", changefreq: "weekly", priority: "1.0" }]
     .concat(PAGES.map((p) => ({ loc: SITE + "/" + p.slug + "/", changefreq: "weekly", priority: "0.8" })))
-    .concat(combos.map((c) => ({ loc: SITE + "/" + c.slug + "/", changefreq: "weekly", priority: "0.6" })));
+    .concat(combos.map((c) => ({ loc: SITE + "/" + c.slug + "/", changefreq: "weekly", priority: "0.6" })))
+    .concat((programIds || []).map((id) => ({ loc: SITE + "/programs/" + id + "/", changefreq: "monthly", priority: "0.5", lastmod: PROGRAM_LASTMOD })));
   return {
     count: urls.length,
     xml:
       '<?xml version="1.0" encoding="UTF-8"?>\n' +
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       urls.map((u) =>
-        "  <url>\n    <loc>" + esc(u.loc) + "</loc>\n    <lastmod>" + LASTMOD + "</lastmod>\n    <changefreq>" + u.changefreq +
+        "  <url>\n    <loc>" + esc(u.loc) + "</loc>\n    <lastmod>" + (u.lastmod || LASTMOD) + "</lastmod>\n    <changefreq>" + u.changefreq +
         "</changefreq>\n    <priority>" + u.priority + "</priority>\n  </url>\n"
       ).join("") +
       "</urlset>\n"
@@ -1467,7 +1741,8 @@ function main() {
   fs.writeFileSync(path.join(ROOT, "my-programs", "index.html"), buildMyProgramsPage());
   console.log("wrote my-programs/index.html (noindex, not in sitemap)");
 
-  const sitemap = buildSitemap(combos);
+  const programIds = buildProgramPages(listings, sponsors, combos);
+  const sitemap = buildSitemap(combos, programIds);
   fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap.xml);
   console.log("wrote sitemap.xml (" + sitemap.count + " URLs)");
 }

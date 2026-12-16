@@ -108,7 +108,11 @@
     var badges = el("div", "badges");
     (item.activities || []).forEach(function (a) { badges.appendChild(el("span", "badge badge-activity", SPONSORS && SPONSORS.activityLabel ? SPONSORS.activityLabel(a) : a)); });
     art.appendChild(badges);
-    art.appendChild(el("h3", "", item.name));
+    var h3 = el("h3");
+    var nl = el("a", "card-name", item.name);
+    nl.href = "/programs/" + encodeURIComponent(item.id) + "/";
+    h3.appendChild(nl);
+    art.appendChild(h3);
     art.appendChild(el("p", "mp-reg " + row.reg.cls, row.reg.text));
     var d = el("dl", "details");
     dl(d, "Sport", (item.activities || []).map(function (a) { return SPONSORS && SPONSORS.activityLabel ? SPONSORS.activityLabel(a) : a; }).join(", "));
