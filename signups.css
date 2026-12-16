@@ -60,3 +60,15 @@
 .signups-updated{margin:-.15rem 0 .55rem;font-size:.8rem;color:var(--muted,#52606d);line-height:1.4}
 .signups-updated time{font-weight:600;color:inherit}
 .signups > .signups-updated{margin:.1rem 0 .2rem}
+
+/* Homepage pre-render: up to 6 sign-up cards are in the HTML. Phones show the first 3 until "Show more" (signups.js adds .is-expanded). */
+@media (max-width:599px){
+  #signups .signup-grid.is-collapsed > li:nth-child(n+4){display:none}
+  #signups.is-expanded .signup-grid.is-collapsed > li:nth-child(n+4){display:list-item}
+}
+@media (min-width:600px){
+  #signups .signups-more.more-phone-only{display:none}
+}
+/* Program icon / initials badge beside the name on sign-up cards (homepage and /sign-ups/). */
+.signup-title-row{gap:.6rem}
+.signup-title-row .prog-icon{flex:none}

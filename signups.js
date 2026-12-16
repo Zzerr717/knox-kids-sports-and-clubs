@@ -178,7 +178,13 @@
     if (reg.season) top.appendChild(el("span", "signup-season", reg.season));
     if (root.KKS_SAVED && item.id) top.appendChild(root.KKS_SAVED.button(item.id, item.name));
     card.appendChild(top);
-    card.appendChild(el("h3", "signup-name", item.name));
+    var nameEl = el("h3", "signup-name", item.name);
+    if (item.id && root.KKS_ICONS && typeof root.KKS_ICONS.icon === "function") {
+      var nameRow = el("div", "card-title-row signup-title-row");
+      nameRow.appendChild(root.KKS_ICONS.icon(item, 36));
+      nameRow.appendChild(nameEl);
+      card.appendChild(nameRow);
+    } else card.appendChild(nameEl);
     card.appendChild(el("p", "signup-when" + (s.closing ? " is-urgent" : ""), s.detail));
     var meta = [];
     if (item.ageDisplay) meta.push(item.ageDisplay);
@@ -256,7 +262,7 @@
 
   if (section) {
     var moreBtn = section.querySelector("[data-signup-more]");
-    if (moreBtn) moreBtn.addEventListener("click", function () { expanded = true; renderSection(); });
+    if (moreBtn) moreBtn.addEventListener("click", function () { expanded = true; section.classList.add("is-expanded"); renderSection(); });
     renderSection();
   }
 
@@ -264,6 +270,7 @@
   api.onFilter = function (state) {
     filters = { age: state.age || "", activity: state.activity || "", area: state.area || "" };
     expanded = false;
+    section.classList.remove("is-expanded");
     renderSection();
   };
 

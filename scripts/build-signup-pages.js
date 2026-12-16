@@ -220,6 +220,50 @@ function legacyShell(o) {
   ].filter((l) => l !== "").join("\n");
 }
 
+
+// ---------------------------------------------------------------- program icons (same rules as iconHtml in build-seo-pages.js)
+const ICON_COLORS = {
+  "Soccer": "#1f6f43", "Baseball/Softball": "#9a3412", "Basketball": "#b45309", "Flag Football": "#6d4c1b", "Lacrosse": "#0f5f73",
+  "Hockey": "#1e3a8a", "Martial Arts": "#7f1d1d", "Swimming": "#0e7490", "Dance": "#9d174d", "Gymnastics": "#6d28d9",
+  "Scouts": "#3f6212", "Parks & Rec": "#166534", "Golf": "#15803d", "Cheer": "#a21caf", "Outdoors": "#365314", "Other": "#475569"
+};
+const ICON_EMOJI = {
+  "Soccer": "\u26bd", "Baseball/Softball": "\u26be", "Basketball": "\ud83c\udfc0", "Flag Football": "\ud83c\udfc8", "Lacrosse": "\ud83e\udd4d",
+  "Hockey": "\ud83c\udfd2", "Martial Arts": "\ud83e\udd4b", "Swimming": "\ud83c\udfca", "Dance": "\ud83d\udc83", "Gymnastics": "\ud83e\udd38",
+  "Scouts": "\u26fa", "Parks & Rec": "\ud83c\udfde", "Golf": "\u26f3", "Cheer": "\ud83d\udce3", "Outdoors": "\ud83c\udf32", "Other": "\ud83c\udfa8"
+};
+function loadIcons() {
+  const f = path.join(ROOT, "data", "icons.js");
+  if (!fs.existsSync(f)) return {};
+  const sandbox = {};
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(f, "utf8").replace("window.KNOX_ICONS", "KNOX_ICONS") + "\n;this.__icons = typeof KNOX_ICONS !== 'undefined' ? KNOX_ICONS : {};", sandbox);
+  return sandbox.__icons || {};
+}
+const ICONS = loadIcons();
+function iconInitials(name) {
+  const words = String(name || "").replace(/\(.*?\)/g, " ").replace(/[\u2013\u2014:,\/]/g, " ").split(/\s+/).filter((w) => w && !/^(the|of|and|&|for|in|at|a|an)$/i.test(w) && /[A-Za-z0-9]/.test(w));
+  if (!words.length) return "?";
+  const clean = (w) => w.replace(/[^A-Za-z0-9]/g, "");
+  if (words.length === 1) return clean(words[0]).slice(0, 2).toUpperCase();
+  return (clean(words[0]).charAt(0) + clean(words[1]).charAt(0)).toUpperCase();
+}
+function safeLocalImage(p) {
+  return typeof p === "string" && /^\/img\/(icons|logos)\/[A-Za-z0-9._-]+\.(png|jpg|jpeg|webp|svg)$/.test(p) && fs.existsSync(path.join(ROOT, p)) ? p : null;
+}
+function iconHtml(item, size) {
+  const act = (item.activities || [])[0] || "Other";
+  const logo = item.claimed === true ? safeLocalImage(item.logo) : null;
+  const rec = ICONS[item.id];
+  const src = logo || (rec && rec.status === "icon" ? safeLocalImage(rec.icon) : null);
+  const style = "--icon-size:" + size + "px";
+  if (src) return '<span class="prog-icon' + (logo ? " is-logo" : "") + '" aria-hidden="true" style="' + style + '"><img src="' + esc(src) + '" alt="" width="' + size + '" height="' + size + '" loading="lazy" decoding="async"></span>';
+  return '<span class="prog-icon is-badge" aria-hidden="true" style="' + style + ";--icon-bg:" + (ICON_COLORS[act] || ICON_COLORS.Other) + '"><span class="prog-initials">' + esc(iconInitials(item.name)) + '</span><span class="prog-emoji">' + (ICON_EMOJI[act] || ICON_EMOJI.Other) + "</span></span>";
+}
+function titleRowHtml(item, indent) {
+  return indent + '<div class="card-title-row signup-title-row">' + iconHtml(item, 36) + '<h3 class="signup-name">' + esc(item.name) + "</h3></div>";
+}
+
 // ---------------------------------------------------------------- sign-ups page
 function signupCardHtml(e, today) {
   const item = e.item, reg = e.reg, s = e.s;
@@ -232,12 +276,12 @@ function signupCardHtml(e, today) {
     '          <article class="signup-card">',
     '            <div class="signup-top"><span class="' + cls + '" data-reg-badge>' + esc(s.label) + "</span>" + (reg.season ? '<span class="signup-season">' + esc(reg.season) + "</span>" : "") +
       '<button type="button" class="fav-btn" data-fav-id="' + esc(item.id) + '" data-fav-name="' + esc(item.name) + '" aria-pressed="false" aria-label="' + esc("Save " + item.name + " to My Programs") + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg><span class="fav-text">Save</span></button></div>',
-    '            <h3 class="signup-name">' + esc(item.name) + "</h3>",
+    titleRowHtml(item, "            "),
     '            <p class="signup-when' + (s.closing ? " is-urgent" : "") + '" data-reg-when>' + esc(s.detail) + "</p>",
     meta ? '            <p class="signup-meta">' + esc(meta) + "</p>" : "",
     reg.note ? '            <p class="signup-note">' + esc(reg.note) + "</p>" : "",
     '            <div class="signup-actions">' +
-      (href ? '<a class="btn signup-register" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="Register for ' + esc(item.name) + ' (opens in a new tab)">Register</a>' : "") +
+      (href ? '<a class="btn signup-register" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + (s.state === "open" ? "Register for " : "Registration info for ") + esc(item.name) + ' (opens in a new tab)">' + (s.state === "open" ? "Register" : "Registration info") + "</a>" : "") +
       (src ? '<a class="signup-source" href="' + esc(src) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc("Checked " + REG.fmt(REG.parse(reg.verified), today) + ": official source for " + item.name + " dates (opens in a new tab)") + '">Checked ' + esc(REG.fmt(REG.parse(reg.verified), today)) + "</a>" : "") +
       (s.opens != null || s.closes != null ? '<button type="button" class="cal-btn" data-cal-id="' + esc(item.id) + '" data-cal-name="' + esc(item.name) + '">Add to calendar</button>' : "") + "</div>",
     "          </article>",
@@ -326,6 +370,45 @@ function buildAddPage() {
   });
 }
 
+// Homepage "Signing up now": write the section into index.html at build time, visible, with the cards
+// signups.js would render for today. Before this, the section was hidden until signups.js ran, and showing it
+// pushed the listings down (layout shift on phones). signups.js re-renders the same cards, so nothing moves.
+function updateIndexSignups(listings, regs) {
+  const file = path.join(ROOT, "index.html");
+  const html = fs.readFileSync(file, "utf8");
+  const now = new Date();
+  const today = REG.dayOf(now);
+  const all = REG.active(listings, regs, now, false);
+  const cards = all.slice(0, 6).map((e) => signupCardHtml(e, today).replace(' data-reg-id="' + esc(e.item.id) + '"', ""));
+  const openCount = all.filter((e) => e.s.state === "open").length;
+  const statusText = all.length
+    ? (openCount ? (openCount + " program" + (openCount === 1 ? "" : "s") + " open now") : "") +
+      (all.length - openCount ? (openCount ? ", " : "") + (all.length - openCount) + " opening soon" : "") + "."
+    : "";
+  const block = [
+    "      <!-- signups-prerender:start -->",
+    '      <ul class="signup-grid is-collapsed" data-signup-list>',
+    cards.join("\n"),
+    "      </ul>",
+    "      <!-- signups-prerender:end -->"
+  ].join("\n");
+  let next = html;
+  const reBlock = /[ \t]*<!-- signups-prerender:start -->[\s\S]*?<!-- signups-prerender:end -->|[ \t]*<ul class="signup-grid" data-signup-list><\/ul>/;
+  if (!reBlock.test(next)) { console.warn("index.html: signups list not found, pre-render skipped"); return; }
+  next = next.replace(reBlock, block);
+  next = next.replace(/<section id="signups" class="signups" aria-labelledby="signups-title"(?: hidden)?>/,
+    all.length ? '<section id="signups" class="signups" aria-labelledby="signups-title">' : '<section id="signups" class="signups" aria-labelledby="signups-title" hidden>');
+  next = next.replace(/<p class="signups-status" data-signup-status role="status" aria-live="polite">[^<]*<\/p>/,
+    '<p class="signups-status" data-signup-status role="status" aria-live="polite">' + esc(statusText) + "</p>");
+  const phoneMore = all.length - Math.min(all.length, 3), deskMore = all.length - Math.min(all.length, 6);
+  next = next.replace(/<button type="button" class="btn btn-outline signups-more" data-signup-more[^>]*>[^<]*<\/button>/,
+    '<button type="button" class="btn btn-outline signups-more' + (deskMore > 0 ? "" : " more-phone-only") + '" data-signup-more' +
+    (phoneMore > 0 ? ' data-more-phone="' + phoneMore + '"' : "") + (deskMore > 0 ? ' data-more-desktop="' + deskMore + '"' : "") +
+    (phoneMore > 0 ? "" : " hidden") + ">Show " + (phoneMore > 0 ? phoneMore : 0) + " more</button>");
+  if (next !== html) fs.writeFileSync(file, next);
+  console.log("pre-rendered homepage Signing up now (" + all.length + " active, " + cards.length + " cards in HTML)");
+}
+
 // ---------------------------------------------------------------- index + sitemap
 function updateIndex() {
   const file = path.join(ROOT, "index.html");
@@ -391,6 +474,7 @@ function build(helpers) {
   console.log("wrote add-your-program/index.html");
   if (updateIndex()) console.log("refreshed Add your program form in index.html");
   updateIndexLabel(updated);
+  updateIndexSignups(listings, regs);
   const count = updateSitemap();
   if (count) console.log("sitemap.xml now has " + count + " URLs");
 }
