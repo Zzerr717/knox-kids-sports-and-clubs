@@ -921,7 +921,12 @@
     box.appendChild(top);
     var pn = el("h3", "pop-name");
     pn.appendChild(nameLink(item, false));
-    box.appendChild(pn);
+    if (window.KKS_ICONS && item.id) {
+      var prow = el("div", "card-title-row pop-title-row");
+      prow.appendChild(window.KKS_ICONS.icon(item, 36));
+      prow.appendChild(pn);
+      box.appendChild(prow);
+    } else box.appendChild(pn);
     var dl = el("dl", "details");
     detailRow(dl, "Ages", item.ageDisplay);
     if ((item.areas || []).length) detailRow(dl, "Serves", item.areas.slice(0, 4).join(", ") + (item.areas.length > 4 ? " +" + (item.areas.length - 4) + " more" : ""));

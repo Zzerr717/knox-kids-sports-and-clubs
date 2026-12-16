@@ -143,6 +143,15 @@
     ensureDialog();
     titleEl.textContent = name;
     bodyEl.textContent = "";
+    // Program icon (or initials badge) beside the title.
+    var oldIcon = dlg.querySelector(".qv-icon");
+    if (oldIcon) oldIcon.parentNode.removeChild(oldIcon);
+    var listing = (window.KNOX_LISTINGS || []).filter(function (l) { return l.id === id; })[0];
+    if (listing && window.KKS_ICONS) {
+      var ic = window.KKS_ICONS.icon(listing, 44);
+      ic.classList.add("qv-icon");
+      titleEl.parentNode.insertBefore(ic, titleEl);
+    }
 
     var top = el("div", "qv-top");
     var badges = el("div", "badges");
@@ -172,6 +181,15 @@
     more.setAttribute("aria-label", "See full details: " + name);
     foot.appendChild(more);
     bodyEl.appendChild(foot);
+    if (listing && window.KKS_ICONS) {
+      var claimP = el("p", "qv-claim");
+      if (listing.claimed === true) { var ob = el("span", "badge badge-official"); ob.textContent = "\u2713 Official listing"; claimP.appendChild(ob); }
+      else {
+        claimP.appendChild(document.createTextNode("Run this program? "));
+        claimP.appendChild(window.KKS_ICONS.claimLink(listing, "claim-link"));
+      }
+      bodyEl.appendChild(claimP);
+    }
 
     opener = link;
     document.documentElement.classList.add("qv-open");

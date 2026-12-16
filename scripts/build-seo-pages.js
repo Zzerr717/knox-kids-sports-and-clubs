@@ -861,6 +861,63 @@ function hockeyFaq(matches) {
   ];
 }
 
+
+// ---------- Program icons, official badge and claim links ----------
+// Icon audit record: data/icons.js (status "icon" = self-hosted /img/icons/<id>.png, else initials badge).
+const ICON_COLORS = {
+  "Soccer": "#1f6f43", "Baseball/Softball": "#9a3412", "Basketball": "#b45309", "Flag Football": "#6d4c1b", "Lacrosse": "#0f5f73",
+  "Hockey": "#1e3a8a", "Martial Arts": "#7f1d1d", "Swimming": "#0e7490", "Dance": "#9d174d", "Gymnastics": "#6d28d9",
+  "Scouts": "#3f6212", "Parks & Rec": "#166534", "Golf": "#15803d", "Cheer": "#a21caf", "Outdoors": "#365314", "Other": "#475569"
+};
+const ICON_EMOJI = {
+  "Soccer": "\u26bd", "Baseball/Softball": "\u26be", "Basketball": "\ud83c\udfc0", "Flag Football": "\ud83c\udfc8", "Lacrosse": "\ud83e\udd4d",
+  "Hockey": "\ud83c\udfd2", "Martial Arts": "\ud83e\udd4b", "Swimming": "\ud83c\udfca", "Dance": "\ud83d\udc83", "Gymnastics": "\ud83e\udd38",
+  "Scouts": "\u26fa", "Parks & Rec": "\ud83c\udfde", "Golf": "\u26f3", "Cheer": "\ud83d\udce3", "Outdoors": "\ud83c\udf32", "Other": "\ud83c\udfa8"
+};
+function loadIcons() {
+  const f = path.join(ROOT, "data", "icons.js");
+  if (!fs.existsSync(f)) return {};
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(f, "utf8"), sandbox);
+  return sandbox.window.KNOX_ICONS || {};
+}
+const ICONS = loadIcons();
+function iconInitials(name) {
+  const words = String(name || "").replace(/\(.*?\)/g, " ").replace(/[\u2013\u2014:,\/]/g, " ").split(/\s+/).filter((w) => w && !/^(the|of|and|&|for|in|at|a|an)$/i.test(w) && /[A-Za-z0-9]/.test(w));
+  if (!words.length) return "?";
+  const clean = (w) => w.replace(/[^A-Za-z0-9]/g, "");
+  if (words.length === 1) return clean(words[0]).slice(0, 2).toUpperCase();
+  return (clean(words[0]).charAt(0) + clean(words[1]).charAt(0)).toUpperCase();
+}
+function safeLocalImage(p) {
+  return typeof p === "string" && /^\/img\/(icons|logos)\/[A-Za-z0-9._-]+\.(png|jpg|jpeg|webp|svg)$/.test(p) && fs.existsSync(path.join(ROOT, p)) ? p : null;
+}
+// Decorative icon (alt=""), same markup icons-ui.js builds for script-rendered cards.
+function iconHtml(item, size) {
+  const act = (item.activities || [])[0] || "Other";
+  const logo = item.claimed === true ? safeLocalImage(item.logo) : null;
+  const rec = ICONS[item.id];
+  const src = logo || (rec && rec.status === "icon" ? safeLocalImage(rec.icon) : null);
+  const style = "--icon-size:" + size + "px";
+  if (src) return '<span class="prog-icon' + (logo ? " is-logo" : "") + '" aria-hidden="true" style="' + style + '"><img src="' + esc(src) + '" alt="" width="' + size + '" height="' + size + '" loading="lazy" decoding="async"></span>';
+  return '<span class="prog-icon is-badge" aria-hidden="true" style="' + style + ";--icon-bg:" + (ICON_COLORS[act] || ICON_COLORS.Other) + '"><span class="prog-initials">' + esc(iconInitials(item.name)) + '</span><span class="prog-emoji">' + (ICON_EMOJI[act] || ICON_EMOJI.Other) + "</span></span>";
+}
+function officialBadgeHtml(item) {
+  return item.claimed === true ? '<span class="badge badge-official"><span>\u2713 </span>Official listing</span>' : "";
+}
+function claimMailto(item) {
+  const subject = "Claim listing: " + item.name + " (" + item.id + ")";
+  const body = ["Hi Knox Kids Sports & Clubs,", "", "I'd like to claim or update this listing:", item.name, SITE + "/programs/" + item.id + "/", "",
+    "My name:", "My role with the program:", "My official email (on the program's own domain, if it has one):", "",
+    "Updates to the listing (ages, seasons, location, registration dates, contact):", "",
+    "Logo: if you'd like your logo shown, attach a logo file you have permission to share.", "",
+    "I understand you check each claim before marking a listing as official.", "", "Thanks!"].join("\n");
+  return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+}
+const ICON_SCRIPTS_STATIC = '  <script src="/data/listings.js" defer></' + 'script>\n  <script src="/data/icons.js" defer></' + 'script>\n  <script src="/icons-ui.js" defer></' + 'script>\n';
+const ICON_NOTE = 'Program names and icons belong to their owners. Programs can <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Claim or update a listing - " + SITE_NAME) + '">claim or update a listing</a>.';
+
 // ---------- HTML builders ----------
 const PHONE_RE = /(\(?\b\d{3}\)?[-.\s]\d{3}[-.]\d{4}\b)/g;
 // Contact text with phone numbers turned into tap-to-call links (text is escaped first).
@@ -892,10 +949,10 @@ function renderCard(item) {
   return [
     "        <li>",
     '          <article class="card' + (item.featured ? " is-featured" : "") + '">',
-    '          <div class="card-top"><div class="badges">' + badges.join("") + "</div>" +
+    '          <div class="card-top"><div class="badges">' + officialBadgeHtml(item) + badges.join("") + "</div>" +
       '<button type="button" class="fav-btn" data-fav-id="' + esc(item.id) + '" data-fav-name="' + esc(item.name) + '" aria-pressed="false" aria-label="' +
       esc("Save " + item.name + " to My Programs") + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg><span class="fav-text">Save</span></button></div>',
-    '          <h3><a class="card-name" href="/programs/' + esc(item.id) + '/" data-qv="' + esc(item.id) + '" data-site="' + esc(href || "") + '">' + esc(item.name) + "</a></h3>",
+    '          <div class="card-title-row">' + iconHtml(item, 40) + '<h3><a class="card-name" href="/programs/' + esc(item.id) + '/" data-qv="' + esc(item.id) + '" data-site="' + esc(href || "") + '">' + esc(item.name) + "</a></h3></div>",
     '          <p class="desc">' + esc(item.description) + "</p>",
     '          <dl class="details">',
     "            <dt>Ages</dt><dd>" + esc(item.ageDisplay) + "</dd>",
@@ -1167,10 +1224,11 @@ function footerHtml() {
     '      <div class="footer-brand"><img src="/assets/logo.svg" width="32" height="32" alt=""><div><strong>Knox Kids Sports &amp; Clubs</strong><p>A free, family-run directory of kids sports, clubs and activities around Knoxville and East Tennessee.</p></div></div>',
     "      <p>Program details change often. Always confirm ages, dates and fees with the program before registering. Listings last reviewed " + esc(LASTMOD_LABEL) + ".</p>",
     '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/my-programs/">My Programs</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://weekend.knoxkidsports.com">Weekend Quest: family adventures &amp; points</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a></p>',
+    '      <p class="footer-icons-note">' + 'Program names and icons belong to their owners. Programs can <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Claim or update a listing - " + SITE_NAME) + '">claim or update a listing</a>.' + '</p>',
     '      <p>Questions or corrections? Email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> or <a href="' + REPO_URL + '" rel="noopener noreferrer" target="_blank">suggest it on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>',
     "    </div>",
     "  </footer>",
-    '  <script src="/saved.js" defer></' + "script>",
+    '  <script src="/data/listings.js" defer></' + 'script>\n  <script src="/data/icons.js" defer></' + 'script>\n  <script src="/icons-ui.js" defer></' + 'script>\n  <script src="/saved.js" defer></' + "script>",
     '  <script src="/menu.js" defer></' + "script>",
     "  " + BEACON
   ].join("\n");
@@ -1530,7 +1588,7 @@ function buildProgramPage(item, ctx) {
   const reg = ctx.regs[item.id];
   const site = safeUrl(item.website);
   const actLabels = (item.activities || []).map(activityLabel);
-  const badges = (item.featured ? ['<span class="badge badge-featured">Featured</span>'] : [])
+  const badges = (item.claimed === true ? ['<span class="badge badge-official"><span>\u2713 </span>Official listing</span>'] : []).concat(item.featured ? ['<span class="badge badge-featured">Featured</span>'] : [])
     .concat(actLabels.map((a) => '<span class="badge badge-activity">' + esc(a) + "</span>")).join("");
   const star = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg>';
   const fav = '<button type="button" class="fav-btn" data-fav-id="' + esc(item.id) + '" data-fav-name="' + esc(item.name) + '" aria-pressed="false" aria-label="' +
@@ -1601,10 +1659,13 @@ function buildProgramPage(item, ctx) {
     siteHeader().replace('<a class="skip-link" href="#results">Skip to listings</a>', '<a class="skip-link" href="#program">Skip to program details</a>'),
     '  <main id="main-content">',
     '  <section class="hero hero-page">',
-    '    <div class="wrap">',
+    '    <div class="wrap program-hero">',
+    '      ' + iconHtml(item, 64).replace('class="prog-icon', 'class="prog-icon program-hero-icon'),
+    '      <div class="program-hero-text">',
     '      <p class="eyebrow">' + esc(actLabels.slice(0, 2).join(" \u00b7 ") + " \u00b7 " + town) + "</p>",
     "      <h1>" + esc(item.name) + "</h1>",
     '      <p class="lead">' + esc(item.ageDisplay + " \u00b7 " + item.seasonDisplay) + "</p>",
+    "      </div>",
     "    </div>",
     "  </section>",
     "",
@@ -1635,6 +1696,7 @@ function buildProgramPage(item, ctx) {
     "          </dl>",
     "        </section>",
     mapBlock,
+    '        <p class="program-claim" data-claim="' + esc(item.id) + '">' + (item.claimed === true ? 'Run this program and need to update it? <a class="claim-link" href="' + esc(claimMailto(item)) + '">Send an update</a>' : 'Run this program? <a class="claim-link" href="' + esc(claimMailto(item)) + '">Claim this listing</a> to ask for updates or add your logo. We check each claim before marking a listing official.') + '</p>',
     '        <p class="program-note">Details were checked on the program&#39;s official website and can change. Always confirm ages, dates and fees with the program. Something out of date? <a href="' + esc(reportHref) + '">Report an update</a>.</p>',
     "      </article>",
     "    </div>",
