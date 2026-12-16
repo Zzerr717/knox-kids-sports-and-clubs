@@ -1058,6 +1058,8 @@ function headHtml(opts) {
     "<head>",
     '  <meta charset="utf-8">',
     '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    '  <meta name="referrer" content="strict-origin-when-cross-origin">',
+    '  <meta http-equiv="Content-Security-Policy" content="object-src \'none\'; base-uri \'self\'; form-action \'self\'; upgrade-insecure-requests">',
     "  <title>" + esc(opts.title) + "</title>",
     '  <meta name="description" content="' + esc(opts.description) + '">',
     opts.robots ? '  <meta name="robots" content="' + esc(opts.robots) + '">' : "",

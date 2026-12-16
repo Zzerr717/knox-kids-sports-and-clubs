@@ -41,8 +41,8 @@
 .program-form textarea{font:inherit;color:inherit;padding:.5rem .75rem;border:1px solid #8a7d70;border-radius:10px;background:#fff;width:100%;resize:vertical}
 .program-form [aria-invalid="true"]{border-color:#b42318;box-shadow:0 0 0 2px #fde2e1}
 .program-checks{display:flex;flex-wrap:wrap;gap:.25rem .9rem}
-.program-checks label{display:inline-flex;align-items:center;gap:.4rem;min-height:40px;font-size:.9rem;font-weight:500;color:var(--ink,#1f2933);cursor:pointer}
-.program-checks input{width:1.15rem;height:1.15rem;min-height:0;margin:0;accent-color:var(--orange,#e8590c)}
+.program-checks label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-size:.9rem;font-weight:500;color:var(--ink,#1f2933);cursor:pointer}
+.program-checks input{width:1.5rem;height:1.5rem;min-height:0;margin:0;accent-color:var(--orange,#e8590c)}
 .program-hint{margin:.1rem 0 0;font-size:.78rem;color:var(--muted,#52606d)}
 .program-free{margin:0 0 .8rem;padding:.6rem .8rem;border-radius:10px;background:#e3f4e8;color:#1e6b2e;font-size:.9rem;font-weight:600}
 .program-actions{display:flex;flex-wrap:wrap;gap:.5rem}

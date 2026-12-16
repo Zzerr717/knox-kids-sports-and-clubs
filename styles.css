@@ -20,12 +20,12 @@ a{color:var(--orange-dark)}
 
 /* Site header (brand bar) */
 .site-header{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:1500}
-.site-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:60px}
+.site-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;min-height:60px}
 .brand{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;color:var(--ink);text-decoration:none;font-weight:800;font-size:1.02rem;line-height:1.1;letter-spacing:-.01em}
 .brand img{width:36px;height:36px;flex:0 0 auto}
 .brand-name span{color:var(--orange)}
 .grid.is-loading{min-height:150vh}
-.site-nav{display:flex;align-items:center;gap:.25rem}
+.site-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:.25rem}
 .nav-link{white-space:nowrap;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.4rem .7rem;border-radius:10px;color:var(--ink);font:inherit;font-size:.93rem;font-weight:600;text-decoration:none;background:none;border:0;cursor:pointer}
 .nav-link:hover{background:var(--soft);color:var(--orange-dark)}
 .nav-link svg{width:18px;height:18px;fill:var(--orange)}
@@ -390,7 +390,7 @@ textarea{font:inherit;color:inherit;padding:.5rem .75rem;border:1px solid #8a7d7
 
 /* Header menu (phones) */
 .menu-btn{display:none}
-.site-menu{display:flex;align-items:center;gap:.25rem}
+.site-menu{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem}
 .nav-fav{min-width:44px;justify-content:center}
 .menu-btn[aria-expanded="true"]{background:var(--soft);color:var(--orange-dark)}
 .menu-btn{min-width:44px;justify-content:center}
@@ -418,3 +418,12 @@ textarea{font:inherit;color:inherit;padding:.5rem .75rem;border:1px solid #8a7d7
 /* On cards with a Register button, "Visit official site" becomes the quieter secondary action */
 .card-reg~.card-actions .link{background:#fff;color:var(--orange-dark);border:1px solid var(--orange)}
 .card-reg~.card-actions .link:hover{background:var(--soft)}
+
+/* Windows High Contrast / forced colors: keep button outlines and show pressed/selected states without relying on fill colour */
+@media (forced-colors:active){
+  .btn,.link,.nav-link,.mine-toggle,.near-btn,.seg button,.mp-seg-btn,.mp-remove,.cal-btn,.fav-btn,.retailer-link,.reg-btn{border:1px solid ButtonText}
+  .seg button[aria-pressed="true"],.mine-toggle[aria-pressed="true"],.near-btn[aria-pressed="true"],.mp-seg-btn[aria-pressed="true"],.fav-btn[aria-pressed="true"],.menu-btn[aria-expanded="true"]{outline:3px solid Highlight;outline-offset:-3px;text-decoration:underline}
+  .fav-btn[aria-pressed="true"] svg{fill:Highlight}
+  .reg-status::before,.kk-pin span,.kk-cluster span{forced-color-adjust:none}
+  .site-menu{border:1px solid CanvasText}
+}
