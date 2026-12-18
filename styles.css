@@ -567,3 +567,18 @@ body .hero:not(.hero-page) .eyebrow{margin-bottom:.25rem}
 .season-prep a{font-weight:600}
 .season-prep-wq{color:var(--muted)}
 .season-prep-page{margin:.25rem 0 1.25rem}
+
+/* Temporary Winter Break banner on the homepage, directly under the hero (remove Jan 4, 2027).
+   Two swipeable rows on phones so the banner stays ~70px tall and all 4 filters stay on the first screen. */
+.wb-banner{position:relative;z-index:22;margin:-1.5rem 0 .35rem;padding:.3rem .8rem .2rem;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;background:#fffaf6;font-size:.84rem;line-height:1.35}
+.wb-banner-row{margin:0}
+.wb-banner-label{font-weight:800;color:var(--orange-dark);white-space:nowrap}
+.wb-banner a{font-weight:600}
+.wb-banner-wq{font-size:.82rem}
+.wb-banner + .signups-strip{margin-top:0}
+@media (max-width:599px){
+  .wb-banner{margin-left:-1rem;margin-right:-1rem;padding-left:1rem;padding-right:0;border-left-width:4px;border-right:0;border-radius:0}
+  .wb-banner-row{display:flex;align-items:center;gap:.45rem;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:0 1rem .1rem 0;-webkit-overflow-scrolling:touch}
+  .wb-banner-row::-webkit-scrollbar{display:none}
+  .wb-banner a{display:inline-flex;align-items:center;min-height:26px}
+}
