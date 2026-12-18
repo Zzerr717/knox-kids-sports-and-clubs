@@ -517,3 +517,6 @@ html.qv-open{overflow:hidden}
 .qv-claim{margin:0;font-size:.9rem;color:var(--muted);text-align:center}
 .footer-icons-note{font-size:.88rem}
 @media (forced-colors:active){.prog-icon{border:1px solid CanvasText}.prog-icon.is-badge{forced-color-adjust:none}}
+
+/* Keep the desktop header on one row with the added Guides link (phones use the Menu button, unchanged). */
+@media (min-width:561px){.site-nav{gap:0}.site-nav .nav-link{padding-left:.3rem;padding-right:.3rem;font-size:.9rem}}

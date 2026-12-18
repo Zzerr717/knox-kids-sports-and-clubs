@@ -1,0 +1,73 @@
+/* Knox Kids Sports & Clubs – 2027 parent guides (/guides/) and the guide callout on sport/season pages.
+   Uses the site's CSS variables from styles.css. Loaded only on guide pages and pages with a callout. */
+.guide-callout{margin:0 0 1.25rem;padding:.65rem .9rem;border-left:4px solid var(--orange,#c2410c);border-radius:10px;background:var(--soft,#fff4ec);font-size:.95rem;line-height:1.6}
+.guide-callout-label{font-weight:700}
+.guide-callout a{font-weight:600;display:inline-block;padding:.2rem 0;min-height:24px}
+
+.guide-wrap{padding-bottom:1rem}
+.guide-article{max-width:52rem}
+.guide-updated{margin:.25rem 0 .5rem;color:var(--muted,#52606d);font-size:.88rem}
+.guide-section{margin:2rem 0 0;scroll-margin-top:1rem}
+.guide-section h2{margin:0 0 .5rem;font-size:1.35rem;line-height:1.25}
+.guide-section h3{margin:1.25rem 0 .4rem;font-size:1.08rem}
+.guide-section p{margin:.4rem 0}
+
+.guide-toc{margin:1.25rem 0 0;padding:.8rem 1rem .9rem;border:1px solid var(--line,#eadfd3);border-radius:var(--radius,16px);background:#fff}
+.guide-toc h2{margin:0 0 .3rem;font-size:1.05rem}
+.guide-toc ol{margin:0;padding-left:1.3rem}
+.guide-toc li{margin:.15rem 0}
+.guide-toc a{display:inline-block;padding:.3rem 0;font-weight:600}
+
+.guide-signup-grid{margin-top:.75rem}
+@media (min-width:700px){.guide-signup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.guide-signup-grid .signup-name a{color:var(--ink,#1f2933);text-decoration:none}
+.guide-signup-grid .signup-name a:hover{color:var(--orange-dark,#9a3412);text-decoration:underline}
+.guide-details-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.guide-empty{color:var(--muted,#52606d)}
+.guide-empty[hidden]{display:none}
+
+.guide-tips-list{margin:.4rem 0;padding-left:1.25rem}
+.guide-tips-list li{margin:.35rem 0}
+
+.guide-area-groups{display:grid;grid-template-columns:1fr;gap:.9rem;margin-top:.75rem}
+@media (min-width:700px){.guide-area-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.guide-area-group{border:1px solid var(--line,#eadfd3);border-radius:12px;background:#fff;padding:.7rem .85rem .6rem}
+.guide-area-group h3{margin:0 0 .3rem;font-size:1rem}
+.guide-count{display:inline-block;min-width:1.4rem;padding:0 .4rem;border-radius:999px;background:var(--soft,#fff4ec);color:var(--orange-dark,#9a3412);font-size:.8rem;text-align:center}
+.guide-prog-list{list-style:none;margin:0;padding:0}
+.guide-prog-list li{border-top:1px solid #f3ebe2}
+.guide-prog-list li:first-child{border-top:0}
+.guide-prog{display:flex;align-items:center;gap:.6rem;padding:.3rem 0;min-height:44px}
+.guide-prog .prog-icon{flex:none}
+.guide-prog-text{min-width:0;display:flex;flex-direction:column}
+.guide-prog-text a{font-weight:600;overflow-wrap:anywhere;padding:.15rem 0}
+.guide-prog-meta{font-size:.82rem;color:var(--muted,#52606d)}
+.guide-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem!important}
+
+.guide-table-wrap{overflow-x:auto;margin:.5rem 0}
+.guide-table{width:100%;border-collapse:collapse;background:#fff;font-size:.95rem}
+.guide-table caption{text-align:left;font-weight:600;padding:.25rem 0 .4rem;color:var(--muted,#52606d);font-size:.88rem}
+.guide-table th,.guide-table td{border:1px solid var(--line,#eadfd3);padding:.45rem .6rem;text-align:left;vertical-align:top}
+.guide-table thead th{background:var(--soft,#fff4ec)}
+.guide-table tbody th{font-weight:600}
+.guide-checklist{margin:.4rem 0;padding-left:1.25rem}
+.guide-checklist li{margin:.35rem 0}
+.guide-note{color:var(--muted,#52606d);font-size:.9rem}
+
+.guide-disclosure{font-size:.82rem;color:var(--muted,#52606d);margin:.6rem 0 .3rem!important}
+.guide-gear-links{list-style:none;margin:.4rem 0 .6rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.guide-gear-links li{display:flex;flex-direction:column;gap:.15rem}
+.guide-gear-btn{font-size:.93rem}
+.guide-gear-btn.is-featured{background:var(--orange,#c2410c);color:#fff}
+.guide-gear-note{font-size:.78rem;color:var(--muted,#52606d);text-align:center}
+
+.guide-cards{list-style:none;margin:.75rem 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:.8rem}
+@media (min-width:700px){.guide-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.guide-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.guide-card{display:flex;flex-direction:column;gap:.3rem;height:100%;padding:.9rem 1rem;border:1px solid var(--line,#eadfd3);border-radius:var(--radius,16px);background:#fff;color:var(--ink,#1f2933);text-decoration:none;box-shadow:var(--shadow,0 1px 2px rgba(124,45,18,.06))}
+.guide-card:hover{border-color:var(--orange,#c2410c)}
+.guide-card-emoji{font-size:1.6rem;line-height:1}
+.guide-card-title{margin:0;font-size:1.08rem;line-height:1.3;color:var(--orange-dark,#9a3412)}
+.guide-card-text{font-size:.92rem}
+.guide-card-more{margin-top:auto;font-weight:700;color:var(--orange-dark,#9a3412);font-size:.9rem}
+.guide-related .sister-note{margin-top:1rem}

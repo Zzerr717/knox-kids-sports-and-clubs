@@ -1160,6 +1160,7 @@ function siteHeader() {
     '        <div class="site-menu" id="site-menu">',
     '          <a class="nav-link" href="/">All programs</a>',
     '          <a class="nav-link" href="/sign-ups/">Sign-ups open</a>',
+    '          <a class="nav-link" href="/guides/">Guides</a>',
     '          <a class="nav-link" href="/add-your-program/">Add your program</a>',
     '          <a class="nav-link" href="https://weekend.knoxkidsports.com/">Weekend Quest</a>',
     '          <a class="nav-link" href="mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Advertising inquiry - ' + SITE_NAME) + '">Advertise</a>',
@@ -1223,7 +1224,7 @@ function footerHtml() {
     '    <div class="wrap footer-inner">',
     '      <div class="footer-brand"><img src="/assets/logo.svg" width="32" height="32" alt=""><div><strong>Knox Kids Sports &amp; Clubs</strong><p>A free, family-run directory of kids sports, clubs and activities around Knoxville and East Tennessee.</p></div></div>',
     "      <p>Program details change often. Always confirm ages, dates and fees with the program before registering. Listings last reviewed " + esc(LASTMOD_LABEL) + ".</p>",
-    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/my-programs/">My Programs</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://weekend.knoxkidsports.com">Weekend Quest: family adventures &amp; points</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a></p>',
+    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/guides/">Guides</a> <span aria-hidden="true">&middot;</span> <a href="/my-programs/">My Programs</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://weekend.knoxkidsports.com">Weekend Quest: family adventures &amp; points</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a></p>',
     '      <p class="footer-icons-note">' + 'Program names and icons belong to their owners. Programs can <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Claim or update a listing - " + SITE_NAME) + '">claim or update a listing</a>.' + '</p>',
     '      <p>Questions or corrections? Email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> or <a href="' + REPO_URL + '" rel="noopener noreferrer" target="_blank">suggest it on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>',
     "    </div>",
@@ -1812,3 +1813,5 @@ function main() {
 main();
 // Sign-ups page, Add your program page, the index.html form and their sitemap entries.
 require("./build-signup-pages").build({ headHtml, siteHeader, footerHtml, breadcrumbHtml, breadcrumbJsonLd });
+// 2027 seasonal + gear guides (/guides/), their sitemap entries, guide callouts and Guides nav links.
+require("./build-guides").build({ headHtml, siteHeader, footerHtml, breadcrumbHtml, breadcrumbJsonLd });
