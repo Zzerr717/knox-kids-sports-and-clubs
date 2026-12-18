@@ -520,3 +520,31 @@ html.qv-open{overflow:hidden}
 
 /* Keep the desktop header on one row with the added Guides link (phones use the Menu button, unchanged). */
 @media (min-width:561px){.site-nav{gap:0}.site-nav .nav-link{padding-left:.3rem;padding-right:.3rem;font-size:.9rem}}
+
+/* Affiliate placement refresh (Dec 2026): compact "What your player needs" strip on program pages */
+.player-needs{margin:1rem 0 .25rem;padding:.7rem .85rem .55rem;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;background:#fffaf6}
+.player-needs-title{margin:0 0 .45rem;font-size:.95rem;font-weight:700}
+.player-needs-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:.4rem}
+.player-needs-list li{display:flex;min-width:0}
+.needs-link{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:44px;min-width:0;padding:.3rem .7rem;border:1px solid var(--orange);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none}
+.needs-link:hover{background:#fff4ec}
+.needs-item{font-weight:700;font-size:.92rem;overflow-wrap:anywhere}
+.needs-store{font-size:.78rem;color:var(--muted)}
+.needs-link.is-featured{background:var(--orange);border-color:var(--orange-dark);color:#fff}
+.needs-link.is-featured .needs-store{color:#fff4ec}
+.needs-link.is-featured:hover{background:var(--orange-dark)}
+.needs-link:focus-visible{outline:3px solid #7c2d12;outline-offset:2px}
+.player-needs-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.1rem .75rem;margin-top:.3rem}
+.player-needs-foot .area-banner-disclosure{flex:1 1 14rem}
+@media (min-width:560px){.player-needs-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Slim seasonal gear strip on /sign-ups/ */
+.spring-gear{margin:1.5rem 0;padding:.75rem .9rem .6rem;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;background:#fffaf6}
+.spring-gear-title{margin:0 0 .3rem;font-size:1rem;font-weight:700}
+.spring-gear-guides,.spring-gear-shops{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem .9rem}
+.spring-gear-guides a{display:inline-block;padding:.35rem 0;font-weight:600}
+.spring-gear-shops{margin-top:.35rem;gap:.4rem}
+.spring-gear-shop{display:inline-flex;align-items:center;gap:.3rem;min-height:40px;padding:.25rem .7rem;border:1px solid var(--orange);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600}
+.spring-gear-shop:hover{background:#fff4ec}
+.spring-gear-store{font-weight:400;color:var(--muted);font-size:.8rem}
+.spring-gear-disclosure{margin:.45rem 0 0;font-size:.76rem;color:var(--muted)}

@@ -85,6 +85,7 @@ const DESTIRA = {
   swim: "https://www.jdoqocy.com/click-101958197-15736292?url=https%3A%2F%2Fdestira.com%2Fcollections%2Fall-swim"
 };
 const DISCLOSURE = "Affiliate links: we may earn a commission from qualifying purchases at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.";
+const AMZ = "Check on Amazon";
 const NEW_TAB = '<span class="visually-hidden"> (opens in a new tab)</span>';
 
 function gearBtn(label, href, kind, note) {
@@ -96,7 +97,7 @@ function gearButtonsHtml(buttons) {
     buttons.map((b) => {
       const u = safeUrl(b.href);
       if (!u) throw new Error("Bad gear link: " + b.href);
-      return '          <li><a class="btn guide-gear-btn' + (b.kind === "featured" ? " is-featured" : " btn-outline") + '" href="' + esc(u) + '" target="_blank" rel="sponsored noopener noreferrer">' +
+      return '          <li><a class="btn guide-gear-btn' + (b.kind === "featured" ? " is-featured" : " btn-outline") + '" href="' + esc(u) + '" target="_blank" rel="sponsored nofollow noopener">' +
         esc(b.label) + NEW_TAB + "</a>" + (b.note ? '<span class="guide-gear-note">' + esc(b.note) + "</span>" : "") + "</li>";
     }).join("\n"),
     "        </ul>"
@@ -159,23 +160,18 @@ const GUIDES = [
       {
         heading: "First-season checklist",
         list: [
-          ["Soccer ball", "in the right size for your child's age group, for practice at home or the park."],
-          ["Cleats", "soccer cleats with a little growing room; many rec fields allow molded cleats."],
-          ["Shin guards", "sized by height; most leagues require them for games."],
-          ["Soccer socks", "long socks that pull up over the shin guards."],
+          ["Soccer ball", "in the right size for your child's age group, for practice at home or the park.", { href: amazon("youth soccer ball size 3 4 5"), text: AMZ }],
+          ["Cleats", "soccer cleats with a little growing room; many rec fields allow molded cleats.", { href: amazon("kids soccer cleats"), text: AMZ }],
+          ["Shin guards", "sized by height; most leagues require them for games.", { href: amazon("youth soccer shin guards"), text: AMZ }],
+          ["Soccer socks", "long socks that pull up over the shin guards.", { href: amazon("youth soccer socks"), text: AMZ }],
           ["Water bottle", "labeled with your child's name."],
-          ["Soccer bag", "to keep cleats, ball, shin guards and a jacket together."],
+          ["Soccer bag", "to keep cleats, ball, shin guards and a jacket together.", { href: amazon("youth soccer bag"), text: AMZ }],
           ["Extras", "sunscreen, a light rain jacket and a folding chair for parents on the sideline."]
         ]
       }
     ],
     gearButtons: [
-      gearBtn("SoccerGarage: youth soccer gear", SOCCERGARAGE, "featured", "Soccer gear specialist"),
-      gearBtn("Soccer balls on Amazon", amazon("youth soccer ball size 3 4 5"), "amazon"),
-      gearBtn("Kids' soccer cleats on Amazon", amazon("kids soccer cleats"), "amazon"),
-      gearBtn("Shin guards on Amazon", amazon("youth soccer shin guards"), "amazon"),
-      gearBtn("Soccer socks on Amazon", amazon("youth soccer socks"), "amazon"),
-      gearBtn("Soccer bags on Amazon", amazon("youth soccer bag"), "amazon")
+      gearBtn("SoccerGarage: youth soccer gear", SOCCERGARAGE, "featured", "Soccer gear specialist")
     ],
     faq: [
       { q: "When does spring soccer registration open in Knoxville?", a: "It depends on the program. Some Knoxville-area leagues open spring registration in the fall or early winter and close it in January or February, while others open later in the winter. The sign-up list on this page shows the dates we have verified on official program sites, and each program's page links to its official registration page." },
@@ -237,24 +233,15 @@ const GUIDES = [
       {
         heading: "First-season checklist",
         list: [
-          ["Glove", "sized for your child's age, broken in before the first practice."],
-          ["Bat", "if the league doesn't supply one, with a certification the league allows."],
-          ["Batting helmet", "check first that the league doesn't already provide helmets."],
-          ["Cleats", "molded rubber cleats are common for youth baseball and softball; metal spikes are usually only for older players."],
-          ["Baseball or softball pants and belt", "many leagues ask for team uniform pants; check before buying."],
-          ["Gear bag", "a bat bag to carry the glove, bat, helmet, water bottle and snacks."],
+          ["Glove", "sized for your child's age, broken in before the first practice.", { href: amazon("youth baseball glove"), text: AMZ }],
+          ["Bat", "if the league doesn't supply one, with a certification the league allows.", { href: amazon("youth tee ball baseball bat"), text: AMZ }],
+          ["Batting helmet", "check first that the league doesn't already provide helmets.", { href: amazon("youth baseball batting helmet"), text: AMZ }],
+          ["Cleats", "molded rubber cleats are common for youth baseball and softball; metal spikes are usually only for older players.", { href: amazon("kids baseball cleats"), text: AMZ }],
+          ["Baseball or softball pants and belt", "many leagues ask for team uniform pants; check before buying.", { href: amazon("youth baseball pants belt"), text: AMZ }],
+          ["Gear bag", "a bat bag to carry the glove, bat, helmet, water bottle and snacks.", { href: amazon("youth baseball bat bag"), text: AMZ }],
           ["Extras", "a water bottle, sunscreen and an athletic cup for boys in player-pitch divisions."]
         ]
       }
-    ],
-    gearButtons: [
-      gearBtn("Youth baseball gloves on Amazon", amazon("youth baseball glove"), "amazon"),
-      gearBtn("Youth softball gloves on Amazon", amazon("youth softball glove"), "amazon"),
-      gearBtn("Tee-ball & youth bats on Amazon", amazon("youth tee ball baseball bat"), "amazon"),
-      gearBtn("Youth batting helmets on Amazon", amazon("youth baseball batting helmet"), "amazon"),
-      gearBtn("Kids' baseball cleats on Amazon", amazon("kids baseball cleats"), "amazon"),
-      gearBtn("Baseball pants & belts on Amazon", amazon("youth baseball pants belt"), "amazon"),
-      gearBtn("Bat bags on Amazon", amazon("youth baseball bat bag"), "amazon")
     ],
     faq: [
       { q: "When does spring baseball registration open in Knoxville?", a: "Many Knoxville-area baseball and softball leagues open spring registration between December and February, and some close it in January or February. The sign-up list on this page shows the dates we have verified on official program sites." },
@@ -296,49 +283,42 @@ const GUIDES = [
       {
         heading: "Gymnastics & tumbling",
         list: [
-          ["Leotard", "a fitted leotard makes it easy for coaches to see form; many beginner classes allow fitted shorts or leggings and a T-shirt."],
+          ["Leotard", "a fitted leotard makes it easy for coaches to see form; many beginner classes allow fitted shorts or leggings and a T-shirt.", { href: DESTIRA.gymnastics, text: "Shop Destira" }],
           ["Bare feet", "most classes are done barefoot, so shoes usually aren't needed."],
           ["Hair ties", "keep hair tied back and out of the face."],
-          ["Grips", "only for older competitive gymnasts on bars; beginners don't need them."],
+          ["Grips", "only for older competitive gymnasts on bars; beginners don't need them.", { href: amazon("gymnastics grips kids"), text: AMZ }],
           ["Water bottle", "labeled with your child's name."]
         ],
         buttons: [
           gearBtn("Shop gymnastics leotards", DESTIRA.gymnastics, "featured"),
-          gearBtn("Kids' leotards on Amazon", amazon("girls gymnastics leotard kids"), "amazon"),
           gearBtn("Home tumbling mats on Amazon", amazon("kids tumbling mat gymnastics"), "amazon")
         ]
       },
       {
         heading: "Dance",
         list: [
-          ["Ballet shoes", "soft ballet slippers in the studio's preferred color, if ballet is part of the class."],
-          ["Tap shoes", "only if your child takes tap."],
-          ["Tights", "footed or footless, usually in pink or the studio's color."],
-          ["Leotard", "many studios ask for a simple leotard for class."],
+          ["Ballet shoes", "soft ballet slippers in the studio's preferred color, if ballet is part of the class.", { href: amazon("kids ballet shoes"), text: AMZ }],
+          ["Tap shoes", "only if your child takes tap.", { href: amazon("kids tap shoes"), text: AMZ }],
+          ["Tights", "footed or footless, usually in pink or the studio's color.", { href: amazon("girls dance tights"), text: AMZ }],
+          ["Leotard", "many studios ask for a simple leotard for class.", { href: DESTIRA.dance, text: "Shop Destira" }],
           ["Hair", "a bun or ponytail for ballet."],
-          ["Dance bag", "to carry shoes, water and a cover-up."]
+          ["Dance bag", "to carry shoes, water and a cover-up.", { href: amazon("kids dance bag"), text: AMZ }]
         ],
         buttons: [
           gearBtn("Shop dance wear", DESTIRA.dance, "featured"),
-          gearBtn("Ballet & tap shoes on Amazon", amazon("kids ballet tap shoes"), "amazon"),
-          gearBtn("Dance tights on Amazon", amazon("girls dance tights"), "amazon"),
-          gearBtn("Dance bags on Amazon", amazon("kids dance bag"), "amazon")
         ]
       },
       {
         heading: "Swimming",
         list: [
-          ["Swimsuit", "a comfortable, secure suit that stays in place while swimming."],
-          ["Goggles", "helpful once kids are comfortable putting their face in the water."],
-          ["Swim cap", "optional for lessons; often used by swim teams."],
+          ["Swimsuit", "a comfortable, secure suit that stays in place while swimming.", { href: DESTIRA.swim, text: "Shop Destira" }],
+          ["Goggles", "helpful once kids are comfortable putting their face in the water.", { href: amazon("kids swim goggles"), text: AMZ }],
+          ["Swim cap", "optional for lessons; often used by swim teams.", { href: amazon("kids swim cap"), text: AMZ }],
           ["Towel and cover-up", "plus flip-flops for the pool deck."],
-          ["Mesh bag", "wet gear dries faster in a mesh swim bag."]
+          ["Mesh bag", "wet gear dries faster in a mesh swim bag.", { href: amazon("mesh swim bag kids"), text: AMZ }]
         ],
         buttons: [
           gearBtn("Shop swimsuits", DESTIRA.swim, "featured"),
-          gearBtn("Kids' swim goggles on Amazon", amazon("kids swim goggles"), "amazon"),
-          gearBtn("Swim caps on Amazon", amazon("kids swim cap"), "amazon"),
-          gearBtn("Mesh swim bags on Amazon", amazon("mesh swim bag kids"), "amazon")
         ]
       }
     ],
@@ -383,21 +363,17 @@ const GUIDES = [
       {
         heading: "Camp backpack checklist",
         list: [
-          ["Insulated water bottle", "labeled with your child's name; summer days in Knoxville get hot."],
-          ["Sunscreen", "applied before camp, with more if the camp allows kids to reapply."],
-          ["Lunchbox or insulated bag", "unless the camp provides lunch."],
-          ["Swim gear", "swimsuit, towel, swim bag and water shoes on swim days."],
-          ["Name labels", "on bottles, lunchboxes, towels and jackets."],
+          ["Insulated water bottle", "labeled with your child's name; summer days in Knoxville get hot.", { href: amazon("kids insulated water bottle"), text: AMZ }],
+          ["Sunscreen", "applied before camp, with more if the camp allows kids to reapply.", { href: amazon("kids sunscreen"), text: AMZ }],
+          ["Lunchbox or insulated bag", "unless the camp provides lunch.", { href: amazon("kids lunch box insulated"), text: AMZ }],
+          ["Swim gear", "swimsuit, towel, swim bag and water shoes on swim days.", { href: DESTIRA.swim, text: "Shop Destira swimsuits" }],
+          ["Name labels", "on bottles, lunchboxes, towels and jackets.", { href: amazon("waterproof name labels kids"), text: AMZ }],
           ["Hat and light rain jacket", "for sunny days and summer storms."],
           ["Bug spray", "for nature and outdoor camps, if the camp allows it."],
           ["Change of clothes", "especially for younger campers."]
         ],
         buttons: [
           gearBtn("Shop swimsuits for camp swim days", DESTIRA.swim, "featured"),
-          gearBtn("Insulated kids' water bottles on Amazon", amazon("kids insulated water bottle"), "amazon"),
-          gearBtn("Kids' lunch boxes on Amazon", amazon("kids lunch box insulated"), "amazon"),
-          gearBtn("Kids' sunscreen on Amazon", amazon("kids sunscreen"), "amazon"),
-          gearBtn("Name labels on Amazon", amazon("waterproof name labels kids"), "amazon"),
           gearBtn("Kids' camp backpacks on Amazon", amazon("kids backpack"), "amazon")
         ]
       }
@@ -452,21 +428,14 @@ const GUIDES = [
       {
         heading: "Starter checklist",
         list: [
-          ["Football", "in the right size for your child's age, for throwing at home or the park."],
-          ["Cleats", "football or soccer cleats with molded studs; check league rules."],
-          ["Mouthguard", "some leagues require or recommend one, even in flag football."],
-          ["Youth receiver gloves", "optional; helpful for catching as kids get older."],
+          ["Football", "in the right size for your child's age, for throwing at home or the park.", { href: amazon("youth football pee wee junior size"), text: AMZ }],
+          ["Cleats", "football or soccer cleats with molded studs; check league rules.", { href: amazon("kids football cleats"), text: AMZ }],
+          ["Mouthguard", "some leagues require or recommend one, even in flag football.", { href: amazon("youth mouth guard"), text: AMZ }],
+          ["Youth receiver gloves", "optional; helpful for catching as kids get older.", { href: amazon("youth football receiver gloves"), text: AMZ }],
           ["Shorts or pants without pockets", "flags can snag on pockets, so many leagues don't allow them."],
-          ["Flag belt", "only if the league doesn't provide one."],
+          ["Flag belt", "only if the league doesn't provide one.", { href: amazon("flag football set youth belts"), text: AMZ }],
           ["Water bottle", "labeled with your child's name."]
         ],
-        buttons: [
-          gearBtn("Youth footballs on Amazon", amazon("youth football pee wee junior size"), "amazon"),
-          gearBtn("Kids' football cleats on Amazon", amazon("kids football cleats"), "amazon"),
-          gearBtn("Youth mouthguards on Amazon", amazon("youth mouth guard"), "amazon"),
-          gearBtn("Youth receiver gloves on Amazon", amazon("youth football receiver gloves"), "amazon"),
-          gearBtn("Flag football sets on Amazon", amazon("flag football set youth belts"), "amazon")
-        ]
       }
     ],
     faq: [
@@ -509,20 +478,16 @@ const GUIDES = [
       {
         heading: "Starter checklist",
         list: [
-          ["Cheer shoes", "cheer shoes have a flexible sole for tumbling and jumps; many gyms recommend a specific style."],
-          ["Practice wear", "fitted athletic wear, such as shorts or leggings with a T-shirt or top, so coaches can see form."],
-          ["Cheer bow", "often in team colors; many teams require a specific bow."],
+          ["Cheer shoes", "cheer shoes have a flexible sole for tumbling and jumps; many gyms recommend a specific style.", { href: amazon("kids cheer shoes"), text: AMZ }],
+          ["Practice wear", "fitted athletic wear, such as shorts or leggings with a T-shirt or top, so coaches can see form.", { href: DESTIRA.gymnastics, text: "Shop Destira" }],
+          ["Cheer bow", "often in team colors; many teams require a specific bow.", { href: amazon("cheer bow"), text: AMZ }],
           ["Hair ties and pins", "to keep hair in a ponytail or bun."],
-          ["Tumbling mat", "optional, for practicing skills at home."],
+          ["Tumbling mat", "optional, for practicing skills at home.", { href: amazon("kids tumbling mat"), text: AMZ }],
           ["Water bottle", "labeled with your child's name."],
-          ["Gym bag", "for shoes, bow, water and a jacket."]
+          ["Gym bag", "for shoes, bow, water and a jacket.", { href: amazon("kids gym bag"), text: AMZ }]
         ],
         buttons: [
           gearBtn("Shop practice wear & leotards", DESTIRA.gymnastics, "featured"),
-          gearBtn("Kids' cheer shoes on Amazon", amazon("kids cheer shoes"), "amazon"),
-          gearBtn("Cheer bows on Amazon", amazon("cheer bow"), "amazon"),
-          gearBtn("Tumbling mats on Amazon", amazon("kids tumbling mat"), "amazon"),
-          gearBtn("Kids' water bottles on Amazon", amazon("kids water bottle sports"), "amazon")
         ]
       }
     ],
@@ -641,10 +606,18 @@ function programsSection(g, matches) {
   return lines.join("\n");
 }
 
+// Inline affiliate link on a checklist item: li[2] = { href, text } (text e.g. "Check on Amazon").
+function inlineShop(link) {
+  if (!link) return "";
+  const u = safeUrl(link.href);
+  if (!u) throw new Error("Bad inline gear link: " + link.href);
+  return ' <a class="guide-inline-shop" href="' + esc(u) + '" target="_blank" rel="sponsored nofollow noopener">' +
+    esc(link.text) + ' <span aria-hidden="true">&#8599;</span>' + NEW_TAB + "</a>";
+}
 function listHtml(list) {
   return [
     '      <ul class="guide-checklist">',
-    list.map((li) => "        <li><strong>" + esc(li[0]) + ":</strong> " + esc(li[1]) + "</li>").join("\n"),
+    list.map((li) => "        <li><strong>" + esc(li[0]) + ":</strong> " + esc(li[1]) + inlineShop(li[2]) + "</li>").join("\n"),
     "      </ul>"
   ].join("\n");
 }

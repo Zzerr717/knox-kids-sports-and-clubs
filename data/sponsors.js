@@ -7,8 +7,8 @@
  *
  * If an active, in-date paid sponsor exists for that area in "areaSponsors",
  * the "Local Sponsor" banner is shown. Otherwise the fallback
- * "defaultGearBanner" (Dick's Sporting Goods, Academy Sports + Outdoors,
- * Amazon) is shown, with a subtle "Sponsor [Area] →" link.
+ * "defaultGearBanner" (specific item links to active affiliate partners,
+ * currently Amazon) is shown, with a subtle "Sponsor [Area] →" link.
  *
  * Loaded in the browser as window.KNOX_SPONSORS, and by
  * scripts/build-seo-pages.js (via Node's vm) the same way data/listings.js is.
@@ -101,37 +101,31 @@
     // ---- Fallback banner for areas without a paid sponsor (and for sports with no entry below) ----
     defaultGearBanner: {
       label: "Youth Sports Gear",
-      headline: "Need cleats, balls, or practice gear for the season?",
-      // AFFILIATE LINKS: these are plain retailer links today, so isAffiliate is false.
-      // Once affiliate / referral links are added to the retailer "url" values below,
-      // set isAffiliate: true. The banner will then automatically:
-      //   - add "sponsored" to each retailer link's rel attribute, and
-      //   - show a short FTC affiliate disclosure under the retailer buttons.
+      headline: "A few basics most young players need for the season.",
+      // AFFILIATE LINKS: Amazon links get the Associates tag automatically. Dick's Sporting Goods and
+      // Academy Sports + Outdoors stay unmonetized until approved (see the note below the retailers).
       isAffiliate: false,
       affiliateDisclosure: "Affiliate links: we may earn a commission from qualifying purchases at no extra cost to you.",
       retailers: [
-        {
-          name: "Dick's Sporting Goods",
-          tagline: "Youth cleats & gear",
-          url: "https://www.dickssportinggoods.com/f/kids"
-        },
-        {
-          name: "Academy Sports + Outdoors",
-          tagline: "Kids sports equipment",
-          url: "https://www.academy.com/c/kids/kids-sports"
-        },
-        {
-          name: "Amazon",
-          tagline: "Youth sports essentials",
-          url: "https://www.amazon.com/s?k=youth+sports+gear"
-        }
-      ]
+          { name: "Kids' athletic shoes", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+athletic+shoes", rel: "sponsored nofollow noopener" },
+          { name: "Youth sports balls", tagline: "Soccer, basketball & more, on Amazon", url: "https://www.amazon.com/s?k=youth+sports+balls", rel: "sponsored nofollow noopener" },
+          { name: "Kids' water bottle & sports bag", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+water+bottle+sports+bag", rel: "sponsored nofollow noopener" }
+      ],
+      // PENDING AFFILIATE APPROVALS (kept here so they can be re-enabled once approved):
+      // Dick's Sporting Goods (CJ Affiliate) and Academy Sports + Outdoors are not monetized yet, so their
+      // buttons were removed from the active gear links in Dec 2026 and replaced with specific item links to
+      // active earners (Amazon, plus SoccerGarage / Destira where they fit). To bring a store back later,
+      // fill in its deep-link prefix in affiliateConfig above (or give the retailer an affiliateUrl) and add
+      // an entry like one of these to a retailers list:
+      //   { name: "Dick's Sporting Goods", tagline: "Youth cleats & gear", url: "https://www.dickssportinggoods.com/f/kids" }
+      //   { name: "Academy Sports + Outdoors", tagline: "Kids sports equipment", url: "https://www.academy.com/c/kids/kids-sports" }
     },
 
     // ---- Sport-specific gear banners (keyed by the exact activity value) ----
-    // Each links to a real category / search page at Dick's Sporting Goods, Academy Sports + Outdoors and
-    // Amazon (all verified working). Affiliate behaviour is controlled by affiliateConfig above, or by
-    // isAffiliate / affiliateUrl on a banner or retailer. Edit taglines and URLs freely.
+    // Each shows 3-4 specific items a young player needs, linking to active affiliate partners:
+    // Amazon item searches (tag added automatically), SoccerGarage.com (soccer) and Destira (gymnastics,
+    // dance, swim; text-only links). Dick's Sporting Goods and Academy Sports + Outdoors are held back
+    // until their affiliate approvals come through (see the note under defaultGearBanner).
     sportGearBanners: {
       "Soccer": {
         label: "Youth Sports Gear",
@@ -147,63 +141,63 @@
             featured: true,
             rel: "sponsored nofollow noopener"
           },
-          { name: "Dick's Sporting Goods", tagline: "Kids' soccer cleats", url: "https://www.dickssportinggoods.com/f/soccer-cleats-for-kids" },
-          { name: "Academy Sports + Outdoors", tagline: "Kids' soccer gear & packages", url: "https://www.academy.com/c/kids/kids-sports/kids-soccer" },
-          { name: "Amazon", tagline: "Soccer starter kits & goals", url: "https://www.amazon.com/s?k=youth+soccer+gear+shin+guards" }
+          { name: "Size 3 & 4 soccer balls", tagline: "On Amazon", url: "https://www.amazon.com/s?k=youth+soccer+ball+size+3+4", rel: "sponsored nofollow noopener" },
+          { name: "Youth shin guards", tagline: "On Amazon", url: "https://www.amazon.com/s?k=youth+soccer+shin+guards", rel: "sponsored nofollow noopener" },
+          { name: "Youth soccer cleats", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+soccer+cleats", rel: "sponsored nofollow noopener" }
         ]
       },
       "Baseball/Softball": {
         label: "Youth Sports Gear",
         headline: "Gloves, bats, batting gloves, and helmets for the diamond.",
         retailers: [
-          { name: "Dick's Sporting Goods", tagline: "Youth baseball apparel & equipment", url: "https://www.dickssportinggoods.com/f/youth-baseball-apparel-equipment" },
-          { name: "Academy Sports + Outdoors", tagline: "Youth baseball gear", url: "https://www.academy.com/c/kids/kids-sports/youth-baseball-gear" },
-          { name: "Amazon", tagline: "Youth bats, gloves & T-ball sets", url: "https://www.amazon.com/s?k=youth+baseball+softball+gear+glove+bat" }
+          { name: "Youth baseball glove", tagline: "On Amazon", url: "https://www.amazon.com/s?k=youth+baseball+glove", rel: "sponsored nofollow noopener" },
+          { name: "Youth bat & helmet", tagline: "Tee-ball & baseball, on Amazon", url: "https://www.amazon.com/s?k=youth+baseball+bat+batting+helmet", rel: "sponsored nofollow noopener" },
+          { name: "Baseball cleats & bag", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+baseball+cleats+bat+bag", rel: "sponsored nofollow noopener" }
         ]
       },
       "Basketball": {
         label: "Youth Sports Gear",
         headline: "Shoes, balls, and gear for rec league and driveway practice.",
         retailers: [
-          { name: "Dick's Sporting Goods", tagline: "Youth basketball gear", url: "https://www.dickssportinggoods.com/f/youth-basketball-gear" },
-          { name: "Academy Sports + Outdoors", tagline: "Kids' basketball gear & accessories", url: "https://www.academy.com/c/kids/kids-sports/kids-basketball" },
-          { name: "Amazon", tagline: "Youth basketballs & hoops", url: "https://www.amazon.com/s?k=youth+basketball+gear+ball" }
+          { name: "Youth basketball (size 5)", tagline: "On Amazon", url: "https://www.amazon.com/s?k=youth+basketball+size+5", rel: "sponsored nofollow noopener" },
+          { name: "Kids' basketball shoes", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+basketball+shoes", rel: "sponsored nofollow noopener" },
+          { name: "Basketball & pump", tagline: "For driveway practice, on Amazon", url: "https://www.amazon.com/s?k=basketball+pump+needle", rel: "sponsored nofollow noopener" }
         ]
       },
       "Flag Football": {
         label: "Youth Sports Gear",
         headline: "Flag belts, footballs, and cleats for flag football season.",
         retailers: [
-          { name: "Dick's Sporting Goods", tagline: "Flag football belts", url: "https://www.dickssportinggoods.com/f/flag-football-belts" },
-          { name: "Academy Sports + Outdoors", tagline: "Flag football sets & gear", url: "https://www.academy.com/c/sports/football/flag-football-sets" },
-          { name: "Amazon", tagline: "Youth flag football sets", url: "https://www.amazon.com/s?k=youth+flag+football+set+belts" }
+          { name: "Youth flag football belts", tagline: "On Amazon", url: "https://www.amazon.com/s?k=youth+flag+football+belts+set", rel: "sponsored nofollow noopener" },
+          { name: "Pee Wee & junior footballs", tagline: "On Amazon", url: "https://www.amazon.com/s?k=youth+football+pee+wee+junior+size", rel: "sponsored nofollow noopener" },
+          { name: "Kids' football cleats", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+football+cleats", rel: "sponsored nofollow noopener" }
         ]
       },
       "Lacrosse": {
         label: "Youth Sports Gear",
         headline: "Sticks, pads, helmets, and gloves to get started in lacrosse.",
         retailers: [
-          { name: "Dick's Sporting Goods", tagline: "Youth lacrosse equipment & gear", url: "https://www.dickssportinggoods.com/f/youth-lacrosse-gear-equipment" },
-          { name: "Academy Sports + Outdoors", tagline: "Lacrosse gear & sticks", url: "https://www.academy.com/c/sports/lacrosse" },
-          { name: "Amazon", tagline: "Youth lacrosse starter sets", url: "https://www.amazon.com/s?k=youth+lacrosse+starter+set" }
+          { name: "Youth lacrosse stick", tagline: "On Amazon", url: "https://www.amazon.com/s?k=youth+lacrosse+stick", rel: "sponsored nofollow noopener" },
+          { name: "Youth lacrosse helmet & gloves", tagline: "On Amazon", url: "https://www.amazon.com/s?k=youth+lacrosse+helmet+gloves", rel: "sponsored nofollow noopener" },
+          { name: "Lacrosse balls & bag", tagline: "On Amazon", url: "https://www.amazon.com/s?k=lacrosse+balls+bag", rel: "sponsored nofollow noopener" }
         ]
       },
       "Hockey": {
         label: "Youth Sports Gear",
         headline: "Skates, sticks, and protective gear for ice and roller hockey.",
         retailers: [
-          { name: "Dick's Sporting Goods", tagline: "Kids' hockey protective gear", url: "https://www.dickssportinggoods.com/f/shop-youth-hockey-protective-gear" },
-          { name: "Academy Sports + Outdoors", tagline: "Hockey gear & equipment", url: "https://www.academy.com/c/sports/hockey" },
-          { name: "Amazon", tagline: "Youth hockey sticks & gear", url: "https://www.amazon.com/s?k=youth+hockey+gear+stick" }
+          { name: "Youth hockey stick", tagline: "On Amazon", url: "https://www.amazon.com/s?k=youth+hockey+stick", rel: "sponsored nofollow noopener" },
+          { name: "Kids' hockey protective gear", tagline: "Helmet, shin & elbow pads, on Amazon", url: "https://www.amazon.com/s?k=youth+hockey+protective+gear", rel: "sponsored nofollow noopener" },
+          { name: "Hockey bag & pucks", tagline: "On Amazon", url: "https://www.amazon.com/s?k=youth+hockey+bag+pucks", rel: "sponsored nofollow noopener" }
         ]
       },
       "Martial Arts": {
         label: "Youth Sports Gear",
         headline: "Uniforms, belts, sparring gear, and training equipment.",
         retailers: [
-          { name: "Dick's Sporting Goods", tagline: "Boxing & MMA training gear", url: "https://www.dickssportinggoods.com/f/martial-arts" },
-          { name: "Academy Sports + Outdoors", tagline: "MMA gear & equipment", url: "https://www.academy.com/c/sports/mma-gear-equipment" },
-          { name: "Amazon", tagline: "Kids' karate & martial arts uniforms", url: "https://www.amazon.com/s?k=kids+martial+arts+uniform+sparring+gear" }
+          { name: "Kids' martial arts uniform", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+martial+arts+uniform", rel: "sponsored nofollow noopener" },
+          { name: "Kids' sparring gear", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+martial+arts+sparring+gear", rel: "sponsored nofollow noopener" },
+          { name: "Youth mouthguard", tagline: "On Amazon", url: "https://www.amazon.com/s?k=youth+mouth+guard", rel: "sponsored nofollow noopener" }
         ]
       },
       "Swimming": {
@@ -211,7 +205,7 @@
         headline: "Goggles, swimsuits, and swim bags for lessons and swim team.",
         retailers: [
           // Destira: CJ Affiliate partner (approved Dec 15, 2026, 12% content commission). Deep link to its swim collection.
-          // Featured first in the swim gear banners. Text-only button (no Destira logos or images).
+          // Featured first. Text-only link (no Destira logos or images).
           {
             name: "Destira",
             tagline: "Girls' swimsuits & swim team suits",
@@ -220,9 +214,8 @@
             featured: true,
             rel: "sponsored nofollow noopener"
           },
-          { name: "Dick's Sporting Goods", tagline: "Kids' swimwear", url: "https://www.dickssportinggoods.com/f/kids-swimwear" },
-          { name: "Academy Sports + Outdoors", tagline: "Kids' swim goggles", url: "https://www.academy.com/c/home-backyard/pools/swim-goggles--1/kids-goggles" },
-          { name: "Amazon", tagline: "Kids' swim goggles & swimsuits", url: "https://www.amazon.com/s?k=kids+swim+goggles+swimsuit" }
+          { name: "Kids' swim goggles", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+swim+goggles", rel: "sponsored nofollow noopener" },
+          { name: "Mesh swim bag & swim cap", tagline: "On Amazon", url: "https://www.amazon.com/s?k=mesh+swim+bag+kids+swim+cap", rel: "sponsored nofollow noopener" }
         ]
       },
       "Dance": {
@@ -230,7 +223,7 @@
         headline: "Dancewear, shoes, and bags for the studio and recital season.",
         retailers: [
           // Destira: CJ Affiliate partner (approved Dec 15, 2026, 12% content commission). Deep link to its dancewear collection.
-          // Featured first in the dance gear banners. Text-only button (no Destira logos or images).
+          // Featured first. Text-only link (no Destira logos or images).
           {
             name: "Destira",
             tagline: "Leotards, tights & dancewear for your young dancer",
@@ -239,17 +232,16 @@
             featured: true,
             rel: "sponsored nofollow noopener"
           },
-          { name: "Dick's Sporting Goods", tagline: "Dancewear", url: "https://www.dickssportinggoods.com/f/dancewear" },
-          { name: "Academy Sports + Outdoors", tagline: "Dance + gymnastics gear", url: "https://www.academy.com/c/sports/dance-and-gymnastics" },
-          { name: "Amazon", tagline: "Kids' dance shoes & leotards", url: "https://www.amazon.com/s?k=girls+dance+shoes+leotard" }
+          { name: "Ballet & tap shoes", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+ballet+tap+shoes", rel: "sponsored nofollow noopener" },
+          { name: "Dance tights & bag", tagline: "On Amazon", url: "https://www.amazon.com/s?k=girls+dance+tights+dance+bag", rel: "sponsored nofollow noopener" }
         ]
       },
       "Gymnastics": {
         label: "Youth Sports Gear",
         headline: "Leotards, grips, and gear for gymnastics and tumbling classes.",
         retailers: [
-          // Destira: CJ Affiliate partner (approved Dec 15, 2026). Deep link to its leotard collection.
-          // Featured first in the gymnastics gear banners. Text-only button (no Destira logos or images).
+          // Destira: CJ Affiliate partner (approved Dec 15, 2026, 12% content commission). Deep link to its leotard collection.
+          // Featured first. Text-only link (no Destira logos or images).
           {
             name: "Destira",
             tagline: "Gymnastics leotards for girls & toddlers",
@@ -258,63 +250,62 @@
             featured: true,
             rel: "sponsored nofollow noopener"
           },
-          { name: "Dick's Sporting Goods", tagline: "Dancewear", url: "https://www.dickssportinggoods.com/f/dancewear" },
-          { name: "Academy Sports + Outdoors", tagline: "Dance + gymnastics gear", url: "https://www.academy.com/c/sports/dance-and-gymnastics" },
-          { name: "Amazon", tagline: "Kids' dance shoes & leotards", url: "https://www.amazon.com/s?k=girls+dance+shoes+leotard" }
+          { name: "Gymnastics grips & bags", tagline: "On Amazon", url: "https://www.amazon.com/s?k=gymnastics+grips+gym+bag+kids", rel: "sponsored nofollow noopener" },
+          { name: "Home practice mat", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+tumbling+mat+gymnastics", rel: "sponsored nofollow noopener" }
         ]
       },
       "Scouts": {
         label: "Youth Sports Gear",
         headline: "Camping, hiking, and outdoor gear for troop adventures.",
         retailers: [
-          { name: "Dick's Sporting Goods", tagline: "Kids' camping & hiking gear", url: "https://www.dickssportinggoods.com/f/kids-camping-hiking-gear" },
-          { name: "Academy Sports + Outdoors", tagline: "Camping & hiking gear", url: "https://www.academy.com/c/outdoors/camping-hiking" },
-          { name: "Amazon", tagline: "Scout camping & backpacking gear", url: "https://www.amazon.com/s?k=kids+scout+camping+gear" }
+          { name: "Kids' daypack", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+hiking+daypack", rel: "sponsored nofollow noopener" },
+          { name: "Kids' water bottle", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+insulated+water+bottle", rel: "sponsored nofollow noopener" },
+          { name: "Flashlight & headlamp", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+headlamp+flashlight", rel: "sponsored nofollow noopener" }
         ]
       },
       "Parks & Rec": {
         label: "Youth Sports Gear",
         headline: "Athletic shoes, balls, and play gear for rec league season.",
         retailers: [
-          { name: "Dick's Sporting Goods", tagline: "Kids' athletic shoes", url: "https://www.dickssportinggoods.com/f/youth-athletic-shoes" },
-          { name: "Academy Sports + Outdoors", tagline: "Kids' sports gear", url: "https://www.academy.com/c/kids/kids-sports" },
-          { name: "Amazon", tagline: "Kids' outdoor sports & games", url: "https://www.amazon.com/s?k=kids+outdoor+sports+games+rec+league" }
+          { name: "Kids' athletic shoes", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+athletic+shoes", rel: "sponsored nofollow noopener" },
+          { name: "Kids' sports ball set", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+sports+balls+set", rel: "sponsored nofollow noopener" },
+          { name: "Kids' water bottle", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+water+bottle+sports", rel: "sponsored nofollow noopener" }
         ]
       },
       "Golf": {
         label: "Youth Sports Gear",
         headline: "Junior clubs, sets, and gear for young golfers.",
         retailers: [
-          { name: "Dick's Sporting Goods", tagline: "Kids' golf clubs", url: "https://www.dickssportinggoods.com/f/shop-youth-golf-equipment" },
-          { name: "Academy Sports + Outdoors", tagline: "Junior & kids' golf clubs and sets", url: "https://www.academy.com/c/kids/kids-sports/kids-golf/junior-clubs" },
-          { name: "Amazon", tagline: "Junior golf club sets", url: "https://www.amazon.com/s?k=junior+golf+clubs+set+kids" }
+          { name: "Junior golf club set", tagline: "On Amazon", url: "https://www.amazon.com/s?k=junior+golf+clubs+set+kids", rel: "sponsored nofollow noopener" },
+          { name: "Golf balls & tees", tagline: "On Amazon", url: "https://www.amazon.com/s?k=golf+balls+tees", rel: "sponsored nofollow noopener" },
+          { name: "Junior golf bag", tagline: "On Amazon", url: "https://www.amazon.com/s?k=junior+golf+bag", rel: "sponsored nofollow noopener" }
         ]
       },
       "Cheer": {
         label: "Youth Sports Gear",
         headline: "Cheer shoes, apparel, and accessories for the squad.",
         retailers: [
-          { name: "Dick's Sporting Goods", tagline: "Cheer shoes", url: "https://www.dickssportinggoods.com/f/shop-cheerleading-shoes" },
-          { name: "Academy Sports + Outdoors", tagline: "Cheerleading apparel & gear", url: "https://www.academy.com/c/sports/cheerleading" },
-          { name: "Amazon", tagline: "Youth cheer shoes & uniforms", url: "https://www.amazon.com/s?k=youth+cheer+shoes+uniform" }
+          { name: "Kids' cheer shoes", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+cheer+shoes", rel: "sponsored nofollow noopener" },
+          { name: "Cheer bows", tagline: "On Amazon", url: "https://www.amazon.com/s?k=cheer+bow", rel: "sponsored nofollow noopener" },
+          { name: "Home tumbling mat", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+tumbling+mat", rel: "sponsored nofollow noopener" }
         ]
       },
       "Outdoors": {
         label: "Youth Sports Gear",
         headline: "Fishing poles, tackle, and outdoor gear for nature days and camp.",
         retailers: [
-          { name: "Dick's Sporting Goods", tagline: "Kids' fishing gear", url: "https://www.dickssportinggoods.com/f/kids-fishing" },
-          { name: "Academy Sports + Outdoors", tagline: "Kids' fishing poles & combos", url: "https://www.academy.com/c/outdoors/fishing/kids-fishing-gear" },
-          { name: "Amazon", tagline: "Kids' fishing poles & tackle", url: "https://www.amazon.com/s?k=kids+fishing+pole+tackle+box" }
+          { name: "Kids' fishing pole & tackle", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+fishing+pole+tackle+box", rel: "sponsored nofollow noopener" },
+          { name: "Kids' hiking shoes", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+hiking+shoes", rel: "sponsored nofollow noopener" },
+          { name: "Kids' binoculars", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+binoculars", rel: "sponsored nofollow noopener" }
         ]
       },
       "Other": {
         label: "Youth Sports Gear",
         headline: "Backpacks, activewear, and supplies for clubs and after-school activities.",
         retailers: [
-          { name: "Dick's Sporting Goods", tagline: "Backpacks & bags", url: "https://www.dickssportinggoods.com/f/backpacks" },
-          { name: "Academy Sports + Outdoors", tagline: "Kids' clothing & activewear", url: "https://www.academy.com/c/kids/kids-clothing" },
-          { name: "Amazon", tagline: "STEM kits & art supplies", url: "https://www.amazon.com/s?k=kids+STEM+kits+art+supplies" }
+          { name: "Kids' backpack", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+backpack", rel: "sponsored nofollow noopener" },
+          { name: "Kids' water bottle", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+water+bottle", rel: "sponsored nofollow noopener" },
+          { name: "STEM kits & art supplies", tagline: "On Amazon", url: "https://www.amazon.com/s?k=kids+STEM+kits+art+supplies", rel: "sponsored nofollow noopener" }
         ]
       }
     }
@@ -447,7 +438,7 @@
       url: url,
       isAffiliate: affiliate,
       amazon: sponsors.isAmazonUrl(url),
-      rel: affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer",
+      rel: affiliate ? "sponsored nofollow noopener" : "noopener noreferrer",
       featured: retailer.featured === true
     };
     // Optional per-retailer rel override (only plain rel tokens are accepted).

@@ -1082,6 +1082,55 @@ function renderSportGear(sponsors, activity, area) {
   });
 }
 
+// Program pages: compact "What your player needs" strip, placed right after the Registration section
+// (the Register / Save action area). Uses the first 3 links of the sport's gear banner in data/sponsors.js
+// (active earners only: SoccerGarage, Destira and specific Amazon item searches). Replaces the lower gear
+// banner on program pages so each page has one small gear block, with the disclosure + "Sponsor [Sport]" link.
+function renderPlayerNeeds(sponsors, activity) {
+  if (!sponsors || typeof sponsors.getGearBanner !== "function" || typeof sponsors.prepareGear !== "function") return "";
+  const prepared = sponsors.prepareGear(sponsors.getGearBanner(activity));
+  if (!prepared) return "";
+  const items = prepared.retailers.slice(0, 3).map((r) => {
+    const href = safeUrl(r.url);
+    if (!href) return "";
+    const store = r.amazon ? "Amazon" : r.name;
+    const rel = r.isAffiliate ? "sponsored nofollow noopener" : r.rel;
+    return [
+      "            <li>",
+      '              <a class="needs-link' + (r.featured ? " is-featured" : "") + '" href="' + esc(href) + '" target="_blank" rel="' + esc(rel) + '" aria-label="' +
+        esc((r.featured ? r.name + " \u2013 " + r.tagline : r.name + " on " + store) + " (opens in a new tab)") + '">',
+      r.featured
+        ? '                <span class="needs-item">' + esc(r.name) + '</span><span class="needs-store">' + esc(r.tagline) + "</span>"
+        : '                <span class="needs-item">' + esc(r.name) + '</span><span class="needs-store">Check on ' + esc(store) + " \u2197</span>",
+      "              </a>",
+      "            </li>"
+    ].join("\n");
+  }).filter(Boolean);
+  if (!items.length) return "";
+  const used = prepared.retailers.slice(0, 3);
+  const anyAff = used.some((r) => r.isAffiliate);
+  const anyAmazon = used.some((r) => r.isAffiliate && r.amazon);
+  let disclosure = "";
+  if (anyAff) {
+    disclosure = "Affiliate links: we may earn a commission from qualifying purchases at no extra cost to you.";
+    if (anyAmazon) disclosure += " As an Amazon Associate I earn from qualifying purchases.";
+  }
+  const label = typeof sponsors.activityLabel === "function" ? sponsors.activityLabel(activity) : activity;
+  const sponsorHref = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Sport Banner Sponsorship - " + label);
+  return [
+    '        <aside class="player-needs" aria-labelledby="needs-heading">',
+    '          <p class="player-needs-title" id="needs-heading">What your player needs</p>',
+    '          <ul class="player-needs-list">',
+    items.join("\n"),
+    "          </ul>",
+    '          <div class="player-needs-foot">',
+    disclosure ? '            <p class="area-banner-disclosure">' + esc(disclosure) + "</p>" : "",
+    '            <a class="area-banner-sponsor" href="' + esc(sponsorHref) + '">' + esc("Sponsor " + label + " \u2192") + "</a>",
+    "          </div>",
+    "        </aside>"
+  ].filter((l) => l !== "").join("\n");
+}
+
 function renderBanner(page, sponsors) {
   return page.group === "activity" ? renderActivityBanner(page, sponsors) : renderAreaBanner(page, sponsors);
 }
@@ -1684,6 +1733,7 @@ function buildProgramPage(item, ctx) {
     "          </div>",
     regSource,
     "        </section>",
+    renderPlayerNeeds(ctx.sponsors, sport.filter[1]),
     '        <section class="program-section" aria-labelledby="details-heading">',
     '          <h2 id="details-heading">Program details</h2>',
     '          <dl class="details">',
@@ -1702,7 +1752,6 @@ function buildProgramPage(item, ctx) {
     "      </article>",
     "    </div>",
     "",
-    renderSportGear(ctx.sponsors, sport.filter[1], ""),
     nearHtml,
     "",
     '    <section class="browse" aria-label="More Knoxville kids sports and activities">',

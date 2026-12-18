@@ -71,3 +71,6 @@
 .guide-card-text{font-size:.92rem}
 .guide-card-more{margin-top:auto;font-weight:700;color:var(--orange-dark,#9a3412);font-size:.9rem}
 .guide-related .sister-note{margin-top:1rem}
+
+/* Inline affiliate links on gear checklist items (Dec 2026) */
+.guide-inline-shop{display:inline-block;margin-left:.15rem;padding:.1rem 0;font-size:.88rem;font-weight:600;white-space:nowrap}

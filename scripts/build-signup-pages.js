@@ -297,6 +297,37 @@ function updatedLabel(iso) {
   return "Updated " + d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
+// Slim seasonal "Need gear for spring?" strip: links to the spring guide gear checklists plus a few
+// specific item links from active affiliate partners (SoccerGarage, Destira, Amazon). Text-only links.
+const SPRING_GEAR_DISCLOSURE = "Affiliate links: we may earn a commission from qualifying purchases at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.";
+function springGearStripHtml() {
+  const guides = [
+    ["../guides/spring-soccer-knoxville-2027/#gear", "Spring soccer gear checklist"],
+    ["../guides/spring-baseball-softball-knoxville-2027/#gear", "Baseball, tee-ball &amp; softball gear checklist"],
+    ["../guides/gymnastics-dance-swim-knoxville-2027/#gear", "Gymnastics, dance &amp; swim gear checklist"]
+  ];
+  const shops = [
+    ["https://www.jdoqocy.com/click-101958197-10479704", "SoccerGarage.com", "soccer gear"],
+    ["https://www.jdoqocy.com/click-101958197-15736292?url=https%3A%2F%2Fdestira.com%2Fcollections%2Fall-swim", "Destira swimsuits", ""],
+    ["https://www.amazon.com/s?k=youth+soccer+shin+guards&amp;tag=knoxkidsports-20", "Youth shin guards", "on Amazon"],
+    ["https://www.amazon.com/s?k=youth+baseball+glove&amp;tag=knoxkidsports-20", "Youth baseball glove", "on Amazon"]
+  ];
+  const ext = ' target="_blank" rel="sponsored nofollow noopener"';
+  const tab = '<span class="visually-hidden"> (opens in a new tab)</span>';
+  return [
+    '    <aside class="spring-gear" aria-labelledby="spring-gear-heading">',
+    '      <p class="spring-gear-title" id="spring-gear-heading">Need gear for spring?</p>',
+    '      <ul class="spring-gear-guides">',
+    guides.map((g) => '        <li><a href="' + g[0] + '">' + g[1] + ' <span aria-hidden="true">&rarr;</span></a></li>').join("\n"),
+    "      </ul>",
+    '      <ul class="spring-gear-shops" aria-label="Shop spring gear basics">',
+    shops.map((x) => '        <li><a class="spring-gear-shop" href="' + x[0] + '"' + ext + ">" + x[1] + (x[2] ? ' <span class="spring-gear-store">' + x[2] + "</span>" : "") + ' <span aria-hidden="true">&#8599;</span>' + tab + "</a></li>").join("\n"),
+    "      </ul>",
+    '      <p class="spring-gear-disclosure">' + esc(SPRING_GEAR_DISCLOSURE) + "</p>",
+    "    </aside>"
+  ].join("\n");
+}
+
 function buildSignupsPage(listings, regs, updated) {
   const label = updatedLabel(updated);
   const now = new Date();
@@ -320,6 +351,7 @@ function buildSignupsPage(listings, regs, updated) {
     "    </section>",
     open.length ? group("open-now", "Registration open now", open) : "",
     soon.length ? group("opening-soon", "Opening soon", soon) : "",
+    springGearStripHtml(),
     '    <p class="signups-status" data-reg-empty' + (all.length ? " hidden" : "") + ">No verified sign-up windows are open right now. Check back soon, or browse all programs.</p>",
     '    <section class="page-panel" aria-labelledby="missing-heading">',
     '      <h2 id="missing-heading">Don&#39;t see your league or camp?</h2>',
