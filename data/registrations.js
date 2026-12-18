@@ -24,7 +24,7 @@
  * "Signing up now" section and on /sign-ups/. Bump it on every weekly refresh,
  * even if nothing changed.
  */
-window.KNOX_REGISTRATIONS_UPDATED = "2026-12-14";
+window.KNOX_REGISTRATIONS_UPDATED = "2026-12-18";
 
 window.KNOX_REGISTRATIONS = {
   "girls-on-the-run-greater-knoxville": {
@@ -177,8 +177,8 @@ window.KNOX_REGISTRATIONS = {
     "closes": null,
     "url": "https://www.ijams.org/camps",
     "source": "https://www.ijams.org/camps",
-    "note": "Ijams says Spring Break Camp 2027 registration is open now (ages 6-12, $350/week; dates coming soon). Winter Break Camp runs Dec 21-22, 2026.",
-    "verified": "2026-12-14"
+    "note": "Winter Break Camp Mon-Tue Dec 21-22, 2026, ages 6-12, $160 (9am-3pm); Ijams' online registration lists it among programs with open registration. Spring Break Camp 2027 registration is also open.",
+    "verified": "2026-12-18"
   },
   "kaha-little-preds-learn-to-play": {
     "status": "open",
@@ -239,7 +239,7 @@ window.KNOX_REGISTRATIONS = {
     "hideAfter": "2027-01-18",
     "url": "https://themuseknoxville.org/camp-muse/",
     "source": "https://themuseknoxville.org/camp-muse/",
-    "note": "Winter Break Day Camp Dec 21-23 & 28-30, MLK Day Camp Mon Jan 18, ages 4-8. Presidents' Day camp also offered.",
+    "note": "MLK Day Camp Mon Jan 18 and Presidents' Day Camp Mon Feb 15, ages 4-8. The Winter Break Day Camp (Dec 21-23 & 28-30) shows as sold out on Muse's registration page.",
     "verified": "2026-12-14"
   },
   "sevier-4h-smoky-mountain-archers": {
@@ -281,6 +281,17 @@ window.KNOX_REGISTRATIONS = {
     "source": "https://www.soccershots.com/knoxville/",
     "note": "Winter season and camp open for enrollment, ages 18 months to 8 years, at locations across the Knoxville area.",
     "verified": "2026-12-14"
+  },
+  "zoo-knoxville-camps": {
+    "status": "open",
+    "season": "Winter Break Day Camps 2026",
+    "opens": null,
+    "closes": "2026-12-20",
+    "hideAfter": "2026-12-31",
+    "url": "https://secure.zooknoxville.org/events?view=list&k=camp",
+    "source": "https://www.zooknoxville.org/education/zoo-camp/",
+    "note": "Single-day Winter Break Zoo Camps Mon-Thu Dec 28-31, 2026, ages 6-10, 9am-3pm; $75/day non-members, $71/day members. Registration closes Sun Dec 20 unless a day is already full.",
+    "verified": "2026-12-18"
   },
   "ymca-swim-lessons-teams": {
     "status": "upcoming",

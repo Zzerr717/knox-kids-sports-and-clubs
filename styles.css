@@ -559,3 +559,11 @@ body .hero:not(.hero-page) .eyebrow{margin-bottom:.25rem}
 .dir-stats li{padding:.15rem .6rem;background:#faf6f1;border:1px solid var(--line);color:var(--muted);font-size:.8rem;font-weight:600}
 .dir-stats strong{color:var(--ink)}
 @media (max-width:599px){.dir-stats{gap:.3rem}.dir-stats li{padding:.15rem .5rem;font-size:.76rem}}
+
+/* Seasonal strip: 2027 spring prep + Winter Break cross-link (homepage after results, /sign-ups/ under the intro) */
+.season-prep{margin:0 0 1.25rem;padding:.5rem .85rem;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;background:#fffaf6;font-size:.9rem;line-height:1.45}
+.season-prep-row{margin:0}
+.season-prep-label{font-weight:700}
+.season-prep a{font-weight:600}
+.season-prep-wq{color:var(--muted)}
+.season-prep-page{margin:.25rem 0 1.25rem}
