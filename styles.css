@@ -313,7 +313,7 @@ textarea{font:inherit;color:inherit;padding:.5rem .75rem;border:1px solid #8a7d7
 .kk-home span{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#1c7ed6;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .kk-home svg{width:18px;height:18px;fill:#fff}
 /* ---- Weekend Quest strip ---- */
-.weekend{background:linear-gradient(180deg,#fff9f0,#fff);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1rem 1.1rem;margin:0 0 1.25rem;box-shadow:0 4px 14px rgba(124,45,18,.06)}
+.weekend{background:linear-gradient(180deg,#fff9f0,#fff);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1rem 1.1rem;margin:1.5rem 0 0;box-shadow:0 4px 14px rgba(124,45,18,.06)}
 .weekend-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;margin-bottom:.3rem}
 .weekend-title{margin:0;font-size:1.3rem;line-height:1.2}
 .weekend-all{font-weight:700;font-size:.92rem}
@@ -548,3 +548,14 @@ html.qv-open{overflow:hidden}
 .spring-gear-shop:hover{background:#fff4ec}
 .spring-gear-store{font-weight:400;color:var(--muted);font-size:.8rem}
 .spring-gear-disclosure{margin:.45rem 0 0;font-size:.76rem;color:var(--muted)}
+
+/* Homepage hero: compact so the Signing up now strip is above the fold on phones (KKSA-42 preview) */
+body .hero:not(.hero-page){padding:1.1rem 0 2.3rem}
+body .hero:not(.hero-page) h1{font-size:clamp(1.55rem,6.2vw,2.6rem);margin-bottom:.4rem;max-width:26ch}
+body .hero:not(.hero-page) .lead{font-size:clamp(.95rem,3.6vw,1.1rem)}
+body .hero:not(.hero-page) .eyebrow{margin-bottom:.25rem}
+/* Directory stats, now inside the bottom of the filter panel */
+.dir-stats{margin:.8rem 0 0;padding-top:.7rem;border-top:1px solid var(--line);gap:.35rem;align-items:center}
+.dir-stats li{padding:.15rem .6rem;background:#faf6f1;border:1px solid var(--line);color:var(--muted);font-size:.8rem;font-weight:600}
+.dir-stats strong{color:var(--ink)}
+@media (max-width:599px){.dir-stats{gap:.3rem}.dir-stats li{padding:.15rem .5rem;font-size:.76rem}}

@@ -72,3 +72,53 @@
 /* Program icon / initials badge beside the name on sign-up cards (homepage and /sign-ups/). */
 .signup-title-row{gap:.6rem}
 .signup-title-row .prog-icon{flex:none}
+
+/* ---- Homepage "Signing up now" horizontal strip (index.html only: .signups-strip). /sign-ups/ keeps its grid. ---- */
+.signups-strip{margin:-1.6rem 0 1rem;padding:.8rem 0 .85rem;position:relative;z-index:21;overflow:hidden}
+.signups-strip .signups-head{align-items:center;flex-wrap:nowrap;margin:0 0 .55rem;padding:0 .9rem;gap:.5rem}
+.signups-strip .signups-title{font-size:1.2rem;display:flex;align-items:center;min-width:0}
+.signups-count{display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.45rem;margin-left:.45rem;padding:0 .45rem;border-radius:999px;background:#e3f4e8;color:#1e6b2e;font-size:.8rem;font-weight:800}
+.signups-tools{display:flex;align-items:center;gap:.4rem;flex:none}
+.signups-strip .signups-all{font-size:.9rem;padding:0 .2rem}
+.signups-nav{display:none;gap:.35rem}
+.signups-arrow{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line,#eadfd3);border-radius:50%;background:#fff;color:var(--orange-dark,#b8420a);cursor:pointer}
+.signups-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.signups-arrow:hover:not(:disabled){border-color:var(--orange,#e8590c);background:#fff4ec}
+.signups-arrow:focus-visible{outline:3px solid #7c2d12;outline-offset:2px}
+.signups-arrow:disabled{opacity:.35;cursor:default}
+.signups-strip .signup-track{display:flex;grid-template-columns:none;gap:.7rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:.15rem .9rem .45rem;scroll-padding-inline:.9rem;scrollbar-width:none;scroll-behavior:auto}
+.signups-strip .signup-track::-webkit-scrollbar{display:none}
+.signups-strip .signup-track:focus-visible{outline:3px solid #7c2d12;outline-offset:-3px;border-radius:10px}
+.signups-strip .signup-track > li{flex:0 0 74vw;max-width:300px;min-width:0;scroll-snap-align:start} /* ~289px on a 390px phone (~74% of the screen), next card peeks in */
+.signups-strip .signup-card{gap:.3rem;padding:.7rem .8rem .6rem;min-height:11.5rem}
+.signups-strip .signup-top{flex-wrap:nowrap;min-height:32px}
+.signups-strip .signup-season{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.signups-strip .signup-top .fav-btn{margin:-.4rem -.45rem -.4rem auto;height:36px;min-width:36px;padding:0 .45rem}
+.signups-strip .signup-top .fav-btn .fav-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.signups-strip .signup-title-row .prog-icon{--icon-size:32px!important}
+.signups-strip .signup-name{font-size:1rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.signups-strip .signup-title-row{min-height:2.5rem;align-items:center}
+.signups-strip .signup-when{font-size:.88rem}
+.signups-strip .signup-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.signups-strip .signup-note,.signups-strip .signup-source,.signups-strip .cal-btn{display:none}
+.signups-strip .signup-actions{padding-top:.25rem}
+.signups-strip .signup-register{min-height:40px;padding:.35rem .95rem;font-size:.92rem}
+/* Filters now follow the strip: no overlap with the hero, tight gap down to the listings. */
+.signups-strip + .filters{margin-top:0;margin-bottom:.9rem}
+@media (min-width:600px){
+  .signups-strip .signup-track > li{flex-basis:calc((100% - 1.4rem) / 2.4);max-width:none}
+}
+@media (min-width:960px){
+  .signups-strip{padding:.85rem 0 .9rem}
+  .signups-strip .signups-head{padding:0 1rem}
+  .signups-nav{display:flex}
+  .signups-nav[hidden]{display:none}
+  .signups-strip .signup-track{padding:.15rem 1rem .5rem;scroll-padding-inline:1rem;gap:.85rem}
+  .signups-strip .signup-track > li{flex-basis:calc((100% - 2.55rem) / 3.4)}
+}
+/* Phones: let the strip run to the right screen edge so the next card clearly peeks in (~1.25 cards visible). */
+@media (max-width:599px){
+  .signups-strip{margin-left:-1rem;margin-right:-1rem;border-left:0;border-right:0;border-radius:0}
+  .signups-strip .signup-track{padding-left:1rem;padding-right:1rem;scroll-padding-inline:1rem}
+  .signups-strip .signups-head{padding-left:1rem;padding-right:1rem}
+}

@@ -222,14 +222,20 @@
     return parts.join(", ");
   }
 
+  var isStrip = !!section && section.classList.contains("signups-strip");
+  var track = null;
+
   function renderSection() {
     if (!section) return;
     var list = section.querySelector("[data-signup-list]");
     var status = section.querySelector("[data-signup-status]");
     var more = section.querySelector("[data-signup-more]");
-    var limit = section.hasAttribute("data-show-all") ? Infinity : INITIAL;
+    // Homepage strip: always shows every active sign-up (it sits above the filters and does not
+    // change when filters change, so nothing moves while typing or picking a filter).
+    var limit = isStrip || section.hasAttribute("data-show-all") ? Infinity : INITIAL;
     var all = active(listings, regs, NOW, section.hasAttribute("data-include-upcoming"));
     var shown = all.filter(function (e) {
+      if (isStrip) return true;
       for (var k in FIELDS) {
         if (filters[k] && (e.item[FIELDS[k]] || []).indexOf(filters[k]) === -1) return false;
       }
@@ -258,6 +264,10 @@
       more.textContent = "Show " + hidden + " more";
     }
     section.hidden = false;
+    if (isStrip) {
+      Array.prototype.forEach.call(section.querySelectorAll("[data-signups-count], [data-signups-total]"), function (n) { n.textContent = String(all.length); });
+      if (track) track.refresh();
+    }
   }
 
   if (section) {
@@ -266,8 +276,47 @@
     renderSection();
   }
 
+  // Homepage strip: Previous / Next arrows scroll by about one card; disabled at the ends.
+  if (isStrip) {
+    (function () {
+      var list = document.getElementById("signups-track") || section.querySelector("[data-signup-list]");
+      var prev = section.querySelector("[data-signups-prev]");
+      var next = section.querySelector("[data-signups-next]");
+      if (!list) return;
+      var reduce = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function step() {
+        var li = list.querySelector("li");
+        var gap = parseFloat(root.getComputedStyle(list).columnGap || root.getComputedStyle(list).gap) || 12;
+        var w = li ? li.getBoundingClientRect().width + gap : list.clientWidth * 0.8;
+          return w;
+      }
+      function refresh() {
+        var max = list.scrollWidth - list.clientWidth;
+        if (prev) prev.disabled = list.scrollLeft <= 2;
+        if (next) next.disabled = list.scrollLeft >= max - 2;
+        var arrows = section.querySelector(".signups-nav");
+        if (arrows) arrows.hidden = max <= 2;
+      }
+      function go(dir) {
+        list.scrollBy({ left: dir * step(), behavior: reduce ? "auto" : "smooth" });
+      }
+      if (prev) prev.addEventListener("click", function () { go(-1); });
+      if (next) next.addEventListener("click", function () { go(1); });
+      var ticking = false;
+      list.addEventListener("scroll", function () {
+        if (ticking) return;
+        ticking = true;
+        root.requestAnimationFrame(function () { ticking = false; refresh(); });
+      }, { passive: true });
+      root.addEventListener("resize", refresh);
+      track = { refresh: refresh };
+      refresh();
+    })();
+  }
+
   // Called by app.js whenever directory filters change.
   api.onFilter = function (state) {
+    if (isStrip) return; // the homepage strip stays put while the listings below the filters update
     filters = { age: state.age || "", activity: state.activity || "", area: state.area || "" };
     expanded = false;
     section.classList.remove("is-expanded");

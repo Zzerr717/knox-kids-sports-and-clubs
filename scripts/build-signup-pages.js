@@ -411,7 +411,8 @@ function updateIndexSignups(listings, regs) {
   const now = new Date();
   const today = REG.dayOf(now);
   const all = REG.active(listings, regs, now, false);
-  const cards = all.slice(0, 6).map((e) => signupCardHtml(e, today).replace(' data-reg-id="' + esc(e.item.id) + '"', ""));
+  // Horizontal strip: every active sign-up is a card in the row (it scrolls sideways, so extra cards add no height).
+  const cards = all.map((e) => signupCardHtml(e, today).replace(' data-reg-id="' + esc(e.item.id) + '"', ""));
   const openCount = all.filter((e) => e.s.state === "open").length;
   const statusText = all.length
     ? (openCount ? (openCount + " program" + (openCount === 1 ? "" : "s") + " open now") : "") +
@@ -419,7 +420,7 @@ function updateIndexSignups(listings, regs) {
     : "";
   const block = [
     "      <!-- signups-prerender:start -->",
-    '      <ul class="signup-grid is-collapsed" data-signup-list>',
+    '      <ul class="signup-grid signup-track" id="signups-track" data-signup-list tabindex="0" role="region" aria-label="Programs signing up now, scroll sideways for more">',
     cards.join("\n"),
     "      </ul>",
     "      <!-- signups-prerender:end -->"
@@ -428,15 +429,13 @@ function updateIndexSignups(listings, regs) {
   const reBlock = /[ \t]*<!-- signups-prerender:start -->[\s\S]*?<!-- signups-prerender:end -->|[ \t]*<ul class="signup-grid" data-signup-list><\/ul>/;
   if (!reBlock.test(next)) { console.warn("index.html: signups list not found, pre-render skipped"); return; }
   next = next.replace(reBlock, block);
-  next = next.replace(/<section id="signups" class="signups" aria-labelledby="signups-title"(?: hidden)?>/,
-    all.length ? '<section id="signups" class="signups" aria-labelledby="signups-title">' : '<section id="signups" class="signups" aria-labelledby="signups-title" hidden>');
-  next = next.replace(/<p class="signups-status" data-signup-status role="status" aria-live="polite">[^<]*<\/p>/,
-    '<p class="signups-status" data-signup-status role="status" aria-live="polite">' + esc(statusText) + "</p>");
-  const phoneMore = all.length - Math.min(all.length, 3), deskMore = all.length - Math.min(all.length, 6);
-  next = next.replace(/<button type="button" class="btn btn-outline signups-more" data-signup-more[^>]*>[^<]*<\/button>/,
-    '<button type="button" class="btn btn-outline signups-more' + (deskMore > 0 ? "" : " more-phone-only") + '" data-signup-more' +
-    (phoneMore > 0 ? ' data-more-phone="' + phoneMore + '"' : "") + (deskMore > 0 ? ' data-more-desktop="' + deskMore + '"' : "") +
-    (phoneMore > 0 ? "" : " hidden") + ">Show " + (phoneMore > 0 ? phoneMore : 0) + " more</button>");
+  next = next.replace(/<section id="signups" class="signups signups-strip" aria-labelledby="signups-title"(?: hidden)?>/,
+    all.length ? '<section id="signups" class="signups signups-strip" aria-labelledby="signups-title">' : '<section id="signups" class="signups signups-strip" aria-labelledby="signups-title" hidden>');
+  // Compact count beside the title + "See all N" link.
+  next = next.replace(/<span class="signups-count" data-signups-count>[^<]*<\/span>/, '<span class="signups-count" data-signups-count>' + all.length + "</span>");
+  next = next.replace(/<span data-signups-total>[^<]*<\/span>/, "<span data-signups-total>" + all.length + "</span>");
+  next = next.replace(/<p class="visually-hidden" data-signup-status role="status" aria-live="polite">[^<]*<\/p>/,
+    '<p class="visually-hidden" data-signup-status role="status" aria-live="polite">' + esc(statusText) + "</p>");
   if (next !== html) fs.writeFileSync(file, next);
   console.log("pre-rendered homepage Signing up now (" + all.length + " active, " + cards.length + " cards in HTML)");
 }
@@ -458,11 +457,11 @@ function updateIndexLabel(updated) {
   const file = path.join(ROOT, "index.html");
   const html = fs.readFileSync(file, "utf8");
   const label = updatedLabel(updated);
-  const re = /<p class="signups-updated" data-signups-updated[^>]*>(?:<time[^>]*>[^<]*<\/time>)?<\/p>/;
+  const re = /<p class="[^"]*" data-signups-updated[^>]*>(?:<time[^>]*>[^<]*<\/time>)?<\/p>/;
   if (!re.test(html)) { console.warn("index.html: signups-updated placeholder not found, skipped"); return; }
   const next = html.replace(re, label
-    ? '<p class="signups-updated" data-signups-updated><time datetime="' + esc(updated) + '">' + esc(label) + "</time></p>"
-    : '<p class="signups-updated" data-signups-updated hidden></p>');
+    ? '<p class="visually-hidden" data-signups-updated><time datetime="' + esc(updated) + '">' + esc(label) + "</time></p>"
+    : '<p class="visually-hidden" data-signups-updated hidden></p>');
   if (next !== html) fs.writeFileSync(file, next);
 }
 
