@@ -27,6 +27,17 @@
 window.KNOX_REGISTRATIONS_UPDATED = "2026-12-21";
 
 window.KNOX_REGISTRATIONS = {
+  "apex-hockey-knoxville": {
+    "status": "open",
+    "season": "Spring 2027",
+    "opens": null,
+    "closes": null,
+    "hideAfter": "2027-04-17",
+    "url": "https://apexhockey.com/usa/knoxville/",
+    "source": "https://apexhockey.com/usa/knoxville/",
+    "note": "Spring Weekend Hockey Skills Clinic at Cool Sports starts Apr 17, 2027: Power Skating & Edge Work Clinic (ages 8–17) and High Performance Power Skating & Skills Clinic (ages 10+), listed under Open Registrations.",
+    "verified": "2026-12-21"
+  },
   "girls-on-the-run-greater-knoxville": {
     "status": "upcoming",
     "season": "Spring 2027",

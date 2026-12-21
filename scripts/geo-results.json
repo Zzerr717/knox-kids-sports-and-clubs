@@ -1015,5 +1015,12 @@
   "display": "301, West Inskip Drive, West Inskip, Inskip, Norwood, Knoxville, Knox County, East Tennessee, Tennessee, 37912, United States",
   "type": "house",
   "source": "osm"
+ },
+ "apex-hockey-knoxville": {
+  "lat": 35.861112364017,
+  "lng": -84.219968301601,
+  "display": "110 S WATT RD, KNOXVILLE, TN, 37934",
+  "type": "address",
+  "source": "census"
  }
 }

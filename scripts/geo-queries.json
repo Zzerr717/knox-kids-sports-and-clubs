@@ -733,5 +733,10 @@
   "query": "301 W Inskip Dr, Knoxville, TN 37912",
   "kind": "address",
   "primary": false
+ },
+ "apex-hockey-knoxville": {
+  "query": "110 S Watt Rd, Knoxville, TN 37934",
+  "kind": "address",
+  "primary": false
  }
 }

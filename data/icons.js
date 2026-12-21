@@ -2006,5 +2006,12 @@ window.KNOX_ICONS = {
   "fetched": "2026-12-15",
   "status": "fallback",
   "reason": "site blocked automated requests (HTTP 202)"
+ },
+ "apex-hockey-knoxville": {
+  "name": "Apex Hockey – Knoxville Spring Hockey Skills Clinics",
+  "website": "https://apexhockey.com/usa/knoxville/",
+  "fetched": "2026-12-21",
+  "status": "fallback",
+  "reason": "initials badge used; no icon downloaded"
  }
 };

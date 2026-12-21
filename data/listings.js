@@ -855,6 +855,32 @@ window.KNOX_LISTINGS = [
     "featured": false
   },
   {
+    "id": "apex-hockey-knoxville",
+    "name": "Apex Hockey – Knoxville Spring Hockey Skills Clinics",
+    "activities": [
+      "Hockey"
+    ],
+    "ageGroups": [
+      "6-8",
+      "9-12",
+      "13-15"
+    ],
+    "ageDisplay": "Ages 8–17 (Power Skating & Edge Work Clinic) and ages 10+ (High Performance Power Skating & Skills Clinic)",
+    "seasons": [
+      "Spring"
+    ],
+    "seasonDisplay": "Spring (Spring Weekend Hockey Skills Clinic starting Apr 17, 2027)",
+    "areas": [
+      "Farragut",
+      "West Knox"
+    ],
+    "location": "Cool Sports – Home of the Icearium, 110 S Watt Rd, Knoxville 37934",
+    "description": "Weekend ice hockey skills clinics from Apex Hockey for intermediate to advanced youth players, focused on power skating, stride mechanics, edge control, puck handling and agility. Spring 2027 options at Cool Sports are the Power Skating & Edge Work Clinic (ages 8–17) and the High Performance Power Skating & Skills Clinic (ages 10+).",
+    "website": "https://apexhockey.com/usa/knoxville/",
+    "contact": "1-833-966-APEX (2739) toll-free · USA 310-362-5894",
+    "featured": false
+  },
+  {
     "id": "knoxville-figure-skating-club",
     "name": "Knoxville Figure Skating Club",
     "activities": [
