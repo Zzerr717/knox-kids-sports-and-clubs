@@ -157,9 +157,9 @@ const PAGES = [
     h1: "Kids Ice Hockey, Learn to Play & Ice Skating in Knoxville",
     // Search-result title without the site-name suffix, kept to ~50-60 characters. "Ice" is deliberate:
     // every hockey listing on this page is ice hockey or ice skating (no field, deck or roller hockey listed).
-    title: "Kids Ice Hockey & Learn to Skate in Knoxville: {count} Programs",
+    title: "Kids Ice Hockey & Skating in Knoxville (Ages 4+): {count} Programs",
     titleSuffix: false,
-    description: "Youth ice hockey, Learn to Play, learn-to-skate and hockey camps for kids in Knoxville and Farragut, from age 4. Compare KAHA, Cool Sports and skating.",
+    description: "Youth ice hockey, Little Preds Learn to Play and learn-to-skate classes at Cool Sports in Farragut. Compare {count} Knoxville programs with ages and dates.",
     lead: "{count} ice hockey, learn-to-play, learn-to-skate and figure skating programs.",
     intro: [
       "Looking for ice hockey or skating classes near you? Knoxville's ice rink scene centers on West Knoxville and Farragut at Cool Sports (110 S Watt Rd), home of the Icearium, where kids can take learn-to-skate classes, try beginner Learn to Play hockey, or join a youth hockey league.",
@@ -264,9 +264,9 @@ const PAGES = [
     slug: "cheer", group: "activity", name: "Cheer & Tumbling", chip: "Cheer & Tumbling",
     h1: "Cheerleading Classes for Kids in Knoxville",
     // Search-result title without the site-name suffix, kept to ~50-60 characters.
-    title: "Cheerleading Classes for Kids Near Knoxville: {count} Programs",
+    title: "Cheerleading Classes in Knoxville (Ages 3-18): {count} Programs",
     titleSuffix: false,
-    description: "Looking for cheerleading classes near you? Compare {count} kids cheer programs around Knoxville: rec cheer squads, all-star teams and tumbling classes.",
+    description: "Compare {count} kids cheerleading and tumbling programs in Knoxville, Farragut, Maryville and Oak Ridge. See ages, rec squads, all-star gyms and sign-ups.",
     lead: "{count} kids cheer and tumbling programs across the Knoxville area.",
     intro: [
       "Looking for cheerleading classes near you? This page lists {count} kids cheer and tumbling programs around Knoxville and nearby towns, from community football and basketball cheer squads to all-star cheer teams and gym tumbling classes.",
