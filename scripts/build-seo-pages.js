@@ -129,15 +129,21 @@ const PAGES = [
   {
     slug: "flag-football", group: "activity", name: "Football / Flag Football", chip: "Football / Flag Football",
     h1: "Youth Football & Flag Football in Knoxville, TN",
-    title: "Knoxville Flag Football & Youth Football: {count} Kids Leagues",
+    // Search-result title without the site-name suffix, kept to ~50-60 characters. Matches the top
+    // Search Console queries for this page: "flag football sign ups near me", "flag football near me",
+    // "boys flag football near me" and "girls flag football near me".
+    title: "Flag Football Sign-Ups Near Knoxville: Kids, Boys & Girls",
     titleSuffix: false,
-    description: "Youth flag football and tackle football in Knoxville and nearby towns: {count} kids leagues, including Knox Youth Sports flag and girls-only flag football.",
-    lead: "Tackle and flag football leagues for kids around Knoxville.",
+    description: "Find flag football sign-ups near Knoxville for boys and girls. Compare {count} youth flag and tackle football leagues by age, division, season and town.",
+    lead: "{count} youth flag football and tackle football programs around Knoxville.",
     intro: [
-      "Knoxville-area kids can play football in two main ways: tackle football through community youth football and cheer clubs, and flag football, a low-contact way to learn the basics with leagues for elementary-age boys and girls and a girls-only option for grades K to 8.",
-      "Most football and flag seasons run in the fall, with a spring flag option for girls, and games are usually played on weekends at neighborhood fields.",
-      "Community sports clubs in West Knoxville, Farragut, Powell, Bearden and the north and east county offer youth tackle football and cheer, and several parks and recreation departments run flag or tackle leagues."
+      "Looking for flag football sign-ups near you? This page compares {count} youth football and flag football programs around Knoxville and nearby towns, including Knox Youth Sports flag football for boys and girls in grades K\u20135, Morristown Parks & Rec co-ed flag football for ages 5\u201314, and GirlPower Flag Football, a girls-only league for grades K\u20138.",
+      "Flag football is a low-contact way to learn the basics, with leagues grouped by grade or age, while community youth football and cheer clubs run tackle football. Most football and flag seasons run in the fall, and GirlPower Flag Football runs a spring season for girls.",
+      "Community sports clubs in West Knoxville, Farragut, Powell, Bearden and the north and east county offer youth tackle football and cheer, and several parks and recreation departments, including Blount County and Morristown, run co-ed flag football leagues for boys and girls."
     ],
+    flagGuide: true,
+    faq: flagFaq,
+    faqHeading: "Youth Flag Football FAQ",
     filter: ["activity", "Flag Football"], match: byActivity("Flag Football")
   },
   {
@@ -250,14 +256,20 @@ const PAGES = [
   {
     slug: "golf", group: "activity", name: "Golf", chip: "Golf",
     h1: "Junior Golf Programs, Leagues & Lessons in Knoxville",
-    title: "Youth Golf Lessons & Junior Golf in Knoxville: {count} Programs",
+    // Search-result title without the site-name suffix, kept to ~50-60 characters. Matches the top
+    // Search Console queries for this page: "youth golf lessons near me", "kids golf lessons",
+    // "golf lessons for kids", "junior golf lessons" and "golf lessons for teens".
+    title: "Youth Golf Lessons for Kids & Teens in Knoxville: {count} Programs",
     titleSuffix: false,
-    description: "Kids golf lessons and junior golf near Knoxville: First Tee, junior lessons ages 6-17, TN Golf Foundation leagues, summer camps and kids-play-free rounds.",
-    lead: "Lessons, leagues, camps and junior tournaments.",
+    description: "Youth golf lessons for kids and teens near Knoxville: compare {count} junior programs, including lessons ages 6-17, First Tee, leagues, camps and free rounds.",
+    lead: "Golf lessons for kids and teens, plus junior leagues, camps and tournaments.",
     intro: [
-      "Junior golf in Knoxville is very accessible, with beginner programs, school-age leagues and statewide junior tournaments.",
-      "Whether your child is picking up a club for the first time or ready to compete, you will find lessons, summer camps and youth-friendly rounds around the Knoxville area."
+      "Looking for golf lessons for kids or teens near Knoxville? This page compares {count} junior golf programs, from lessons and First Tee to beginner leagues, summer camps and statewide junior tournaments.",
+      "Fairways and Greens Golf Center in West Knoxville offers junior lessons for ages 6\u201317 with PGA/LPGA instructors, year-round. First Tee \u2013 Greater Knoxville is a youth golf and life-skills program, and the Tennessee Golf Foundation runs the fall \"Fall Ball\" league for grades 2\u20138, the spring Sub-48 development league for grades 6\u20138 beginners, June\u2013July junior summer camps and the Sneds Tour.",
+      "For practice rounds, the Tennessee Golf Foundation's Kids Play Free initiative offers free or discounted rounds for juniors under 18 who are Youth on Course members, and Tennessee junior golfers can get a free Youth on Course membership."
     ],
+    faq: golfFaq,
+    faqHeading: "Kids & Teen Golf Lessons FAQ",
     filter: ["activity", "Golf"], match: byActivity("Golf")
   },
   {
@@ -862,6 +874,141 @@ function hockeyFaq(matches) {
 }
 
 
+// ---------- Flag football page FAQ (built only from the flag football listings) ----------
+// Same safety rule as the cheer FAQ: every fact is checked against data/listings.js and the build fails
+// if a statement no longer holds.
+function flagFaq(matches) {
+  const byId = {};
+  matches.forEach((m) => { byId[m.id] = m; });
+  const text = (m) => [m.name, m.ageDisplay, m.seasonDisplay, m.location, m.description].join(" ");
+  function expect(id, re) {
+    const m = byId[id];
+    if (!m || !re.test(text(m))) throw new Error("Flag football FAQ: listing " + id + " no longer matches " + re);
+    return m;
+  }
+  function expectSeason(id, season) {
+    const m = byId[id];
+    if (!m || (m.seasons || []).indexOf(season) === -1) throw new Error("Flag football FAQ: listing " + id + " no longer lists season " + season);
+    return m;
+  }
+  const n = matches.length;
+
+  expect("kys-flag-football", /Grades K–5 \(boys & girls\)/);
+  expect("kys-flag-football", /K–1st, 2nd–3rd and 4th–5th grade divisions/);
+  expect("kys-flag-football", /Sign up as a team or an individual/);
+  expectSeason("kys-flag-football", "Fall");
+  expect("girlpower-flag-knoxville", /Girls, grades K–8/);
+  expect("girlpower-flag-knoxville", /register by Feb 28/);
+  expect("girlpower-flag-knoxville", /season starts Mar 21/);
+  expect("girlpower-flag-knoxville", /divisions for K–1, 2–3, 4–5 and middle school/);
+  expectSeason("girlpower-flag-knoxville", "Spring");
+  expect("blount-parks-rec-youth-football", /coed flag football league for boys and girls ages 6–12/);
+  expect("morristown-flag-football", /Boys & girls ages 5–14/);
+  expect("morristown-flag-football", /registration in summer/);
+  expect("upward-sports-knoxville", /hosted by local churches and open to the public/);
+  expect("hardin-valley-youth-sports", /Tackle or flag football for elementary ages/);
+  expect("emerald-youth-foundation", /PreK–teens/);
+  expect("emerald-youth-foundation", /flag football/);
+  expect("powell-youth-football-cheer", /tackle football/);
+  expect("powell-youth-football-cheer", /registration opens in March/);
+  expect("farragut-youth-football", /Tackle football/);
+
+  return [
+    {
+      q: "Where can I find flag football sign-ups near me in the Knoxville area?",
+      a: "We list " + n + " youth football and flag football programs around Knoxville and nearby towns. Each listing links to the program's own website, where sign-ups are posted, " +
+        "and our Signing up now page tracks registration that is open or opening soon. For spring, GirlPower Flag Football lists registration open through February 28 for its 2027 season, for girls in grades K–8."
+    },
+    {
+      q: "What ages and divisions play youth flag football in Knoxville?",
+      a: "It depends on the league. Knox Youth Sports flag football is for boys and girls in grades K–5, in K–1st, 2nd–3rd and 4th–5th grade divisions. " +
+        "Blount County Parks & Rec runs a coed flag league for boys and girls ages 6–12, Morristown Parks & Rec co-ed flag football is for boys and girls ages 5–14, " +
+        "and GirlPower Flag Football has girls' divisions for K–1, 2–3, 4–5 and middle school. Each listing shows the program's age range."
+    },
+    {
+      q: "Can boys and girls both play flag football?",
+      a: "Yes. Knox Youth Sports flag football is for boys and girls in grades K–5, and the Blount County and Morristown Parks & Rec flag leagues are co-ed for boys and girls. " +
+        "GirlPower Flag Football in West Knoxville is a girls-only league for grades K–8."
+    },
+    {
+      q: "Is there spring flag football in Knoxville, or is it only in the fall?",
+      a: "Most local football and flag seasons run in the fall. Knox Youth Sports flag football is a fall league, and Morristown Parks & Rec co-ed flag football runs in late summer and early fall, with registration in summer. " +
+        "GirlPower Flag Football runs a spring season for girls in grades K–8; its 2027 season starts March 21, 2027. Our Spring 2027 Flag Football guide has more on spring sign-ups."
+    },
+    {
+      q: "How do I choose a local flag football league for my child?",
+      a: "Start with your child's age or grade and the season, then look at location. Options include Knox Youth Sports flag football at John Tarleton Park and Rocky Hill Park, where kids can sign up as a team or an individual, " +
+        "parks and recreation leagues in Blount County and Morristown, Upward Sports leagues hosted by local churches and open to the public, and community clubs such as Hardin Valley Youth Sports, which offers tackle or flag football for elementary ages. " +
+        "Use the \"View on map\" link on this page to see which programs are closest to home."
+    },
+    {
+      q: "What is the difference between flag football and tackle football leagues?",
+      a: "Flag football is a low-contact game where defenders pull a flag instead of tackling. Tackle football is offered by community youth football and cheer clubs such as Powell Youth Football & Cheer, which says registration opens in March, " +
+        "and Farragut Youth Football. Some listings, such as Blount County Parks & Rec, offer both flag and tackle football."
+    }
+  ];
+}
+
+// ---------- Golf page FAQ (built only from the golf listings) ----------
+// Same safety rule as the cheer FAQ: every fact is checked against data/listings.js and the build fails
+// if a statement no longer holds.
+function golfFaq(matches) {
+  const byId = {};
+  matches.forEach((m) => { byId[m.id] = m; });
+  const text = (m) => [m.name, m.ageDisplay, m.seasonDisplay, m.location, m.description].join(" ");
+  function expect(id, re) {
+    const m = byId[id];
+    if (!m || !re.test(text(m))) throw new Error("Golf FAQ: listing " + id + " no longer matches " + re);
+    return m;
+  }
+  const n = matches.length;
+
+  expect("fairways-and-greens-junior-lessons", /Junior lessons ages 6–17/);
+  expect("fairways-and-greens-junior-lessons", /PGA\/LPGA instructors/);
+  expect("fairways-and-greens-junior-lessons", /Year-round lessons/);
+  expect("fairways-and-greens-junior-lessons", /626 Simmons Rd/);
+  expect("first-tee-greater-knoxville", /life-skills program/);
+  expect("tgf-knoxville-junior-leagues-camps", /Sub-48 League: grades 6–8/);
+  expect("tgf-knoxville-junior-leagues-camps", /spring Sub-48 development league for grades 6–8 beginners/);
+  expect("tgf-knoxville-junior-leagues-camps", /Fall Ball.*grades 2–8/);
+  expect("tgf-knoxville-junior-leagues-camps", /June–July junior summer camps/);
+  expect("tgf-knoxville-kids-play-free", /Juniors under 18 \(Youth on Course members\)/);
+  expect("tgf-knoxville-kids-play-free", /free Youth on Course membership/);
+  expect("tgf-knoxville-kids-play-free", /Whittle Springs for \$3/);
+  expect("sneds-tour-junior-golf", /junior golf tour/i);
+  expect("emerald-youth-foundation", /PreK–teens/);
+
+  return [
+    {
+      q: "Where can my child take golf lessons for kids or teens near Knoxville?",
+      a: "Fairways and Greens Golf Center, 626 Simmons Rd in West Knoxville, offers junior lessons for ages 6–17 with PGA/LPGA instructors, year-round, at a driving range with Trackman bays, putting greens and a short course on site. " +
+        "First Tee – Greater Knoxville is a youth golf and life-skills program held at Knoxville-area golf courses. This page lists " + n + " junior golf programs in all."
+    },
+    {
+      q: "Are there golf lessons for teens and juniors?",
+      a: "Yes. Fairways and Greens junior lessons cover ages 6–17, which includes teenagers. Teens can also play in Tennessee Golf Foundation junior programs, such as the spring Sub-48 league for grades 6–8, " +
+        "and compete on the Sneds Tour, Tennessee's junior golf tour."
+    },
+    {
+      q: "What junior golf programs are there for beginners?",
+      a: "The Tennessee Golf Foundation's 8-week spring Sub-48 development league is for grades 6–8 beginners. First Tee – Greater Knoxville teaches youth golf along with life skills such as goal-setting, " +
+        "and its schedule lists levels. Emerald Youth Foundation offers year-round golf leagues, teams and clinics for PreK through teens in inner-city Knoxville neighborhoods."
+    },
+    {
+      q: "Are there youth golf leagues, camps or tournaments in Knoxville?",
+      a: "Yes. The Tennessee Golf Foundation runs the fall \"Fall Ball\" team-scramble league for grades 2–8 and June–July junior summer camps at Concord Park Par 3 and The Barn Short Course at Beverly Park. " +
+        "The Sneds Tour, a Tennessee Golf Foundation program, gives young golfers competitive tournament experience at courses across Tennessee, including the Knoxville region."
+    },
+    {
+      q: "Can kids play golf for free or at a discount in Knoxville?",
+      a: "The Tennessee Golf Foundation's Kids Play Free initiative offers free or discounted rounds for juniors under 18 who are Youth on Course members, year-round. " +
+        "Participating courses include The Barn Short Course at Beverly Park, Concord Park Par 3, Williams Creek Par 3 and The Wee Course at Williams Creek, plus Knoxville Municipal and Whittle Springs for $3. " +
+        "Tennessee junior golfers can get a free Youth on Course membership to use the published rates."
+    }
+  ];
+}
+
+
 // ---------- Program icons, official badge and claim links ----------
 // Icon audit record: data/icons.js (status "icon" = self-hosted /img/icons/<id>.png, else initials badge).
 const ICON_COLORS = {
@@ -1290,6 +1437,13 @@ const SISTER_ICE_SKATING_GUIDE =
   '<a href="https://weekend.knoxkidsports.com/guides/ice-skating-in-knoxville-with-kids/">ice skating in Knoxville with kids</a>' +
   ', with public skate times at Cool Sports in Farragut.</p>';
 
+// Link to our own Spring 2027 flag football guide, shown on /flag-football/ (the guide callout below the
+// listings shows only "2027 Guide & Gear Checklist", so this names the guide in visible text).
+const FLAG_SPRING_GUIDE =
+  '    <p class="sister-note"><span class="sister-note-label">Spring flag football:</span> See our ' +
+  '<a href="/guides/spring-flag-football-knoxville-2027/">Spring 2027 flag football guide for Knoxville</a>' +
+  ', with open and upcoming sign-ups, local programs and a starter gear checklist.</p>';
+
 // Winter sports gets both sister-site guides.
 const SISTER_WINTER_GUIDES =
   '    <p class="sister-note"><span class="sister-note-label">Winter break plans?</span> See our sister site\u2019s ' +
@@ -1408,7 +1562,7 @@ function buildPage(page, listings, sponsors, combos) {
     faqHeading: page.faqHeading,
     crumbs: crumbs,
     intro: page.intro.map((p) => esc(fill(p))),
-    sisterGuide: page.sisterGuide === true ? SISTER_WINTER_GUIDES : page.iceGuide === true ? SISTER_ICE_SKATING_GUIDE : null,
+    sisterGuide: page.sisterGuide === true ? SISTER_WINTER_GUIDES : page.iceGuide === true ? SISTER_ICE_SKATING_GUIDE : page.flagGuide === true ? FLAG_SPRING_GUIDE : null,
     deepLink: deepLink([page.filter]),
     banner: renderBanner(page, sponsors),
     matches: matches,
