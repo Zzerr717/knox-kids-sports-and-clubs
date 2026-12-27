@@ -180,7 +180,7 @@ const GUIDES = [
       { q: "What is the difference between rec and club soccer?", a: "Recreational leagues usually focus on fun, learning and playing time, with volunteer coaches and practices close to home. Club programs are more competitive, often hold tryouts and may travel for games. Many kids start in rec soccer and try club later if they want more." },
       { q: "Can my toddler or preschooler play soccer in Knoxville?", a: "Yes. Several local programs offer toddler and preschool classes, some starting around age 2 or 3. Use the age filter on the homepage and choose ages 3 to 5 to see programs for the youngest players." }
     ],
-    related: ["spring-baseball-softball-knoxville-2027", "spring-flag-football-knoxville-2027", "summer-camps-knoxville-2027"]
+    related: ["spring-2027-registration-deadlines-knoxville", "spring-baseball-softball-knoxville-2027", "spring-flag-football-knoxville-2027", "summer-camps-knoxville-2027"]
   },
   {
     slug: "spring-baseball-softball-knoxville-2027",
@@ -250,7 +250,7 @@ const GUIDES = [
       { q: "Does my child need their own bat and helmet?", a: "Not always. Some leagues and teams share bats and helmets, especially for tee-ball. Ask the league what it provides before buying, and check which bat certifications it allows." },
       { q: "Is there softball for girls in the Knoxville area?", a: "Yes. Several local leagues offer girls' softball alongside baseball, from young divisions up through teen levels. Each program page lists the ages and seasons it offers." }
     ],
-    related: ["spring-soccer-knoxville-2027", "spring-flag-football-knoxville-2027", "summer-camps-knoxville-2027"]
+    related: ["spring-2027-registration-deadlines-knoxville", "spring-soccer-knoxville-2027", "spring-flag-football-knoxville-2027", "summer-camps-knoxville-2027"]
   },
   {
     slug: "gymnastics-dance-swim-knoxville-2027",
@@ -445,7 +445,7 @@ const GUIDES = [
       { q: "Why do flag football leagues ask for shorts without pockets?", a: "Flags can get caught in pockets, which makes them harder to pull and can cause falls. Many leagues ask players to wear shorts or pants without pockets." },
       { q: "Can girls play flag football in Knoxville?", a: "Yes. Many co-ed leagues welcome girls, and there are girls' flag football programs in the area. Check each program's details for who can join." }
     ],
-    related: ["spring-soccer-knoxville-2027", "spring-baseball-softball-knoxville-2027", "cheerleading-knoxville-2027"]
+    related: ["spring-2027-registration-deadlines-knoxville", "spring-soccer-knoxville-2027", "spring-baseball-softball-knoxville-2027", "cheerleading-knoxville-2027"]
   },
   {
     slug: "cheerleading-knoxville-2027",
@@ -499,6 +499,42 @@ const GUIDES = [
       { q: "Are there tumbling classes without joining a cheer team?", a: "Yes. Several local gyms offer tumbling and gymnastics classes for kids who want to build skills without joining a team." }
     ],
     related: ["gymnastics-dance-swim-knoxville-2027", "spring-flag-football-knoxville-2027", "summer-camps-knoxville-2027"]
+  },
+  {
+    slug: "spring-2027-registration-deadlines-knoxville",
+    short: "Spring 2027 Registration Deadlines",
+    emoji: "\ud83d\udcc5",
+    h1: "Spring 2027 Registration Deadlines for Kids Sports in Knoxville",
+    title: "Spring 2027 Registration Deadlines in Knoxville",
+    description: "Spring 2027 kids sports registration deadlines around Knoxville: verified open windows and January 2027 openings, including baseball, soccer, lacrosse and flag football.",
+    lead: "Open spring sign-ups and verified January 2027 openings, with deadlines where programs posted them.",
+    cardText: "Verified spring 2027 sign-up windows and deadlines, including January openings for baseball and soccer.",
+    match: () => true,
+    programsFromSignups: true,
+    signupFilter: (item, reg) => /Spring 2027/.test(reg.season || ""),
+    deadlineTable: true,
+    programsHeading: "Programs with verified Spring 2027 sign-up windows",
+    dirLinks: [["/sign-ups/", "Sign-ups open now"], ["/spring-sports/", "All spring sports"]],
+    intro: [
+      "Spring 2027 registration for Knoxville-area kids sports is opening in stages. Some programs are already taking sign-ups, and several baseball and soccer programs list January 2027 opening dates.",
+      "This guide lists only registration windows we have verified on official program sites. {signups} Spring 2027 windows are shown below. Dates change, so confirm on the official page before you register. See all current windows on our sign-ups page."
+    ],
+    toc: [["deadlines", "Spring 2027 deadlines"], ["open-signups", "Open & upcoming sign-ups"], ["programs", "Programs with verified windows"], ["faq", "Parent questions"]],
+    tipsHeading: "Before a deadline",
+    tips: [
+      "Use the dates on the official registration page. The dates here were checked on official sites and can change.",
+      "Note which dates are tentative. ORYA baseball lists tentative registration dates of January 1 to February 25, 2027.",
+      "A blank deadline means the program did not post a close date. That does not mean registration stays open indefinitely.",
+      "Put opening days on your calendar. Farragut Baseball says Spring 2027 registration opens January 4, 2027 at 9:00 am."
+    ],
+    faq: [
+      { q: "Which spring 2027 kids sports registrations are open now around Knoxville?", a: "Verified Spring 2027 windows that are open include AYSO Region 128 spring soccer, Maryville Little League baseball and softball, Farragut Youth Lacrosse, GirlPower Flag Football, Blount United Rush Soccer Academy and Apex Hockey spring skills clinics. Maryville Little League lists registration through January 29, 2027. Check the sign-up cards on this page for the current status." },
+      { q: "Which spring 2027 registrations open in January 2027?", a: "Verified January openings include ORYA Oak Ridge baseball, with tentative registration from January 1 to February 25, 2027; Smoky Mountain Youth Baseball and Softball, opening January 2 and closing February 17, 2027; Farragut Baseball, opening January 4, 2027 at 9:00 am; Emerald Youth spring soccer, opening January 5, 2027; Morristown Little League, beginning January 25, 2027; and Blount County Parks & Rec youth soccer, opening January 26 and closing February 27, 2027." },
+      { q: "What are the spring 2027 baseball registration deadlines?", a: "Where a deadline was posted: Maryville Little League closes January 29, 2027; Smoky Mountain Youth Baseball and Softball closes February 17, 2027; and ORYA baseball lists a tentative close of February 25, 2027. Farragut Baseball says its close date is not posted. Morristown Little League says deadlines and tryouts are TBD." },
+      { q: "Where can I see sign-ups that are open now?", a: "Our Signing up now page lists verified registration windows that are open or opening soon, including programs that are not spring sports. Each program page also links to the official registration page." },
+      { q: "Do these deadlines include fees?", a: "Only when the program posted a fee with the registration details. For example, GirlPower Flag Football lists $199 per player, and Smoky Mountain Youth Baseball and Softball lists $35 per child. Always confirm fees on the official site." }
+    ],
+    related: ["spring-soccer-knoxville-2027", "spring-baseball-softball-knoxville-2027", "spring-flag-football-knoxville-2027"]
   }
 ];
 const GUIDE_BY_SLUG = {};
@@ -676,9 +712,31 @@ function pageFoot() {
   return H.footerHtml().replace('  <script src="/saved.js" defer>', '  <script src="/data/registrations.js" defer></' + 'script>\n  <script src="/signups.js" defer></' + 'script>\n  <script src="/saved.js" defer>');
 }
 
+function deadlineDate(iso) {
+  const ts = REG.parse(iso);
+  return ts == null ? "" : REG.fmt(ts, null);
+}
+
+function deadlineTableSection(g, entries) {
+  const rows = entries.map((e) => {
+    const reg = e.reg;
+    const opens = reg.opens ? deadlineDate(reg.opens) : (e.s.state === "open" ? "Already open when checked" : "Not posted");
+    const closes = reg.closes ? deadlineDate(reg.closes) : "No deadline posted";
+    return [e.item.name, reg.season || "", opens, closes];
+  });
+  return [
+    '    <section class="guide-section" id="deadlines" aria-labelledby="deadlines-heading">',
+    '      <h2 id="deadlines-heading">Spring 2027 deadlines</h2>',
+    '      <p>Opening dates and deadlines below come from each program&#39;s official website. "No deadline posted" means the program did not publish a close date. Tentative dates are noted on the sign-up cards.</p>',
+    rows.length ? tableHtml("Verified Spring 2027 registration dates", ["Program", "Season", "Registration opens", "Deadline"], rows) : '      <p>No verified Spring 2027 windows are listed right now.</p>',
+    '      <p><a href="/sign-ups/">See all kids sports sign-ups open now</a></p>',
+    "    </section>"
+  ].join("\n");
+}
+
 function guideHtml(g, listings, regs) {
-  const matches = listings.filter(g.match);
   const entries = signupEntries(g, listings, regs);
+  const matches = g.programsFromSignups ? entries.map((e) => e.item) : listings.filter(g.match);
   g._count = matches.length;
   g._signups = entries.length;
   const url = guideUrl(g.slug);
@@ -749,10 +807,11 @@ function guideHtml(g, listings, regs) {
     g.intro.map((p) => "      <p>" + esc(fill(p, g)) + "</p>").join("\n"),
     "    </section>",
     toc,
+    g.deadlineTable ? deadlineTableSection(g, entries) : "",
     signupsSection(g, entries),
     tips,
     programsSection(g, matches),
-    gearSection(g),
+    g.gear && g.gear.length ? gearSection(g) : "",
     faqSection(g),
     "    </article>",
     "",

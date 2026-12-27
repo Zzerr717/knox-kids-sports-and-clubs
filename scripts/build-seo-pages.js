@@ -116,14 +116,18 @@ const PAGES = [
   {
     slug: "basketball", group: "activity", name: "Basketball", chip: "Basketball",
     h1: "Youth Basketball Leagues in Knoxville & Knox County",
-    title: "Youth Basketball Leagues in Knoxville & Knox County, TN",
-    description: "Youth basketball leagues in Knoxville, Farragut, Powell, Halls, Karns and Hardin Valley: city rec leagues, community sports clubs, church leagues and AAU options.",
-    lead: "Winter rec leagues, community clubs and church leagues for young hoopers.",
+    // Search-result title without the site-name suffix, kept to ~50-60 characters.
+    title: "Youth Basketball Leagues in Knoxville: {count} Programs",
+    titleSuffix: false,
+    description: "Find youth basketball leagues near Knoxville, including options for preschoolers. Compare {count} rec, community, church and AAU programs by age and town.",
+    lead: "{count} winter rec leagues, community clubs and church leagues for young hoopers.",
     intro: [
-      "Youth basketball in the Knoxville area runs mostly through winter, using school, church and community center gyms from Karns and Hardin Valley to Halls and Gibbs.",
-      "You will find beginner-friendly rec leagues for preschoolers and elementary kids, church-hosted leagues, and recreational and AAU-style teams for older players.",
-      "Registration for winter leagues typically opens in the fall, so it is worth looking early."
+      "Looking for youth basketball near Knoxville? This page compares {count} basketball programs around Knoxville and nearby towns, from city and county rec leagues to community sports clubs, church-hosted leagues and recreational and AAU teams.",
+      "Younger players can start early in several programs: Knox Youth Sports basketball offers a co-ed Pre-K 3-on-3 league, Fountain City Recreation Commission lists basketball ages 3\u201318, and Grainger County Parks & Recreation lists youth basketball ages 4\u201314. City of Knoxville youth basketball leagues are for ages 5\u201314, boys and girls.",
+      "Most local youth basketball runs in winter. City of Knoxville leagues run November through February, with a city tournament in February, and Blount County Parks & Rec winter basketball registration is in the fall. Emerald Force Basketball lists AAU for March through May, plus recreational leagues, clinics and summer camps."
     ],
+    faq: basketballFaq,
+    faqHeading: "Youth Basketball FAQ",
     filter: ["activity", "Basketball"], match: byActivity("Basketball")
   },
   {
@@ -181,13 +185,18 @@ const PAGES = [
   {
     slug: "martial-arts", group: "activity", name: "Martial Arts", chip: "Martial Arts",
     h1: "Kids Martial Arts, Taekwondo & BJJ in Knoxville",
-    title: "Kids Martial Arts, Taekwondo & Jiu-Jitsu in Knoxville, TN",
-    description: "Kids martial arts classes in Knoxville, West Knoxville and Farragut: taekwondo, karate and Brazilian jiu-jitsu for preschoolers through teens.",
-    lead: "Karate, taekwondo and jiu-jitsu classes for kids.",
+    // Search-result title without the site-name suffix, kept to ~50-60 characters.
+    title: "Kids Martial Arts Classes in Knoxville: {count} Programs",
+    titleSuffix: false,
+    description: "Find kids martial arts classes near Knoxville. Compare {count} taekwondo, karate and Brazilian jiu-jitsu programs, including preschool classes from age 3.",
+    lead: "{count} karate, taekwondo and jiu-jitsu programs for kids.",
     intro: [
-      "Martial arts classes in Knoxville teach focus, respect and fitness, with kids programs in taekwondo, karate and Brazilian jiu-jitsu.",
-      "Most studios welcome kids from around age 4 and run classes year-round, so you can usually start any month."
+      "Looking for kids martial arts classes near Knoxville? This page compares {count} martial arts programs around Knoxville and nearby towns, including taekwondo, karate and Brazilian jiu-jitsu for preschoolers through teens.",
+      "Several schools list classes for young children: Knoxville Martial Arts Academy has Little Dragons for ages 3\u20135, Resolute Martial Arts in Oak Ridge lists kids Brazilian jiu-jitsu ages 3\u201313, Martial Arts America has Pre K classes for ages 4\u20136, and Stephen Strouss Taekwondo offers preschool martial arts for ages 4\u20136.",
+      "Most studios on this page run classes year-round, so families can often start outside a single season. P3 Sportsplex lists a free first class, and The Wheeler Academy in Powell offers a trial program with an intro lesson."
     ],
+    faq: martialArtsFaq,
+    faqHeading: "Kids Martial Arts FAQ",
     filter: ["activity", "Martial Arts"], match: byActivity("Martial Arts")
   },
   {
@@ -617,15 +626,20 @@ const PAGES = [
   },
   {
     slug: "preschool-sports", group: "season", name: "Preschool & Toddler Sports", chip: "Preschool (Ages 3-5)",
-    h1: "Preschool & Toddler Sports & Activities (Ages 3–5) in Knoxville",
-    title: "Toddler & Preschool Sports in Knoxville: {count} Programs",
+    h1: "Sports for Ages 3–5 in Knoxville: Preschool & Toddler Programs",
+    // Search-result title without the site-name suffix. Matches parent queries such as
+    // "sports for ages 3-5 in Knoxville", "basketball for 4 year olds", "ballet for 3 year olds" and "toddler soccer".
+    title: "Sports for Ages 3-5 in Knoxville: {count} Toddler Programs",
     titleSuffix: false,
-    description: "Toddler and preschool sports in Knoxville, some starting at 18 months or age 2: soccer, tee ball, gymnastics, dance, swim lessons, karate and skating.",
-    lead: "First sports and activities for ages 3 to 5.",
+    description: "Sports for ages 3-5 in Knoxville: {count} toddler and preschool programs, including basketball for 4-year-olds, ballet from age 3 and toddler soccer.",
+    lead: "{count} first sports and activities for ages 3 to 5.",
     intro: [
-      "The first sports experience should be fun and low-pressure, and Knoxville has plenty of programs designed for ages 3 to 5, from tee ball and soccer to gymnastics, dance and swim lessons.",
-      "Preschool programs are usually shorter and more play-based, and many run year-round."
+      "Looking for sports for ages 3\u20135 in Knoxville? This page lists {count} programs that include preschool and toddler ages, from tee ball and soccer to gymnastics, dance, swim lessons and martial arts.",
+      "For basketball for 4-year-olds, Grainger County Parks & Recreation lists youth basketball ages 4\u201314, CBFO lists ages 4\u201319, and Fountain City Recreation Commission lists basketball ages 3\u201318. Knox Youth Sports basketball offers a co-ed Pre-K 3-on-3 league.",
+      "For ballet for 3-year-olds, Dancers Studio offers ballet from ages 3 to adult, and Studio Arts for Dancers is a ballet-centered school with a children's program for ages 3\u20137. Toddler soccer options include Soccer Shots Knoxville for ages 18 months to 8 years, One Knox SC Monsters for ages 2\u20138, and One Knox Sevier Monsters for ages 2\u20135."
     ],
+    faq: preschoolFaq,
+    faqHeading: "Preschool & Toddler Sports FAQ",
     filter: ["age", "3-5"], match: (i) => has(i, "ageGroups", "3-5")
   }
 ];
@@ -1008,6 +1022,165 @@ function golfFaq(matches) {
   ];
 }
 
+
+// ---------- Martial arts, basketball and preschool FAQs ----------
+// Same safety rule as the cheer FAQ: every fact is checked against data/listings.js and the build fails
+// if a statement no longer holds.
+function martialArtsFaq(matches) {
+  const byId = {};
+  matches.forEach((m) => { byId[m.id] = m; });
+  const text = (m) => [m.name, m.ageDisplay, m.seasonDisplay, m.location, m.description].join(" ");
+  function expect(id, re) {
+    const m = byId[id];
+    if (!m || !re.test(text(m))) throw new Error("Martial arts FAQ: listing " + id + " no longer matches " + re);
+    return m;
+  }
+  const n = matches.length;
+  expect("martial-arts-america-knoxville", /Ages 4–14/);
+  expect("martial-arts-america-knoxville", /Taekwondo and karate/);
+  expect("martial-arts-america-knoxville", /Pre K \(4–6\)/);
+  expect("stephen-strouss-taekwondo", /Preschool \(ages 4–6\)/);
+  expect("knoxville-martial-arts-academy-chapman", /Little Dragons ages 3–5/);
+  expect("resolute-martial-arts-oak-ridge", /Kids BJJ ages 3–13/);
+  expect("lepri-bjj-kids", /Brazilian jiu-jitsu/);
+  expect("lepri-bjj-kids", /BJJ Play for younger children/);
+  expect("p3-sportsplex-martial-arts", /free first class/);
+  expect("wheeler-academy-powell", /trial program/);
+  expect("maryville-isshin-ryu-karate", /Youth class ages 7–12/);
+  expect("maryville-isshin-ryu-karate", /new students accepted anytime/);
+  expect("red-dragon-martial-arts-morristown", /Kids martial arts ages 3–14/);
+  expect("summit-ata-morristown", /ATA Tigers ages 4–6/);
+  return [
+    {
+      q: "Where can kids take martial arts classes near Knoxville?",
+      a: "We list " + n + " kids martial arts programs around Knoxville and nearby towns, including West Knoxville, Farragut, Oak Ridge, Powell, Maryville, Alcoa, Clinton, Morristown and Newport. Each listing links to the program's own website for class times and sign-up details."
+    },
+    {
+      q: "What age can kids start martial arts in Knoxville?",
+      a: "Several schools list preschool classes. Knoxville Martial Arts Academy has Little Dragons for ages 3–5, Resolute Martial Arts in Oak Ridge lists kids Brazilian jiu-jitsu ages 3–13, Red Dragon Martial Arts in Morristown lists kids martial arts ages 3–14, Martial Arts America has Pre K classes for ages 4–6, and Stephen Strouss Taekwondo offers preschool martial arts for ages 4–6. Maryville Isshin-Ryu Karate lists a youth class for ages 7–12."
+    },
+    {
+      q: "Are there taekwondo, karate or Brazilian jiu-jitsu classes for kids?",
+      a: "Yes. Martial Arts America teaches taekwondo and karate for ages 4–14. Lucas Lepri Brazilian Jiu-Jitsu has a structured kids program and BJJ Play for younger children. Other listings include karate, taekwondo, judo and kickboxing, and each program page shows what that school offers."
+    },
+    {
+      q: "Are there preschool martial arts classes?",
+      a: "Yes. Options include Little Dragons for ages 3–5 at Knoxville Martial Arts Academy, preschool martial arts for ages 4–6 at Stephen Strouss Taekwondo, Pre K classes for ages 4–6 at Martial Arts America, and ATA Tigers for ages 4–6 at Summit ATA Martial Arts in Morristown."
+    },
+    {
+      q: "Can my child try a martial arts class before signing up?",
+      a: "Some schools say so on their listings. P3 Sportsplex lists taekwondo and jiu-jitsu classes with a free first class, and The Wheeler Academy in Powell offers a trial program that includes an intro lesson and a free uniform belt. Ask the school what a trial includes before you go."
+    },
+    {
+      q: "Do kids martial arts classes run year-round?",
+      a: "Most programs on this page list year-round classes, so families can often start in any month. Maryville Isshin-Ryu Karate says new students are accepted anytime. Confirm the current schedule on the school's website."
+    }
+  ];
+}
+
+function basketballFaq(matches) {
+  const byId = {};
+  matches.forEach((m) => { byId[m.id] = m; });
+  const text = (m) => [m.name, m.ageDisplay, m.seasonDisplay, m.location, m.description].join(" ");
+  function expect(id, re) {
+    const m = byId[id];
+    if (!m || !re.test(text(m))) throw new Error("Basketball FAQ: listing " + id + " no longer matches " + re);
+    return m;
+  }
+  const n = matches.length;
+  expect("kys-basketball", /Co-ed Pre-K 3-on-3/);
+  expect("kys-basketball", /boys and girls/);
+  expect("fountain-city-recreation-commission", /Basketball ages 3–18/);
+  expect("grainger-county-parks-rec", /Youth basketball ages 4–14/);
+  expect("cbfo-sports", /Ages 4–19/);
+  expect("city-youth-basketball", /Ages 5–14 \(boys & girls\)/);
+  expect("city-youth-basketball", /Winter \(Nov–Feb/);
+  expect("blount-parks-rec-youth-basketball", /Basketball for Fun for 5-year-olds/);
+  expect("blount-parks-rec-youth-basketball", /registration in fall/);
+  expect("emerald-youth-basketball", /recreational and AAU/);
+  expect("emerald-youth-basketball", /AAU March–May/);
+  expect("upward-sports-knoxville", /hosted by local churches and open to the public/);
+  expect("gibbs-youth-sports", /Basketball: Kindergarten–8th grade/);
+  expect("cocke-county-recreation", /instructional Pre-K–K/);
+  return [
+    {
+      q: "Where can I find youth basketball leagues near Knoxville?",
+      a: "We list " + n + " youth basketball programs around Knoxville and nearby towns, including city and county leagues, community sports clubs, church-hosted leagues and recreational and AAU programs. Each listing links to the program's own website, and our Signing up now page tracks registration that is open or opening soon."
+    },
+    {
+      q: "Is there basketball for 4-year-olds or preschoolers?",
+      a: "Yes, several listings include preschool ages. Knox Youth Sports basketball offers a co-ed Pre-K 3-on-3 league. Fountain City Recreation Commission lists basketball ages 3–18, Grainger County Parks & Recreation lists youth basketball ages 4–14, and CBFO lists ages 4–19. Cocke County Recreation lists grade-based basketball, including instructional Pre-K–K. City of Knoxville youth basketball leagues start at age 5."
+    },
+    {
+      q: "When is youth basketball season around Knoxville?",
+      a: "Most local youth basketball runs in winter. City of Knoxville youth basketball leagues run November through February, with a city tournament in February. Gibbs Youth Sports lists basketball from early December to mid-February. Blount County Parks & Rec winter basketball registration is in the fall. Emerald Force Basketball lists AAU for March through May."
+    },
+    {
+      q: "Are there basketball leagues for boys and girls?",
+      a: "Yes. Knox Youth Sports basketball has boys and girls leagues from Pre-K through 12U, and City of Knoxville youth basketball leagues are for boys and girls ages 5–14. Blount County Parks & Rec runs winter basketball leagues for boys and girls, with a low-key Basketball for Fun program for 5-year-olds."
+    },
+    {
+      q: "Are there church basketball leagues for kids?",
+      a: "Yes. Upward Sports leagues are hosted by local churches and open to the public. Use the Upward finder to see basketball and other sports near you. Knox Youth Sports basketball also plays in school and church gyms around West Knoxville and Bearden."
+    },
+    {
+      q: "Is there AAU basketball for kids in Knoxville?",
+      a: "Emerald Force Basketball lists recreational and AAU basketball for boys and girls, with AAU from March through May, plus recreational leagues, clinics and summer camps. Check the program page and the official site for current team details."
+    }
+  ];
+}
+
+function preschoolFaq(matches) {
+  const byId = {};
+  matches.forEach((m) => { byId[m.id] = m; });
+  const text = (m) => [m.name, m.ageDisplay, m.seasonDisplay, m.location, m.description].join(" ");
+  function expect(id, re) {
+    const m = byId[id];
+    if (!m || !re.test(text(m))) throw new Error("Preschool FAQ: listing " + id + " no longer matches " + re);
+    return m;
+  }
+  const n = matches.length;
+  expect("grainger-county-parks-rec", /Youth basketball ages 4–14/);
+  expect("cbfo-sports", /Ages 4–19/);
+  expect("fountain-city-recreation-commission", /Basketball ages 3–18/);
+  expect("kys-basketball", /Co-ed Pre-K 3-on-3/);
+  expect("dancers-studio", /Ages 3 to adult/);
+  expect("dancers-studio", /ballet/);
+  expect("studio-arts-for-dancers", /Children's program ages 3–7/);
+  expect("studio-arts-for-dancers", /Ballet-centered/);
+  expect("soccer-shots-knoxville", /Ages 18 months–8 years/);
+  expect("soccer-shots-knoxville", /toddlers/);
+  expect("one-knox-monsters-pre-club", /Monsters 2–8/);
+  expect("one-knox-sevier", /Monsters ages 2–5/);
+  expect("heidis-gymnastics", /18 months–12 years/);
+  expect("kys-baseball-softball", /Ages 3–12 \(Tee Ball to 12U\)/);
+  return [
+    {
+      q: "What sports can kids ages 3–5 play in Knoxville?",
+      a: "This page lists " + n + " programs that include ages 3–5, including soccer, tee ball, basketball, gymnastics, dance, swim lessons and martial arts. Each listing shows the program's age range, season and a link to its own website."
+    },
+    {
+      q: "Is there basketball for 4-year-olds near Knoxville?",
+      a: "Yes. Grainger County Parks & Recreation lists youth basketball ages 4–14, CBFO lists ages 4–19, and Fountain City Recreation Commission lists basketball ages 3–18. Knox Youth Sports basketball offers a co-ed Pre-K 3-on-3 league. Confirm the current division and season with the program."
+    },
+    {
+      q: "Where can a 3-year-old take ballet in Knoxville?",
+      a: "Dancers Studio offers ballet, modern, jazz, tap, pointe and creative movement for ages 3 to adult, including preschoolers. Studio Arts for Dancers is a ballet-centered school with a children's program for ages 3–7. Other dance studios on this page list preschool classes; check each studio for the class that fits a 3-year-old."
+    },
+    {
+      q: "Is there toddler soccer in Knoxville?",
+      a: "Yes. Soccer Shots Knoxville offers character-building soccer classes for ages 18 months to 8 years, including toddlers and preschoolers. One Knox SC Monsters is recreational intro-to-soccer for ages 2–8, and One Knox Sevier lists Monsters classes for ages 2–5."
+    },
+    {
+      q: "Are there gymnastics or tee ball programs for preschoolers?",
+      a: "Yes. Heidi's Gymnastics lists classes from 18 months to 12 years, from toddler parent-and-child through elementary. Knox Youth Sports baseball and softball lists ages 3–12, from tee ball to 12U."
+    },
+    {
+      q: "How do I find spring sign-ups for a preschooler?",
+      a: "Use the age filter on the full directory, check each program's website, and see our Signing up now page and Spring 2027 registration deadlines guide for dates we have verified on official program sites."
+    }
+  ];
+}
 
 // ---------- Program icons, official badge and claim links ----------
 // Icon audit record: data/icons.js (status "icon" = self-hosted /img/icons/<id>.png, else initials badge).
@@ -1729,18 +1902,94 @@ function milesBetween(a, b) {
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * toR) * Math.cos(b[0] * toR) * Math.sin(dLng / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 }
+const REG_STATUS = require(path.join(ROOT, "signups.js"));
 function programTitle(item) {
   const act = TITLE_ACT[(item.activities || [])[0]] || "Activities";
   const word = act.split(/[ &]/)[0].toLowerCase();
-  // "Ball Camp Baseball & Softball for Kids in ..." rather than repeating the sport.
-  const tail = (item.name.toLowerCase().indexOf(word) !== -1 ? "" : " \u2013 " + act) + " for Kids in " + programTown(item) + ", TN";
+  const town = programTown(item);
   let name = item.name;
+  const sportBit = (item.name.toLowerCase().indexOf(word) !== -1 ? "" : " \u2013 " + act);
   // Long names: drop parentheticals in the title only (the page keeps the full name).
-  if ((name + tail).length > 70) name = name.replace(/\s*\([^)]*\)/g, "").trim() || item.name;
+  const probe = name + sportBit + " for Kids in " + town + ", TN";
+  if (probe.length > 70) name = name.replace(/\s*\([^)]*\)/g, "").trim() || item.name;
+  // Don't repeat a town that is already in the program name, e.g. "Creative Edge Dance Studio – Oak Ridge".
+  const nameHasTown = name.toLowerCase().indexOf(town.toLowerCase()) !== -1;
+  const place = nameHasTown ? ", TN" : " in " + town + ", TN";
+  const tail = (name.toLowerCase().indexOf(word) !== -1 ? "" : " \u2013 " + act) + " for Kids" + place;
   return name + tail;
 }
-function programDescription(item) {
-  return clip(item.name + " in " + programTown(item) + ", TN: " + item.ageDisplay + ", " + item.seasonDisplay + ". " + item.description, 158);
+function cleanText(value) {
+  return String(value == null ? "" : value).replace(/\s+/g, " ").trim();
+}
+function fmtRegDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  if (!m) return "";
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return months[+m[2] - 1] + " " + (+m[3]) + ", " + m[1];
+}
+function splitOutsideParens(text, sep) {
+  const s = cleanText(text);
+  let depth = 0;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === "(") depth++;
+    else if (ch === ")") depth = Math.max(0, depth - 1);
+    else if (ch === sep && depth === 0 && i > 8) return s.slice(0, i).trim();
+  }
+  return s;
+}
+function dropParens(text) {
+  return cleanText(String(text || "").replace(/\s*\([^)]*\)/g, ""));
+}
+function registrationPhrase(reg, now) {
+  if (!reg) return "";
+  const s = REG_STATUS.status(reg, now || new Date());
+  const season = cleanText(reg.season);
+  if (!season) return "";
+  if (s.state === "open") {
+    if (reg.closes) return season + " registration open through " + fmtRegDate(reg.closes);
+    return season + " registration open";
+  }
+  if (s.state === "soon" || s.state === "upcoming") {
+    if (reg.opens && reg.closes) return season + " registration opens " + fmtRegDate(reg.opens) + ", closes " + fmtRegDate(reg.closes);
+    if (reg.opens) return season + " registration opens " + fmtRegDate(reg.opens);
+  }
+  return "";
+}
+function endSentence(text) {
+  const s = cleanText(text);
+  if (!s) return "";
+  return /[.!?]$/.test(s) ? s : s + ".";
+}
+function programDescription(item, reg) {
+  const town = programTown(item);
+  const name = cleanText(item.name);
+  const placeFor = (n) => (n.toLowerCase().indexOf(town.toLowerCase()) !== -1 ? n + ", TN" : n + " in " + town + ", TN");
+  const ages = cleanText(item.ageDisplay);
+  const regText = registrationPhrase(reg);
+  const season = cleanText(item.seasonDisplay);
+  const status = regText || season;
+  const shortAges = dropParens(splitOutsideParens(ages, ";"));
+  const shortSeason = splitOutsideParens(season, ";");
+  const shortName = dropParens(name) || name;
+  const candidates = [];
+  const add = (lead, age, st) => {
+    const bits = [endSentence(lead)];
+    if (age) bits.push(endSentence(age));
+    if (st) bits.push(endSentence(st));
+    candidates.push(bits.join(" ").replace(/\s+/g, " ").trim());
+  };
+  add(placeFor(name), ages, status);
+  add(placeFor(name), shortAges, status);
+  add(placeFor(shortName), shortAges, status);
+  add(placeFor(name), shortAges, regText || shortSeason);
+  add(placeFor(shortName), shortAges, regText || shortSeason);
+  add(placeFor(name), ages, regText || shortSeason);
+  add(placeFor(shortName), "", status);
+  add(placeFor(name), shortAges, "");
+  const fit = candidates.find((c) => c.length <= 155 && !/undefined|null/.test(c));
+  if (fit) return fit;
+  return candidates.slice().sort((a, b) => a.length - b.length)[0];
 }
 function nearbyPrograms(item, listings, geo, sportPage) {
   const mine = geo[item.id];
@@ -1786,7 +2035,7 @@ function buildProgramPage(item, ctx) {
   const sport = primaryActivityPage(item);
   const town = programTown(item);
   const title = programTitle(item);
-  const description = programDescription(item);
+  const description = programDescription(item, ctx.regs[item.id]);
   const crumbs = [{ name: "Home", path: "/" }, { name: sport.name, path: "/" + sport.slug + "/" }, { name: item.name, path: "/programs/" + item.id + "/" }];
   const g = ctx.geo[item.id];
   const reg = ctx.regs[item.id];
