@@ -24,7 +24,7 @@
  * "Signing up now" section and on /sign-ups/. Bump it on every weekly refresh,
  * even if nothing changed.
  */
-window.KNOX_REGISTRATIONS_UPDATED = "2026-12-21";
+window.KNOX_REGISTRATIONS_UPDATED = "2026-12-28";
 
 window.KNOX_REGISTRATIONS = {
   "apex-hockey-knoxville": {
@@ -36,7 +36,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://apexhockey.com/usa/knoxville/",
     "source": "https://apexhockey.com/usa/knoxville/",
     "note": "Spring Weekend Hockey Skills Clinic at Cool Sports starts Apr 17, 2027: Power Skating & Edge Work Clinic (ages 8–17) and High Performance Power Skating & Skills Clinic (ages 10+), listed under Open Registrations.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "girls-on-the-run-greater-knoxville": {
     "status": "upcoming",
@@ -47,7 +47,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://www.gotrknoxville.org/3rd-5th-grade-program-details",
     "source": "https://www.gotrknoxville.org/3rd-5th-grade-program-details",
     "note": "Spring 2027 season for girls in grades 3-8 ends with a 5K on Sat, May 8 at Victor Ashe Park. Max fee $150.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "dance-elite-morristown": {
     "status": "upcoming",
@@ -58,7 +58,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://www.danceelitemorristown.com/",
     "source": "https://www.danceelitemorristown.com/",
     "note": "Summer classes June 14 - July 23; the 2027-28 season begins Aug 2. Combo classes ages 4-5.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "ayso-region-128": {
     "status": "open",
@@ -68,7 +68,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://ayso128.org/Registration/Spring2027",
     "source": "https://www.ayso128.org/Default.aspx?tabid=976933",
     "note": "Season Mar 1 – May 16, 2027. Ages 3-18, from $90.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "blount-parks-rec-youth-programs": {
     "status": "open",
@@ -79,7 +79,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://www.parksrec.com/recreation-program/youth-programs",
     "source": "https://www.parksrec.com/recreation-program/youth-programs",
     "note": "Winter/spring 2027 youth classes (e.g., Wednesday sessions Jan 27 – Mar 3, 2027) are listed with online registration; pre-registration required.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "blount-parks-rec-youth-soccer": {
     "status": "upcoming",
@@ -89,7 +89,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://www.parksrec.com/sports/youth-soccer",
     "source": "https://www.parksrec.com/sports/youth-soccer",
     "note": "First come, first served until full. Season tentatively begins Apr 3, 2027.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "blount-united-soccer-club": {
     "status": "open",
@@ -99,17 +99,17 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://www.blountunited.com/academy",
     "source": "https://www.blountunited.com/academy",
     "note": "Rush Soccer Academy for 5U-8U, $99 for the season. Season Mar 16 – May 21, 2027.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "concord-sailing-center-sail-camp": {
     "status": "upcoming",
     "season": "Summer 2027",
-    "opens": "2027-02-01",
+    "opens": "2027-03-01",
     "closes": null,
     "url": "https://concordyachtclub.org/education/",
     "source": "https://concordyachtclub.org/education/",
-    "note": "Registration form accepted after Feb 1; first come, first served. 2027 sessions June 7 – July 2, $400 per session, ages 8-16.",
-    "verified": "2026-12-21"
+    "note": "Registration is closed and opens March 1; first come, first served. 2027 sessions June 7 – July 2, $400 per session, ages 8-16.",
+    "verified": "2026-12-28"
   },
   "emerald-youth-soccer": {
     "status": "upcoming",
@@ -119,7 +119,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://www.emeraldyouth.org/soccer",
     "source": "https://www.emeraldyouth.org/soccer",
     "note": "Spring 2027 Academy Soccer and Middle School Boys Soccer registration opens Jan 5, 2027; close date TBD.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "farragut-youth-lacrosse": {
     "status": "open",
@@ -129,7 +129,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://farragutyouthlacrosse.com/registration",
     "source": "https://farragutyouthlacrosse.com/",
     "note": "Open now. Middle school JV/Varsity registration closes Jan 8, 2027; skill-building closes Feb 26, 2027.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "girlpower-flag-knoxville": {
     "status": "open",
@@ -139,7 +139,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://girlpowerflag.com/girlpower-knoxville/",
     "source": "https://girlpowerflag.com/girlpower-knoxville/",
     "note": "Girls grades K–8. Season starts Mar 21, 2027. $199 per player.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "gsmit-tremont-youth-camps": {
     "status": "open",
@@ -149,7 +149,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://gsmit.org/summer-youth/",
     "source": "https://gsmit.org/summer-youth/",
     "note": "2027 summer camp sessions (June 14 – July 26, 2027) are posted and taking registrations; some sessions are already full. Early-bird discount if you register by Dec 31, 2026.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "farragut-baseball-inc": {
     "status": "upcoming",
@@ -159,7 +159,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://www.farragutbaseballinc.org/",
     "source": "https://www.farragutbaseballinc.org/",
     "note": "League site says Spring 2027 registration opens Jan 4, 2027 at 9:00 am; close date not posted.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "orya-baseball-softball": {
     "status": "upcoming",
@@ -169,27 +169,17 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://www.orya.org/page/show/7261708-baseball",
     "source": "https://www.orya.org/page/show/7261708-baseball",
     "note": "Oak Ridge Youth Association baseball. Tentative dates: registration Jan 1 – Feb 25, 2027; evaluations Feb 27; first practices Mar 8.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "ijams-camps": {
     "status": "open",
-    "season": "Winter Break & Spring Break 2027 camps",
+    "season": "Spring Break 2027 camps",
     "opens": null,
     "closes": null,
     "url": "https://www.ijams.org/camps",
     "source": "https://www.ijams.org/camps",
-    "note": "Winter Break Camp Mon-Tue Dec 21-22, 2026, ages 6-12, $160 (9am-3pm); Ijams' online registration lists it among programs with open registration. Spring Break Camp 2027 registration is also open.",
-    "verified": "2026-12-21"
-  },
-  "kaha-little-preds-learn-to-play": {
-    "status": "open",
-    "season": "Winter 2027",
-    "opens": null,
-    "closes": "2026-12-27",
-    "url": "https://www.wildhockeytn.com/program/little-preds-ltp-hockey/19102",
-    "source": "https://www.wildhockeytn.com/program/little-preds-ltp-hockey/19102",
-    "note": "Winter session Sundays Jan 10 – Mar 7, 2027 at Cool Sports. $305 + processing fee.",
-    "verified": "2026-12-21"
+    "note": "Spring Break Camp 2027 registration is open, ages 6-12, $350. Camp dates are listed as coming soon.",
+    "verified": "2026-12-28"
   },
   "knoxville-childrens-theatre": {
     "status": "open",
@@ -199,7 +189,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://academy.knoxvillechildrenstheatre.com/winter-term/",
     "source": "https://academy.knoxvillechildrenstheatre.com/winter-term/",
     "note": "KCT Academy Winter Term 2027 registration is open (ages 4-7, 8-10, 11+); full classes are removed from the list.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "maryville-little-league": {
     "status": "open",
@@ -209,7 +199,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://www.maryvillelittleleague.com/Default.aspx?tabid=2767895",
     "source": "https://www.maryvillelittleleague.com/Default.aspx?tabid=2769363",
     "note": "Skill evaluations Feb 13 & 20; season Mar 23 – May 30, 2027.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "morristown-little-league": {
     "status": "upcoming",
@@ -219,7 +209,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://www.mymorristown.com/departments/parks_and_recreation/baseball_-_little_league.php",
     "source": "https://www.mymorristown.com/departments/parks_and_recreation/baseball_-_little_league.php",
     "note": "City says individual registration begins the last Monday in January (Jan 25, 2027); deadlines and tryouts TBD. Practices begin in March.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "muse-knoxville-camps": {
     "status": "open",
@@ -229,8 +219,8 @@ window.KNOX_REGISTRATIONS = {
     "hideAfter": "2027-01-18",
     "url": "https://themuseknoxville.org/camp-muse/",
     "source": "https://themuseknoxville.org/camp-muse/",
-    "note": "MLK Day Camp Mon Jan 18 and Presidents' Day Camp Mon Feb 15, ages 4-8. The Winter Break Day Camp (Dec 21-23 & 28-30) shows as sold out on Muse's registration page.",
-    "verified": "2026-12-21"
+    "note": "MLK Day Camp Mon Jan 18 and Presidents' Day Camp Mon Feb 15, ages 4-8. The Winter Break Day Camp (Dec 21-23 & 28-30) says only a few spots left.",
+    "verified": "2026-12-28"
   },
   "sevier-4h-smoky-mountain-archers": {
     "status": "open",
@@ -240,7 +230,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://sevier.tennessee.edu/sevier-county-4-h-enrichment-club/smoky-mountain-archers/",
     "source": "https://sevier.tennessee.edu/sevier-county-4-h-enrichment-club/smoky-mountain-archers/",
     "note": "Grades 4-12, $150. Parent meeting Jan 11; first practice Jan 25. Registration and payment due Jan 22, 2027.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "sevierville-parks-rec-youth": {
     "status": "open",
@@ -250,7 +240,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://sevierville.recdesk.com/Community/Home",
     "source": "https://www.seviervilletn.org/CivicAlerts.aspx",
     "note": "Youth basketball clinic, ages 9-12, four Wednesday sessions Jan 6 – 27. $40; limited to 12 players, first come first served.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "smoky-mountain-youth-baseball": {
     "status": "upcoming",
@@ -260,28 +250,7 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://sevierville.recdesk.com/Community/Home",
     "source": "https://www.seviervilletn.org/CivicAlerts.aspx",
     "note": "Ages 3-12, $35/child. Evaluations Feb 20, 2027; first games Apr 5, 2027. Also in person at Sevierville or Pigeon Forge community centers.",
-    "verified": "2026-12-21"
-  },
-  "soccer-shots-knoxville": {
-    "status": "open",
-    "season": "Winter 2027",
-    "opens": null,
-    "closes": null,
-    "url": "https://www.soccershots.com/knoxville/",
-    "source": "https://www.soccershots.com/knoxville/",
-    "note": "Winter season and camp open for enrollment, ages 18 months to 8 years, at locations across the Knoxville area.",
-    "verified": "2026-12-14"
-  },
-  "zoo-knoxville-camps": {
-    "status": "open",
-    "season": "Winter Break Day Camps 2026",
-    "opens": null,
-    "closes": "2026-12-20",
-    "hideAfter": "2026-12-31",
-    "url": "https://secure.zooknoxville.org/events?view=list&k=camp",
-    "source": "https://www.zooknoxville.org/education/zoo-camp/",
-    "note": "Single-day Winter Break Zoo Camps Mon-Thu Dec 28-31, 2026, ages 6-10, 9am-3pm; $75/day non-members, $71/day members. Registration closes Sun Dec 20 unless a day is already full.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   },
   "ymca-swim-lessons-teams": {
     "status": "open",
@@ -291,6 +260,6 @@ window.KNOX_REGISTRATIONS = {
     "url": "https://www.ymcaetn.org/programs/swim/lessons",
     "source": "https://www.ymcaetn.org/programs/swim/lessons",
     "note": "Monthly sessions: registration opens the 15th of the prior month for Y members, the 18th for non-members.",
-    "verified": "2026-12-21"
+    "verified": "2026-12-28"
   }
 };
