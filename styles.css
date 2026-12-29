@@ -836,3 +836,65 @@ body{font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 @media (min-width:1000px){
   #signups .signup-card{min-width:255px}
 }
+
+/* === Overnight Redesign Round 4 === */
+/* 1. Homepage desktop above-the-fold: override body .hero:not(.hero-page) specificity so H1 & lead fit on 1 line and first directory cards peek at 1280x900 */
+@media (min-width:1000px){
+  body .hero:not(.hero-page){padding:.65rem 0 1.35rem}
+  body .hero:not(.hero-page) h1{max-width:none;font-size:clamp(1.75rem,2.2vw,2.15rem);margin-bottom:.18rem}
+  body .hero:not(.hero-page) .lead{max-width:none;font-size:.94rem;margin:0}
+  body .hero:not(.hero-page) .eyebrow{margin-bottom:.15rem}
+  body .hero:not(.hero-page) .hero-trust{margin:.35rem 0 0;padding:.16rem .6rem;font-size:.78rem}
+  .filters{margin:-.95rem 0 .45rem;padding:.55rem .8rem}
+  .filters input[type="search"]{min-height:42px;padding:.45rem .75rem .45rem 2.3rem}
+  .filters select{min-height:40px;padding:.35rem .65rem}
+  .sport-chips{padding:.32rem 0 .12rem;margin:0 0 .18rem}
+  .filter-toolbar{margin-top:.38rem;padding-top:.35rem}
+  .season-bar{margin:0 0 .45rem}
+  #signups{padding:.5rem .75rem .55rem;margin:0 0 .65rem}
+  #signups .signups-head{margin-bottom:.15rem}
+  #signups .signup-card{padding:.48rem .65rem;gap:.16rem}
+  #signups .signup-name{font-size:.9rem;-webkit-line-clamp:1}
+  #signups .signup-meta{display:none}
+  #signups .signup-register{min-height:38px;padding:.28rem .78rem;font-size:.84rem}
+}
+
+/* 2. Tighter .hub-bar on mobile so first listing sits even higher */
+@media (max-width:600px){
+  .hub-bar{padding:.55rem .7rem;gap:.45rem}
+  .hub-pills{gap:.32rem}
+  .hub-pill{padding:.3rem .68rem;font-size:.84rem}
+}
+
+/* 3. Program detail pages: sticky mobile bottom CTA bar + clean email wrapping + desktop button proportion */
+.program-sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:46;display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem calc(.6rem + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(15,23,42,.12)}
+.program-sticky-btn{flex:1 1 auto;min-height:44px;text-align:center;justify-content:center;font-weight:700}
+.program-sticky-cta .fav-btn{flex:0 0 auto;min-height:44px;padding:.4rem .75rem;border:1px solid var(--line);border-radius:10px;background:#fffaf6}
+@media (max-width:819px){
+  body.has-program-sticky{padding-bottom:4.75rem}
+}
+@media (min-width:820px){
+  .program-sticky-cta{display:none!important}
+  .program-reg-actions .reg-btn{flex:0 1 auto;min-width:12rem;max-width:18rem}
+  .program-main{padding:1.25rem 1.4rem 1.4rem}
+}
+.details dd{overflow-wrap:break-word;word-break:normal}
+.details dd a[href^="tel:"]{white-space:nowrap}
+
+/* 4. For Coaches & Programs page: 3-step strip + aligned card CTA buttons */
+.offer-steps{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:.65rem}
+@media (min-width:760px){
+  .offer-steps{grid-template-columns:repeat(3,1fr);gap:.8rem}
+}
+.offer-steps li{display:flex;align-items:flex-start;gap:.65rem;padding:.75rem .85rem;background:#fffaf5;border:1px solid var(--line);border-radius:12px}
+.offer-step-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:var(--orange);color:#fff;font-size:.86rem;font-weight:800;line-height:1;margin-top:.1rem}
+.offer-steps strong{display:block;font-size:.95rem;color:var(--ink);margin-bottom:.15rem}
+.offer-steps span{display:block;font-size:.86rem;color:var(--muted);line-height:1.4}
+.offer-card{display:flex;flex-direction:column}
+.offer-card-cta{margin:auto 0 0;padding-top:.65rem}
+.offer-card-cta .btn{min-height:44px}
+.offer-price strong{display:inline-block;padding:.12rem .5rem;border-radius:6px;background:#fff4ec;color:var(--orange-dark)}
+
+/* 5. Sign-ups page compact spacing */
+.signups-hub-bar{margin:.25rem 0 1rem}
+.signups-page-group h2{margin:.25rem 0 .65rem;font-size:1.25rem}

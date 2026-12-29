@@ -221,6 +221,22 @@
       box.textContent = "";
       box.appendChild(regBlock(box.getAttribute("data-id"), box.getAttribute("data-name") || "", box.getAttribute("data-site") || ""));
     });
+    var sticky = document.querySelector("[data-program-sticky]");
+    if (sticky && REG()) {
+      var sid = sticky.getAttribute("data-id");
+      var sname = sticky.getAttribute("data-name") || "";
+      var ssite = sticky.getAttribute("data-site") || "";
+      var sinfo = regInfo(sid, ssite);
+      var sbtn = sticky.querySelector("[data-sticky-action]");
+      if (sbtn && sinfo.href) {
+        sbtn.href = sinfo.href;
+        sbtn.textContent = sinfo.text;
+        sbtn.setAttribute("aria-label", sinfo.text + (sname ? ": " + sname : "") + " (opens in a new tab)");
+      }
+      document.body.classList.add("has-program-sticky");
+    } else if (sticky) {
+      document.body.classList.add("has-program-sticky");
+    }
     var mapEl = document.getElementById("program-map");
     if (mapEl && window.L) {
       var lat = parseFloat(mapEl.getAttribute("data-lat")), lng = parseFloat(mapEl.getAttribute("data-lng"));
