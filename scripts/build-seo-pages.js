@@ -1709,8 +1709,6 @@ function coachSectionHtml(activityPage, areaPage, matches) {
   const featured = (matches || []).find((p) => p && p.featured === true && activityPage.match(p) && (!areaPage || areaPage.match(p)));
   // Scouts and clubs pages are not a single sport, so use a neutral heading there.
   const heading = (sport === "Scouts" || sport === "Other" ? "Private coaches & instructors in " : "Private " + word + " coaches in ") + town;
-  const sportName = sport === "Other" ? activityPage.name : sport;
-  const where = sportName + " in " + (areaPage ? town : "the Knoxville area");
   const dot = " \u00b7 ";
 
   let featuredHtml;
@@ -1731,11 +1729,10 @@ function coachSectionHtml(activityPage, areaPage, matches) {
     featuredHtml = [
       '      <article class="coach-tile coach-tile-featured coach-tile-open">',
       '        <div class="coach-tile-body">',
-      '          <p class="coach-tile-tag">Featured spot &middot; 3 mo free</p>',
       "          <h3>Featured program spot open</h3>",
-      '          <p class="coach-tile-text">Free for 3 months, then $40/mo &middot; <span class="coach-tile-nowrap">No contract</span></p>',
+      '          <p class="coach-tile-text">Free 3 months, then $40/mo &middot; <span class="coach-tile-nowrap">No contract</span></p>',
       "        </div>",
-      '        <a class="btn btn-outline coach-tile-btn" href="' + OFFER_PATH + '#featured">Claim featured spot</a>',
+      '        <a class="btn btn-outline coach-tile-btn" href="' + OFFER_PATH + '#featured">Claim spot<span class="visually-hidden">: featured program listing, free for 3 months</span></a>',
       "      </article>"
     ].join("\n");
   }
@@ -1768,12 +1765,10 @@ function coachSectionHtml(activityPage, areaPage, matches) {
       out.push(
         '          <article class="coach-tile coach-tile-coach coach-tile-open">',
         '            <div class="coach-tile-body">',
-        '              <p class="coach-tile-tag">Coach spot</p>',
         "              <h3>Coach spot open</h3>",
-        '              <p class="coach-tile-text">' + esc(where) + "</p>",
         '              <p class="coach-tile-meta">Free 3 months, <span class="coach-tile-nowrap">then $25/mo</span></p>',
         "            </div>",
-        '            <a class="btn btn-outline coach-tile-btn" href="' + OFFER_PATH + '">Get listed free<span class="visually-hidden"> as a ' + esc(word) + " coach</span></a>"
+        '            <a class="btn btn-outline coach-tile-btn" href="' + OFFER_PATH + '">Get listed<span class="visually-hidden"> free as a ' + esc(word) + " coach for 3 months</span></a>"
       );
     }
     out.push("          </article>", "        </li>");

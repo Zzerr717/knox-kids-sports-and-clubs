@@ -549,18 +549,15 @@
       f.appendChild(fb);
       f.appendChild(offerLink("btn btn-outline coach-tile-btn", programPath(featured), "View program", ": " + featured.name));
     } else {
-      fb.appendChild(el("p", "coach-tile-tag", "Featured spot \u00b7 3 mo free"));
       fb.appendChild(el("h3", null, "Featured program spot open"));
-      var ft = el("p", "coach-tile-text", "Free for 3 months, then $40/mo \u00b7 ");
+      var ft = el("p", "coach-tile-text", "Free 3 months, then $40/mo \u00b7 ");
       ft.appendChild(el("span", "coach-tile-nowrap", "No contract"));
       fb.appendChild(ft);
       f.appendChild(fb);
-      f.appendChild(offerLink("btn btn-outline coach-tile-btn", OFFER_PATH + "#featured", "Claim featured spot"));
+      f.appendChild(offerLink("btn btn-outline coach-tile-btn", OFFER_PATH + "#featured", "Claim spot", ": featured program listing, free for 3 months"));
     }
     section.appendChild(f);
 
-    var sportName = sport === "Other" ? "Clubs & Activities" : sport;
-    var where = sportName + " in " + (area ? town : "the Knoxville area");
     var ul = el("ul", "coach-tiles");
     [0, 1].forEach(function (idx) {
       var li = el("li", "coach-tiles-item");
@@ -591,12 +588,11 @@
         }
       } else {
         body.appendChild(el("h3", null, "Coach spot open"));
-        body.appendChild(el("p", "coach-tile-text", where));
         var mt = el("p", "coach-tile-meta", "Free 3 months, ");
         mt.appendChild(el("span", "coach-tile-nowrap", "then $25/mo"));
         body.appendChild(mt);
         art.appendChild(body);
-        art.appendChild(offerLink("btn btn-outline coach-tile-btn", OFFER_PATH, "Get listed free", " as a " + word + " coach"));
+        art.appendChild(offerLink("btn btn-outline coach-tile-btn", OFFER_PATH, "Get listed", " free as a " + word + " coach for 3 months"));
       }
       li.appendChild(art);
       ul.appendChild(li);
@@ -669,9 +665,35 @@
     });
   }
 
+  // Round 6: while any filter or search is active, the seasonal pills and the "Signing up now" strip
+  // move below the results so the filtered results sit directly under the filter panel.
+  // With no filters they stay in their original spot between the filters and the results.
+  var seasonBarEl = document.querySelector("main .season-bar");
+  var signupsStripEl = document.getElementById("signups");
+  var resultsEl = document.getElementById("results");
+  var listNoteEl = document.getElementById("list-note");
+  function homeIsFiltered() {
+    return !!(state.q || state.age || state.activity || state.season || state.area || state.mine || state.shared);
+  }
+  function placeHomeExtras() {
+    if (!seasonBarEl || !signupsStripEl || !resultsEl || !seasonBarEl.parentNode) return;
+    var filtered = homeIsFiltered();
+    if (filtered) {
+      if (signupsStripEl.previousElementSibling === resultsEl) return;
+      resultsEl.parentNode.insertBefore(seasonBarEl, resultsEl.nextSibling);
+      seasonBarEl.parentNode.insertBefore(signupsStripEl, seasonBarEl.nextSibling);
+    } else {
+      if (!listNoteEl || signupsStripEl.nextElementSibling === listNoteEl) return;
+      listNoteEl.parentNode.insertBefore(seasonBarEl, listNoteEl);
+      listNoteEl.parentNode.insertBefore(signupsStripEl, listNoteEl);
+    }
+    document.body.classList.toggle("home-filtered", filtered);
+  }
+
   function render() {
     syncSportChips();
     syncWinterGuide();
+    placeHomeExtras();
     var results = listings.filter(matches);
     lastGeo = null;
     if (state.sort === "distance" && pos && window.KNOX_GEO) {

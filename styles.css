@@ -898,3 +898,57 @@ body{font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 /* 5. Sign-ups page compact spacing */
 .signups-hub-bar{margin:.25rem 0 1rem}
 .signups-page-group h2{margin:.25rem 0 .65rem;font-size:1.25rem}
+/* === Overnight Redesign Round 6 === */
+/* 1. Program hero: restore the wrap's side padding that the shorthand above removed (icon was flush with the screen edge) */
+.program-hero{padding-left:1rem;padding-right:1rem}
+
+/* 2. Program pages: sticky bottom bar hidden until the in-page primary button scrolls out of view */
+.program-sticky-cta{display:none}
+.program-sticky-cta.is-visible{display:flex}
+@media (max-width:819px){
+  body.has-program-sticky{padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
+}
+@media (min-width:820px){
+  .program-sticky-cta.is-visible{display:none!important}
+}
+
+/* 3. Program pages: affiliate links in "What your player needs" use the soft outline style of the inline gear tile */
+.player-needs .needs-link.is-featured{background:#fff;border:1px solid #c9ad9b;color:var(--orange-dark)}
+.player-needs .needs-link.is-featured .needs-item{color:var(--orange-dark)}
+.player-needs .needs-link.is-featured .needs-store{color:var(--muted)}
+.player-needs .needs-link.is-featured:hover{background:var(--soft);border-color:var(--orange-dark)}
+.player-needs .needs-link.is-featured:hover .needs-store{color:var(--orange-dark)}
+
+/* 4. Compact empty Featured / Coach spots (filled tiles keep their current look) */
+.coach-offer .coach-tile-open{gap:.45rem;padding:.55rem .65rem}
+.coach-offer .coach-tile-open .coach-tile-body{gap:.1rem}
+.coach-offer .coach-tile-open h3{font-size:.95rem;line-height:1.25}
+.coach-offer .coach-tile-featured.coach-tile-open h3{font-size:.95rem}
+.coach-offer .coach-tile-coach.coach-tile-open .coach-tile-meta .coach-tile-nowrap{white-space:normal}
+.coach-offer .coach-tile-open .coach-tile-text,.coach-offer .coach-tile-open .coach-tile-meta{font-size:.84rem;line-height:1.3}
+.coach-offer .coach-tile-featured.coach-tile-open{flex-direction:row;align-items:center;justify-content:space-between;gap:.6rem}
+.coach-offer .coach-tile-featured.coach-tile-open .coach-tile-body{flex:1 1 auto}
+.coach-offer .coach-tile-featured.coach-tile-open .coach-tile-btn{width:auto;flex:0 0 auto;margin-top:0;padding:.4rem .7rem}
+@media (max-width:400px){.coach-offer .coach-tile-featured.coach-tile-open .coach-tile-text .coach-tile-nowrap{white-space:normal}}
+@media (max-width:350px){.coach-offer .coach-tile-featured.coach-tile-open{flex-wrap:wrap}}
+.coach-offer .coach-tile-coach.coach-tile-open .coach-tile-btn{padding:.35rem .3rem;font-size:.86rem}
+.coach-tiles:has(> .coach-tiles-item > .coach-tile-open){margin-top:.5rem;gap:.5rem}
+.coach-offer:has(.coach-tile-open) h2{margin-bottom:.5rem}
+.coach-offer .coach-offer-note{margin-top:.45rem;font-size:.8rem}
+@media (max-width:819px){
+  .coach-offer:has(.coach-tile-open){padding:.65rem .55rem}
+}
+@media (min-width:820px){
+  .coach-offer .coach-tile-coach.coach-tile-open{flex-direction:row;align-items:center;justify-content:space-between;gap:.75rem}
+  .coach-offer .coach-tile-coach.coach-tile-open .coach-tile-btn{margin-top:0}
+}
+
+/* 5. Homepage: seasonal pills + "Signing up now" strip moved below the results while filters are active */
+body.home-filtered #results + .season-bar{margin-top:1.25rem}
+@media (max-width:819px){
+  .coach-offer .coach-tile-featured.coach-tile-open{padding-left:.45rem;padding-right:.45rem;gap:.45rem}
+  .coach-offer .coach-tile-featured.coach-tile-open .coach-tile-btn{padding:.4rem .6rem}
+}
+@media (max-width:380px){
+  .coach-offer .coach-tile-featured.coach-tile-open h3{font-size:.9rem}
+}

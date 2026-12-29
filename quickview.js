@@ -215,6 +215,44 @@
   }
 
   // ---------------------------------------------------------------- program pages
+  // Round 6: the sticky bottom bar on phones appears only after the in-page primary button
+  // (Register / Visit official site) has scrolled out of view above the screen, so the same
+  // action is never shown twice. Body padding is added only while the bar is visible.
+  function watchProgramSticky(sticky) {
+    if (!sticky || sticky.getAttribute("data-sticky-watched")) return;
+    sticky.setAttribute("data-sticky-watched", "1");
+    var box = document.querySelector("[data-program-reg]");
+    var primary = box ? (box.querySelector(".reg-btn") || box) : null;
+    function setShown(on) {
+      sticky.classList.toggle("is-visible", on);
+      document.body.classList.toggle("has-program-sticky", on);
+      // inert keeps the hidden bar's link and Save button out of the tab order.
+      if (on) sticky.removeAttribute("inert"); else sticky.setAttribute("inert", "");
+    }
+    setShown(false);
+    if (!primary) return;
+    // An IntersectionObserver only reports changes in intersection, so a fast jump from
+    // "below the screen" to "above the screen" can be missed. The observer is used as a
+    // cheap signal, and a passive scroll/resize check covers jumps; both read the button position.
+    var ticking = false;
+    function check() {
+      ticking = false;
+      setShown(primary.getBoundingClientRect().bottom <= 0);
+    }
+    function schedule() {
+      if (ticking) return;
+      ticking = true;
+      if (window.requestAnimationFrame) window.requestAnimationFrame(check); else setTimeout(check, 50);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(schedule, { threshold: [0, 1] }).observe(primary);
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("pageshow", schedule);
+    check();
+  }
+
   function fillProgramPage() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-program-reg]"), function (box) {
       if (!REG()) return; // keep the static fallback
@@ -233,9 +271,9 @@
         sbtn.textContent = sinfo.text;
         sbtn.setAttribute("aria-label", sinfo.text + (sname ? ": " + sname : "") + " (opens in a new tab)");
       }
-      document.body.classList.add("has-program-sticky");
+      watchProgramSticky(sticky);
     } else if (sticky) {
-      document.body.classList.add("has-program-sticky");
+      watchProgramSticky(sticky);
     }
     var mapEl = document.getElementById("program-map");
     if (mapEl && window.L) {
