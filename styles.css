@@ -982,3 +982,31 @@ body.home-filtered #results + .season-bar{margin-top:1.25rem}
 .fav-btn{position:relative}
 /* Shift the first breadcrumb's extra width inward so it stays on screen. */
 .breadcrumb a::before{left:0;transform:translateY(-50%)}
+
+/* === Overnight Redesign Round 9 === */
+/* Phone hubs: one swipeable row of shortcuts, with the filter first. */
+@media (max-width:600px){
+  .hub-bar{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;margin:0 0 .75rem;background:transparent;border:0;border-radius:0}
+  .hub-pills{box-sizing:border-box;width:calc(100% + 2rem);min-width:0;flex-wrap:nowrap;gap:.5rem;overflow-x:auto;overscroll-behavior-x:contain;margin:0 -1rem;padding:5px 1rem;scroll-padding-inline:1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hub-pills::-webkit-scrollbar{display:none}
+  .hub-pills .hub-pill{flex:0 0 auto;justify-content:center;min-height:44px;min-width:44px;white-space:nowrap;line-height:1.2;background:#fff}
+  .hub-pills .hub-pill:focus-visible{outline-offset:-3px}
+  .breadcrumb:has(+ .hub-bar){padding-top:.35rem;padding-bottom:0}
+  .hero-page:has(.hub-summary){padding-top:.75rem;padding-bottom:1.2rem}
+  .hero-page h1:has(+ .hub-summary){margin-bottom:.35rem}
+}
+
+/* Coaches & programs: prices and the main application button in the opening banner. */
+.offer-hero .lead{max-width:none}
+.offer-hero-cta{position:relative;z-index:1;margin:.85rem 0 0}
+.offer-hero-cta .btn{background:#fff;color:var(--orange-dark);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.offer-hero-cta .btn:hover{background:#fff4ec;color:#7c2d12}
+.offer-hero-cta .btn:focus-visible{outline-color:#fff}
+.offer-grid{margin-top:1rem}
+.offer-grid:has(+ .offer-intro){margin-bottom:1.75rem}
+.offer-email{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+@media (max-width:759px){
+  .offer-steps{gap:0}
+  .offer-steps li{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.65rem 0}
+  .offer-steps li:last-child{border-bottom:0}
+}
