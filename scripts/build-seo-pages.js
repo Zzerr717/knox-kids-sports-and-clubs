@@ -2274,7 +2274,7 @@ function milesBetween(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 const REG_STATUS = require(path.join(ROOT, "signups.js"));
-function programTitle(item) {
+function baseProgramTitle(item) {
   const activity = (item.activities || [])[0];
   const act = TITLE_ACT[activity] || "Activities";
   const word = act.split(/[ &]/)[0].toLowerCase();
@@ -2307,6 +2307,127 @@ function programTitle(item) {
   if (!youth && kidActivities.length <= 70) return kidActivities;
   return base;
 }
+
+// Concise search titles; pages themselves retain each program's full name and location.
+const CONCISE_PROGRAM_TITLES = {
+  "knox-county-parks-partners": "Knox County Parks & Rec – Community Sports Partners, TN",
+  "kaha-youth-hockey": "Knoxville Amateur Hockey Association – Youth Hockey, TN",
+  "apex-hockey-knoxville": "Apex Hockey – Spring Hockey Skills Clinics, Knoxville, TN",
+  "powell-levi-recreation": "Powell Levi Recreation | Kids Baseball & Softball, TN",
+  "premier-athletics-knox-west": "Premier Athletics – Gymnastics & Cheer, West Knoxville, TN",
+  "tn-youth-wrestling-region-1": "Tennessee Youth Wrestling – Region 1 Clubs, Knoxville, TN",
+  "atomic-rowing-juniors": "Oak Ridge Rowing Association – Atomic Juniors, TN",
+  "fairways-and-greens-junior-lessons": "Fairways and Greens Junior Golf Lessons, West Knoxville, TN",
+  "blount-parks-rec-youth-football": "Blount County Parks & Rec – Youth Football, Maryville, TN",
+  "girls-inc-tn-valley-softball": "Girls Inc. Softball League, Oak Ridge, TN",
+  "resolute-martial-arts-oak-ridge": "Resolute Martial Arts – Kids BJJ & Karate, Oak Ridge, TN",
+  "sevier-county-4h": "Sevier County 4-H Youth Development, Sevierville, TN",
+  "twra-hunter-education-knoxville": "TWRA Hunter Education – John Sevier Center, Knoxville, TN",
+  "knox-county-reel-fun-fishing-fest": "Knox County Parks & Rec – Reel Fun Fishing Fest, TN",
+  "clinch-river-tu-kids-fish-free-day": "Clinch River Trout Unlimited – Kids Fish Free Day, Norris",
+  "tn-bass-nation-youth-high-school": "Tennessee BASS Nation – Youth Bass Fishing, East TN",
+  "ijams-nature-preschool-play-club": "Ijams Nature Center – Preschool & Play Club, Knoxville, TN",
+  "gsmit-tremont-youth-camps": "Great Smoky Mountains Institute at Tremont – Youth Camps",
+  "gsmnp-junior-ranger": "Great Smoky Mountains National Park – Junior Rangers, TN",
+  "seven-islands-youth-programs": "Seven Islands State Birding Park – Kids Programs, Kodak, TN",
+  "norris-dam-junior-ranger-camp": "Norris Dam State Park – Junior Ranger Camp, Rocky Top, TN",
+  "big-ridge-junior-ranger-camp": "Big Ridge State Park – Junior Ranger Camp, Powell, TN",
+  "ut-arboretum-bug-camp": "UT Arboretum – Bug Camp for Children, Oak Ridge, TN",
+  "sevier-4h-smoky-mountain-archers": "Sevier County 4-H – Smoky Mountain Archers, TN",
+  "sevier-4h-smoky-mountain-top-guns": "Sevier County 4-H – Smoky Mountain Top Guns, TN",
+  "tn-scholastic-clay-target-program": "Tennessee Scholastic Clay Target Program – Find a Team",
+  "concord-sailing-center-sail-camp": "Concord Sailing Center – Youth Sail Camp, Knoxville, TN",
+  "hamblen-4h-shooting-sports": "Hamblen County 4-H Shooting Sports, Morristown, TN",
+  "panther-creek-state-park-junior-ranger": "Panther Creek State Park – Junior Ranger & Trails, TN",
+  "cocke-4h-angler-target-smart-camps": "Cocke County 4-H – Angler Adventure & Target Smart, TN",
+  "premier-athletics-knox-north": "Premier Athletics Knoxville North | Kids Sports & Dance, TN",
+  "catalyst-sports-knoxville": "Catalyst Sports Knoxville – Adaptive Outdoor Sports, TN",
+  "knoxville-martial-arts-academy-chapman": "Knoxville Martial Arts Academy – Youth BJJ & MMA, TN",
+  "topline-equestrian": "Topline Equestrian – Riding Lessons & Camps, Knoxville, TN",
+  "manhattan-project-nhp-lets-go-fishing": "Manhattan Project – Let's Go Fishing, Oak Ridge, TN",
+  "lepri-bjj-kids": "Lucas Lepri Jiu-Jitsu – Kids Program, Knoxville, TN",
+  "gsmc-scouting-america": "Great Smoky Mountain Council | Scouting America, Knoxville",
+  "national-fitness-center-sharks": "National Fitness Center Sharks | Swimming, West Knoxville",
+  "blount-parks-rec-youth-programs": "Maryville-Alcoa-Blount Parks & Rec – Youth Programs, TN",
+  "knoxville-botanical-garden-story-thyme": "Knoxville Botanical Garden – Story Thyme, TN",
+  "william-blount-shooting-team": "William Blount Shooting Team | Kids Shooting, Maryville, TN",
+  "british-swim-school-maryville": "British Swim School – National Fitness Center, Maryville",
+};
+
+function programTitle(item) {
+  const original = baseProgramTitle(item);
+  if (CONCISE_PROGRAM_TITLES[item.id]) return CONCISE_PROGRAM_TITLES[item.id];
+
+  const town = programTown(item);
+  const activities = [...new Set(item.activities || [])];
+  const activity = activities[0];
+  const shortLabels = {
+    "Other": "Activities", "Parks & Rec": "Parks & Rec", "Outdoors": "Outdoor Programs",
+    "Baseball/Softball": "Baseball & Softball", "Flag Football": "Football", "Hockey": "Hockey & Skating"
+  };
+  const labelFor = (a) => shortLabels[a] || TITLE_ACT[a] || a || "Activities";
+  const oldLabel = labelFor(activity);
+  const cleanName = item.name.replace(/\s*\([^)]*\)/g, "").trim() || item.name;
+  let name = original.indexOf(item.name) === 0 ? item.name : cleanName;
+  let addedActivity = "";
+  let generic = false;
+  const oldPlace = name.toLowerCase().indexOf(town.toLowerCase()) !== -1 ? ", TN" : ", " + town + ", TN";
+  for (const label of [oldLabel, "Kids " + oldLabel, "Kids Activities"]) {
+    if (original === name + " | " + label + oldPlace) {
+      if (label === "Kids Activities") generic = true;
+      else addedActivity = label;
+    }
+  }
+
+  const distinct = activities.filter((a) => a !== "Other");
+  const multi = !!addedActivity && distinct.length > 1;
+  if (original.length <= 60 && !multi && !generic) return original;
+
+  const location = (n) => {
+    const lower = n.toLowerCase();
+    if (lower.indexOf(town.toLowerCase()) !== -1) return ", TN";
+    if (/^(West|North|East) Knoxville$/.test(town) && /\bknoxville\b/i.test(n)) return ", TN";
+    return ", " + town + ", TN";
+  };
+  const abbreviated = cleanName
+    .replace(/Parks & Recreation/g, "Parks & Rec")
+    .replace(/^Boys & Girls Clubs of the Tennessee Valley – /, "Boys & Girls Clubs – ")
+    .replace(/^Cocke County Recreation Department & Cocke County United Youth Football$/, "Cocke County Recreation & Youth Football")
+    .replace(/^GKAISA – /, "");
+  const names = [...new Set([name, cleanName, abbreviated])];
+  const ages = String(item.ageDisplay || "").trim();
+
+  const groups = names.map((n) => {
+    const place = location(n);
+    const base = n + place;
+    if (multi) {
+      const options = [];
+      if (activities.length === 2 && distinct.length === 2) {
+        options.push(n + " | " + distinct.map(labelFor).join(" & ") + place);
+      }
+      if (/^Ages \d+(?:–|-)\d+$/.test(ages)) options.push(base + " | " + ages);
+      options.push(base + " | Ages & Sign-Ups", base);
+      return options;
+    }
+    if (addedActivity) {
+      return [n + " | " + addedActivity + place, n + " | " + oldLabel + place,
+        (n + " | " + addedActivity + place).replace(/, TN$/, ""),
+        (n + " | " + oldLabel + place).replace(/, TN$/, "")];
+    }
+    const options = [];
+    if (/^Ages \d+(?:–|-)\d+$/.test(ages)) options.push(base + " | " + ages);
+    options.push(base + " | Ages & Sign-Ups", base);
+    return options;
+  });
+
+  // Keep the full name and state whenever possible, then try shortened names.
+  for (const options of groups) {
+    const fit = options.find((t) => t.length <= 60);
+    if (fit) return fit;
+  }
+  return original;
+}
+
 function cleanText(value) {
   return String(value == null ? "" : value).replace(/\s+/g, " ").trim();
 }
@@ -2755,7 +2876,7 @@ function buildOfferPage() {
     '      <section class="offer-card" id="coaches" aria-labelledby="offer-coach-heading">',
     '        <p class="offer-kicker">Private Coaches</p>',
     '        <h2 id="offer-coach-heading">Coach Spot</h2>',
-    '        <p class="offer-price"><strong>Free for 3 months</strong>, then $25/month</p>',
+    '        <p class="offer-price"><strong>Free for 3 months</strong><span>then $25/month</span></p>',
     "        <h3>Who it&#39;s for</h3>",
     "        <p>Private coaches and trainers who give lessons in a sport, such as baseball hitting or pitching, soccer skills, golf, swim, tennis or martial arts.</p>",
     "        <h3>What you get</h3>",
@@ -2769,7 +2890,7 @@ function buildOfferPage() {
     '      <section class="offer-card" id="featured" aria-labelledby="offer-featured-heading">',
     '        <p class="offer-kicker">Programs, leagues, gyms and camps</p>',
     '        <h2 id="offer-featured-heading">Featured Program</h2>',
-    '        <p class="offer-price"><strong>Free for 3 months</strong>, then $40/month</p>',
+    '        <p class="offer-price"><strong>Free for 3 months</strong><span>then $40/month</span></p>',
     "        <h3>Who it&#39;s for</h3>",
     '        <p>Leagues, gyms, studios, clubs and camps. Regular listings stay free; see <a href="/add-your-program/">Add your program</a>.</p>',
     "        <h3>What you get</h3>",

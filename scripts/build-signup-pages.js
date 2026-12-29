@@ -378,7 +378,7 @@ function buildSignupsPage(listings, regs, updated) {
       title: "Kids Sports Registration Open Now in Knoxville",
       h1: "Kids Sports Registration Open Now in Knoxville",
       description: "Youth sports, camps and activities in Knoxville, Farragut, Maryville, Oak Ridge, Sevierville and East Tennessee with registration open now or opening soon, plus each sign-up deadline.",
-      lead: "Spring leagues, camps and classes signing up now, with deadlines, in Knoxville and the surrounding East Tennessee towns.",
+      lead: "Registration deadlines for kids' leagues, camps and classes in and around Knoxville.",
       body: body,
       scripts: ["../data/registrations.js", "../signups.js", "../calendar.js"]
     }),
