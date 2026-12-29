@@ -180,18 +180,20 @@
           </div>
         </div>
       </form>
-      <div class="status-row">
-        <p id="count" class="count" role="status" aria-live="polite"></p>
-        <button type="button" id="mine-toggle" class="mine-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg>Saved only<span class="fav-count" data-fav-count hidden></span></button>
-        <button id="clear" class="btn btn-ghost" type="button" hidden>Clear filters</button>
-        <ul id="pills" class="pills" aria-label="Active filters"></ul>
-      </div>
-      <div class="view-bar" id="view-bar">
-        <div class="seg" role="group" aria-label="Show results as">
-          <button type="button" id="view-list" aria-pressed="true">List</button>
-          <button type="button" id="view-map" aria-pressed="false">Map</button>
+      <div class="filter-toolbar">
+        <div class="status-row">
+          <p id="count" class="count" role="status" aria-live="polite"></p>
+          <button type="button" id="mine-toggle" class="mine-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg>Saved only<span class="fav-count" data-fav-count hidden></span></button>
+          <button id="clear" class="btn btn-ghost" type="button" hidden>Clear filters</button>
+          <ul id="pills" class="pills" aria-label="Active filters"></ul>
         </div>
-        <button type="button" id="near-btn" class="near-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span id="near-label">Near me</span></button>
+        <div class="view-bar" id="view-bar">
+          <div class="seg" role="group" aria-label="Show results as">
+            <button type="button" id="view-list" aria-pressed="true">List</button>
+            <button type="button" id="view-map" aria-pressed="false">Map</button>
+          </div>
+          <button type="button" id="near-btn" class="near-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span id="near-label">Near me</span></button>
+        </div>
       </div>
       <div id="near-status" class="near-status" hidden>
         <p id="near-summary" class="near-summary" role="status" aria-live="polite"></p>

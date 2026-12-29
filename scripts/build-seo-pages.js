@@ -1768,6 +1768,7 @@ function coachSectionHtml(activityPage, areaPage, matches) {
       out.push(
         '          <article class="coach-tile coach-tile-coach coach-tile-open">',
         '            <div class="coach-tile-body">',
+        '              <p class="coach-tile-tag">Coach spot</p>',
         "              <h3>Coach spot open</h3>",
         '              <p class="coach-tile-text">' + esc(where) + "</p>",
         '              <p class="coach-tile-meta">Free 3 months, <span class="coach-tile-nowrap">then $25/mo</span></p>',

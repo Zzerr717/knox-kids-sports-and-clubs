@@ -734,3 +734,50 @@ body{font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 /* Inline affiliate gear tile */
 .area-banner.gear-inline{padding:.85rem .95rem;border-radius:14px}
 .area-banner.gear-inline .area-banner-label{background:#f3e8dc;color:#7c3a1d}
+
+/* === Overnight Redesign Round 2 === */
+/* Tighter hero + unified filter toolbar */
+.hero{padding:1rem 0 2.05rem}
+.hero-page{padding:.95rem 0 1.55rem}
+.filters{margin:-1.45rem 0 .75rem;padding:.75rem .85rem}
+.filter-toolbar{display:flex;flex-direction:column;gap:.55rem;margin-top:.65rem;padding-top:.6rem;border-top:1px solid #f0e6dc}
+.filter-toolbar .status-row{margin:0;padding:0;border:0}
+.filter-toolbar .view-bar{margin:0;padding:0;border:0}
+@media (min-width:760px){
+  .filter-toolbar{flex-direction:row;align-items:center;justify-content:space-between;gap:.75rem}
+  .filter-toolbar .status-row{flex:1 1 auto}
+  .filter-toolbar .view-bar{flex:0 0 auto}
+}
+
+/* Single horizontal scrollable row for seasonal pills on mobile (saves ~100px vertical height) */
+.season-bar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:.1rem;margin:0 0 .75rem}
+.season-bar::-webkit-scrollbar{display:none}
+.season-pill{flex:0 0 auto;white-space:nowrap;min-height:38px;padding:.25rem .7rem;font-size:.84rem}
+
+/* Slimmer guide callout on sport hubs */
+.guide-callout{padding:.42rem .75rem;margin:0 0 .75rem;font-size:.88rem}
+
+/* Fix card CTA sizing on desktop + ensure link-quiet has zero button border */
+.card-actions .link{flex:0 0 auto;padding:.45rem 1.05rem}
+.card-reg + .card-actions .link,
+.card-actions .link.link-quiet{flex:0 0 auto;border:0!important;background:transparent!important;color:var(--orange-dark)!important;padding:.3rem .2rem!important;min-height:40px;font-size:.88rem;font-weight:600;text-decoration:underline;text-underline-offset:2px;box-shadow:none}
+.card-reg + .card-actions .link:hover,
+.card-actions .link.link-quiet:hover{color:var(--ink)!important;background:transparent!important}
+
+/* Left-aligned status + compact Register CTA inside .card-reg */
+.card-reg{flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:.5rem .75rem}
+.card-reg .reg-status{flex:1 1 11rem;text-align:left}
+.card-reg .reg-btn{flex:0 0 auto;margin:0;min-height:40px;padding:.4rem .95rem}
+
+/* Crisp coach tiles spacing & consistent pill tags */
+.coach-offer .coach-tile-tag{margin-bottom:.15rem}
+.coach-tile-coach .coach-tile-tag{font-size:.7rem;padding:.12rem .48rem}
+@media (min-width:820px){
+  .coach-offer{padding:1rem 1.1rem}
+  .coach-tile-featured{flex-direction:row;align-items:center;justify-content:space-between;gap:1rem}
+  .coach-tile-featured .coach-tile-btn{flex:0 0 auto;width:auto}
+}
+
+/* Program detail page + Coaches offer page subtle polish */
+.program-hero{padding:1rem 0 1.55rem}
+.offer-card{border-radius:14px;box-shadow:0 2px 10px rgba(124,45,18,.05)}
