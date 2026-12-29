@@ -728,6 +728,96 @@ function ageSpan(matches) {
   return "ages " + present[0].split("-")[0] + " to " + present[present.length - 1].split("-")[1];
 }
 
+// Short, self-contained answer for parents and AI assistants. Uses only listing data.
+const SUMMARY_ACTIVITY = {
+  "Soccer": "soccer programs",
+  "Baseball/Softball": "baseball & softball programs",
+  "Basketball": "basketball programs",
+  "Flag Football": "football & flag football programs",
+  "Lacrosse": "lacrosse programs",
+  "Hockey": "hockey & ice skating programs",
+  "Martial Arts": "martial arts programs",
+  "Swimming": "swim programs",
+  "Dance": "dance programs",
+  "Gymnastics": "gymnastics & tumbling programs",
+  "Scouts": "scout & youth organization programs",
+  "Parks & Rec": "parks & rec programs",
+  "Golf": "golf programs",
+  "Cheer": "cheer & tumbling programs",
+  "Outdoors": "outdoor programs",
+  "Other": "club, STEM & arts programs"
+};
+const SUMMARY_ACTIVITY_SHORT = {
+  "Soccer": "soccer", "Baseball/Softball": "baseball & softball", "Basketball": "basketball",
+  "Flag Football": "football", "Lacrosse": "lacrosse", "Hockey": "hockey", "Martial Arts": "martial arts",
+  "Swimming": "swimming", "Dance": "dance", "Gymnastics": "gymnastics", "Scouts": "scouting",
+  "Parks & Rec": "parks & rec", "Golf": "golf", "Cheer": "cheer", "Outdoors": "outdoors"
+};
+function hubSummary(matches, page, areaPageData) {
+  const n = matches.length;
+  const ranked = (field, allowed) => {
+    const counts = new Map();
+    matches.forEach((m) => new Set(m[field] || []).forEach((v) => {
+      if (!allowed || allowed(v)) counts.set(v, (counts.get(v) || 0) + 1);
+    }));
+    return Array.from(counts.keys()).sort((a, b) => counts.get(b) - counts.get(a));
+  };
+  const order = ["3-5", "6-8", "9-12", "13-15"];
+  const ages = order.filter((g) => matches.some((m) => (m.ageGroups || []).indexOf(g) !== -1));
+  const dash = (g) => g.replace("-", "\u2013");
+  const areaName = (a) => ({ "West Knox": "West Knoxville", "North Knox": "North Knoxville", "East Knox": "East Knoxville", "City": "Knoxville" })[a] || a;
+  const places = ranked("areas");
+  let what, where = "", extra = "";
+  if (page.group === "activity") {
+    what = SUMMARY_ACTIVITY[page.filter[1]] || "activities";
+    if (n === 1) what = what.replace(/programs$/, "program");
+    if (areaPageData) {
+      where = " in " + placeName(areaPageData) + ", TN";
+    } else if (places.length === 1) {
+      where = " serving " + areaName(places[0]) + ", TN";
+    } else if (places.length === 2) {
+      where = " serving " + listJoin(places.map(areaName)) + ", TN";
+    } else if (places.length > 2) {
+      where = " in " + places.length + " East Tennessee areas";
+      // Name the areas with the most listings, keeping the sentence short.
+      const named = places.slice(0, 2).map(areaName);
+      extra = "including " + listJoin(named);
+      if (extra.length > 32) extra = "including " + named[0];
+    }
+  } else if (page.group === "area") {
+    what = n === 1 ? "kids activity" : "kids activities";
+    where = " in " + placeName(page) + ", TN";
+    const acts = ranked("activities", (a) => Object.prototype.hasOwnProperty.call(SUMMARY_ACTIVITY_SHORT, a)).slice(0, 2);
+    if (acts.length) {
+      const names = acts.map((a) => SUMMARY_ACTIVITY_SHORT[a]);
+      extra = "including " + listJoin(names);
+      if (extra.length > 36) extra = "including " + names[0];
+    }
+  } else {
+    return null;
+  }
+  // Attach ages directly to the programs so the closing examples clearly refer to areas or activities.
+  let phrase = "We list " + n + " " + what;
+  if (ages.length === 1) {
+    phrase += " for the " + dash(ages[0]) + " age group";
+  } else if (ages.length > 1) {
+    const idx = ages.map((g) => order.indexOf(g));
+    const contiguous = idx[idx.length - 1] - idx[0] === idx.length - 1;
+    phrase += contiguous
+      ? " for ages " + ages[0].split("-")[0] + "\u2013" + ages[ages.length - 1].split("-")[1]
+      : " for age groups " + listJoin(ages.map(dash));
+  }
+  // For town + sport pages, name one listed program when it keeps the sentence short.
+  if (areaPageData && matches.length) {
+    const local = matches.filter((m) => (m.areas || []).length <= COMBO_LOCAL_MAX_AREAS);
+    const example = (local.length ? local : matches).map((m) => m.name).find((name) =>
+      (phrase + where + ", including " + name + ".").length <= 105);
+    if (example) extra = "including " + example;
+  }
+  const sentence = phrase + where.replace(" in ", areaPageData || page.group === "area" ? " serving " : " in ") + (extra ? ", " + extra : "");
+  return sentence.endsWith(".") ? sentence : sentence + ".";
+}
+
 function seasonList(matches) {
   const order = ["Spring", "Summer", "Fall", "Winter", "Year-round"];
   return order.filter((s) => matches.some((m) => (m.seasons || []).indexOf(s) !== -1));
@@ -1582,6 +1672,11 @@ function breadcrumbHtml(crumbs) {
   ].join("\n");
 }
 
+function hubJsonLd(collection, crumbs, label) {
+  const breadcrumb = Object.assign(breadcrumbJsonLd(crumbs, label), { "@id": collection.url + "#breadcrumb" });
+  return [collection, breadcrumb];
+}
+
 function breadcrumbJsonLd(crumbs, label) {
   return {
     "@context": "https://schema.org",
@@ -1602,15 +1697,15 @@ function collectionJsonLd(url, name, description, matches) {
     inLanguage: "en-US",
     isPartOf: { "@type": "WebSite", "@id": SITE + "/#website", name: SITE_NAME, url: SITE + "/" },
     about: "Youth sports, clubs and activities in Knoxville and East Tennessee",
+    publisher: { "@id": SITE + "/#organization" },
+    breadcrumb: { "@id": url + "#breadcrumb" },
     mainEntity: {
       "@type": "ItemList",
       name: name,
       numberOfItems: matches.length,
       itemListElement: matches.map((m, idx) => {
-        const entry = { "@type": "ListItem", position: idx + 1, name: m.name };
-        const u = safeUrl(m.website);
-        if (u) entry.url = u;
-        return entry;
+        // Point to this directory's own detail page, which lists and links to the official program site.
+        return { "@type": "ListItem", position: idx + 1, name: m.name, url: SITE + "/programs/" + m.id + "/" };
       })
     }
   };
@@ -1864,7 +1959,7 @@ function pageHtml(o) {
   let body;
   if (o.resultsFirst) {
     // Sport hub / town + sport page: listings first, tiles inline, intro + FAQ after the listings.
-    const gearInline = inlineGearHtml(o.banner);
+    const gearInline = o.keepBannerTop ? "" : inlineGearHtml(o.banner);
     const hubBar = [
       '    <div class="hub-bar">',
       '      <p class="hub-trust"><span class="trust-dot" aria-hidden="true"></span><strong>' + esc(countText) + '</strong> <span aria-hidden="true">&middot;</span> Verified from official sites</p>',
@@ -1880,6 +1975,7 @@ function pageHtml(o) {
       "",
       hubBar,
       "",
+      ...(o.keepBannerTop && o.banner ? [o.banner, ""] : []),
       '    <section id="results" aria-labelledby="results-heading" tabindex="-1">',
       '      <h2 id="results-heading" class="visually-hidden">' + esc(countText) + "</h2>",
       '      <ul class="grid">',
@@ -1919,9 +2015,9 @@ function pageHtml(o) {
     '  <main id="main-content">',
     '  <section class="hero hero-page">',
     '    <div class="wrap">',
-    '      <p class="eyebrow">' + esc(o.eyebrow) + "</p>",
+    ...(o.summary ? [] : ['      <p class="eyebrow">' + esc(o.eyebrow) + "</p>"]),
     "      <h1>" + esc(o.h1) + "</h1>",
-    '      <p class="lead">' + esc(o.lead) + "</p>",
+    '      <p class="lead' + (o.summary ? " hub-summary" : "") + '">' + esc(o.lead) + "</p>",
     "    </div>",
     "  </section>",
     "",
@@ -1971,18 +2067,20 @@ function buildPage(page, listings, sponsors, combos) {
     title: page.titleSuffix === false ? fill(page.title) : fill(page.title) + " | " + SITE_NAME,
     ogTitle: page.titleSuffix === false ? fill(page.title) : page.h1,
     description: description,
-    jsonLd: [collectionJsonLd(url, page.h1, description, matches), breadcrumbJsonLd(crumbs, page.name + " breadcrumb")]
+    jsonLd: hubJsonLd(collectionJsonLd(url, page.h1, description, matches), crumbs, page.name + " breadcrumb")
       .concat(faq ? [faqJsonLd(faq)] : []),
     eyebrow: page.group === "area" ? "Kids activities near you" : "Knoxville & East Tennessee",
     h1: page.h1,
-    lead: fill(page.lead),
+    lead: hubSummary(matches, page) || fill(page.lead),
+    summary: Boolean(hubSummary(matches, page)),
     faq: faq,
     faqHeading: page.faqHeading,
     crumbs: crumbs,
     intro: page.intro.map((p) => esc(fill(p))),
     sisterGuide: page.sisterGuide === true ? SISTER_WINTER_GUIDES : page.iceGuide === true ? SISTER_ICE_SKATING_GUIDE : page.flagGuide === true ? FLAG_SPRING_GUIDE : null,
     coachSection: page.group === "activity" ? coachSectionHtml(page, null, matches) : null,
-    resultsFirst: page.group === "activity",
+    resultsFirst: page.group === "activity" || page.group === "area",
+    keepBannerTop: Boolean(page.group === "area" && sponsors && typeof sponsors.getAreaSponsor === "function" && sponsors.getAreaSponsor(page.filter[1])),
     coachJump: page.group === "activity" ? coachJumpHtml(page) : null,
     fieldHockey: page.slug === "hockey" ? FIELD_HOCKEY_NOTE : null,
     springNote: page.group === "activity" || page.group === "season" ? SPRING_DEADLINES_NOTE : null,
@@ -2015,10 +2113,11 @@ function buildComboPage(combo, combos, sponsors) {
     title: meta.title + " | " + SITE_NAME,
     ogTitle: meta.h1,
     description: meta.description,
-    jsonLd: [collectionJsonLd(url, meta.h1, meta.description, combo.matches), breadcrumbJsonLd(crumbs, meta.h1 + " breadcrumb")],
+    jsonLd: hubJsonLd(collectionJsonLd(url, meta.h1, meta.description, combo.matches), crumbs, meta.h1 + " breadcrumb"),
     eyebrow: A.name + " \u00b7 " + B.name,
     h1: meta.h1,
-    lead: meta.lead,
+    lead: hubSummary(combo.matches, B, A),
+    summary: true,
     crumbs: crumbs,
     intro: intro,
     deepLink: deepLink([A.filter, B.filter]),

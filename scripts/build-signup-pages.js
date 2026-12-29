@@ -369,7 +369,7 @@ function buildSignupsPage(listings, regs, updated) {
   ].join("\n");
   const graph = [{
     "@type": "ItemList", "@id": SITE + "/sign-ups/#list", name: "Kids sports registration open now in Knoxville", numberOfItems: all.length,
-    itemListElement: all.map((e, i) => { const o = { "@type": "ListItem", position: i + 1, name: e.item.name }; const u = safeUrl(e.reg.url) || safeUrl(e.item.website); if (u) o.url = u; return o; })
+    itemListElement: all.map((e, i) => { return { "@type": "ListItem", position: i + 1, name: e.item.name, url: SITE + "/programs/" + e.item.id + "/" }; })
   }];
   return {
     html: shell({
