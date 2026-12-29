@@ -1718,7 +1718,7 @@ function coachSectionHtml(activityPage, areaPage) {
     lines.push('      <ul class="coach-grid">', mine.map(coachCardHtml).join("\n"), "      </ul>");
     lines.push('      <p class="coach-offer-cta">Are you a ' + esc(word) + ' coach? Get listed free for 3 months, then $25/mo. No contract. <a href="' + OFFER_PATH + '">See the free trial <span aria-hidden="true">&rarr;</span></a></p>');
   } else {
-    lines.push('      <p class="coach-offer-cta">Are you a coach? Get listed free for 3 months, then $25/mo. No contract. <a class="btn coach-offer-btn" href="' + OFFER_PATH + '">Get listed free <span aria-hidden="true">&rarr;</span></a></p>');
+    lines.push('      <p class="coach-offer-cta">Are you a coach? Get listed free for 3 months, then $25/mo. No contract. <a class="btn btn-outline coach-offer-btn" href="' + OFFER_PATH + '">Get listed free <span aria-hidden="true">&rarr;</span></a></p>');
   }
   lines.push('      <p class="coach-offer-program">Run a program? <a href="' + OFFER_PATH + '#featured">Get Featured free for 3 months</a>, then $40/mo. No contract.</p>');
   lines.push("    </section>");
