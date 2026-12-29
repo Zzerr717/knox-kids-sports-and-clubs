@@ -1681,48 +1681,105 @@ function coachTownName(areaPage) {
   if (a === "North Knox") return "North Knoxville";
   return areaPage.name;
 }
-function coachCardHtml(c) {
-  const site = safeUrl(c.website);
-  const meta = [c.ages, (c.areas || []).length ? (c.areas || []).join(", ") : "Knoxville area"].filter(Boolean).join(" \u00b7 ");
-  const contact = [];
-  if (site) contact.push('<a href="' + esc(site) + '" target="_blank" rel="noopener noreferrer sponsored">' + esc(site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + '<span class="visually-hidden"> (opens in a new tab)</span></a>');
-  if (c.phone) contact.push('<a href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, "")) + '">' + esc(c.phone) + "</a>");
-  if (c.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) contact.push('<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>");
-  return [
-    "        <li>",
-    '          <article class="coach-card">',
-    '            <p class="coach-card-tag">Private coach</p>',
-    "            <h3>" + esc(c.name) + (c.business ? ' <span class="coach-card-biz">' + esc(c.business) + "</span>" : "") + "</h3>",
-    meta ? '            <p class="coach-card-meta">' + esc(meta) + "</p>" : "",
-    c.bio ? '            <p class="coach-card-bio">' + esc(c.bio) + "</p>" : "",
-    contact.length ? '            <p class="coach-card-contact">' + contact.join(' <span aria-hidden="true">&middot;</span> ') + "</p>" : "",
-    "          </article>",
-    "        </li>"
-  ].filter(Boolean).join("\n");
+function coachTileTowns(areas, areaPage) {
+  if (areaPage) return coachTownName(areaPage);
+  if (!areas || !areas.length) return "Knoxville area";
+  const names = areas.slice(0, 2).map((a) => AREA_TOWN[a] || a).join(", ");
+  return names + (areas.length > 2 ? " +" + (areas.length - 2) : "");
 }
+
 // Private Coaches section for a sport hub (areaPage null) or a town + sport combo page.
-// With no coaches signed up it shows only the free-trial invitation, never placeholder coaches.
-function coachSectionHtml(activityPage, areaPage) {
+// One featured program tile above two coach tiles. Open spots are free-trial invitations,
+// never placeholder programs or coaches.
+function coachSectionHtml(activityPage, areaPage, matches) {
   const sport = activityPage.filter[1];
   const word = COACH_SPORT_WORD[sport] || activityPage.name.toLowerCase();
   const town = areaPage ? coachTownName(areaPage) : "Knoxville";
   const areaVal = areaPage ? areaPage.filter[1] : null;
-  const mine = COACHES.filter((c) => c && c.sport === sport && (!areaVal || !(c.areas || []).length || (c.areas || []).indexOf(areaVal) !== -1));
+  const mine = COACHES.filter((c) => c && c.sport === sport && (!areaVal || !(c.areas || []).length || (c.areas || []).indexOf(areaVal) !== -1)).slice(0, 2);
+  const featured = (matches || []).find((p) => p && p.featured === true && activityPage.match(p) && (!areaPage || areaPage.match(p)));
   // Scouts and clubs pages are not a single sport, so use a neutral heading there.
   const heading = (sport === "Scouts" || sport === "Other" ? "Private coaches & instructors in " : "Private " + word + " coaches in ") + town;
-  const lines = [
-    '    <section class="coach-offer" aria-labelledby="coach-offer-heading">',
-    '      <h2 id="coach-offer-heading">' + esc(heading) + "</h2>"
-  ];
-  if (mine.length) {
-    lines.push('      <ul class="coach-grid">', mine.map(coachCardHtml).join("\n"), "      </ul>");
-    lines.push('      <p class="coach-offer-cta">Are you a ' + esc(word) + ' coach? Get listed free for 3 months, then $25/mo. No contract. <a href="' + OFFER_PATH + '">See the free trial <span aria-hidden="true">&rarr;</span></a></p>');
+  const sportName = sport === "Other" ? activityPage.name : sport;
+  const where = sportName + " in " + (areaPage ? town : "the Knoxville area");
+  const dot = " \u00b7 ";
+
+  let featuredHtml;
+  if (featured) {
+    const meta = [featured.ageDisplay, coachTileTowns(featured.areas, areaPage)].filter(Boolean).join(dot);
+    featuredHtml = [
+      '      <article class="coach-tile coach-tile-featured coach-tile-filled">',
+      '        <div class="coach-tile-body">',
+      '          <p class="coach-tile-tag">Featured program</p>',
+      "          <h3>" + esc(featured.name) + "</h3>",
+      '          <p class="coach-tile-meta">' + esc(meta) + "</p>",
+      featured.description ? '          <p class="coach-tile-text">' + esc(clip(featured.description, 140)) + "</p>" : "",
+      "        </div>",
+      '        <a class="btn btn-outline coach-tile-btn" href="/programs/' + esc(featured.id) + '/">View program<span class="visually-hidden">: ' + esc(featured.name) + "</span></a>",
+      "      </article>"
+    ].filter(Boolean).join("\n");
   } else {
-    lines.push('      <p class="coach-offer-cta">Are you a coach? Get listed free for 3 months, then $25/mo. No contract. <a class="btn btn-outline coach-offer-btn" href="' + OFFER_PATH + '">Get listed free <span aria-hidden="true">&rarr;</span></a></p>');
+    featuredHtml = [
+      '      <article class="coach-tile coach-tile-featured coach-tile-open">',
+      '        <div class="coach-tile-body">',
+      '          <p class="coach-tile-tag">For programs, leagues &amp; camps</p>',
+      "          <h3>Featured program spot open</h3>",
+      '          <p class="coach-tile-text">Free for 3 months, then $40/mo &middot; <span class="coach-tile-nowrap">No contract</span></p>',
+      "        </div>",
+      '        <a class="btn btn-outline coach-tile-btn" href="' + OFFER_PATH + '#featured">Claim featured spot</a>',
+      "      </article>"
+    ].join("\n");
   }
-  lines.push('      <p class="coach-offer-program">Run a program? <a href="' + OFFER_PATH + '#featured">Get Featured free for 3 months</a>, then $40/mo. No contract.</p>');
-  lines.push("    </section>");
-  return lines.join("\n");
+
+  const coachTiles = [0, 1].map((i) => {
+    const c = mine[i];
+    const out = ['        <li class="coach-tiles-item">'];
+    if (c) {
+      const site = safeUrl(c.website);
+      let action = "";
+      if (site) {
+        action = '<a class="btn btn-outline coach-tile-btn" href="' + esc(site) + '" target="_blank" rel="noopener noreferrer sponsored">Visit website<span class="visually-hidden">: ' + esc(c.name) + " (opens in a new tab)</span></a>";
+      } else if (c.phone && String(c.phone).replace(/[^0-9]/g, "")) {
+        action = '<a class="btn btn-outline coach-tile-btn" href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, "")) + '">Call coach<span class="visually-hidden">: ' + esc(c.name) + "</span></a>";
+      } else if (c.email && c.email.indexOf("@") > 0 && !/[\s<>?]/.test(c.email)) {
+        action = '<a class="btn btn-outline coach-tile-btn" href="mailto:' + esc(c.email) + '">Email coach<span class="visually-hidden">: ' + esc(c.name) + "</span></a>";
+      }
+      out.push(
+        '          <article class="coach-tile coach-tile-coach coach-tile-filled">',
+        '            <div class="coach-tile-body">',
+        '              <div class="coach-tile-person"><span class="coach-tile-initials" aria-hidden="true">' + esc(iconInitials(c.name)) + '</span><span class="coach-tile-tag">Private coach</span></div>',
+        "              <h3>" + esc(c.name) + "</h3>",
+        c.business ? '              <p class="coach-tile-meta">' + esc(c.business) + "</p>" : "",
+        '              <p class="coach-tile-text">' + esc(c.sport + dot + coachTileTowns(c.areas, areaPage)) + "</p>",
+        c.ages ? '              <p class="coach-tile-meta">' + esc(c.ages) + "</p>" : "",
+        "            </div>",
+        action ? "            " + action : ""
+      );
+    } else {
+      out.push(
+        '          <article class="coach-tile coach-tile-coach coach-tile-open">',
+        '            <div class="coach-tile-body">',
+        "              <h3>Coach spot open</h3>",
+        '              <p class="coach-tile-text">' + esc(where) + "</p>",
+        '              <p class="coach-tile-meta">Free 3 months, <span class="coach-tile-nowrap">then $25/mo</span></p>',
+        "            </div>",
+        '            <a class="btn btn-outline coach-tile-btn" href="' + OFFER_PATH + '">Get listed free<span class="visually-hidden"> as a ' + esc(word) + " coach</span></a>"
+      );
+    }
+    out.push("          </article>", "        </li>");
+    return out.filter(Boolean).join("\n");
+  });
+
+  return [
+    '    <section class="coach-offer" aria-labelledby="coach-offer-heading">',
+    '      <h2 id="coach-offer-heading">' + esc(heading) + "</h2>",
+    featuredHtml,
+    '      <ul class="coach-tiles">',
+    coachTiles.join("\n"),
+    "      </ul>",
+    mine.length < 2 ? '      <p class="coach-offer-note">Open coach spots: no contract and no card needed.</p>' : "",
+    "    </section>"
+  ].filter(Boolean).join("\n");
 }
 
 // Short, honest field hockey note on /hockey/ (people search "field hockey classes near me").
@@ -1831,7 +1888,7 @@ function buildPage(page, listings, sponsors, combos) {
     crumbs: crumbs,
     intro: page.intro.map((p) => esc(fill(p))),
     sisterGuide: page.sisterGuide === true ? SISTER_WINTER_GUIDES : page.iceGuide === true ? SISTER_ICE_SKATING_GUIDE : page.flagGuide === true ? FLAG_SPRING_GUIDE : null,
-    coachSection: page.group === "activity" ? coachSectionHtml(page, null) : null,
+    coachSection: page.group === "activity" ? coachSectionHtml(page, null, matches) : null,
     fieldHockey: page.slug === "hockey" ? FIELD_HOCKEY_NOTE : null,
     springNote: page.group === "activity" || page.group === "season" ? SPRING_DEADLINES_NOTE : null,
     deepLink: deepLink([page.filter]),
@@ -1872,7 +1929,7 @@ function buildComboPage(combo, combos, sponsors) {
     deepLink: deepLink([A.filter, B.filter]),
     banner: renderSportGear(sponsors, B.filter[1], A.filter[1]),
     matches: combo.matches,
-    coachSection: coachSectionHtml(B, A),
+    coachSection: coachSectionHtml(B, A, combo.matches),
     browse: [
       chipSection("more-area", "More in " + A.name, sameArea),
       chipSection("more-activity", B.name + " in Other Towns", sameAct),
