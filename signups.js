@@ -341,9 +341,12 @@
     var actions = card.querySelector(".card-actions");
     if (actions) {
       card.insertBefore(block, actions);
-      // The Register button already goes to the official site: do not show the same destination twice.
+      // Keep one primary button per card: if Register is shown, turn any separate Visit official site button into a quiet text link (or remove if same URL).
       var visit = actions.querySelector("a.link");
-      if (visit && visit.href === regHref) visit.parentNode.removeChild(visit);
+      if (visit) {
+        if (visit.href === regHref) visit.parentNode.removeChild(visit);
+        else visit.classList.add("link-quiet");
+      }
     } else card.appendChild(block);
     return true;
   }
@@ -353,12 +356,16 @@
     var s = status(reg, NOW);
     var cr = cardReg(reg, NOW);
     if (cr && addRegisterBlock(card, item, cr, reg)) {
-      var repA = card.querySelector(".card-actions") || el("div", "card-actions");
-      if (!repA.parentNode) card.appendChild(repA);
+      var moreTarget = card.querySelector(".card-more");
       var rep0 = el("a", "report-link", "Report an update");
       rep0.href = reportMailto(item);
       rep0.setAttribute("aria-label", "Report an update for " + item.name + " by email");
-      repA.appendChild(rep0);
+      if (moreTarget) moreTarget.appendChild(rep0);
+      else {
+        var repA = card.querySelector(".card-actions") || el("div", "card-actions");
+        if (!repA.parentNode) card.appendChild(repA);
+        repA.appendChild(rep0);
+      }
       return;
     }
     if (s.state === "open" || s.state === "soon" || s.state === "upcoming") {
@@ -376,7 +383,9 @@
     var rep = el("a", "report-link", "Report an update");
     rep.href = reportMailto(item);
     rep.setAttribute("aria-label", "Report an update for " + item.name + " by email");
-    actions.appendChild(rep);
+    var moreSlot = card.querySelector(".card-more");
+    if (moreSlot) moreSlot.appendChild(rep);
+    else actions.appendChild(rep);
   };
 
   // Static landing pages (sport / town pages): cards are written at build time, so add the Register block at load time.

@@ -122,3 +122,12 @@
   .signups-strip .signup-track{padding-left:1rem;padding-right:1rem;scroll-padding-inline:1rem}
   .signups-strip .signups-head{padding-left:1rem;padding-right:1rem}
 }
+
+/* === Overnight Redesign Round 1 === */
+.signups.signups-strip{padding:.75rem .85rem .85rem;margin:0 0 1rem}
+.signups-strip .signups-title{font-size:1.12rem}
+.signups-strip .signup-card{padding:.7rem .8rem;gap:.25rem}
+.signups-strip .signup-note{display:none}
+.signups-strip .signup-actions{padding-top:.2rem}
+.signups-strip .signup-register{min-height:40px;padding:.35rem .85rem;font-size:.88rem}
+.signups-strip .cal-btn,.signups-strip .signup-source{display:none}

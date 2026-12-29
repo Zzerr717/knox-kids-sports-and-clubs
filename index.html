@@ -128,17 +128,105 @@
     <div class="wrap">
       <p class="eyebrow">Knoxville &amp; East Tennessee</p>
       <h1>Knoxville kids sports, clubs &amp; camps</h1>
-      <p class="lead">Compare local leagues, classes and camps, then sign up on each official site.</p>
+      <p class="lead">Compare 222 local leagues, classes and camps by age, sport and town &mdash; then register on each official site.</p>
+      <p class="hero-trust"><span class="trust-dot" aria-hidden="true"></span>Verified from official sites <span aria-hidden="true">&middot;</span> Updated Dec 28, 2026 <span aria-hidden="true">&middot;</span> Independent East TN guide</p>
     </div>
   </section>
 
   <div class="wrap">
-    <!-- Temporary Winter Break banner (remove Jan 4, 2027) -->
-    <aside class="wb-banner" aria-label="Winter Break and 2027 spring prep">
-      <p class="wb-banner-row"><span class="wb-banner-label">Winter Break &amp; 2027 Prep</span> <a href="/guides/spring-soccer-knoxville-2027/">Spring Soccer</a> <span aria-hidden="true">&middot;</span> <a href="/guides/spring-baseball-softball-knoxville-2027/">Baseball &amp; Softball</a> <span aria-hidden="true">&middot;</span> <a href="/guides/gymnastics-dance-swim-knoxville-2027/">Gymnastics, Dance &amp; Swim</a> <span aria-hidden="true">&middot;</span> <a href="/guides/spring-flag-football-knoxville-2027/">Flag Football</a></p>
-      <p class="wb-banner-row wb-banner-wq"><a href="https://weekend.knoxkidsports.com/guides/winter-break-activities-for-kids-in-knoxville/">School out? Winter break outings on Weekend Quest <span aria-hidden="true">&rarr;</span></a></p>
+    <section class="filters" id="filters" aria-label="Filter listings" tabindex="-1">
+      <form id="filter-form" autocomplete="off" role="search">
+        <div class="filter-top">
+          <div class="field field-search">
+            <label for="q" class="visually-hidden">Search programs</label>
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6" stroke-linecap="round"/></svg>
+              <input id="q" name="q" type="search" enterkeyhint="search" placeholder="Search, e.g. swim or YMCA">
+            </div>
+          </div>
+        </div>
+        <div class="sport-chips" id="sport-chips" role="group" aria-label="Quick sport filters">
+          <button type="button" class="sport-chip" data-sport="" aria-pressed="true">All</button>
+          <button type="button" class="sport-chip" data-sport="Soccer" aria-pressed="false">Soccer</button>
+          <button type="button" class="sport-chip" data-sport="Baseball/Softball" aria-pressed="false">Baseball &amp; Softball</button>
+          <button type="button" class="sport-chip" data-sport="Basketball" aria-pressed="false">Basketball</button>
+          <button type="button" class="sport-chip" data-sport="Swimming" aria-pressed="false">Swimming</button>
+          <button type="button" class="sport-chip" data-sport="Gymnastics" aria-pressed="false">Gymnastics</button>
+          <button type="button" class="sport-chip" data-sport="Dance" aria-pressed="false">Dance</button>
+          <button type="button" class="sport-chip" data-sport="Martial Arts" aria-pressed="false">Martial Arts</button>
+          <button type="button" class="sport-chip" data-sport="Flag Football" aria-pressed="false">Flag Football</button>
+          <button type="button" class="sport-chip" data-sport="Golf" aria-pressed="false">Golf</button>
+          <button type="button" class="sport-chip" data-sport="Cheer" aria-pressed="false">Cheer</button>
+          <button type="button" class="sport-chip" data-sport="Hockey" aria-pressed="false">Hockey</button>
+          <button type="button" class="sport-chip" data-sport="Lacrosse" aria-pressed="false">Lacrosse</button>
+          <button type="button" class="sport-chip" data-sport="Outdoors" aria-pressed="false">Outdoors</button>
+        </div>
+        <div class="filter-panel" id="filter-panel">
+          <div class="field">
+            <label for="age">Age group</label>
+            <select id="age" name="age"></select>
+          </div>
+          <div class="field">
+            <label for="activity">Activity</label>
+            <select id="activity" name="activity"></select>
+          </div>
+          <div class="field">
+            <label for="season">Season</label>
+            <select id="season" name="season"></select>
+          </div>
+          <div class="field">
+            <label for="area">Area</label>
+            <select id="area" name="area"></select>
+          </div>
+        </div>
+      </form>
+      <div class="status-row">
+        <p id="count" class="count" role="status" aria-live="polite"></p>
+        <button type="button" id="mine-toggle" class="mine-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg>Saved only<span class="fav-count" data-fav-count hidden></span></button>
+        <button id="clear" class="btn btn-ghost" type="button" hidden>Clear filters</button>
+        <ul id="pills" class="pills" aria-label="Active filters"></ul>
+      </div>
+      <div class="view-bar" id="view-bar">
+        <div class="seg" role="group" aria-label="Show results as">
+          <button type="button" id="view-list" aria-pressed="true">List</button>
+          <button type="button" id="view-map" aria-pressed="false">Map</button>
+        </div>
+        <button type="button" id="near-btn" class="near-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span id="near-label">Near me</span></button>
+      </div>
+      <div id="near-status" class="near-status" hidden>
+        <p id="near-summary" class="near-summary" role="status" aria-live="polite"></p>
+        <div class="near-tools">
+          <label class="near-radius-label" for="near-radius">Distance
+            <select id="near-radius"><option value="0">Any distance</option><option value="5">Within 5 mi</option><option value="10">Within 10 mi</option><option value="15">Within 15 mi</option><option value="25">Within 25 mi</option></select>
+          </label>
+          <button type="button" class="linkish" id="near-change">Change address</button>
+          <button type="button" class="linkish" id="near-forget">Forget my location</button>
+        </div>
+      </div>
+      <form id="near-panel" class="near-panel" autocomplete="on" hidden>
+        <h2 class="near-title">Find programs near home</h2>
+        <p id="near-msg" class="near-msg">Type your street address, ZIP code or town and pick a distance to see every matching program nearby.</p>
+        <div class="near-row">
+          <label for="near-where" class="visually-hidden">Street address, ZIP code or town</label>
+          <input id="near-where" name="where" type="text" list="near-places" inputmode="text" placeholder="Street address, ZIP or town" autocomplete="street-address">
+          <datalist id="near-places"></datalist>
+          <label for="near-radius-in" class="visually-hidden">Distance</label>
+          <select id="near-radius-in" name="radius"><option value="5">Within 5 mi</option><option value="10" selected>Within 10 mi</option><option value="15">Within 15 mi</option><option value="25">Within 25 mi</option><option value="0">Any distance</option></select>
+          <button type="submit" class="btn" id="near-go">Find programs</button>
+        </div>
+        <div class="near-row near-row-alt">
+          <button type="button" class="btn btn-outline" id="near-gps">Use my location</button>
+          <button type="button" class="btn btn-ghost" id="near-cancel">Cancel</button>
+        </div>
+        <p class="near-privacy">Privacy: ZIP codes, towns and &ldquo;Use my location&rdquo; are worked out on your device. A street address is sent once, only when you press Find programs, to OpenStreetMap&rsquo;s free lookup service to get its map coordinates. We never see or store it. Your spot and distance are remembered only in this browser; &ldquo;Forget my location&rdquo; clears them. If you open the Map, it loads OpenStreetMap tiles for the area around your home.</p>
+      </form>
+    </section>
+
+    <aside class="season-bar" aria-label="Seasonal highlights">
+      <a class="season-pill" href="/guides/spring-2027-registration-deadlines-knoxville/"><strong>Spring 2027 deadlines</strong> <span aria-hidden="true">&rarr;</span></a>
+      <a class="season-pill" href="sign-ups/">Open sign-ups (20) <span aria-hidden="true">&rarr;</span></a>
+      <a class="season-pill" href="https://weekend.knoxkidsports.com/guides/winter-break-activities-for-kids-in-knoxville/">Winter break outings on Weekend Quest <span aria-hidden="true">&rarr;</span></a>
     </aside>
-    <!-- /Temporary Winter Break banner -->
 
     <!-- Signing up now: verified registration windows from data/registrations.js, pre-rendered by scripts/build-signup-pages.js and refreshed by signups.js. Horizontal strip under the hero. -->
     <section id="signups" class="signups signups-strip" aria-labelledby="signups-title">
@@ -360,87 +448,6 @@
       <!-- signups-prerender:end -->
     </section>
 
-    <p class="spring-deadlines-note"><span class="spring-deadlines-label">Spring 2027 sign-ups:</span> See the <a href="/guides/spring-2027-registration-deadlines-knoxville/">Spring 2027 registration deadlines for Knoxville kids sports</a> or <a href="/sign-ups/">sign-ups open now</a>.</p>
-
-    <section class="filters" id="filters" aria-label="Filter listings" tabindex="-1">
-      <form id="filter-form" autocomplete="off" role="search">
-        <div class="filter-top">
-          <div class="field field-search">
-            <label for="q" class="visually-hidden">Search programs</label>
-            <div class="search-wrap">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6" stroke-linecap="round"/></svg>
-              <input id="q" name="q" type="search" enterkeyhint="search" placeholder="Search, e.g. swim or YMCA">
-            </div>
-          </div>
-        </div>
-        <div class="filter-panel" id="filter-panel">
-          <div class="field">
-            <label for="age">Age group</label>
-            <select id="age" name="age"></select>
-          </div>
-          <div class="field">
-            <label for="activity">Activity</label>
-            <select id="activity" name="activity"></select>
-          </div>
-          <div class="field">
-            <label for="season">Season</label>
-            <select id="season" name="season"></select>
-          </div>
-          <div class="field">
-            <label for="area">Area</label>
-            <select id="area" name="area"></select>
-          </div>
-        </div>
-      </form>
-      <div class="status-row">
-        <p id="count" class="count" role="status" aria-live="polite"></p>
-        <button type="button" id="mine-toggle" class="mine-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg>Saved only<span class="fav-count" data-fav-count hidden></span></button>
-        <button id="clear" class="btn btn-ghost" type="button" hidden>Clear filters</button>
-        <ul id="pills" class="pills" aria-label="Active filters"></ul>
-      </div>
-      <div class="view-bar" id="view-bar">
-        <div class="seg" role="group" aria-label="Show results as">
-          <button type="button" id="view-list" aria-pressed="true">List</button>
-          <button type="button" id="view-map" aria-pressed="false">Map</button>
-        </div>
-        <button type="button" id="near-btn" class="near-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span id="near-label">Near me</span></button>
-      </div>
-      <div id="near-status" class="near-status" hidden>
-        <p id="near-summary" class="near-summary" role="status" aria-live="polite"></p>
-        <div class="near-tools">
-          <label class="near-radius-label" for="near-radius">Distance
-            <select id="near-radius"><option value="0">Any distance</option><option value="5">Within 5 mi</option><option value="10">Within 10 mi</option><option value="15">Within 15 mi</option><option value="25">Within 25 mi</option></select>
-          </label>
-          <button type="button" class="linkish" id="near-change">Change address</button>
-          <button type="button" class="linkish" id="near-forget">Forget my location</button>
-        </div>
-      </div>
-      <form id="near-panel" class="near-panel" autocomplete="on" hidden>
-        <h2 class="near-title">Find programs near home</h2>
-        <p id="near-msg" class="near-msg">Type your street address, ZIP code or town and pick a distance to see every matching program nearby.</p>
-        <div class="near-row">
-          <label for="near-where" class="visually-hidden">Street address, ZIP code or town</label>
-          <input id="near-where" name="where" type="text" list="near-places" inputmode="text" placeholder="Street address, ZIP or town" autocomplete="street-address">
-          <datalist id="near-places"></datalist>
-          <label for="near-radius-in" class="visually-hidden">Distance</label>
-          <select id="near-radius-in" name="radius"><option value="5">Within 5 mi</option><option value="10" selected>Within 10 mi</option><option value="15">Within 15 mi</option><option value="25">Within 25 mi</option><option value="0">Any distance</option></select>
-          <button type="submit" class="btn" id="near-go">Find programs</button>
-        </div>
-        <div class="near-row near-row-alt">
-          <button type="button" class="btn btn-outline" id="near-gps">Use my location</button>
-          <button type="button" class="btn btn-ghost" id="near-cancel">Cancel</button>
-        </div>
-        <p class="near-privacy">Privacy: ZIP codes, towns and &ldquo;Use my location&rdquo; are worked out on your device. A street address is sent once, only when you press Find programs, to OpenStreetMap&rsquo;s free lookup service to get its map coordinates. We never see or store it. Your spot and distance are remembered only in this browser; &ldquo;Forget my location&rdquo; clears them. If you open the Map, it loads OpenStreetMap tiles for the area around your home.</p>
-      </form>
-      <!-- Directory stats: moved out of the hero so the Signing up now strip is above the fold on phones -->
-      <ul class="hero-stats dir-stats" aria-label="Directory at a glance">
-        <li><strong id="stat-programs">221</strong>&nbsp;programs</li>
-        <li><strong>19</strong>&nbsp;towns &amp; areas</li>
-        <li>Ages 3&ndash;15</li>
-        <li>Free for families</li>
-      </ul>
-    </section>
-
     <div id="list-note" class="list-note" hidden></div>
 
     <section id="results" aria-label="Listings" tabindex="-1">
@@ -549,7 +556,7 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div class="footer-brand"><img src="assets/logo.svg" width="32" height="32" alt=""><div><strong>Knox Kids Sports &amp; Clubs</strong><p>A free, family-run directory of kids sports, clubs and activities around Knoxville and East Tennessee.</p></div></div>
-      <p>Program details change often. Always confirm ages, dates and fees with the program before registering. Listings last reviewed <span id="last-reviewed">December 13, 2026</span>.</p>
+      <p>Program details change often. Always confirm ages, dates and fees with the program before registering. Verified from official program sites. Listings last reviewed <span id="last-reviewed">December 28, 2026</span>. Free for families &mdash; featured listings, private coach spots and gear links are always labeled.</p>
       <p class="footer-links">
         <a class="footer-link" href="sign-ups/">Sign-ups Open Now</a>
         <a class="footer-link" href="guides/">Guides</a>

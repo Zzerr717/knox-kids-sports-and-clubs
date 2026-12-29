@@ -219,16 +219,27 @@
     var h = el("h2");
     h.appendChild(nameLink(item, true));
     card.appendChild(h);
+
+    var facts = el("dl", "card-facts");
+    detailRow(facts, "Ages", item.ageDisplay);
+    if ((item.areas || []).length) detailRow(facts, "Town", item.areas.join(", "));
+    detailRow(facts, "Season", item.seasonDisplay);
+    card.appendChild(facts);
+
     card.appendChild(el("p", "desc", item.description));
 
-    var dl = el("dl", "details");
-    detailRow(dl, "Ages", item.ageDisplay);
-    detailRow(dl, "Season", item.seasonDisplay);
-    if ((item.areas || []).length) detailRow(dl, "Serves", item.areas.join(", "));
-    detailRow(dl, "Where", item.location);
-    dl.appendChild(el("dt", "", "Contact"));
-    dl.appendChild(contactNode(item.contact));
-    card.appendChild(dl);
+    if (item.location || item.contact) {
+      var more = el("details", "card-more");
+      more.appendChild(el("summary", "", "Location & contact"));
+      var dl = el("dl", "details");
+      if (item.location) detailRow(dl, "Where", item.location);
+      if (item.contact) {
+        dl.appendChild(el("dt", "", "Contact"));
+        dl.appendChild(contactNode(item.contact));
+      }
+      more.appendChild(dl);
+      card.appendChild(more);
+    }
 
     var href = safeUrl(item.website);
     var actions = el("div", "card-actions");
@@ -530,7 +541,7 @@
     var f = el("article", "coach-tile coach-tile-featured " + (featured ? "coach-tile-filled" : "coach-tile-open"));
     var fb = el("div", "coach-tile-body");
     if (featured) {
-      fb.appendChild(el("p", "coach-tile-tag", "Featured program"));
+      fb.appendChild(el("p", "coach-tile-tag coach-tag-paid", "Featured"));
       fb.appendChild(el("h3", null, featured.name));
       var fTowns = area ? town : (!(featured.areas || []).length ? "Knoxville area" : (featured.areas || []).slice(0, 2).map(homeTownLabel).join(", ") + ((featured.areas || []).length > 2 ? " +" + ((featured.areas || []).length - 2) : ""));
       fb.appendChild(el("p", "coach-tile-meta", [featured.ageDisplay, fTowns].filter(Boolean).join(dot)));
@@ -538,7 +549,7 @@
       f.appendChild(fb);
       f.appendChild(offerLink("btn btn-outline coach-tile-btn", programPath(featured), "View program", ": " + featured.name));
     } else {
-      fb.appendChild(el("p", "coach-tile-tag", "For programs, leagues & camps"));
+      fb.appendChild(el("p", "coach-tile-tag", "Featured spot \u00b7 3 mo free"));
       fb.appendChild(el("h3", null, "Featured program spot open"));
       var ft = el("p", "coach-tile-text", "Free for 3 months, then $40/mo \u00b7 ");
       ft.appendChild(el("span", "coach-tile-nowrap", "No contract"));
@@ -608,7 +619,25 @@
     return gridInsert(node, "gear");
   }
 
+  var sportChips = document.querySelectorAll("#sport-chips .sport-chip");
+  function syncSportChips() {
+    for (var i = 0; i < sportChips.length; i++) {
+      var on = (sportChips[i].getAttribute("data-sport") || "") === (state.activity || "");
+      sportChips[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  for (var sci = 0; sci < sportChips.length; sci++) {
+    sportChips[sci].addEventListener("click", function () {
+      var v = this.getAttribute("data-sport") || "";
+      state.activity = (state.activity === v && v !== "") ? "" : v;
+      if (els.activity) els.activity.value = state.activity;
+      syncSportChips();
+      render();
+    });
+  }
+
   function render() {
+    syncSportChips();
     syncWinterGuide();
     var results = listings.filter(matches);
     lastGeo = null;

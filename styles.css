@@ -650,3 +650,87 @@ body .hero:not(.hero-page) .eyebrow{margin-bottom:.25rem}
 .area-banner.gear-inline .retailer-link .retailer-tagline,.area-banner.gear-inline .retailer-link.is-featured .retailer-tagline{color:var(--muted)}
 .area-banner.gear-inline .retailer-link:hover,.area-banner.gear-inline .retailer-link.is-featured:hover{background:var(--soft);border-color:var(--orange-dark)}
 .area-banner.gear-inline .area-banner-label{background:#f6ece2;color:#8a4b32}
+
+/* === Overnight Redesign Round 1 === */
+body{font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+
+/* Tighter hero + visible trust bar */
+.hero{padding:1.25rem 0 2.45rem}
+.hero-page{padding:1.15rem 0 1.85rem}
+.hero h1{margin:0 0 .45rem;font-size:clamp(1.65rem,6.2vw,2.65rem)}
+.hero-page h1{font-size:clamp(1.5rem,5.6vw,2.3rem)}
+.lead{font-size:clamp(.98rem,3.4vw,1.08rem);opacity:.96}
+.hero-trust{margin:.7rem 0 0;display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem .45rem;padding:.28rem .7rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);font-size:.82rem;font-weight:600;color:#fff}
+.trust-dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:#4ade80;flex:0 0 auto}
+
+/* Homepage filter bar: first thing under hero, with quick sport chips */
+.filters{margin:-1.6rem 0 .9rem;padding:.85rem .9rem}
+.sport-chips{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem 0 .25rem;margin:.1rem 0 .35rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sport-chips::-webkit-scrollbar{display:none}
+.sport-chip{flex:0 0 auto;min-height:40px;padding:.35rem .8rem;border-radius:999px;border:1px solid #d9cbbd;background:#fffaf6;color:var(--ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
+.sport-chip:hover{border-color:var(--orange);color:var(--orange-dark);background:var(--soft)}
+.sport-chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+
+/* Single compact seasonal strip */
+.season-bar{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .9rem}
+.season-pill{display:inline-flex;align-items:center;gap:.3rem;min-height:40px;padding:.3rem .75rem;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--orange-dark);font-size:.86rem;font-weight:600;text-decoration:none}
+.season-pill:hover{background:var(--soft);border-color:var(--orange)}
+
+/* Hub utility bar (sport & town+sport pages) */
+.hub-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.55rem .85rem;margin:.25rem 0 1rem;padding:.65rem .85rem;background:#fff;border:1px solid var(--line);border-radius:12px}
+.hub-trust{margin:0;display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-size:.9rem;color:var(--muted)}
+.hub-trust strong{color:var(--ink)}
+.hub-trust .trust-dot{background:#2b8a3e}
+.hub-pills{display:flex;flex-wrap:wrap;gap:.4rem}
+.hub-pill{display:inline-flex;align-items:center;gap:.25rem;min-height:40px;padding:.25rem .75rem;border-radius:999px;background:var(--soft);border:1px solid #e7cbb7;color:var(--orange-dark);font-size:.86rem;font-weight:700;text-decoration:none}
+.hub-pill:hover{background:#ffe8d6;border-color:var(--orange)}
+.guide-callout{margin:0 0 .9rem;padding:.55rem .85rem;border-radius:10px;font-size:.9rem}
+
+/* 2-column desktop listing grid for cleaner scanning */
+@media (min-width:820px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+}
+
+/* Redesigned scannable listing cards */
+.card{padding:.95rem 1rem;gap:.5rem;border-radius:14px}
+.card h2,.card h3{font-size:1.08rem;line-height:1.28}
+.card-name{text-decoration:none;color:var(--ink)}
+.card-name:hover{color:var(--orange-dark);text-decoration:underline;text-underline-offset:2px}
+.prog-icon{background:#f7f1ea;border-color:#e5d9cc}
+.card-facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.2rem .65rem;padding:.45rem .65rem;border-radius:10px;background:#faf4ee;font-size:.88rem;line-height:1.35}
+.card-facts dt{font-weight:700;color:var(--muted);margin:0}
+.card-facts dd{margin:0;color:var(--ink);font-weight:500}
+.card .desc{margin:0;font-size:.95rem;color:#334155;line-height:1.48;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-more{border-top:1px solid #f0e6dc;padding-top:.35rem;margin-top:.1rem}
+.card-more summary{cursor:pointer;font-size:.88rem;font-weight:700;color:var(--muted);min-height:36px;display:inline-flex;align-items:center;gap:.35rem;list-style:none}
+.card-more summary::-webkit-details-marker{display:none}
+.card-more summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:999px;background:#f4eadf;color:var(--orange-dark);font-weight:800;font-size:.85rem;line-height:1}
+.card-more[open] summary::before{content:"\2212"}
+.card-more summary:hover{color:var(--orange-dark)}
+.card-more .details{margin-top:.35rem;font-size:.88rem;padding:.55rem .65rem}
+.card-more .report-link{margin-top:.25rem;min-height:36px;font-size:.82rem}
+.card-actions{margin-top:auto;padding-top:.45rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .85rem}
+.card-actions .link{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:44px;padding:.45rem .95rem;border-radius:10px;background:var(--orange);color:#fff;font-size:.92rem;font-weight:700;text-decoration:none}
+.card-actions .link:hover{background:var(--orange-dark);color:#fff}
+.card-actions .link.link-quiet{background:transparent;color:var(--orange-dark);padding:.3rem .25rem;font-size:.88rem;text-decoration:underline;text-underline-offset:2px}
+.card-actions .link.link-quiet:hover{background:transparent;color:var(--ink)}
+.detail-link{font-size:.9rem;font-weight:600;color:var(--orange-dark);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.detail-link:hover{text-decoration:underline}
+
+/* Compact registration block inside cards */
+.card-reg{margin:.15rem 0 0;padding:.55rem .7rem;border-radius:10px;background:#f2faf4;border:1px solid #cce8d4;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .75rem}
+.card-reg .reg-status{margin:0;font-size:.86rem;font-weight:700;color:#1e6b2e}
+.card-reg .reg-status.is-urgent{color:#b42318}
+.card-reg .reg-btn{min-height:40px;padding:.4rem .95rem;border-radius:10px;font-size:.9rem;width:auto}
+
+/* Coach & Featured tiles: clear honest framing, 2-up coaches under Featured on mobile */
+.coach-offer{padding:.9rem;border-radius:14px;background:#fffaf5;border:1px solid #e7d8c9}
+.coach-offer h2{font-size:1.05rem;margin:0 0 .65rem;color:var(--ink)}
+.coach-tile-tag{display:inline-block;align-self:flex-start;padding:.14rem .55rem;border-radius:999px;background:#f5ebe0;color:#7c3a1d;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.coach-tile-tag.coach-tag-paid{background:var(--orange);color:#fff}
+.coach-tile-open{border:1px dashed #d5c3b2;background:#fffdfb}
+.coach-tile-btn{min-height:42px;font-size:.86rem;padding:.35rem .75rem}
+
+/* Inline affiliate gear tile */
+.area-banner.gear-inline{padding:.85rem .95rem;border-radius:14px}
+.area-banner.gear-inline .area-banner-label{background:#f3e8dc;color:#7c3a1d}

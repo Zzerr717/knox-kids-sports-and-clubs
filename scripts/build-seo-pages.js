@@ -1290,14 +1290,22 @@ function renderCard(item) {
       '<button type="button" class="fav-btn" data-fav-id="' + esc(item.id) + '" data-fav-name="' + esc(item.name) + '" aria-pressed="false" aria-label="' +
       esc("Save " + item.name + " to My Programs") + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg><span class="fav-text">Save</span></button></div>',
     '          <div class="card-title-row">' + iconHtml(item, 40) + '<h3><a class="card-name" href="/programs/' + esc(item.id) + '/" data-qv="' + esc(item.id) + '" data-site="' + esc(href || "") + '">' + esc(item.name) + "</a></h3></div>",
-    '          <p class="desc">' + esc(item.description) + "</p>",
-    '          <dl class="details">',
+    '          <dl class="card-facts">',
     "            <dt>Ages</dt><dd>" + esc(item.ageDisplay) + "</dd>",
+    where ? "            <dt>Town</dt><dd>" + esc(where) + "</dd>" : "",
     "            <dt>Season</dt><dd>" + esc(item.seasonDisplay) + "</dd>",
-    where ? "            <dt>Serves</dt><dd>" + esc(where) + "</dd>" : "",
-    "            <dt>Where</dt><dd>" + esc(item.location) + "</dd>",
-    "            <dt>Contact</dt><dd>" + contactHtml(item.contact) + "</dd>",
-    "          </dl>" + action,
+    "          </dl>",
+    '          <p class="desc">' + esc(item.description) + "</p>",
+    (item.location || item.contact) ? [
+      '          <details class="card-more">',
+      "            <summary>Location &amp; contact</summary>",
+      '            <dl class="details">',
+      item.location ? "              <dt>Where</dt><dd>" + esc(item.location) + "</dd>" : "",
+      item.contact ? "              <dt>Contact</dt><dd>" + contactHtml(item.contact) + "</dd>" : "",
+      "            </dl>",
+      "          </details>"
+    ].filter(Boolean).join("\n") : "",
+    action.replace(/^\n/, ""),
     "          </article>",
     "        </li>"
   ].filter((l) => l !== "").join("\n");
@@ -1610,7 +1618,7 @@ function footerHtml() {
     '  <footer class="footer">',
     '    <div class="wrap footer-inner">',
     '      <div class="footer-brand"><img src="/assets/logo.svg" width="32" height="32" alt=""><div><strong>Knox Kids Sports &amp; Clubs</strong><p>A free, family-run directory of kids sports, clubs and activities around Knoxville and East Tennessee.</p></div></div>',
-    "      <p>Program details change often. Always confirm ages, dates and fees with the program before registering. Listings last reviewed " + esc(LASTMOD_LABEL) + ".</p>",
+    "      <p>Verified from official program sites. Listings last reviewed " + esc(LASTMOD_LABEL) + ". Free for families &mdash; featured listings, private coach spots and gear links are always labeled.</p>",
     '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/guides/">Guides</a> <span aria-hidden="true">&middot;</span> <a href="/my-programs/">My Programs</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://weekend.knoxkidsports.com/">Weekend Quest: family adventures &amp; points</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a> <span aria-hidden="true">&middot;</span> <a href="' + OFFER_PATH + '">Coaches &amp; programs: 3 months free</a></p>',
     '      <p class="footer-icons-note">' + 'Program names and icons belong to their owners. Programs can <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Claim or update a listing - " + SITE_NAME) + '">claim or update a listing</a>.' + '</p>',
     '      <p>Questions or corrections? Email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> or <a href="' + REPO_URL + '" rel="noopener noreferrer" target="_blank">suggest it on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>',
@@ -1711,7 +1719,7 @@ function coachSectionHtml(activityPage, areaPage, matches) {
     featuredHtml = [
       '      <article class="coach-tile coach-tile-featured coach-tile-filled">',
       '        <div class="coach-tile-body">',
-      '          <p class="coach-tile-tag">Featured program</p>',
+      '          <p class="coach-tile-tag coach-tag-paid">Featured</p>',
       "          <h3>" + esc(featured.name) + "</h3>",
       '          <p class="coach-tile-meta">' + esc(meta) + "</p>",
       featured.description ? '          <p class="coach-tile-text">' + esc(clip(featured.description, 140)) + "</p>" : "",
@@ -1723,7 +1731,7 @@ function coachSectionHtml(activityPage, areaPage, matches) {
     featuredHtml = [
       '      <article class="coach-tile coach-tile-featured coach-tile-open">',
       '        <div class="coach-tile-body">',
-      '          <p class="coach-tile-tag">For programs, leagues &amp; camps</p>',
+      '          <p class="coach-tile-tag">Featured spot &middot; 3 mo free</p>',
       "          <h3>Featured program spot open</h3>",
       '          <p class="coach-tile-text">Free for 3 months, then $40/mo &middot; <span class="coach-tile-nowrap">No contract</span></p>',
       "        </div>",
@@ -1809,7 +1817,7 @@ function gridInsert(html, kind) {
 
 function inlineGearHtml(banner) {
   if (!banner) return "";
-  return banner.replace('<aside class="area-banner', '<aside class="area-banner gear-inline');
+  return banner.replace('<aside class="area-banner', '<aside class="area-banner gear-inline').replace('<span class="area-banner-label">Gear &amp; Equipment</span>', '<span class="area-banner-label">Gear &middot; Affiliate</span>');
 }
 
 function resultsListHtml(matches, coachHtml, gearHtml) {
@@ -1857,11 +1865,23 @@ function pageHtml(o) {
   if (o.resultsFirst) {
     // Sport hub / town + sport page: listings first, tiles inline, intro + FAQ after the listings.
     const gearInline = inlineGearHtml(o.banner);
+    const hubBar = [
+      '    <div class="hub-bar">',
+      '      <p class="hub-trust"><span class="trust-dot" aria-hidden="true"></span><strong>' + esc(countText) + '</strong> <span aria-hidden="true">&middot;</span> Verified from official sites</p>',
+      '      <div class="hub-pills">',
+      o.coachJump ? '        ' + o.coachJump.replace('<p class="coach-jump">', '').replace('</p>', '').replace('<a ', '<a class="hub-pill" ') : "",
+      '        <a class="hub-pill" href="' + esc(o.deepLink) + '">Filter by age &amp; season</a>',
+      '        <a class="hub-pill" href="' + esc(o.deepLink) + '&amp;view=map">Map view</a>',
+      "      </div>",
+      "    </div>"
+    ].filter(Boolean).join("\n");
     body = [
       breadcrumbHtml(o.crumbs),
       "",
-      ...(o.coachJump ? [o.coachJump, ""] : []),
-      ...resultsOpen,
+      hubBar,
+      "",
+      '    <section id="results" aria-labelledby="results-heading" tabindex="-1">',
+      '      <h2 id="results-heading" class="visually-hidden">' + esc(countText) + "</h2>",
       '      <ul class="grid">',
       resultsListHtml(o.matches, o.coachSection, gearInline),
       "      </ul>",
