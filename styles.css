@@ -889,7 +889,7 @@ body{font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 .offer-steps li{display:flex;align-items:flex-start;gap:.65rem;padding:.75rem .85rem;background:#fffaf5;border:1px solid var(--line);border-radius:12px}
 .offer-step-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:var(--orange);color:#fff;font-size:.86rem;font-weight:800;line-height:1;margin-top:.1rem}
 .offer-steps strong{display:block;font-size:.95rem;color:var(--ink);margin-bottom:.15rem}
-.offer-steps span{display:block;font-size:.86rem;color:var(--muted);line-height:1.4}
+.offer-steps li>div>span{display:block;font-size:.86rem;color:var(--muted);line-height:1.4}
 .offer-card{display:flex;flex-direction:column}
 .offer-card-cta{margin:auto 0 0;padding-top:.65rem}
 .offer-card-cta .btn{min-height:44px}
