@@ -1092,3 +1092,6 @@ body.home-filtered #results + .season-bar{margin-top:1.25rem}
   body .hero:not(.hero-page) .trust-sep-first{display:none}
   body .hero:not(.hero-page) .trust-group{display:block}
 }
+
+/* Round 13: keep wrapped inner-page headings balanced, without a lone last word. */
+.hero-page h1{text-wrap:balance}
