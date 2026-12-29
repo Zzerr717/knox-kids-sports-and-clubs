@@ -636,3 +636,17 @@ body .hero:not(.hero-page) .eyebrow{margin-bottom:.25rem}
 .offer-price{margin:.2rem 0 .4rem;font-size:1.05rem}
 .offer-actions{display:flex;flex-wrap:wrap;gap:.6rem}
 .offer-actions .btn,.offer-card .btn{min-height:44px}
+
+/* Results-first layout + inline tiles (approved Dec 28, 2026) */
+.coach-jump{margin:.1rem 0 .1rem;font-size:.92rem}
+.coach-jump a{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;color:var(--orange-dark);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.grid>li.grid-insert{grid-column:1/-1;min-width:0}
+.grid-insert .coach-offer{margin:.25rem 0}
+.coach-offer{scroll-margin-top:1rem}
+.area-banner-slot-after{margin:1.25rem 0 0}
+.area-banner.gear-inline{margin:.25rem 0;background:#fffaf6;border:1px solid #e2d5c7;border-left:1px solid #e2d5c7;border-radius:12px;box-shadow:none}
+.area-banner.gear-inline .retailer-link,.area-banner.gear-inline .retailer-link.is-featured{background:#fff;border:1px solid #c9ad9b;color:var(--orange-dark)}
+.area-banner.gear-inline .retailer-link .retailer-name,.area-banner.gear-inline .retailer-link.is-featured .retailer-name{color:var(--orange-dark)}
+.area-banner.gear-inline .retailer-link .retailer-tagline,.area-banner.gear-inline .retailer-link.is-featured .retailer-tagline{color:var(--muted)}
+.area-banner.gear-inline .retailer-link:hover,.area-banner.gear-inline .retailer-link.is-featured:hover{background:var(--soft);border-color:var(--orange-dark)}
+.area-banner.gear-inline .area-banner-label{background:#f6ece2;color:#8a4b32}

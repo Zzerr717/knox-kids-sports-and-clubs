@@ -1547,6 +1547,7 @@ function siteHeader() {
     '          <a class="nav-link" href="/">All programs</a>',
     '          <a class="nav-link" href="/sign-ups/">Sign-ups open</a>',
     '          <a class="nav-link" href="/guides/">Guides</a>',
+    '          <a class="nav-link" href="/for-coaches-and-programs/">Coaches</a>',
     '          <a class="nav-link" href="/add-your-program/">Add your program</a>',
     '          <a class="nav-link" href="https://weekend.knoxkidsports.com/">Weekend Quest</a>',
     '          <a class="nav-link" href="mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Advertising inquiry - ' + SITE_NAME) + '">Advertise</a>',
@@ -1771,7 +1772,7 @@ function coachSectionHtml(activityPage, areaPage, matches) {
   });
 
   return [
-    '    <section class="coach-offer" aria-labelledby="coach-offer-heading">',
+    '    <section class="coach-offer" id="private-coaches" aria-labelledby="coach-offer-heading">',
     '      <h2 id="coach-offer-heading">' + esc(heading) + "</h2>",
     featuredHtml,
     '      <ul class="coach-tiles">',
@@ -1797,9 +1798,100 @@ const SPRING_DEADLINES_NOTE =
   '<a href="/guides/spring-2027-registration-deadlines-knoxville/">Spring 2027 registration deadlines for Knoxville kids sports</a>' +
   ' or <a href="/sign-ups/">sign-ups open now</a>.</p>';
 
+
+// Results-first layout for sport hub and town + sport pages (approved Dec 28, 2026):
+// listings come right after the hero, the Private Coaches / Featured Program tiles sit inline after the
+// 3rd listing, and one sport gear tile sits inline after the 8th listing (or after the last listing when
+// there are fewer). The longer intro copy and FAQ move below the listings. Same content, new order.
+function gridInsert(html, kind) {
+  return '        <li class="grid-insert grid-insert-' + kind + '">\n' + html + '\n        </li>';
+}
+
+function inlineGearHtml(banner) {
+  if (!banner) return "";
+  return banner.replace('<aside class="area-banner', '<aside class="area-banner gear-inline');
+}
+
+function resultsListHtml(matches, coachHtml, gearHtml) {
+  const cards = matches.map(renderCard);
+  const n = cards.length;
+  const coachAt = Math.min(3, n);
+  const gearAt = Math.min(8, n);
+  const out = [];
+  cards.forEach((card, i) => {
+    out.push(card);
+    const pos = i + 1;
+    if (coachHtml && pos === coachAt) out.push(gridInsert(coachHtml, "coaches"));
+    if (gearHtml && pos === gearAt) out.push(gridInsert(gearHtml, "gear"));
+  });
+  // No listings at all (should not happen: empty pages are not built): keep the tiles after the list.
+  if (n === 0) {
+    if (coachHtml) out.push(gridInsert(coachHtml, "coaches"));
+    if (gearHtml) out.push(gridInsert(gearHtml, "gear"));
+  }
+  return out.join("\n");
+}
+
+function coachJumpHtml(activityPage) {
+  const sport = activityPage.filter[1];
+  const word = COACH_SPORT_WORD[sport] || activityPage.name.toLowerCase();
+  const label = sport === "Scouts" || sport === "Other" ? "Find a private coach or instructor" : "Find a private " + word + " coach";
+  return '    <p class="coach-jump"><a href="#private-coaches">' + esc(label) + ' <span aria-hidden="true">\u2193</span></a></p>';
+}
+
 function pageHtml(o) {
   const count = o.matches.length;
   const countText = count + (count === 1 ? " program" : " programs");
+  const introHtml = [
+    '    <section class="intro" aria-label="About these programs">',
+    o.intro.map((p) => "      <p>" + p + "</p>").join("\n"),
+    '      <p class="intro-actions"><a class="btn" href="' + esc(o.deepLink) + '">Filter by age &amp; season</a> <a class="btn btn-outline" href="' + esc(o.deepLink) + '&amp;view=map">View on map</a> <a class="btn btn-outline" href="/">See all programs</a></p>',
+    "    </section>",
+    ""
+  ];
+  const resultsOpen = [
+    '    <section id="results" aria-labelledby="results-heading" tabindex="-1">',
+    '      <h2 id="results-heading" class="results-heading">' + esc(countText) + "</h2>"
+  ];
+  let body;
+  if (o.resultsFirst) {
+    // Sport hub / town + sport page: listings first, tiles inline, intro + FAQ after the listings.
+    const gearInline = inlineGearHtml(o.banner);
+    body = [
+      breadcrumbHtml(o.crumbs),
+      "",
+      ...(o.coachJump ? [o.coachJump, ""] : []),
+      ...resultsOpen,
+      '      <ul class="grid">',
+      resultsListHtml(o.matches, o.coachSection, gearInline),
+      "      </ul>",
+      "    </section>",
+      "",
+      ...(o.fieldHockey ? [o.fieldHockey, ""] : []),
+      ...introHtml,
+      ...(o.sisterGuide ? [o.sisterGuide, ""] : []),
+      ...(o.faq && o.faq.length ? [faqHtml(o.faq, o.faqHeading), ""] : []),
+      ...(o.springNote ? [o.springNote, ""] : [])
+    ];
+  } else {
+    body = [
+      breadcrumbHtml(o.crumbs),
+      "",
+      ...introHtml,
+      ...(o.sisterGuide ? [o.sisterGuide, ""] : []),
+      ...(o.banner ? [o.banner, ""] : []),
+      ...resultsOpen,
+      '      <ul class="grid">',
+      o.matches.map(renderCard).join("\n"),
+      "      </ul>",
+      "    </section>",
+      "",
+      ...(o.fieldHockey ? [o.fieldHockey, ""] : []),
+      ...(o.coachSection ? [o.coachSection, ""] : []),
+      ...(o.faq && o.faq.length ? [faqHtml(o.faq, o.faqHeading), ""] : []),
+      ...(o.springNote ? [o.springNote, ""] : [])
+    ];
+  }
   return [
     headHtml({ title: o.title, ogTitle: o.ogTitle, description: o.description, url: o.url, jsonLd: o.jsonLd }),
     "<body>",
@@ -1814,26 +1906,7 @@ function pageHtml(o) {
     "  </section>",
     "",
     '  <div class="wrap">',
-    breadcrumbHtml(o.crumbs),
-    "",
-    '    <section class="intro" aria-label="About these programs">',
-    o.intro.map((p) => "      <p>" + p + "</p>").join("\n"),
-    '      <p class="intro-actions"><a class="btn" href="' + esc(o.deepLink) + '">Filter by age &amp; season</a> <a class="btn btn-outline" href="' + esc(o.deepLink) + '&amp;view=map">View on map</a> <a class="btn btn-outline" href="/">See all programs</a></p>',
-    "    </section>",
-    "",
-    ...(o.sisterGuide ? [o.sisterGuide, ""] : []),
-    ...(o.banner ? [o.banner, ""] : []),
-    '    <section id="results" aria-labelledby="results-heading" tabindex="-1">',
-    '      <h2 id="results-heading" class="results-heading">' + esc(countText) + "</h2>",
-    '      <ul class="grid">',
-    o.matches.map(renderCard).join("\n"),
-    "      </ul>",
-    "    </section>",
-    "",
-    ...(o.fieldHockey ? [o.fieldHockey, ""] : []),
-    ...(o.coachSection ? [o.coachSection, ""] : []),
-    ...(o.faq && o.faq.length ? [faqHtml(o.faq, o.faqHeading), ""] : []),
-    ...(o.springNote ? [o.springNote, ""] : []),
+    ...body,
     '    <section class="browse" aria-label="More Knoxville kids sports and activities">',
     o.browse.filter(Boolean).join("\n"),
     "    </section>",
@@ -1889,6 +1962,8 @@ function buildPage(page, listings, sponsors, combos) {
     intro: page.intro.map((p) => esc(fill(p))),
     sisterGuide: page.sisterGuide === true ? SISTER_WINTER_GUIDES : page.iceGuide === true ? SISTER_ICE_SKATING_GUIDE : page.flagGuide === true ? FLAG_SPRING_GUIDE : null,
     coachSection: page.group === "activity" ? coachSectionHtml(page, null, matches) : null,
+    resultsFirst: page.group === "activity",
+    coachJump: page.group === "activity" ? coachJumpHtml(page) : null,
     fieldHockey: page.slug === "hockey" ? FIELD_HOCKEY_NOTE : null,
     springNote: page.group === "activity" || page.group === "season" ? SPRING_DEADLINES_NOTE : null,
     deepLink: deepLink([page.filter]),
@@ -1930,6 +2005,8 @@ function buildComboPage(combo, combos, sponsors) {
     banner: renderSportGear(sponsors, B.filter[1], A.filter[1]),
     matches: combo.matches,
     coachSection: coachSectionHtml(B, A, combo.matches),
+    resultsFirst: true,
+    coachJump: coachJumpHtml(B),
     browse: [
       chipSection("more-area", "More in " + A.name, sameArea),
       chipSection("more-activity", B.name + " in Other Towns", sameAct),

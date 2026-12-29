@@ -399,6 +399,8 @@
   function renderAreaBanner() {
     if (!bannerSlot) return;
     bannerSlot.textContent = "";
+    // With an Activity selected, the gear banner shows inline in the results (after the 8th result).
+    if (state.activity && OPTIONS.activity.indexOf(state.activity) !== -1) { bannerSlot.hidden = true; return; }
     var node = buildBanner();
     if (!node) { bannerSlot.hidden = true; return; }
     bannerSlot.appendChild(node);
@@ -476,6 +478,136 @@
   var winterGuide = document.getElementById("winter-guide");
   function syncWinterGuide() { if (winterGuide) winterGuide.hidden = state.season !== "Winter"; }
 
+  // ---- Inline Private Coaches / Featured Program tiles + sport gear tile in homepage results ----
+  // Approved Dec 28, 2026. Only when an Activity is selected: the coach/featured tiles go after the 3rd
+  // result and one sport-matched gear tile (same links + disclosure as the gear banner) after the 8th,
+  // or after the last result when there are fewer. Built with DOM APIs only. Open spots are free-trial
+  // invitations, never placeholder coaches or programs.
+  var OFFER_PATH = "/for-coaches-and-programs/";
+  var COACH_SPORT_WORD = {
+    "Soccer": "soccer", "Baseball/Softball": "baseball and softball", "Basketball": "basketball", "Flag Football": "flag football",
+    "Lacrosse": "lacrosse", "Hockey": "hockey", "Martial Arts": "martial arts", "Swimming": "swimming", "Dance": "dance",
+    "Gymnastics": "gymnastics", "Scouts": "youth", "Parks & Rec": "sports", "Golf": "golf", "Cheer": "cheer",
+    "Outdoors": "outdoor skills", "Other": "activity"
+  };
+
+  function homeTownLabel(area) {
+    if (!area) return "Knoxville";
+    if (sponsors && typeof sponsors.areaLabel === "function") return sponsors.areaLabel(area);
+    return area;
+  }
+
+  function coachInitials(name) {
+    return String(name || "").split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
+  }
+
+  function offerLink(className, href, label, hidden) {
+    var a = el("a", className, label);
+    a.href = href;
+    if (hidden) a.appendChild(el("span", "visually-hidden", hidden));
+    return a;
+  }
+
+  function buildHomeCoachSection(results) {
+    var sport = state.activity;
+    var area = state.area && OPTIONS.area.indexOf(state.area) !== -1 ? state.area : "";
+    var word = COACH_SPORT_WORD[sport] || sport.toLowerCase();
+    var town = homeTownLabel(area);
+    var coaches = (window.KNOX_COACHES || []).filter(function (c) {
+      return c && c.sport === sport && (!area || !(c.areas || []).length || (c.areas || []).indexOf(area) !== -1);
+    }).slice(0, 2);
+    var featured = null;
+    for (var i = 0; i < results.length; i++) { if (results[i] && results[i].featured === true) { featured = results[i]; break; } }
+    var dot = " \u00b7 ";
+
+    var section = el("section", "coach-offer");
+    section.id = "private-coaches";
+    section.setAttribute("aria-labelledby", "coach-offer-heading");
+    var h = el("h2", null, (sport === "Scouts" || sport === "Other" ? "Private coaches & instructors in " : "Private " + word + " coaches in ") + town);
+    h.id = "coach-offer-heading";
+    section.appendChild(h);
+
+    var f = el("article", "coach-tile coach-tile-featured " + (featured ? "coach-tile-filled" : "coach-tile-open"));
+    var fb = el("div", "coach-tile-body");
+    if (featured) {
+      fb.appendChild(el("p", "coach-tile-tag", "Featured program"));
+      fb.appendChild(el("h3", null, featured.name));
+      var fTowns = area ? town : (!(featured.areas || []).length ? "Knoxville area" : (featured.areas || []).slice(0, 2).map(homeTownLabel).join(", ") + ((featured.areas || []).length > 2 ? " +" + ((featured.areas || []).length - 2) : ""));
+      fb.appendChild(el("p", "coach-tile-meta", [featured.ageDisplay, fTowns].filter(Boolean).join(dot)));
+      if (featured.description) fb.appendChild(el("p", "coach-tile-text", featured.description.length > 140 ? featured.description.slice(0, 139).replace(/\s+\S*$/, "") + "\u2026" : featured.description));
+      f.appendChild(fb);
+      f.appendChild(offerLink("btn btn-outline coach-tile-btn", programPath(featured), "View program", ": " + featured.name));
+    } else {
+      fb.appendChild(el("p", "coach-tile-tag", "For programs, leagues & camps"));
+      fb.appendChild(el("h3", null, "Featured program spot open"));
+      var ft = el("p", "coach-tile-text", "Free for 3 months, then $40/mo \u00b7 ");
+      ft.appendChild(el("span", "coach-tile-nowrap", "No contract"));
+      fb.appendChild(ft);
+      f.appendChild(fb);
+      f.appendChild(offerLink("btn btn-outline coach-tile-btn", OFFER_PATH + "#featured", "Claim featured spot"));
+    }
+    section.appendChild(f);
+
+    var sportName = sport === "Other" ? "Clubs & Activities" : sport;
+    var where = sportName + " in " + (area ? town : "the Knoxville area");
+    var ul = el("ul", "coach-tiles");
+    [0, 1].forEach(function (idx) {
+      var li = el("li", "coach-tiles-item");
+      var c = coaches[idx];
+      var art = el("article", "coach-tile coach-tile-coach " + (c ? "coach-tile-filled" : "coach-tile-open"));
+      var body = el("div", "coach-tile-body");
+      if (c) {
+        var person = el("div", "coach-tile-person");
+        person.appendChild(el("span", "coach-tile-initials", coachInitials(c.name)));
+        person.lastChild.setAttribute("aria-hidden", "true");
+        person.appendChild(el("span", "coach-tile-tag", "Private coach"));
+        body.appendChild(person);
+        body.appendChild(el("h3", null, c.name));
+        if (c.business) body.appendChild(el("p", "coach-tile-meta", c.business));
+        var cTowns = area ? town : (!(c.areas || []).length ? "Knoxville area" : (c.areas || []).slice(0, 2).map(homeTownLabel).join(", ") + ((c.areas || []).length > 2 ? " +" + ((c.areas || []).length - 2) : ""));
+        body.appendChild(el("p", "coach-tile-text", c.sport + dot + cTowns));
+        if (c.ages) body.appendChild(el("p", "coach-tile-meta", c.ages));
+        art.appendChild(body);
+        var site = safeUrl(c.website);
+        if (site) {
+          var va = offerLink("btn btn-outline coach-tile-btn", site, "Visit website", ": " + c.name + " (opens in a new tab)");
+          va.target = "_blank"; va.rel = "noopener noreferrer sponsored";
+          art.appendChild(va);
+        } else if (c.phone && String(c.phone).replace(/[^0-9]/g, "")) {
+          art.appendChild(offerLink("btn btn-outline coach-tile-btn", "tel:" + String(c.phone).replace(/[^0-9+]/g, ""), "Call coach", ": " + c.name));
+        } else if (c.email && c.email.indexOf("@") > 0 && !/[\s<>?]/.test(c.email)) {
+          art.appendChild(offerLink("btn btn-outline coach-tile-btn", "mailto:" + c.email, "Email coach", ": " + c.name));
+        }
+      } else {
+        body.appendChild(el("h3", null, "Coach spot open"));
+        body.appendChild(el("p", "coach-tile-text", where));
+        var mt = el("p", "coach-tile-meta", "Free 3 months, ");
+        mt.appendChild(el("span", "coach-tile-nowrap", "then $25/mo"));
+        body.appendChild(mt);
+        art.appendChild(body);
+        art.appendChild(offerLink("btn btn-outline coach-tile-btn", OFFER_PATH, "Get listed free", " as a " + word + " coach"));
+      }
+      li.appendChild(art);
+      ul.appendChild(li);
+    });
+    section.appendChild(ul);
+    if (coaches.length < 2) section.appendChild(el("p", "coach-offer-note", "Open coach spots: no contract and no card needed."));
+    return section;
+  }
+
+  function gridInsert(node, kind) {
+    var li = el("li", "grid-insert grid-insert-" + kind);
+    li.appendChild(node);
+    return li;
+  }
+
+  function buildHomeGearTile() {
+    var node = buildBanner();
+    if (!node) return null;
+    node.classList.add("gear-inline");
+    return gridInsert(node, "gear");
+  }
+
   function render() {
     syncWinterGuide();
     var results = listings.filter(matches);
@@ -495,7 +627,19 @@
     }
     var mapMode = state.view === "map";
     var frag = document.createDocumentFragment();
-    if (!mapMode) results.slice(0, limit).forEach(function (item) { frag.appendChild(renderCard(item)); });
+    if (!mapMode) {
+      var shown = results.slice(0, limit);
+      var sportPicked = !!state.activity && OPTIONS.activity.indexOf(state.activity) !== -1 && shown.length > 0;
+      // Place by position in the full result list; if "Show more" has not revealed that spot yet, wait.
+      var coachAt = Math.min(3, results.length);
+      var gearAt = Math.min(8, results.length);
+      shown.forEach(function (item, i) {
+        frag.appendChild(renderCard(item));
+        var pos = i + 1;
+        if (sportPicked && pos === coachAt) frag.appendChild(gridInsert(buildHomeCoachSection(results), "coaches"));
+        if (sportPicked && pos === gearAt) { var gearTile = buildHomeGearTile(); if (gearTile) frag.appendChild(gearTile); }
+      });
+    }
     els.list.textContent = "";
     els.list.classList.remove("is-loading");
     els.list.appendChild(frag);

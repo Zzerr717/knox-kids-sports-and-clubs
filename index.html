@@ -113,6 +113,7 @@
         <div class="site-menu" id="site-menu">
           <a class="nav-link" href="sign-ups/">Sign-ups open</a>
           <a class="nav-link" href="guides/">Guides</a>
+          <a class="nav-link" href="/for-coaches-and-programs/">Coaches</a>
           <button type="button" class="nav-link" data-open-dialog="submit-dialog">Add your program</button>
           <a class="nav-link" href="https://weekend.knoxkidsports.com/">Weekend Quest</a>
           <button type="button" class="nav-link" data-open-dialog="advertise-dialog">Advertise</button>
@@ -442,9 +443,6 @@
 
     <div id="list-note" class="list-note" hidden></div>
 
-    <!-- Area banner: shown only when an Area filter is selected (see app.js + data/sponsors.js) -->
-    <div id="area-banner" class="area-banner-slot" hidden></div>
-
     <section id="results" aria-label="Listings" tabindex="-1">
       <div id="map-wrap" class="map-wrap" hidden>
         <p id="map-note" class="map-note" role="status" aria-live="polite"></p>
@@ -465,6 +463,9 @@
         </div>
       </div>
     </section>
+
+    <!-- Area / sport banner when only an Area is selected (a selected Activity puts the gear tile inline in the results instead). Moved below the results so results come first. -->
+    <div id="area-banner" class="area-banner-slot area-banner-slot-after" hidden></div>
 
     <!-- Winter break guide on Knox Weekend Quest (sister site): shown only while the Season filter is Winter.
          The inline script reveals it during parsing for /?season=Winter links, so nothing shifts; app.js keeps it in sync after that. -->
@@ -658,6 +659,7 @@
   <script src="data/listings.js"></script>
   <script src="data/registrations.js"></script>
   <script src="data/sponsors.js"></script>
+  <script src="data/coaches.js"></script>
   <script src="saved.js"></script>
   <script src="calendar.js"></script>
   <script src="data/icons.js"></script>
