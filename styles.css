@@ -952,3 +952,16 @@ body.home-filtered #results + .season-bar{margin-top:1.25rem}
 @media (max-width:380px){
   .coach-offer .coach-tile-featured.coach-tile-open h3{font-size:.9rem}
 }
+
+/* About page */
+.about-content{max-width:48rem;margin:1.25rem 0 0;padding:0 1.25rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);font-size:1rem;line-height:1.6}
+.about-content section{padding:1.25rem 0}
+.about-content section+section{border-top:1px solid var(--line)}
+.about-content h2{font-size:1.25rem;margin:0 0 .5rem}
+.about-content p{margin:0 0 .75rem;overflow-wrap:break-word}
+.about-content p:last-child{margin-bottom:0}
+.about-content .program-note{margin:1rem 0 0}
+.about-content ul:not(.chips){margin:0;padding-left:1.25rem}
+.about-content ul:not(.chips) li+li{margin-top:.5rem}
+.about-content .offer-actions{margin-top:.9rem}
+.footer-links a[href="/about/"]{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}

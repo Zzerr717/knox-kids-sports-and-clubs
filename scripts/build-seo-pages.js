@@ -5,7 +5,9 @@
  * Reads data/listings.js (and data/sponsors.js for the area and sport banners) and writes:
  *   - <slug>/index.html  for every landing page defined in PAGES below
  *   - <area>/<activity>/index.html  town + sport combo pages (see buildCombos)
+ *   - about/index.html   About page
  *   - sitemap.xml        for the homepage plus every landing page
+ *   - llms.txt, llms-full.txt  plain-text summaries for AI assistants
  *
  * No dependencies. Run from anywhere:   node scripts/build-seo-pages.js
  * Re-run whenever data/listings.js or data/sponsors.js changes, then commit the generated files.
@@ -1516,6 +1518,7 @@ function headHtml(opts) {
     '  <meta name="description" content="' + esc(opts.description) + '">',
     opts.robots ? '  <meta name="robots" content="' + esc(opts.robots) + '">' : "",
     '  <link rel="canonical" href="' + esc(opts.url) + '">',
+    '  <link rel="describedby" type="text/plain" href="' + SITE + '/llms.txt">',
     '  <meta name="theme-color" content="#c2410c">',
     '  <link rel="icon" href="/favicon.ico" sizes="any">',
     '  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">',
@@ -1618,8 +1621,8 @@ function footerHtml() {
     '  <footer class="footer">',
     '    <div class="wrap footer-inner">',
     '      <div class="footer-brand"><img src="/assets/logo.svg" width="32" height="32" alt=""><div><strong>Knox Kids Sports &amp; Clubs</strong><p>A free, family-run directory of kids sports, clubs and activities around Knoxville and East Tennessee.</p></div></div>',
-    "      <p>Verified from official program sites. Listings last reviewed " + esc(LASTMOD_LABEL) + ". Free for families &mdash; featured listings, private coach spots and gear links are always labeled.</p>",
-    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/guides/">Guides</a> <span aria-hidden="true">&middot;</span> <a href="/my-programs/">My Programs</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://weekend.knoxkidsports.com/">Weekend Quest: family adventures &amp; points</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a> <span aria-hidden="true">&middot;</span> <a href="' + OFFER_PATH + '">Coaches &amp; programs: 3 months free</a></p>',
+    "      <p>Verified from official program sites. " + REVIEW_NOTE + " Free for families &mdash; featured listings, private coach spots and gear links are always labeled.</p>",
+    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/guides/">Guides</a> <span aria-hidden="true">&middot;</span> <a href="/my-programs/">My Programs</a> <span aria-hidden="true">&middot;</span> <a href="/about/">About</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://weekend.knoxkidsports.com/">Weekend Quest: family adventures &amp; points</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a> <span aria-hidden="true">&middot;</span> <a href="' + OFFER_PATH + '">Coaches &amp; programs: 3 months free</a></p>',
     '      <p class="footer-icons-note">' + 'Program names and icons belong to their owners. Programs can <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Claim or update a listing - " + SITE_NAME) + '">claim or update a listing</a>.' + '</p>',
     '      <p>Questions or corrections? Email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> or <a href="' + REPO_URL + '" rel="noopener noreferrer" target="_blank">suggest it on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>',
     "    </div>",
@@ -2540,7 +2543,8 @@ function buildSitemap(combos, programIds) {
     .concat(PAGES.map((p) => ({ loc: SITE + "/" + p.slug + "/", changefreq: "weekly", priority: "0.8" })))
     .concat(combos.map((c) => ({ loc: SITE + "/" + c.slug + "/", changefreq: "weekly", priority: "0.6" })))
     .concat((programIds || []).map((id) => ({ loc: SITE + "/programs/" + id + "/", changefreq: "monthly", priority: "0.5", lastmod: PROGRAM_LASTMOD })))
-    .concat([{ loc: SITE + OFFER_PATH, changefreq: "monthly", priority: "0.4" }]);
+    .concat([{ loc: SITE + OFFER_PATH, changefreq: "monthly", priority: "0.4" }])
+    .concat([{ loc: SITE + ABOUT_PATH, changefreq: "monthly", priority: "0.4", lastmod: [ABOUT_CREATED, LASTMOD, REGS_UPDATED || ""].sort().pop() }]);
   return {
     count: urls.length,
     xml:
@@ -2658,6 +2662,261 @@ function buildOfferPage() {
   console.log("wrote for-coaches-and-programs/index.html");
 }
 
+// ---------- /about/ and AI-readable directory summaries ----------
+const ABOUT_PATH = "/about/";
+const ABOUT_CREATED = "2026-12-28";
+
+function registrationUpdated() {
+  const file = path.join(ROOT, "data", "registrations.js");
+  if (!fs.existsSync(file)) return null;
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(file, "utf8"), sandbox, { filename: "data/registrations.js" });
+  return sandbox.window.KNOX_REGISTRATIONS_UPDATED || null;
+}
+const REGS_UPDATED = registrationUpdated();
+
+function longDate(iso) {
+  return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
+const REVIEW_NOTE = REGS_UPDATED
+  ? 'Registration info last checked <time datetime="' + esc(REGS_UPDATED) + '">' + esc(longDate(REGS_UPDATED)) + "</time>."
+  : "Listings last reviewed " + esc(LASTMOD_LABEL) + ".";
+
+function buildAboutPage(listings) {
+  const url = SITE + ABOUT_PATH;
+  const title = "About Us: Knoxville Kids Sports Directory | " + SITE_NAME;
+  const description = "Learn about Knox Kids Sports & Clubs, a free, independent directory of kids sports, clubs and activities in Knoxville and East Tennessee, and how we check and update listings.";
+  const areas = PAGES.filter((p) => p.group === "area");
+  const crumbs = [{ name: "Home", path: "/" }, { name: "About", path: ABOUT_PATH }];
+  const contact = '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a>";
+  const org = {
+    "@type": "Organization",
+    "@id": SITE + "/#organization",
+    name: SITE_NAME,
+    alternateName: "Knox Kids Sports",
+    url: SITE + "/",
+    description: "A free, independent, family-run directory of kids sports, clubs and activities in Knoxville and East Tennessee.",
+    logo: { "@type": "ImageObject", url: SITE + "/assets/icon-512.png", width: 512, height: 512 },
+    image: OG_IMAGE,
+    email: CONTACT_EMAIL,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: CONTACT_EMAIL,
+      availableLanguage: "English"
+    },
+    areaServed: { "@type": "AdministrativeArea", name: "Knoxville and East Tennessee" }
+  };
+  const about = {
+    "@type": "AboutPage",
+    "@id": url + "#page",
+    url: url,
+    name: "About " + SITE_NAME,
+    description: description,
+    inLanguage: "en-US",
+    isPartOf: { "@type": "WebSite", "@id": SITE + "/#website", name: SITE_NAME, url: SITE + "/" },
+    about: { "@id": org["@id"] },
+    mainEntity: { "@id": org["@id"] },
+    publisher: { "@id": org["@id"] },
+    primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE }
+  };
+  const html = [
+    headHtml({
+      title: title, description: description, url: url,
+      jsonLd: [{ "@context": "https://schema.org", "@graph": [org, about] }, breadcrumbJsonLd(crumbs, "About breadcrumb")]
+    }),
+    "<body>",
+    siteHeader().replace("Skip to listings", "Skip to content"),
+    '  <main id="main-content">',
+    '  <section class="hero hero-page">',
+    '    <div class="wrap">',
+    '      <p class="eyebrow">Knoxville &amp; East Tennessee</p>',
+    "      <h1>About Knox Kids Sports &amp; Clubs</h1>",
+    '      <p class="lead">A free, independent, family-run directory that helps parents find kids sports, clubs and activities near Knoxville, Tennessee.</p>',
+    "    </div>",
+    "  </section>",
+    "",
+    '  <div class="wrap" id="results" tabindex="-1">',
+    breadcrumbHtml(crumbs),
+    '    <div class="about-content">',
+    '      <section aria-labelledby="about-who">',
+    '        <h2 id="about-who">Who we are</h2>',
+    "        <p>We bring local leagues, classes, camps and clubs together so parents can compare them in one place. Filter by age, activity, season and area, then register on the program&#39;s official website. We don&#39;t run the programs or handle registration. You can save programs without creating an account.</p>",
+    "      </section>",
+    '      <section aria-labelledby="about-area">',
+    '        <h2 id="about-area">Where we cover</h2>',
+        "        <p>We list " + listings.length + " programs across " + areas.length + " areas: " + esc(listJoin(areas.map((a) => a.name))) + ". Area labels are a guide based on where each program is located.</p>",
+    "      </section>",
+    '      <section aria-labelledby="about-verify">',
+    '        <h2 id="about-verify">How we check and update listings</h2>',
+    "        <ul>",
+    "          <li>We check program details and contacts against official program websites, or official city and county pages. New submissions are reviewed against the program&#39;s official website before they are published.</li>",
+    "          <li>We publish registration dates only when we have seen them on an official source. If a date isn&#39;t posted, we leave it out.</li>",
+    "          <li>We regularly recheck registration dates, usually every week or two, and review listings each season. Registration notices with no end date stop showing 120 days after our last check unless we verify them again.</li>",
+    "          <li>Programs can change between checks. Please confirm ages, dates, fees and availability with the program before registering.</li>",
+    "        </ul>",
+    '        <p class="program-note">' + REVIEW_NOTE + "</p>",
+    "      </section>",
+    '      <section aria-labelledby="about-support">',
+    '        <h2 id="about-support">How the site is supported</h2>',
+    '        <p>Browsing is free for families, and regular program listings are free. Featured programs and private coach spots are optional paid placements, and all paid placements are labeled. See <a href="' + OFFER_PATH + '">For Coaches &amp; Programs</a> or <a href="/add-your-program/">add your program for free</a>.</p>',
+    "        <p>Affiliate links: we may earn a commission from qualifying purchases at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>",
+    "      </section>",
+    '      <section aria-labelledby="about-contact">',
+    '        <h2 id="about-contact">Contact and corrections</h2>',
+    "        <p>See something out of date, or have a question? Email " + contact + " to tell us what needs to change.</p>",
+    '        <p class="offer-actions"><a class="btn" href="mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent("Question or correction - " + SITE_NAME) + '">Email us</a> <a class="btn btn-outline" href="/">Find programs</a></p>',
+    "      </section>",
+    "    </div>",
+    "  </div>",
+    "  </main>",
+    "",
+    footerHtml(),
+    "</body>",
+    "</html>",
+    ""
+  ].join("\n");
+  fs.mkdirSync(path.join(ROOT, "about"), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, "about", "index.html"), html);
+  console.log("wrote about/index.html");
+}
+
+function md(value) {
+  return cleanText(value)
+    .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, (email) => email === CONTACT_EMAIL ? email : "")
+    .replace(/([\\\[\]])/g, "\\$1")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+function mdUrl(url) {
+  return String(url).replace(/ /g, "%20").replace(/\(/g, "%28").replace(/\)/g, "%29").replace(/</g, "%3C").replace(/>/g, "%3E");
+}
+function mdLink(label, url, note) {
+  return "- [" + md(label) + "](" + mdUrl(url) + ")" + (note ? ": " + note : "");
+}
+function decodeHtml(value) {
+  return String(value)
+    .replace(/<[^>]+>/g, "")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
+function buildLlmsFiles(listings) {
+  const combos = buildCombos(listings);
+  const areas = PAGES.filter((p) => p.group === "area");
+  const count = (n) => n + (n === 1 ? " program" : " programs");
+  const intro = [
+    "# " + SITE_NAME,
+    "",
+    "> " + SITE_NAME + " is a free, independent, family-run directory of " + count(listings.length) +
+      " for kids in Knoxville and East Tennessee, including youth sports leagues, classes, clubs and camps. Parents can filter by age, activity, season and area.",
+    "",
+    "Listings are checked against official program sources. Families register directly with each program on its official website. Program ages, dates and fees change, so confirm current details with the program before registering.",
+    "",
+    (REGS_UPDATED ? "Registration info last checked: " + longDate(REGS_UPDATED) + ". " : "") +
+      "Current registration status is on the Sign-ups Open Now page.",
+    "",
+    "The directory is free for families and regular listings are free. Featured programs, private coach spots and affiliate links are labeled. Contact: " + CONTACT_EMAIL + "."
+  ];
+
+  const out = intro.concat([""]);
+  const section = (heading, items) => {
+    if (!items.length) return;
+    out.push("## " + heading, "");
+    out.push(...items, "");
+  };
+  section("Start here", [
+    mdLink("All programs", SITE + "/", "Search the full directory and filter by age, activity, season and area. Example filtered search: " + SITE + deepLink([["activity", "Soccer"], ["area", "Farragut"]])),
+    mdLink("Sign-ups Open Now", SITE + "/sign-ups/", "Programs with registration currently open or opening soon, with verified deadlines."),
+    mdLink("About " + SITE_NAME, SITE + ABOUT_PATH, "Who runs the directory, the area covered, and how listings are checked and updated.")
+  ]);
+
+  const hub = (p) => {
+    const matches = listings.filter(p.match);
+    const seasons = seasonList(matches);
+    return mdLink(p.h1, SITE + "/" + p.slug + "/", count(matches.length) +
+      (seasons.length ? "; seasons: " + seasons.join(", ") : "") + ".");
+  };
+  section("Sports and activities", PAGES.filter((p) => p.group === "activity").map(hub));
+  section("Areas and towns", areas.map(hub));
+  section("Seasons and ages", PAGES.filter((p) => p.group !== "activity" && p.group !== "area").map(hub));
+
+  const guideDir = path.join(ROOT, "guides");
+  const guides = [];
+  if (fs.existsSync(path.join(guideDir, "index.html"))) {
+    guides.push(mdLink("All guides", SITE + "/guides/", "Local guides for Knoxville parents."));
+    fs.readdirSync(guideDir).sort().forEach((d) => {
+      const f = path.join(guideDir, d, "index.html");
+      if (!fs.existsSync(f) || !fs.statSync(f).isFile()) return;
+      const h = fs.readFileSync(f, "utf8");
+      if (/<meta name="robots" content="[^"]*noindex/i.test(h)) return;
+      const m = h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+      if (m) guides.push(mdLink(decodeHtml(m[1]), SITE + "/guides/" + d + "/"));
+    });
+  }
+  section("Guides", guides);
+  section("For coaches and program organizers", [
+    mdLink("Add your program for free", SITE + "/add-your-program/", "Submit a youth sports program, club, camp or activity. Every submission is reviewed against the official website."),
+    mdLink("Private coaches and featured programs", SITE + OFFER_PATH, "Free for 3 months, then $25 per month for a private coach spot or $40 per month for a Featured program. No contract and no card needed to start.")
+  ]);
+  section("Optional", [
+    mdLink("Full program directory", SITE + "/llms-full.txt", "Plain-text details for all " + count(listings.length) + ", plus links to " + combos.length + " pages that combine a town and a sport."),
+    mdLink("Weekend Quest", "https://weekend.knoxkidsports.com/", "Weekend family adventures in the Knoxville area."),
+    mdLink("XML sitemap", SITE + "/sitemap.xml", "Complete list of indexable pages.")
+  ]);
+
+  const full = intro.concat([""]);
+  full.push("## All programs", "");
+  full.push("Contact details, registration information and updates are on each program page and on the program's official website.", "");
+  const areaName = (a) => a === "City" ? "Knoxville City & South Knoxville" : (AREA_TOWN[a] || a);
+  const sentence = (label, value) => label + md(value).replace(/\.+$/, "") + ".";
+  listings.forEach((item) => {
+    const facts = [];
+    if (item.featured) facts.push("Featured program.");
+    if (item.activities && item.activities.length) facts.push(sentence("Activities: ", item.activities.map((a) => a === "Other" ? "Other clubs and activities" : activityLabel(a)).join(", ")));
+    if (item.ageDisplay) facts.push(sentence("Ages: ", item.ageDisplay));
+    if (item.areas && item.areas.length) facts.push(sentence("Areas: ", item.areas.map(areaName).join(", ")));
+    if (item.seasonDisplay) facts.push(sentence("Season: ", item.seasonDisplay));
+    if (item.location) facts.push(sentence("Location: ", item.location));
+    if (item.description) {
+      const d = md(item.description);
+      if (d) facts.push(/[.!?]$/.test(d) ? d : d + ".");
+    }
+    const official = safeUrl(item.website);
+    if (official) facts.push("[Official website](" + mdUrl(official) + ")");
+    full.push(mdLink(item.name, SITE + "/programs/" + item.id + "/", facts.join(" ")));
+  });
+  full.push("");
+  if (combos.length) {
+    full.push("## Town and sport pages", "");
+    combos.forEach((c) => {
+      const phrase = ACTIVITY_PHRASE[c.activity.filter[1]] || c.activity.name;
+      full.push(mdLink(phrase + " in " + placeName(c.area) + ", TN", SITE + "/" + c.slug + "/", count(c.matches.length) + "."));
+    });
+    full.push("");
+  }
+
+  fs.writeFileSync(path.join(ROOT, "llms.txt"), out.join("\n"));
+  fs.writeFileSync(path.join(ROOT, "llms-full.txt"), full.join("\n"));
+  console.log("wrote llms.txt and llms-full.txt");
+
+  // Keep the homepage's visible dates in sync with the verified registration data.
+  if (REGS_UPDATED) {
+    const file = path.join(ROOT, "index.html");
+    const html = fs.readFileSync(file, "utf8");
+    const short = new Date(REGS_UPDATED + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    const next = html
+      .replace(/<span id="last-reviewed">[\s\S]*?<\/span>/, '<span id="last-reviewed"><time datetime="' + esc(REGS_UPDATED) + '">' + esc(longDate(REGS_UPDATED)) + "</time></span>")
+      .replace(/<p class="hero-trust">[\s\S]*?<\/p>/, (block) => block.replace(/Updated [A-Z][a-z]{2} \d{1,2}, \d{4}/, "Updated " + short));
+    if (next !== html) fs.writeFileSync(file, next);
+  }
+}
+
 function main() {
   const listings = loadListings();
   const sponsors = loadSponsors();
@@ -2693,6 +2952,7 @@ function main() {
   console.log("wrote " + combos.length + " town + sport combo pages");
 
   buildOfferPage();
+  buildAboutPage(listings);
 
   fs.mkdirSync(path.join(ROOT, "my-programs"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "my-programs", "index.html"), buildMyProgramsPage());
@@ -2709,3 +2969,4 @@ main();
 require("./build-signup-pages").build({ headHtml, siteHeader, footerHtml, breadcrumbHtml, breadcrumbJsonLd });
 // 2027 seasonal + gear guides (/guides/), their sitemap entries, guide callouts and Guides nav links.
 require("./build-guides").build({ headHtml, siteHeader, footerHtml, breadcrumbHtml, breadcrumbJsonLd });
+buildLlmsFiles(loadListings());
