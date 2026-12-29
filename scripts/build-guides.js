@@ -883,11 +883,28 @@ function calloutHtml(slugs) {
   return '<!-- guide-callout:start -->\n    <p class="guide-callout"><span class="guide-callout-label">Parent guide:</span> ' + links.join(' <span aria-hidden="true">\u00b7</span> ') + "</p>\n<!-- guide-callout:end -->";
 }
 
+function calloutPillHtml(slugs) {
+  const pills = slugs.length === 1
+    ? ['        <a class="hub-pill hub-pill-guide" href="' + guidePath(slugs[0]) + '">2027 Guide &amp; Gear \u2192<span class="visually-hidden"> ' + esc(GUIDE_BY_SLUG[slugs[0]].short) + "</span></a>"]
+    : slugs.map((s) => '        <a class="hub-pill hub-pill-guide" href="' + guidePath(s) + '">' + esc(GUIDE_BY_SLUG[s].short) + ' Guide \u2192</a>');
+  return '<!-- guide-callout:start -->\n' + pills.join("\n") + '\n        <!-- guide-callout:end -->';
+}
+
 function addCallout(slug) {
   const file = path.join(ROOT, slug, "index.html");
   if (!fs.existsSync(file)) { console.warn("guide callout: missing page " + slug); return; }
   let html = fs.readFileSync(file, "utf8");
   html = html.replace(/\n?<!-- guide-callout:start -->[\s\S]*?<!-- guide-callout:end -->/, "");
+  const hubMarker = '<div class="hub-pills">';
+  const hubIdx = html.indexOf(hubMarker);
+  if (hubIdx !== -1) {
+    const closeIdx = html.indexOf("</div>", hubIdx);
+    if (closeIdx !== -1) {
+      html = html.slice(0, closeIdx) + calloutPillHtml(CALLOUTS[slug]) + "\n      " + html.slice(closeIdx);
+      fs.writeFileSync(file, html);
+      return;
+    }
+  }
   const marker = '    <section id="results"';
   const i = html.indexOf(marker);
   if (i === -1) { console.warn("guide callout: results section not found in " + slug); return; }

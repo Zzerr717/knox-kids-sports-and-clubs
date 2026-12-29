@@ -1828,7 +1828,8 @@ function resultsListHtml(matches, coachHtml, gearHtml) {
   const gearAt = Math.min(8, n);
   const out = [];
   cards.forEach((card, i) => {
-    out.push(card);
+    const tagged = (coachHtml && n >= 4 && i === 3) ? card.replace("<li>", '<li class="grid-card-swap-4">') : card;
+    out.push(tagged);
     const pos = i + 1;
     if (coachHtml && pos === coachAt) out.push(gridInsert(coachHtml, "coaches"));
     if (gearHtml && pos === gearAt) out.push(gridInsert(gearHtml, "gear"));

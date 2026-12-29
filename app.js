@@ -619,6 +619,39 @@
     return gridInsert(node, "gear");
   }
 
+  var stickyBar = document.getElementById("sticky-filter-bar");
+  var stickyJump = document.getElementById("sticky-filter-jump");
+  var stickyCount = document.getElementById("sticky-filter-count");
+  var stickyClear = document.getElementById("sticky-filter-clear");
+  var filtersCardEl = document.querySelector(".filters");
+  var filtersOutOfView = false;
+  var lastMapMode = false;
+  function syncStickyBar(mapMode) {
+    if (typeof mapMode === "boolean") lastMapMode = mapMode;
+    if (!stickyBar) return;
+    stickyBar.hidden = !filtersOutOfView || lastMapMode;
+  }
+  if (stickyBar && filtersCardEl && "IntersectionObserver" in window) {
+    var filterObs = new IntersectionObserver(function (entries) {
+      filtersOutOfView = entries.length > 0 && !entries[0].isIntersecting && entries[0].boundingClientRect.bottom < 0;
+      syncStickyBar();
+    }, { threshold: 0 });
+    filterObs.observe(filtersCardEl);
+  }
+  if (stickyJump && filtersCardEl) {
+    stickyJump.addEventListener("click", function () {
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      filtersCardEl.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+      if (els.q) setTimeout(function () { els.q.focus({ preventScroll: true }); }, calm ? 0 : 280);
+    });
+  }
+  if (stickyClear && els.clear) {
+    stickyClear.addEventListener("click", function () {
+      els.clear.click();
+      if (filtersCardEl) filtersCardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
   var sportChips = document.querySelectorAll("#sport-chips .sport-chip");
   function syncSportChips() {
     for (var i = 0; i < sportChips.length; i++) {
@@ -663,7 +696,9 @@
       var coachAt = Math.min(3, results.length);
       var gearAt = Math.min(8, results.length);
       shown.forEach(function (item, i) {
-        frag.appendChild(renderCard(item));
+        var cardLi = renderCard(item);
+        if (sportPicked && results.length >= 4 && i === 3) cardLi.classList.add("grid-card-swap-4");
+        frag.appendChild(cardLi);
         var pos = i + 1;
         if (sportPicked && pos === coachAt) frag.appendChild(gridInsert(buildHomeCoachSection(results), "coaches"));
         if (sportPicked && pos === gearAt) { var gearTile = buildHomeGearTile(); if (gearTile) frag.appendChild(gearTile); }
@@ -702,6 +737,9 @@
       ? "All " + total + " programs"
       : results.length + " of " + total + " programs";
     if (els.mine) els.mine.setAttribute("aria-pressed", state.mine ? "true" : "false");
+    if (stickyCount) stickyCount.textContent = results.length + (results.length === 1 ? " result" : " results");
+    if (stickyClear) stickyClear.hidden = !(state.q || state.age || state.activity || state.season || state.area || state.mine);
+    syncStickyBar(mapMode);
     var selected = ["age", "activity", "season", "area"].filter(function (k) { return !!state[k]; }).length;
     ["age", "activity", "season", "area"].forEach(function (k) { els[k].classList.toggle("has-value", !!state[k]); });
     renderNote();

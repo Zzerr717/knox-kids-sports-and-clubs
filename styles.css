@@ -781,3 +781,58 @@ body{font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 /* Program detail page + Coaches offer page subtle polish */
 .program-hero{padding:1rem 0 1.55rem}
 .offer-card{border-radius:14px;box-shadow:0 2px 10px rgba(124,45,18,.05)}
+
+/* === Overnight Redesign Round 3 === */
+/* 1. Desktop 2-column orphan balance: pull card #4 above inline coach block at >=820px; mobile stays after #3 */
+@media (min-width:820px){
+  .grid>li{order:4}
+  .grid>li:nth-child(-n+3){order:1}
+  .grid>li.grid-card-swap-4{order:2}
+  .grid>li.grid-insert-coaches{order:3}
+}
+
+/* 2. Folded guide pill inside .hub-bar */
+.hub-pill-guide{background:#fff4ec;border-color:#e4bfa5;color:var(--orange-dark);font-weight:700}
+.hub-pill-guide:hover{background:#ffe8d6;border-color:var(--orange)}
+
+/* 3. Sticky compact mobile filter pill & hub pill (mobile only, zero layout shift) */
+.sticky-filter-bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:45;display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .35rem;border-radius:999px;background:rgba(28,37,44,.94);color:#fff;box-shadow:0 8px 24px rgba(15,23,42,.26);border:1px solid rgba(255,255,255,.16);max-width:calc(100vw - 24px)}
+.sticky-filter-bar[hidden]{display:none}
+.sticky-filter-jump{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.35rem .85rem;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:.88rem;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.sticky-filter-jump:hover,.sticky-filter-jump:focus-visible{background:rgba(255,255,255,.12);color:#fff}
+.sticky-filter-clear{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.35rem .8rem;border:0;border-radius:999px;background:var(--orange);color:#fff;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.sticky-filter-clear:hover,.sticky-filter-clear:focus-visible{background:var(--orange-dark)}
+.sticky-filter-clear[hidden]{display:none}
+@media (min-width:820px){
+  .sticky-filter-bar{display:none!important}
+}
+
+/* 4. Homepage desktop above-the-fold + slimmer Signing up now strip */
+@media (min-width:1000px){
+  .hero{padding:.75rem 0 1.55rem}
+  .hero h1{max-width:none;font-size:clamp(1.85rem,2.4vw,2.3rem);margin-bottom:.25rem}
+  .hero .lead{font-size:.98rem;margin:0}
+  .hero-trust{margin:.4rem 0 0;padding:.2rem .65rem;font-size:.8rem}
+  .filters{margin:-1.1rem 0 .55rem;padding:.6rem .85rem}
+  .sport-chips{padding:.4rem 0 .15rem;margin:.05rem 0 .2rem}
+  .sport-chip{min-height:36px;padding:.25rem .72rem;font-size:.84rem}
+  .filter-toolbar{margin-top:.45rem;padding-top:.4rem}
+  .season-bar{margin:0 0 .5rem}
+  .season-pill{min-height:34px;padding:.2rem .65rem;font-size:.82rem}
+}
+
+/* Slimmer homepage Signing up now strip (full notes remain on /sign-ups/) */
+#signups{padding:.65rem .85rem .7rem;margin:0 0 .85rem}
+#signups .signups-head{margin-bottom:.2rem}
+#signups .signups-title{font-size:1.1rem}
+#signups .signups-all{min-height:36px;font-size:.88rem}
+#signups .signup-card{padding:.55rem .75rem;gap:.2rem}
+#signups .signup-name{font-size:.94rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#signups .signup-when{font-size:.84rem}
+#signups .signup-meta{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#signups .signup-note{display:none}
+#signups .signup-actions{padding-top:.15rem}
+#signups .signup-register{min-height:44px;padding:.35rem .85rem;font-size:.88rem}
+@media (min-width:1000px){
+  #signups .signup-card{min-width:255px}
+}

@@ -243,7 +243,36 @@
   }
 
   window.KKS_QV = { open: open, prepare: prepare, regBlock: regBlock, regInfo: regInfo };
-  function init() { prepare(document); fillProgramPage(); }
+  function initHubSticky() {
+    var hubBar = document.querySelector(".hub-bar");
+    if (!hubBar || !("IntersectionObserver" in window)) return;
+    var filterLink = hubBar.querySelector('a[href*="?"]');
+    var bar = el("div", "sticky-filter-bar sticky-hub-bar");
+    bar.hidden = true;
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Quick page controls");
+    if (filterLink) {
+      var a = el("a", "sticky-filter-jump", "Filter by age & season");
+      a.href = filterLink.getAttribute("href");
+      bar.appendChild(a);
+    }
+    var topBtn = el("button", "sticky-filter-clear", "Top \u2191");
+    topBtn.type = "button";
+    topBtn.setAttribute("aria-label", "Back to top");
+    topBtn.addEventListener("click", function () {
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+    });
+    bar.appendChild(topBtn);
+    document.body.appendChild(bar);
+    var obs = new IntersectionObserver(function (entries) {
+      var past = entries.length > 0 && !entries[0].isIntersecting && entries[0].boundingClientRect.bottom < 0;
+      bar.hidden = !past;
+    }, { threshold: 0 });
+    obs.observe(hubBar);
+  }
+
+  function init() { prepare(document); fillProgramPage(); initHubSticky(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
