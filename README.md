@@ -132,7 +132,7 @@ The static landing pages (for example `/soccer/`, `/farragut/`, `/summer-camps/`
 node scripts/build-seo-pages.js
 ```
 
-The page definitions (titles, descriptions, intro copy and which listings match) live in the `PAGES` array in `scripts/build-seo-pages.js`. Bump `LASTMOD` in that script when listings change. After pushing, Google Search Console picks up new URLs from `https://knoxkidsports.com/sitemap.xml`; use **Sitemaps → Resubmit** to speed it up.
+The page definitions (titles, descriptions, intro copy and which listings match) live in the `PAGES` array in `scripts/build-seo-pages.js`. The build records each page's sitemap modification date automatically and keeps the previous date when the page has not changed. Commit `scripts/sitemap-lastmod.json` along with the generated pages. After pushing, Google Search Console picks up new URLs from `https://knoxkidsports.com/sitemap.xml`; use **Sitemaps → Resubmit** to speed it up.
 
 The homepage also supports deep links such as `/?activity=Soccer&area=Farragut&season=Fall&age=6-8&q=text`, plus `/?mine=1` (the visitor's saved list) and `/?list=id1,id2` (a list someone shared). The address bar updates as filters change so any view can be bookmarked or shared.
 

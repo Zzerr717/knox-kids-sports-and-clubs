@@ -429,7 +429,7 @@ function updateIndexSignups(listings, regs) {
     : "";
   const block = [
     "      <!-- signups-prerender:start -->",
-    '      <ul class="signup-grid signup-track" id="signups-track" data-signup-list tabindex="0" role="region" aria-label="Programs signing up now, scroll sideways for more">',
+    '      <ul class="signup-grid signup-track" id="signups-track" data-signup-list tabindex="0" role="list" aria-label="Programs signing up now, scroll sideways for more">',
     cards.join("\n"),
     "      </ul>",
     "      <!-- signups-prerender:end -->"

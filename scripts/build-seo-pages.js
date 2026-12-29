@@ -1534,11 +1534,10 @@ function renderPlayerNeeds(sponsors, activity) {
     const rel = r.isAffiliate ? "sponsored nofollow noopener" : r.rel;
     return [
       "            <li>",
-      '              <a class="needs-link' + (r.featured ? " is-featured" : "") + '" href="' + esc(href) + '" target="_blank" rel="' + esc(rel) + '" aria-label="' +
-        esc((r.featured ? r.name + " \u2013 " + r.tagline : r.name + " on " + store) + " (opens in a new tab)") + '">',
-      r.featured
-        ? '                <span class="needs-item">' + esc(r.name) + '</span><span class="needs-store">' + esc(r.tagline) + "</span>"
-        : '                <span class="needs-item">' + esc(r.name) + '</span><span class="needs-store">Check on ' + esc(store) + " \u2197</span>",
+              '<a class="needs-link' + (r.featured ? " is-featured" : "") + '" href="' + esc(href) + '" target="_blank" rel="' + esc(rel) + '">',
+              '<span class="needs-item">' + esc(r.name) + '</span> <span class="needs-store">' +
+                (r.featured ? esc(r.tagline) : 'Check on ' + esc(store) + ' <span aria-hidden="true">&#8599;</span>') +
+                '</span><span class="visually-hidden"> (opens in a new tab)</span>',
       "              </a>",
       "            </li>"
     ].join("\n");
@@ -2757,6 +2756,64 @@ function buildOfferPage() {
   console.log("wrote for-coaches-and-programs/index.html");
 }
 
+// ---------- Homepage FAQ, below the results ----------
+function updateHomeFaq(listings) {
+  const file = path.join(ROOT, "index.html");
+  const html = fs.readFileSync(file, "utf8");
+  const areas = PAGES.filter((p) => p.group === "area");
+  const featuredAreas = ["west-knoxville", "farragut", "maryville", "oak-ridge", "sevierville", "morristown"]
+    .map((slug) => areas.find((a) => a.slug === slug)).filter(Boolean).map((a) => a.name);
+  const faqs = [
+    {
+      q: "Where can I find kids sports and clubs near Knoxville?",
+      a: "Knox Kids Sports & Clubs is a free, independent, family-run directory. It lists " + listings.length + " sports, club and activity programs for kids across " + areas.length + " areas of Knoxville and East Tennessee, including " + listJoin(featuredAreas) + ". You can filter programs by age, activity, season and area."
+    },
+    {
+      q: "How do I sign my child up?",
+      a: "Open a program and register or contact the organizer on its official website. Knox Kids Sports & Clubs does not run the programs or handle registration. Confirm ages, dates, fees and availability with the program before registering."
+    },
+    {
+      q: "Are the listings checked, and does the directory cost anything?",
+      a: "We check program details against official program websites or official city and county pages. " + (REGS_UPDATED ? "Registration info was last checked on " + longDate(REGS_UPDATED) + ". " : "") + "Browsing is free for families and regular program listings are free. Featured programs and private coach spots are labeled paid placements, and we may earn a commission from affiliate links."
+    },
+    {
+      q: "Can I save programs without an account?",
+      a: "Yes. Use Save on any program to add it to My Programs. Saved programs stay in this browser, and you do not need to create an account."
+    }
+  ];
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": SITE + "/#faq",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a }
+    }))
+  };
+  const block = [
+    "<!-- home-faq:start -->",
+    '    <section class="home-faq" aria-labelledby="home-faq-title">',
+    '      <h2 id="home-faq-title">Finding kids activities in Knoxville</h2>',
+    '      <div class="home-faq-grid">',
+    faqs.map((f) => '        <div><h3>' + esc(f.q) + "</h3><p>" + esc(f.a) + "</p></div>").join("\n"),
+    "      </div>",
+    '      <p class="home-faq-links"><a href="/sign-ups/">See open sign-ups</a><a href="/my-programs/">My Programs</a><a href="/about/">About this directory</a></p>',
+    '      <script type="application/ld+json">\n' + safeJson(schema) + "\n      <\/script>",
+    "    </section>",
+    "    <!-- home-faq:end -->"
+  ].join("\n");
+  const marker = /<!-- home-faq:start -->[\s\S]*?<!-- home-faq:end -->/;
+  let next;
+  if (marker.test(html)) next = html.replace(marker, () => block);
+  else {
+    const at = html.indexOf('<section class="browse" aria-labelledby="browse-title">');
+    if (at === -1) throw new Error("index.html: could not place homepage FAQ");
+    next = html.slice(0, at) + block + "\n\n    " + html.slice(at);
+  }
+  if (next !== html) fs.writeFileSync(file, next);
+}
+
 // ---------- /about/ and AI-readable directory summaries ----------
 const ABOUT_PATH = "/about/";
 const ABOUT_CREATED = "2026-12-28";
@@ -3064,4 +3121,6 @@ main();
 require("./build-signup-pages").build({ headHtml, siteHeader, footerHtml, breadcrumbHtml, breadcrumbJsonLd });
 // 2027 seasonal + gear guides (/guides/), their sitemap entries, guide callouts and Guides nav links.
 require("./build-guides").build({ headHtml, siteHeader, footerHtml, breadcrumbHtml, breadcrumbJsonLd });
+updateHomeFaq(loadListings());
 buildLlmsFiles(loadListings());
+require("./sitemap-lastmod").finalizeSitemap(ROOT, SITE);
