@@ -393,6 +393,7 @@ function buildAddPage() {
     '      <h2 id="next-heading">What happens next</h2>',
     "      <p>We check your details against your official website, then add the listing, usually within a few days. If you include registration dates, your program also shows up in <a href=\"../sign-ups/\">Sign-ups Open Now</a> while registration is open.</p>",
     "      <p>Already listed and something changed? Use the <strong>Report an update</strong> link on your listing, or email <a href=\"mailto:" + CONTACT_EMAIL + "\">" + CONTACT_EMAIL + "</a>. Want extra visibility? Ask about featured placements in the same email.</p>",
+    "      <p class=\"coach-offer-program\">Private coach, or run a program and want to be Featured? <a href=\"/for-coaches-and-programs/\">Get listed free for 3 months</a>. Coach spots are $25/month and Featured programs $40/month after the free trial. No contract, no card needed now.</p>",
     "    </section>"
   ].join("\n");
   return shell({

@@ -49,6 +49,17 @@ function loadSponsors() {
   return sandbox.window.KNOX_SPONSORS || null;
 }
 
+// ---------- Load private coaches (data/coaches.js assigns window.KNOX_COACHES; empty until coaches sign up) ----------
+function loadCoaches() {
+  const file = path.join(ROOT, "data", "coaches.js");
+  if (!fs.existsSync(file)) return [];
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(file, "utf8"), sandbox, { filename: "data/coaches.js" });
+  const list = sandbox.window.KNOX_COACHES;
+  return Array.isArray(list) ? list : [];
+}
+const COACHES = loadCoaches();
+
 // ---------- Helpers ----------
 function esc(value) {
   return String(value == null ? "" : value)
@@ -268,7 +279,7 @@ const PAGES = [
     // Search-result title without the site-name suffix, kept to ~50-60 characters. Matches the top
     // Search Console queries for this page: "youth golf lessons near me", "kids golf lessons",
     // "golf lessons for kids", "junior golf lessons" and "golf lessons for teens".
-    title: "Youth Golf Lessons for Kids & Teens in Knoxville: {count} Programs",
+    title: "Kids Golf Lessons in Knoxville for Kids & Teens: {count} Programs",
     titleSuffix: false,
     description: "Youth golf lessons for kids and teens near Knoxville: compare {count} junior programs, including lessons ages 6-17, First Tee, leagues, camps and free rounds.",
     lead: "Golf lessons for kids and teens, plus junior leagues, camps and tournaments.",
@@ -878,6 +889,12 @@ function hockeyFaq(matches) {
       q: "Does this page list field hockey, deck hockey or roller hockey?",
       a: "No. The " + n + " programs here are ice hockey and ice skating. We do not currently list any field hockey, deck hockey or roller hockey programs in the Knoxville area. " +
         "If you run one, you can add it for free from the Add your program page."
+    },
+    {
+      q: "Is there field hockey for kids in Knoxville?",
+      a: "We did not find a community youth field hockey league or club in the Knoxville area. " +
+        "Webb School of Knoxville is the one local school we found with a field hockey team, and it is a school team for Webb students. " +
+        "For a similar team sport with a stick, kids can try the ice hockey programs on this page or youth lacrosse."
     },
     {
       q: "Where can my child learn to skate or try figure skating?",
@@ -1593,7 +1610,7 @@ function footerHtml() {
     '    <div class="wrap footer-inner">',
     '      <div class="footer-brand"><img src="/assets/logo.svg" width="32" height="32" alt=""><div><strong>Knox Kids Sports &amp; Clubs</strong><p>A free, family-run directory of kids sports, clubs and activities around Knoxville and East Tennessee.</p></div></div>',
     "      <p>Program details change often. Always confirm ages, dates and fees with the program before registering. Listings last reviewed " + esc(LASTMOD_LABEL) + ".</p>",
-    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/guides/">Guides</a> <span aria-hidden="true">&middot;</span> <a href="/my-programs/">My Programs</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://weekend.knoxkidsports.com/">Weekend Quest: family adventures &amp; points</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a></p>',
+    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/guides/">Guides</a> <span aria-hidden="true">&middot;</span> <a href="/my-programs/">My Programs</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://weekend.knoxkidsports.com/">Weekend Quest: family adventures &amp; points</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a> <span aria-hidden="true">&middot;</span> <a href="' + OFFER_PATH + '">Coaches &amp; programs: 3 months free</a></p>',
     '      <p class="footer-icons-note">' + 'Program names and icons belong to their owners. Programs can <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Claim or update a listing - " + SITE_NAME) + '">claim or update a listing</a>.' + '</p>',
     '      <p>Questions or corrections? Email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> or <a href="' + REPO_URL + '" rel="noopener noreferrer" target="_blank">suggest it on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>',
     "    </div>",
@@ -1648,6 +1665,81 @@ function faqJsonLd(faq) {
   };
 }
 
+
+// ---------- Private Coaches + Featured Program free-trial offer (/for-coaches-and-programs/) ----------
+const OFFER_PATH = "/for-coaches-and-programs/";
+const COACH_SPORT_WORD = {
+  "Soccer": "soccer", "Baseball/Softball": "baseball and softball", "Basketball": "basketball", "Flag Football": "flag football",
+  "Lacrosse": "lacrosse", "Hockey": "hockey", "Martial Arts": "martial arts", "Swimming": "swimming", "Dance": "dance",
+  "Gymnastics": "gymnastics", "Scouts": "youth", "Parks & Rec": "sports", "Golf": "golf", "Cheer": "cheer",
+  "Outdoors": "outdoor skills", "Other": "activity"
+};
+function coachTownName(areaPage) {
+  const a = areaPage.filter[1];
+  if (a === "City") return "Knoxville";
+  if (a === "East Knox") return "East Knoxville";
+  if (a === "North Knox") return "North Knoxville";
+  return areaPage.name;
+}
+function coachCardHtml(c) {
+  const site = safeUrl(c.website);
+  const meta = [c.ages, (c.areas || []).length ? (c.areas || []).join(", ") : "Knoxville area"].filter(Boolean).join(" \u00b7 ");
+  const contact = [];
+  if (site) contact.push('<a href="' + esc(site) + '" target="_blank" rel="noopener noreferrer sponsored">' + esc(site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + '<span class="visually-hidden"> (opens in a new tab)</span></a>');
+  if (c.phone) contact.push('<a href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, "")) + '">' + esc(c.phone) + "</a>");
+  if (c.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) contact.push('<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>");
+  return [
+    "        <li>",
+    '          <article class="coach-card">',
+    '            <p class="coach-card-tag">Private coach</p>',
+    "            <h3>" + esc(c.name) + (c.business ? ' <span class="coach-card-biz">' + esc(c.business) + "</span>" : "") + "</h3>",
+    meta ? '            <p class="coach-card-meta">' + esc(meta) + "</p>" : "",
+    c.bio ? '            <p class="coach-card-bio">' + esc(c.bio) + "</p>" : "",
+    contact.length ? '            <p class="coach-card-contact">' + contact.join(' <span aria-hidden="true">&middot;</span> ') + "</p>" : "",
+    "          </article>",
+    "        </li>"
+  ].filter(Boolean).join("\n");
+}
+// Private Coaches section for a sport hub (areaPage null) or a town + sport combo page.
+// With no coaches signed up it shows only the free-trial invitation, never placeholder coaches.
+function coachSectionHtml(activityPage, areaPage) {
+  const sport = activityPage.filter[1];
+  const word = COACH_SPORT_WORD[sport] || activityPage.name.toLowerCase();
+  const town = areaPage ? coachTownName(areaPage) : "Knoxville";
+  const areaVal = areaPage ? areaPage.filter[1] : null;
+  const mine = COACHES.filter((c) => c && c.sport === sport && (!areaVal || !(c.areas || []).length || (c.areas || []).indexOf(areaVal) !== -1));
+  // Scouts and clubs pages are not a single sport, so use a neutral heading there.
+  const heading = (sport === "Scouts" || sport === "Other" ? "Private coaches & instructors in " : "Private " + word + " coaches in ") + town;
+  const lines = [
+    '    <section class="coach-offer" aria-labelledby="coach-offer-heading">',
+    '      <h2 id="coach-offer-heading">' + esc(heading) + "</h2>"
+  ];
+  if (mine.length) {
+    lines.push('      <ul class="coach-grid">', mine.map(coachCardHtml).join("\n"), "      </ul>");
+    lines.push('      <p class="coach-offer-cta">Are you a ' + esc(word) + ' coach? Get listed free for 3 months, then $25/mo. No contract. <a href="' + OFFER_PATH + '">See the free trial <span aria-hidden="true">&rarr;</span></a></p>');
+  } else {
+    lines.push('      <p class="coach-offer-cta">Are you a coach? Get listed free for 3 months, then $25/mo. No contract. <a class="btn coach-offer-btn" href="' + OFFER_PATH + '">Get listed free <span aria-hidden="true">&rarr;</span></a></p>');
+  }
+  lines.push('      <p class="coach-offer-program">Run a program? <a href="' + OFFER_PATH + '#featured">Get Featured free for 3 months</a>, then $40/mo. No contract.</p>');
+  lines.push("    </section>");
+  return lines.join("\n");
+}
+
+// Short, honest field hockey note on /hockey/ (people search "field hockey classes near me").
+const FIELD_HOCKEY_NOTE = [
+  '    <section class="field-hockey-note" aria-labelledby="field-hockey-heading">',
+  '      <h2 id="field-hockey-heading">Looking for field hockey?</h2>',
+  "      <p>We did not find a community youth field hockey league or club in the Knoxville area. Webb School of Knoxville is the one local school we found with a field hockey team, and it is a school team for Webb students.</p>",
+  '      <p>For a similar team sport with a stick, see the <a href="#results">ice hockey programs on this page</a> or <a href="/lacrosse/">youth lacrosse in Knoxville and Farragut</a>. Run a youth field hockey program? <a href="/add-your-program/">Add it for free</a>.</p>',
+  "    </section>"
+].join("\n");
+
+// Internal links to the Spring 2027 Registration Deadlines guide and Sign-ups, on sport hub pages.
+const SPRING_DEADLINES_NOTE =
+  '    <p class="spring-deadlines-note"><span class="spring-deadlines-label">Spring 2027 sign-ups:</span> See the ' +
+  '<a href="/guides/spring-2027-registration-deadlines-knoxville/">Spring 2027 registration deadlines for Knoxville kids sports</a>' +
+  ' or <a href="/sign-ups/">sign-ups open now</a>.</p>';
+
 function pageHtml(o) {
   const count = o.matches.length;
   const countText = count + (count === 1 ? " program" : " programs");
@@ -1681,7 +1773,10 @@ function pageHtml(o) {
     "      </ul>",
     "    </section>",
     "",
+    ...(o.fieldHockey ? [o.fieldHockey, ""] : []),
+    ...(o.coachSection ? [o.coachSection, ""] : []),
     ...(o.faq && o.faq.length ? [faqHtml(o.faq, o.faqHeading), ""] : []),
+    ...(o.springNote ? [o.springNote, ""] : []),
     '    <section class="browse" aria-label="More Knoxville kids sports and activities">',
     o.browse.filter(Boolean).join("\n"),
     "    </section>",
@@ -1736,6 +1831,9 @@ function buildPage(page, listings, sponsors, combos) {
     crumbs: crumbs,
     intro: page.intro.map((p) => esc(fill(p))),
     sisterGuide: page.sisterGuide === true ? SISTER_WINTER_GUIDES : page.iceGuide === true ? SISTER_ICE_SKATING_GUIDE : page.flagGuide === true ? FLAG_SPRING_GUIDE : null,
+    coachSection: page.group === "activity" ? coachSectionHtml(page, null) : null,
+    fieldHockey: page.slug === "hockey" ? FIELD_HOCKEY_NOTE : null,
+    springNote: page.group === "activity" || page.group === "season" ? SPRING_DEADLINES_NOTE : null,
     deepLink: deepLink([page.filter]),
     banner: renderBanner(page, sponsors),
     matches: matches,
@@ -1744,7 +1842,7 @@ function buildPage(page, listings, sponsors, combos) {
 }
 
 function buildComboPage(combo, combos, sponsors) {
-  const meta = comboMeta(combo);
+  const meta = Object.assign(comboMeta(combo), COMBO_SEO_OVERRIDES[combo.slug] || {});
   const url = SITE + "/" + combo.slug + "/";
   const A = combo.area;
   const B = combo.activity;
@@ -1774,6 +1872,7 @@ function buildComboPage(combo, combos, sponsors) {
     deepLink: deepLink([A.filter, B.filter]),
     banner: renderSportGear(sponsors, B.filter[1], A.filter[1]),
     matches: combo.matches,
+    coachSection: coachSectionHtml(B, A),
     browse: [
       chipSection("more-area", "More in " + A.name, sameArea),
       chipSection("more-activity", B.name + " in Other Towns", sameAct),
@@ -2030,12 +2129,91 @@ function programJsonLd(item, url, geo) {
 }
 const PIN_NOTE = { a: "Pin is at the street address.", v: "Pin is at the named venue or park.", s: "Pin shows the street, not an exact address.", p: "Pin shows the main site; this program also uses other locations." };
 
+// Per-listing search title / description overrides for program pages that rank on page 1-2 with
+// impressions but few clicks. Each leads with the program name people actually typed in Search Console.
+// Only verified facts from data/listings.js and data/registrations.js. Keyed by listing id (never rename ids).
+const PROGRAM_SEO_OVERRIDES = {
+  "wheeler-academy-powell": {
+    title: "Wheeler Academy Powell: Karate, Jiu-Jitsu & Kickboxing",
+    description: "Wheeler Academy in Powell, TN: karate, jiu-jitsu and kickboxing for kids, teens and adults. Year-round trial program with an intro lesson and free uniform belt."
+  },
+  "atomic-city-aquatic-club": {
+    title: "Atomic City Aquatic Club (ACAC) Swim Team, Oak Ridge TN",
+    description: "Atomic City Aquatic Club (ACAC) swim team in Oak Ridge, TN: a non-profit USA Swimming club since 1951. Year-round competitive training groups."
+  },
+  "tennessee-aquatics-tnaq": {
+    title: "Tennessee Aquatics (TNAQ) Swim Club, Knoxville | TN Swim",
+    description: "Tennessee Aquatics (TNAQ), the year-round competitive swim club for Greater Knoxville, plus TNAQ Tridents for kids ages 6-18 with other activities."
+  },
+  "ayso-region-1159-blount": {
+    title: "AYSO Region 1159 Blount County Youth Soccer, Maryville TN",
+    description: "AYSO Region 1159: volunteer-run recreational youth soccer for Blount County, Maryville and Alcoa families, plus Winter Gymnasium Soccer."
+  },
+  "ayso-region-390-oak-ridge": {
+    title: "AYSO Region 390 Oak Ridge Youth Soccer for Kids, TN",
+    description: "AYSO Region 390: volunteer-run recreational youth soccer in Oak Ridge, TN, built on everyone-plays, balanced teams and positive coaching."
+  },
+  "creative-edge-dance-oak-ridge": {
+    title: "Creative Edge Dance Studio, Oak Ridge TN | Kids Dance",
+    description: "Creative Edge Dance Studio in Oak Ridge, TN: dance for all ages and abilities. 2026-27 season; second semester begins Jan 11."
+  },
+  "gym-counts-maryville": {
+    title: "Gym Counts (Gymnastics Counts) Gymnastics, Maryville TN",
+    description: "Gym Counts in Maryville, TN: recreational gymnastics, ninja, tumbling and preschool movement classes for toddlers (18 months-2) through 11+, plus camps."
+  },
+  "bgc-smoky-mountains-sevierville": {
+    title: "Boys & Girls Club of Sevierville, TN | Smoky Mountains",
+    description: "Boys and Girls Club of the Smoky Mountains, Sevierville Branch: after school and school-out day programs for school-age youth and teens in Sevier County."
+  },
+  "dance-elite-morristown": {
+    title: "Dance Elite Morristown TN: Dance Classes for All Ages",
+    description: "Dance Elite in Morristown, TN: professional training in all genres of dance, a competition team program and summer classes. All ages."
+  },
+  "sneds-tour-junior-golf": {
+    title: "Sneds Tour: Tennessee Junior Golf Tour for Young Golfers",
+    description: "Sneds Tour, Tennessee's junior golf tour from the TN Golf Foundation and Snedeker Family Foundation, gives young golfers tournament experience statewide."
+  },
+  "cool-sports-learn-to-skate": {
+    title: "Cool Sports Learn to Skate Classes, Farragut TN | Kids",
+    description: "Cool Sports Learn to Skate in Farragut, TN: U.S. Figure Skating classes for kids through teens, grouped by age and ability, in 8-week sessions."
+  },
+  "morristown-school-of-dance-arts": {
+    title: "Morristown School of Dance Arts: Ballet & Dance, Ages 3+",
+    description: "The Morristown School of Dance Arts, TN: ballet, pointe, jazz, tap and children's dance for ages 3 and up, with a yearly Nutcracker and spring show."
+  },
+  "mountain-movement-dance-center": {
+    title: "Mountain Movement Dance Center, Sevierville TN | Dance",
+    description: "Mountain Movement Dance Center in Sevierville, TN: a wide range of dance classes and skill levels for kids in a positive environment."
+  },
+  "grace-youth-sports-archery": {
+    title: "Grace Youth Sports Archery, West Knoxville | Grades 4-12",
+    description: "Grace Youth Sports archery in West Knoxville: beginner (101) and advanced (102) archery for boys and girls in grades 4-12. Winter 2027 session."
+  },
+  "ymca-swim-lessons-teams": {
+    title: "YMCA Swim Lessons in Knoxville, TN | YMCA of East TN",
+    description: "YMCA swim lessons in Knoxville, TN for ages 6 months to teen, plus branch swim teams ages 8-18. January 2027 swim lessons registration open."
+  },
+  "knoxville-symphony-youth-orchestras": {
+    title: "KSYO: Knoxville Symphony Youth Orchestras for Strings",
+    description: "Knoxville Symphony Youth Orchestras (KSYO): five string orchestras and a full symphony led by KSO musicians. Chamber 6th grade+, Symphony 8th grade+."
+  }
+};
+
+// Town + sport combo pages with search-matched titles (keyed by combo slug).
+const COMBO_SEO_OVERRIDES = {
+  "maryville/parks-and-rec": {
+    title: "Maryville-Alcoa-Blount County Parks & Rec Youth Programs",
+    description: "Blount County Parks and Rec youth programs for Maryville and Alcoa: basketball, soccer, flag football, swim lessons and tennis."
+  }
+};
+
 function buildProgramPage(item, ctx) {
   const url = SITE + "/programs/" + item.id + "/";
   const sport = primaryActivityPage(item);
   const town = programTown(item);
-  const title = programTitle(item);
-  const description = programDescription(item, ctx.regs[item.id]);
+  const seo = PROGRAM_SEO_OVERRIDES[item.id] || {};
+  const title = seo.title || programTitle(item);
+  const description = seo.description || programDescription(item, ctx.regs[item.id]);
   const crumbs = [{ name: "Home", path: "/" }, { name: sport.name, path: "/" + sport.slug + "/" }, { name: item.name, path: "/programs/" + item.id + "/" }];
   const g = ctx.geo[item.id];
   const reg = ctx.regs[item.id];
@@ -2183,7 +2361,7 @@ function buildProgramPages(listings, sponsors, combos) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(item.id)) throw new Error("Listing id is not URL-safe: " + item.id);
     if (ids.has(item.id)) throw new Error("Duplicate listing id: " + item.id);
     ids.add(item.id);
-    const t = programTitle(item);
+    const t = (PROGRAM_SEO_OVERRIDES[item.id] || {}).title || programTitle(item);
     if (titles.has(t)) throw new Error("Duplicate program title: " + t + " (" + item.id + ", " + titles.get(t) + ")");
     titles.set(t, item.id);
     const dir = path.join(root, item.id);
@@ -2204,7 +2382,8 @@ function buildSitemap(combos, programIds) {
   const urls = [{ loc: SITE + "/", changefreq: "weekly", priority: "1.0" }]
     .concat(PAGES.map((p) => ({ loc: SITE + "/" + p.slug + "/", changefreq: "weekly", priority: "0.8" })))
     .concat(combos.map((c) => ({ loc: SITE + "/" + c.slug + "/", changefreq: "weekly", priority: "0.6" })))
-    .concat((programIds || []).map((id) => ({ loc: SITE + "/programs/" + id + "/", changefreq: "monthly", priority: "0.5", lastmod: PROGRAM_LASTMOD })));
+    .concat((programIds || []).map((id) => ({ loc: SITE + "/programs/" + id + "/", changefreq: "monthly", priority: "0.5", lastmod: PROGRAM_LASTMOD })))
+    .concat([{ loc: SITE + OFFER_PATH, changefreq: "monthly", priority: "0.4" }]);
   return {
     count: urls.length,
     xml:
@@ -2216,6 +2395,105 @@ function buildSitemap(combos, programIds) {
       ).join("") +
       "</urlset>\n"
   };
+}
+
+
+// /for-coaches-and-programs/: free-trial offer for private coaches and programs (approved Dec 28, 2026).
+function buildOfferPage() {
+  const url = SITE + OFFER_PATH;
+  const title = "Private Coaches & Featured Programs: 3 Months Free | " + SITE_NAME;
+  const description = "Private coaches and youth programs: get listed on Knox Kids Sports & Clubs free for 3 months. Then $25/mo for a coach spot or $40/mo for a Featured program. No contract, no card needed.";
+  const coachMail = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Private coach listing - free trial") + "&body=" + encodeURIComponent(
+    "Hi Knox Kids Sports & Clubs,\n\nI'd like a Private Coaches spot (3 months free).\n\nName:\nSport:\nTown(s) served:\nAges coached:\nShort bio:\nWebsite:\nPhone:\n");
+  const progMail = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Featured program - free trial") + "&body=" + encodeURIComponent(
+    "Hi Knox Kids Sports & Clubs,\n\nWe'd like our program Featured (3 months free).\n\nProgram name:\nSport / activity:\nTown(s):\nAges:\nWebsite:\nContact name:\nPhone:\n");
+  const crumbs = [{ name: "Home", path: "/" }, { name: "For Coaches & Programs", path: OFFER_PATH }];
+  const html = [
+    headHtml({ title: title, description: description, url: url, jsonLd: [breadcrumbJsonLd(crumbs, "For Coaches & Programs breadcrumb")] }),
+    "<body>",
+    siteHeader(),
+    '  <main id="main-content">',
+    '  <section class="hero hero-page">',
+    '    <div class="wrap">',
+    '      <p class="eyebrow">For private coaches and local programs</p>',
+    "      <h1>Get Listed Free for 3 Months</h1>",
+    '      <p class="lead">Private coach spots and Featured program listings for Knoxville-area families. No contract, no lock-in, and no card needed now.</p>',
+    "    </div>",
+    "  </section>",
+    "",
+    '  <div class="wrap" id="results" tabindex="-1">',
+    breadcrumbHtml(crumbs),
+    '    <section class="offer-intro" aria-labelledby="offer-how-heading">',
+    '      <h2 id="offer-how-heading">Try it free, then decide</h2>',
+    "      <p>We are growing traffic to Knox Kids Sports &amp; Clubs and want coaches and programs to see results before paying anything. So every new Private Coaches spot and Featured program listing starts with <strong>3 months free</strong>. After the free 3 months, a coach spot is <strong>$25/month</strong> and a Featured program is <strong>$40/month</strong>. There is no contract: cancel anytime, and nothing is charged during the free trial.</p>",
+    "    </section>",
+    "",
+    '    <div class="offer-grid">',
+    '      <section class="offer-card" id="coaches" aria-labelledby="offer-coach-heading">',
+    '        <p class="offer-kicker">Private Coaches</p>',
+    '        <h2 id="offer-coach-heading">Coach Spot</h2>',
+    '        <p class="offer-price"><strong>Free for 3 months</strong>, then $25/month</p>',
+    "        <h3>Who it&#39;s for</h3>",
+    "        <p>Private coaches and trainers who give lessons in a sport, such as baseball hitting or pitching, soccer skills, golf, swim, tennis or martial arts.</p>",
+    "        <h3>What you get</h3>",
+    "        <ul>",
+    "          <li>A Private Coaches card on your sport&#39;s page (for example, the soccer page).</li>",
+    "          <li>The same card on the town + sport pages for the towns you serve (for example, soccer in Farragut).</li>",
+    "          <li>Your name, ages coached, short bio and the website or phone you want parents to use.</li>",
+    "        </ul>",
+    '        <p><a class="btn" href="' + esc(coachMail) + '">Apply as a private coach</a></p>',
+    "      </section>",
+    '      <section class="offer-card" id="featured" aria-labelledby="offer-featured-heading">',
+    '        <p class="offer-kicker">Programs, leagues, gyms and camps</p>',
+    '        <h2 id="offer-featured-heading">Featured Program</h2>',
+    '        <p class="offer-price"><strong>Free for 3 months</strong>, then $40/month</p>',
+    "        <h3>Who it&#39;s for</h3>",
+    '        <p>Leagues, gyms, studios, clubs and camps. Regular listings stay free; see <a href="/add-your-program/">Add your program</a>.</p>',
+    "        <h3>What you get</h3>",
+    "        <ul>",
+    "          <li>A Featured badge on your listing.</li>",
+    "          <li>Your listing pinned to the top of the sport, town and town + sport pages it appears on.</li>",
+    "        </ul>",
+    '        <p><a class="btn" href="' + esc(progMail) + '">Apply to be Featured</a></p>',
+    "      </section>",
+    "    </div>",
+    "",
+    '    <section class="offer-terms" aria-labelledby="offer-terms-heading">',
+    '      <h2 id="offer-terms-heading">Simple terms</h2>',
+    "      <ul>",
+    "        <li><strong>3 months free.</strong> The free trial starts when your spot goes live.</li>",
+    "        <li><strong>Price after the trial:</strong> $25/month for a Private Coaches spot, $40/month for a Featured program.</li>",
+    "        <li><strong>No contract and no lock-in.</strong> Cancel anytime.</li>",
+    "        <li><strong>No card needed now.</strong> We will contact you before the free 3 months end, and nothing is charged unless you choose to continue.</li>",
+    "      </ul>",
+    "    </section>",
+    "",
+    '    <section class="offer-apply" aria-labelledby="offer-apply-heading">',
+    '      <h2 id="offer-apply-heading">How to apply</h2>',
+    '      <p>Email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a> with the subject <strong>Private coach listing - free trial</strong> or <strong>Featured program - free trial</strong>, and include:</p>",
+    "      <ul>",
+    "        <li>Your name (and business or program name, if you have one)</li>",
+    "        <li>Sport or activity</li>",
+    "        <li>Town(s) you serve</li>",
+    "        <li>Ages coached or served</li>",
+    "        <li>A short bio or description</li>",
+    "        <li>Website and/or phone you want parents to use</li>",
+    "      </ul>",
+    '      <p class="offer-actions"><a class="btn" href="' + esc(coachMail) + '">Apply as a private coach</a> <a class="btn btn-outline" href="' + esc(progMail) + '">Apply to be Featured</a></p>',
+    '      <p class="program-note">The buttons open your email app with the subject and a short checklist filled in, so you can review it and press Send. Nothing is sent or stored by this website.</p>',
+    "    </section>",
+    "  </div>",
+    "  </main>",
+    "",
+    footerHtml(),
+    "</body>",
+    "</html>",
+    ""
+  ].join("\n");
+  const dir = path.join(ROOT, "for-coaches-and-programs");
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), html);
+  console.log("wrote for-coaches-and-programs/index.html");
 }
 
 function main() {
@@ -2251,6 +2529,8 @@ function main() {
     fs.writeFileSync(path.join(dir, "index.html"), buildComboPage(combo, combos, sponsors));
   });
   console.log("wrote " + combos.length + " town + sport combo pages");
+
+  buildOfferPage();
 
   fs.mkdirSync(path.join(ROOT, "my-programs"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "my-programs", "index.html"), buildMyProgramsPage());
