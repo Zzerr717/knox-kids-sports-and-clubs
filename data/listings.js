@@ -3585,33 +3585,6 @@ window.KNOX_LISTINGS = [
     "featured": false
   },
   {
-    "id": "premier-martial-arts-powell",
-    "name": "Premier Martial Arts Powell",
-    "activities": [
-      "Martial Arts"
-    ],
-    "ageGroups": [
-      "3-5",
-      "6-8",
-      "9-12",
-      "13-15"
-    ],
-    "ageDisplay": "Kids programs incl. Little Champions (ages 5–7)",
-    "seasons": [
-      "Year-round",
-      "Summer"
-    ],
-    "seasonDisplay": "Year-round classes and summer camps",
-    "areas": [
-      "Powell"
-    ],
-    "location": "Powell, TN",
-    "description": "Kids martial arts and karate classes by age group, summer camps, events and intro classes.",
-    "website": "https://premiermartialarts.com/tennessee-powell/camps/",
-    "contact": "(865) 291-5873",
-    "featured": false
-  },
-  {
     "id": "wheeler-academy-powell",
     "name": "The Wheeler Academy – Karate, Jiu-Jitsu & Kickboxing",
     "activities": [

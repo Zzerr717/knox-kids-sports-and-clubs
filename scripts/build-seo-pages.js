@@ -707,7 +707,9 @@ function buildCombos(listings) {
       const matches = listings.filter((x) => A.match(x) && B.match(x));
       const local = matches.filter((x) => (x.areas || []).length <= COMBO_LOCAL_MAX_AREAS).length;
       const actCount = listings.filter(B.match).length;
-      if (matches.length < COMBO_MIN || local < COMBO_MIN_LOCAL) return;
+      // Keep this previously published URL after the Powell listing was removed, while it still has two programs.
+      const keepExisting = A.slug === "powell" && B.slug === "martial-arts" && matches.length >= 2 && local >= 1;
+      if (!keepExisting && (matches.length < COMBO_MIN || local < COMBO_MIN_LOCAL)) return;
       if (matches.length >= actCount || matches.length >= areaCount) return;
       out.push({ area: A, activity: B, slug: A.slug + "/" + B.slug, matches: matches });
     });

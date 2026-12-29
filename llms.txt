@@ -1,6 +1,6 @@
 # Knox Kids Sports & Clubs
 
-> Knox Kids Sports & Clubs is a free, independent, family-run directory of 222 programs for kids in Knoxville and East Tennessee, including youth sports leagues, classes, clubs and camps. Parents can filter by age, activity, season and area.
+> Knox Kids Sports & Clubs is a free, independent, family-run directory of 221 programs for kids in Knoxville and East Tennessee, including youth sports leagues, classes, clubs and camps. Parents can filter by age, activity, season and area.
 
 Listings are checked against official program sources. Families register directly with each program on its official website. Program ages, dates and fees change, so confirm current details with the program before registering.
 
@@ -22,7 +22,7 @@ The directory is free for families and regular listings are free. Featured progr
 - [Youth Football & Flag Football in Knoxville, TN](https://knoxkidsports.com/flag-football/): 20 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
 - [Youth Lacrosse in Knoxville & Farragut](https://knoxkidsports.com/lacrosse/): 6 programs; seasons: Spring, Summer, Fall, Year-round.
 - [Kids Ice Hockey, Learn to Play & Ice Skating in Knoxville](https://knoxkidsports.com/hockey/): 8 programs; seasons: Spring, Summer, Winter, Year-round.
-- [Kids Martial Arts, Taekwondo & BJJ in Knoxville](https://knoxkidsports.com/martial-arts/): 21 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
+- [Kids Martial Arts, Taekwondo & BJJ in Knoxville](https://knoxkidsports.com/martial-arts/): 20 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
 - [Kids Swim Lessons & Swim Teams in Knoxville](https://knoxkidsports.com/swimming/): 19 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
 - [Kids Dance Classes & Studios in Knoxville](https://knoxkidsports.com/dance/): 24 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
 - [Kids Gymnastics & Tumbling Classes in Knoxville](https://knoxkidsports.com/gymnastics/): 9 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
@@ -43,7 +43,7 @@ The directory is free for families and regular listings are free. Featured progr
 - [Kids Sports & Clubs in Maryville, TN](https://knoxkidsports.com/maryville/): 31 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
 - [Kids Sports & Clubs in Alcoa, TN](https://knoxkidsports.com/alcoa/): 27 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
 - [Kids Sports & Clubs in Oak Ridge, TN](https://knoxkidsports.com/oak-ridge/): 35 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
-- [Kids Sports & Clubs in Powell, TN](https://knoxkidsports.com/powell/): 18 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
+- [Kids Sports & Clubs in Powell, TN](https://knoxkidsports.com/powell/): 17 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
 - [Kids Sports & Clubs in Clinton, TN](https://knoxkidsports.com/clinton/): 16 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
 - [Kids Sports & Clubs in Sevierville, TN](https://knoxkidsports.com/sevierville/): 21 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
 - [Kids Sports & Clubs in Mascot, TN](https://knoxkidsports.com/mascot/): 10 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
@@ -58,10 +58,10 @@ The directory is free for families and regular listings are free. Featured progr
 ## Seasons and ages
 
 - [Spring Youth Sports & Leagues in Knoxville](https://knoxkidsports.com/spring-sports/): 85 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
-- [Summer Sports & Kids Camps in Knoxville](https://knoxkidsports.com/summer-camps/): 50 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
+- [Summer Sports & Kids Camps in Knoxville](https://knoxkidsports.com/summer-camps/): 49 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
 - [Fall Youth Sports & Leagues in Knoxville](https://knoxkidsports.com/fall-sports/): 88 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
 - [Winter Youth Sports & Indoor Programs in Knoxville](https://knoxkidsports.com/winter-sports/): 53 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
-- [Sports for Ages 3–5 in Knoxville: Preschool & Toddler Programs](https://knoxkidsports.com/preschool-sports/): 136 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
+- [Sports for Ages 3–5 in Knoxville: Preschool & Toddler Programs](https://knoxkidsports.com/preschool-sports/): 135 programs; seasons: Spring, Summer, Fall, Winter, Year-round.
 
 ## Guides
 
@@ -81,6 +81,6 @@ The directory is free for families and regular listings are free. Featured progr
 
 ## Optional
 
-- [Full program directory](https://knoxkidsports.com/llms-full.txt): Plain-text details for all 222 programs, including verified registration dates, plus links to 80 pages that combine a town and a sport.
+- [Full program directory](https://knoxkidsports.com/llms-full.txt): Plain-text details for all 221 programs, including verified registration dates, plus links to 80 pages that combine a town and a sport.
 - [Weekend Quest](https://weekend.knoxkidsports.com/): Weekend family adventures in the Knoxville area.
 - [XML sitemap](https://knoxkidsports.com/sitemap.xml): Complete list of indexable pages.

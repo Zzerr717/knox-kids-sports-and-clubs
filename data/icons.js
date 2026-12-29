@@ -1160,13 +1160,6 @@ window.KNOX_ICONS = {
   "reason": "SportsEngine (Blue Sombrero) platform default icon, shared by 19 unrelated programs",
   "source": "https://www.pyfootball.org/favicon.ico"
  },
- "premier-martial-arts-powell": {
-  "name": "Premier Martial Arts Powell",
-  "website": "https://premiermartialarts.com/tennessee-powell/camps/",
-  "fetched": "2026-12-15",
-  "status": "fallback",
-  "reason": "no usable icon found on the site"
- },
  "wheeler-academy-powell": {
   "name": "The Wheeler Academy – Karate, Jiu-Jitsu & Kickboxing",
   "website": "https://www.wheeleracademy.com/",
