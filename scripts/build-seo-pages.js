@@ -793,6 +793,23 @@ function hubSummary(matches, page, areaPageData) {
       extra = "including " + listJoin(names);
       if (extra.length > 36) extra = "including " + names[0];
     }
+  } else if (page.group === "season") {
+    what = {
+      "spring-sports": "spring kids programs",
+      "summer-camps": "summer kids programs and camps",
+      "fall-sports": "fall kids programs",
+      "winter-sports": "winter kids programs",
+      "preschool-sports": "programs for ages 3\u20135"
+    }[page.slug];
+    if (!what) return null;
+    where = places.length > 2 ? " in " + places.length + " East Tennessee areas" :
+      places.length ? " serving " + listJoin(places.map(areaName)) + ", TN" : "";
+    const acts = ranked("activities", (a) => Object.prototype.hasOwnProperty.call(SUMMARY_ACTIVITY_SHORT, a));
+    const short = { "Baseball/Softball": "baseball", "Outdoors": "outdoor activities" };
+    const examples = acts.slice(0, 3).map((a) => short[a] || SUMMARY_ACTIVITY_SHORT[a]);
+    while (examples.length && ("including " + listJoin(examples)).length > 48) examples.pop();
+    if (examples.length) extra = "including " + listJoin(examples);
+    return "We list " + n + " " + what + where + (extra ? ", " + extra : "") + ".";
   } else {
     return null;
   }
@@ -1965,6 +1982,7 @@ function pageHtml(o) {
       '      <div class="hub-pills">',
       '        <a class="hub-pill" href="' + esc(o.deepLink) + '">Filter by age &amp; season</a>',
       '        <a class="hub-pill" href="' + esc(o.deepLink) + '&amp;view=map">Map view</a>',
+      o.extraHubPill ? '        ' + o.extraHubPill : "",
       o.coachJump ? '        ' + o.coachJump.replace('<p class="coach-jump">', '').replace('</p>', '').replace('<a ', '<a class="hub-pill" ') : "",
       "      </div>",
       "    </div>"
@@ -2078,7 +2096,9 @@ function buildPage(page, listings, sponsors, combos) {
     intro: page.intro.map((p) => esc(fill(p))),
     sisterGuide: page.sisterGuide === true ? SISTER_WINTER_GUIDES : page.iceGuide === true ? SISTER_ICE_SKATING_GUIDE : page.flagGuide === true ? FLAG_SPRING_GUIDE : null,
     coachSection: page.group === "activity" ? coachSectionHtml(page, null, matches) : null,
-    resultsFirst: page.group === "activity" || page.group === "area",
+    resultsFirst: page.group === "activity" || page.group === "area" || page.group === "season",
+    // Spring already has three guide links; keep its shortcut bar to one row on desktop.
+    extraHubPill: page.group === "season" && page.slug !== "preschool-sports" && page.slug !== "spring-sports" ? '<a class="hub-pill" href="/sign-ups/">Open sign-ups</a>' : "",
     keepBannerTop: Boolean(page.group === "area" && sponsors && typeof sponsors.getAreaSponsor === "function" && sponsors.getAreaSponsor(page.filter[1])),
     coachJump: page.group === "activity" ? coachJumpHtml(page) : null,
     fieldHockey: page.slug === "hockey" ? FIELD_HOCKEY_NOTE : null,
@@ -2255,19 +2275,37 @@ function milesBetween(a, b) {
 }
 const REG_STATUS = require(path.join(ROOT, "signups.js"));
 function programTitle(item) {
-  const act = TITLE_ACT[(item.activities || [])[0]] || "Activities";
+  const activity = (item.activities || [])[0];
+  const act = TITLE_ACT[activity] || "Activities";
   const word = act.split(/[ &]/)[0].toLowerCase();
   const town = programTown(item);
   let name = item.name;
-  const sportBit = (item.name.toLowerCase().indexOf(word) !== -1 ? "" : " \u2013 " + act);
-  // Long names: drop parentheticals in the title only (the page keeps the full name).
-  const probe = name + sportBit + " for Kids in " + town + ", TN";
+  const shortAct = { "Other": "Activities", "Parks & Rec": "Parks & Rec", "Outdoors": "Outdoor Programs" }[activity] || act;
+  const probe = name + " | Kids " + shortAct + ", " + town + ", TN";
   if (probe.length > 70) name = name.replace(/\s*\([^)]*\)/g, "").trim() || item.name;
-  // Don't repeat a town that is already in the program name, e.g. "Creative Edge Dance Studio – Oak Ridge".
-  const nameHasTown = name.toLowerCase().indexOf(town.toLowerCase()) !== -1;
-  const place = nameHasTown ? ", TN" : " in " + town + ", TN";
-  const tail = (name.toLowerCase().indexOf(word) !== -1 ? "" : " \u2013 " + act) + " for Kids" + place;
-  return name + tail;
+  const lower = name.toLowerCase();
+  const hasTown = lower.indexOf(town.toLowerCase()) !== -1;
+  const place = hasTown ? ", TN" : ", " + town + ", TN";
+  const synonyms = {
+    "Soccer": /soccer/, "Baseball/Softball": /baseball|softball|little league|tee.?ball/,
+    "Basketball": /basketball/, "Flag Football": /football/, "Lacrosse": /lacrosse/,
+    "Hockey": /hockey|skat/, "Martial Arts": /martial arts|karate|taekwondo|jiu|judo|kung fu|aikido/,
+    "Swimming": /swim|aquatic/, "Dance": /dance|ballet/, "Gymnastics": /gymnastic|tumbling/,
+    "Scouts": /scout/, "Parks & Rec": /parks|recreation/, "Golf": /golf/, "Cheer": /cheer/,
+    "Outdoors": /outdoor|fishing|nature/
+  };
+  const named = activity === "Other" || lower.indexOf(word) !== -1 || (synonyms[activity] && synonyms[activity].test(lower));
+  const youth = /\b(kids|kid's|children|youth|junior|boys|girls|teens|teen|preschool|toddler)\b/i.test(name);
+  if (!named) {
+    return name + " | " + (youth ? "" : "Kids ") + shortAct + place;
+  }
+  const base = name + place;
+  const ages = String(item.ageDisplay || "").trim();
+  if (/^Ages \d+(?:–|-)\d+$/.test(ages) && (base + " | " + ages).length <= 65) return base + " | " + ages;
+  if ((base + " | Ages & Sign-Ups").length <= 65) return base + " | Ages & Sign-Ups";
+  const kidActivities = name + " | Kids Activities" + place;
+  if (!youth && kidActivities.length <= 70) return kidActivities;
+  return base;
 }
 function cleanText(value) {
   return String(value == null ? "" : value).replace(/\s+/g, " ").trim();
@@ -2459,6 +2497,21 @@ const COMBO_SEO_OVERRIDES = {
   }
 };
 
+// Verified registration details for the static HTML and plain-text directory.
+function staticRegistration(reg) {
+  if (!reg) return null;
+  const s = REG_STATUS.status(reg, new Date());
+  if (s.state !== "open" && s.state !== "soon" && s.state !== "upcoming") return null;
+  let line;
+  if (s.state === "open") line = "Registration open" + (reg.closes ? ", closes " + fmtRegDate(reg.closes) : "");
+  else line = "Registration opens " + fmtRegDate(reg.opens) + (reg.closes ? ", closes " + fmtRegDate(reg.closes) : "");
+  return {
+    line: line,
+    cls: s.state === "open" ? (s.closing ? " is-urgent" : "") : " is-soon",
+    checked: reg.verified ? fmtRegDate(reg.verified) : ""
+  };
+}
+
 function buildProgramPage(item, ctx) {
   const url = SITE + "/programs/" + item.id + "/";
   const sport = primaryActivityPage(item);
@@ -2477,13 +2530,24 @@ function buildProgramPage(item, ctx) {
   const fav = '<button type="button" class="fav-btn" data-fav-id="' + esc(item.id) + '" data-fav-name="' + esc(item.name) + '" aria-pressed="false" aria-label="' +
     esc("Save " + item.name + " to My Programs") + '">' + star + '<span class="fav-text">Save</span></button>';
 
-  // Registration: static fallback (no JavaScript); quickview.js replaces it with the live status, Register and Add to calendar.
+  // Registration: verified details in the static HTML; quickview.js replaces them with the live status, Register and Add to calendar.
+  const staticReg = staticRegistration(reg);
   const regHref = reg ? safeUrl(reg.url) : null;
-  const fallbackHref = regHref || site;
+  const fallbackHref = reg && !staticReg ? (site || regHref) : (regHref || site);
+  const fallbackText = staticReg
+    ? (/^Registration open(?:,|$)/.test(staticReg.line) && regHref ? "Register" : "Registration info")
+    : (regHref && !site ? "Registration info" : "Visit official site");
+  const fallbackSeason = !reg || staticReg ? reg && reg.season : "";
+  const fallbackStatus = staticReg ? staticReg.line : reg
+    ? (REG_STATUS.status(reg, new Date()).state === "closed"
+      ? "Registration is closed" + (reg.season ? " for " + reg.season : "") + ". Check the official site for the next season."
+      : "No current sign-up dates posted. Check the official site for the next season.")
+    : "Check the official site for the next sign-up dates.";
   const fallback = [
-    reg && reg.season ? '        <p class="reg-season">' + esc(reg.season) + "</p>" : "",
-    '        <p class="reg-status is-none">' + (reg ? "Registration dates for this program are posted on its official page." : "Check the official site for the next sign-up dates.") + "</p>",
-    fallbackHref ? '        <p class="program-reg-actions"><a class="btn reg-btn" href="' + esc(fallbackHref) + '" target="_blank" rel="noopener noreferrer">' + (regHref ? "Registration info" : "Visit official site") +
+    fallbackSeason ? '        <p class="reg-season">' + esc(fallbackSeason) + "</p>" : "",
+    '        <p class="reg-status' + (staticReg ? staticReg.cls : " is-none") + '">' + esc(fallbackStatus) + "</p>",
+    staticReg && reg.note ? '        <p class="reg-note">' + esc(reg.note) + "</p>" : "",
+    fallbackHref ? '        <p class="program-reg-actions"><a class="btn reg-btn" href="' + esc(fallbackHref) + '" target="_blank" rel="noopener noreferrer">' + fallbackText +
       '<span class="visually-hidden"> for ' + esc(item.name) + " (opens in a new tab)</span></a></p>" : ""
   ].filter(Boolean).join("\n");
 
@@ -2531,7 +2595,7 @@ function buildProgramPage(item, ctx) {
   const chips = linkChips.map((c) => '<li><a class="chip" href="' + esc(c.href) + '">' + esc(c.text) + "</a></li>").join("\n          ");
 
   const reportHref = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Listing update: " + item.name + " - " + SITE_NAME);
-  const regSource = reg && safeUrl(reg.source) && reg.verified ? '        <p class="program-note">Registration dates checked on <a href="' + esc(safeUrl(reg.source)) + '" target="_blank" rel="noopener noreferrer">the official site<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>' : "";
+  const regSource = reg && safeUrl(reg.source) && reg.verified ? '        <p class="program-note"><a href="' + esc(safeUrl(reg.source)) + '" target="_blank" rel="noopener noreferrer">Official source<span class="visually-hidden"> (opens in a new tab)</span></a>' + (fmtRegDate(reg.verified) ? ' &middot; Checked <time datetime="' + esc(reg.verified) + '">' + esc(fmtRegDate(reg.verified)).replace(/ /g, '&#160;') + '</time>' : '') + '</p>' : '';
 
   let head = headHtml({ title: title, ogTitle: item.name, description: description, url: url, jsonLd: [programJsonLd(item, url, ctx.geo), breadcrumbJsonLd(crumbs, item.name + " breadcrumb")] });
   if (g) head = head.replace('  <link rel="stylesheet" href="/styles.css">', '  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">\n  <link rel="stylesheet" href="/styles.css">');
@@ -3017,23 +3081,32 @@ function buildLlmsFiles(listings) {
     mdLink("Private coaches and featured programs", SITE + OFFER_PATH, "Free for 3 months, then $25 per month for a private coach spot or $40 per month for a Featured program. No contract and no card needed to start.")
   ]);
   section("Optional", [
-    mdLink("Full program directory", SITE + "/llms-full.txt", "Plain-text details for all " + count(listings.length) + ", plus links to " + combos.length + " pages that combine a town and a sport."),
+    mdLink("Full program directory", SITE + "/llms-full.txt", "Plain-text details for all " + count(listings.length) + ", including verified registration dates, plus links to " + combos.length + " pages that combine a town and a sport."),
     mdLink("Weekend Quest", "https://weekend.knoxkidsports.com/", "Weekend family adventures in the Knoxville area."),
     mdLink("XML sitemap", SITE + "/sitemap.xml", "Complete list of indexable pages.")
   ]);
 
   const full = intro.concat([""]);
   full.push("## All programs", "");
-  full.push("Contact details, registration information and updates are on each program page and on the program's official website.", "");
+  full.push("Registration details below are included only for current or upcoming registration windows verified on official sources. Contact details and updates are on each program page and on the program's official website.", "");
+  const llmsRegs = loadRegs();
   const areaName = (a) => a === "City" ? "Knoxville City & South Knoxville" : (AREA_TOWN[a] || a);
   const sentence = (label, value) => label + md(value).replace(/\.+$/, "") + ".";
   listings.forEach((item) => {
     const facts = [];
     if (item.featured) facts.push("Featured program.");
     if (item.activities && item.activities.length) facts.push(sentence("Activities: ", item.activities.map((a) => a === "Other" ? "Other clubs and activities" : activityLabel(a)).join(", ")));
-    if (item.ageDisplay) facts.push(sentence("Ages: ", item.ageDisplay));
+    if (item.ageDisplay) facts.push(sentence("Ages: ", String(item.ageDisplay).replace(/^Ages\s+(?=\d)/i, "")));
     if (item.areas && item.areas.length) facts.push(sentence("Areas: ", item.areas.map(areaName).join(", ")));
     if (item.seasonDisplay) facts.push(sentence("Season: ", item.seasonDisplay));
+    const registration = staticRegistration(llmsRegs[item.id]);
+    if (registration) {
+      const reg = llmsRegs[item.id];
+      let text = "Registration" + (reg.season ? " (" + md(reg.season) + ")" : "") + ": " + md(registration.line.replace(/^Registration /, "")) + ".";
+      if (reg.note) text += " " + endSentence(md(reg.note));
+      if (registration.checked) text += " Registration checked " + registration.checked + ".";
+      facts.push(text);
+    }
     if (item.location) facts.push(sentence("Location: ", item.location));
     if (item.description) {
       const d = md(item.description);
