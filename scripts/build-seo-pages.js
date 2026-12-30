@@ -1735,7 +1735,7 @@ function footerHtml() {
     '    <div class="wrap footer-inner">',
     '      <div class="footer-brand"><img src="/assets/logo.svg" width="32" height="32" alt=""><div><strong>Knox Kids Sports &amp; Clubs</strong><p>A free, family-run directory of kids sports, clubs and activities around Knoxville and East Tennessee.</p></div></div>',
     "      <p>Verified from official program sites. " + REVIEW_NOTE + " Free for families &mdash; featured listings, private coach spots and gear links are always labeled.</p>",
-    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/guides/">Guides</a> <span aria-hidden="true">&middot;</span> <a href="/my-programs/">My Programs</a> <span aria-hidden="true">&middot;</span> <a href="/about/">About</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://weekend.knoxkidsports.com/">Weekend Quest: family adventures &amp; points</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a> <span aria-hidden="true">&middot;</span> <a href="' + OFFER_PATH + '">Coaches &amp; programs: 3 months free</a></p>',
+    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/guides/">Guides</a> <span aria-hidden="true">&middot;</span> <a href="/my-programs/">My Programs</a> <span aria-hidden="true">&middot;</span> <a href="/about/">About</a> <span aria-hidden="true">&middot;</span> <a href="/link-to-us/">Link to us</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://weekend.knoxkidsports.com/">Weekend Quest: family adventures &amp; points</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a> <span aria-hidden="true">&middot;</span> <a href="' + OFFER_PATH + '">Coaches &amp; programs: 3 months free</a></p>',
     '      <p class="footer-icons-note">' + 'Program names and icons belong to their owners. Programs can <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Claim or update a listing - " + SITE_NAME) + '">claim or update a listing</a>.' + '</p>',
     '      <p>Questions or corrections? Email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> or <a href="' + REPO_URL + '" rel="noopener noreferrer" target="_blank">suggest it on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>',
     "    </div>",
@@ -2831,7 +2831,8 @@ function buildSitemap(combos, programIds) {
     .concat(combos.map((c) => ({ loc: SITE + "/" + c.slug + "/", changefreq: "weekly", priority: "0.6" })))
     .concat((programIds || []).map((id) => ({ loc: SITE + "/programs/" + id + "/", changefreq: "monthly", priority: "0.5", lastmod: PROGRAM_LASTMOD })))
     .concat([{ loc: SITE + OFFER_PATH, changefreq: "monthly", priority: "0.4" }])
-    .concat([{ loc: SITE + ABOUT_PATH, changefreq: "monthly", priority: "0.4", lastmod: [ABOUT_CREATED, LASTMOD, REGS_UPDATED || ""].sort().pop() }]);
+    .concat([{ loc: SITE + ABOUT_PATH, changefreq: "monthly", priority: "0.4", lastmod: [ABOUT_CREATED, LASTMOD, REGS_UPDATED || ""].sort().pop() }])
+    .concat([{ loc: SITE + LINK_PATH, changefreq: "monthly", priority: "0.3", lastmod: LINK_CREATED }]);
   return {
     count: urls.length,
     xml:
@@ -3100,6 +3101,7 @@ function buildAboutPage(listings) {
     '      <section aria-labelledby="about-support">',
     '        <h2 id="about-support">How the site is supported</h2>',
     '        <p>Browsing is free for families, and regular program listings are free. Featured programs and private coach spots are optional paid placements, and all paid placements are labeled. See <a href="' + OFFER_PATH + '">For Coaches &amp; Programs</a> or <a href="/add-your-program/">add your program for free</a>.</p>',
+    '        <p>Run a listed program, school PTO or community site? You can add a free <a href="/link-to-us/">Find us on Knox Kids Sports &amp; Clubs badge or link</a> to your website.</p>',
     "        <p>Affiliate links: we may earn a commission from qualifying purchases at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>",
     "      </section>",
     '      <section aria-labelledby="about-contact">',
@@ -3119,6 +3121,101 @@ function buildAboutPage(listings) {
   fs.mkdirSync(path.join(ROOT, "about"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "about", "index.html"), html);
   console.log("wrote about/index.html");
+}
+
+// /link-to-us/: badge and link snippets for listed programs, PTAs and local sites (approved Dec 29, 2026).
+const LINK_PATH = "/link-to-us/";
+const LINK_CREATED = "2026-12-29";
+const BADGE_W = 280;
+const BADGE_H = 68;
+
+function buildLinkToUsPage() {
+  const url = SITE + LINK_PATH;
+  const title = "Link to Us: Free Badge for Programs | " + SITE_NAME;
+  const description = "Add a free \u201cFind us on Knox Kids Sports & Clubs\u201d badge or text link to your program, school or community website. Copy-paste HTML and badge downloads.";
+  const crumbs = [{ name: "Home", path: "/" }, { name: "Link to Us", path: LINK_PATH }];
+  const badge1x = SITE + "/img/badge/find-us-on-knox-kids-sports.png";
+  const badge2x = SITE + "/img/badge/find-us-on-knox-kids-sports@2x.png";
+  const badgeSvg = SITE + "/img/badge/find-us-on-knox-kids-sports.svg";
+  const imgTag = '<img src="' + badge1x + '" srcset="' + badge1x + ' 1x, ' + badge2x + ' 2x" width="' + BADGE_W + '" height="' + BADGE_H + '" alt="Find us on Knox Kids Sports &amp; Clubs">';
+  const homeSnippet = '<a href="' + SITE + '/">\n  ' + imgTag + '\n</a>';
+  const listingSnippet = '<a href="' + SITE + '/programs/your-program-name/">\n  ' + imgTag + '\n</a>';
+  const textHome = '<a href="' + SITE + '/">Find us on Knox Kids Sports &amp; Clubs</a>';
+  const textListing = '<a href="' + SITE + '/programs/your-program-name/">Find us on Knox Kids Sports &amp; Clubs</a>';
+  const page = {
+    "@type": "WebPage",
+    "@id": url + "#page",
+    url: url,
+    name: "Link to " + SITE_NAME,
+    description: description,
+    inLanguage: "en-US",
+    isPartOf: { "@type": "WebSite", "@id": SITE + "/#website", name: SITE_NAME, url: SITE + "/" },
+    about: { "@id": SITE + "/#organization" },
+    publisher: { "@id": SITE + "/#organization" },
+    primaryImageOfPage: { "@type": "ImageObject", url: badge2x, width: BADGE_W * 2, height: BADGE_H * 2 }
+  };
+  const html = [
+    headHtml({
+      title: title, description: description, url: url,
+      jsonLd: [{ "@context": "https://schema.org", "@graph": [page] }, breadcrumbJsonLd(crumbs, "Link to Us breadcrumb")]
+    }),
+    "<body>",
+    siteHeader().replace("Skip to listings", "Skip to content"),
+    '  <main id="main-content">',
+    '  <section class="hero hero-page">',
+    '    <div class="wrap">',
+    '      <p class="eyebrow">For programs, schools and community sites</p>',
+    "      <h1>Link to Knox Kids Sports &amp; Clubs</h1>",
+    '      <p class="lead">Is your program listed here? Add a small free badge or a text link to your website so families can find you, and other local programs, in one place.</p>',
+    "    </div>",
+    "  </section>",
+    "",
+    '  <div class="wrap" id="results" tabindex="-1">',
+    breadcrumbHtml(crumbs),
+    '    <div class="about-content link-content">',
+    '      <section aria-labelledby="link-badge">',
+    '        <h2 id="link-badge">The badge</h2>',
+    '        <p class="badge-preview"><img src="/img/badge/find-us-on-knox-kids-sports.svg" width="' + BADGE_W + '" height="' + BADGE_H + '" alt="Find us on Knox Kids Sports &amp; Clubs badge"></p>',
+    '        <p>Download: <a href="/img/badge/find-us-on-knox-kids-sports.png" download>PNG</a> (' + BADGE_W + ' &times; ' + BADGE_H + ') &middot; <a href="/img/badge/find-us-on-knox-kids-sports@2x.png" download>PNG for sharp screens</a> (' + (BADGE_W * 2) + ' &times; ' + (BADGE_H * 2) + ') &middot; <a href="/img/badge/find-us-on-knox-kids-sports.svg" download>SVG</a></p>',
+    "        <p>Please use the badge as it is, without changing its colors or wording.</p>",
+    "      </section>",
+    '      <section aria-labelledby="link-home">',
+    '        <h2 id="link-home">Badge linking to our homepage</h2>',
+    "        <p>Copy this code and paste it into your website where you want the badge to appear.</p>",
+    '        <label class="snippet-label" for="snippet-home">HTML for the badge</label>',
+    '        <textarea class="snippet" id="snippet-home" readonly rows="4" spellcheck="false">' + esc(homeSnippet) + "</textarea>",
+    "      </section>",
+    '      <section aria-labelledby="link-listing">',
+    '        <h2 id="link-listing">Badge linking to your own listing</h2>',
+    "        <p>To send families straight to your program&#39;s page on our site, use this version and change <code>your-program-name</code> to your listing&#39;s address. To find it, search for your program on <a href=\"/\">the homepage</a> and open its page; the address in your browser looks like <code>" + SITE + "/programs/your-program-name/</code>. Copy that address and paste it in place of the example.</p>",
+    '        <label class="snippet-label" for="snippet-listing">HTML for the badge, linking to your listing</label>',
+    '        <textarea class="snippet" id="snippet-listing" readonly rows="4" spellcheck="false">' + esc(listingSnippet) + "</textarea>",
+    "      </section>",
+    '      <section aria-labelledby="link-text">',
+    '        <h2 id="link-text">Prefer a plain text link?</h2>',
+    "        <p>A short text link works well in a footer, a resources page or a newsletter.</p>",
+    '        <label class="snippet-label" for="snippet-text">HTML for a text link to our homepage</label>',
+    '        <textarea class="snippet" id="snippet-text" readonly rows="2" spellcheck="false">' + esc(textHome) + "</textarea>",
+    '        <label class="snippet-label" for="snippet-text-listing">HTML for a text link to your listing</label>',
+    '        <textarea class="snippet" id="snippet-text-listing" readonly rows="2" spellcheck="false">' + esc(textListing) + "</textarea>",
+    "      </section>",
+    '      <section aria-labelledby="link-help">',
+    '        <h2 id="link-help">Questions?</h2>',
+    '        <p>If you need help adding the badge, or want us to send you your listing&#39;s address, email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>. Not listed yet? <a href="/add-your-program/">Add your program for free</a>.</p>',
+    '        <p class="offer-actions"><a class="btn" href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Link to us - " + SITE_NAME) + '">Email us</a> <a class="btn btn-outline" href="/about/">About this directory</a></p>',
+    "      </section>",
+    "    </div>",
+    "  </div>",
+    "  </main>",
+    "",
+    footerHtml(),
+    "</body>",
+    "</html>",
+    ""
+  ].join("\n");
+  fs.mkdirSync(path.join(ROOT, "link-to-us"), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, "link-to-us", "index.html"), html);
+  console.log("wrote link-to-us/index.html");
 }
 
 function md(value) {
@@ -3200,6 +3297,7 @@ function buildLlmsFiles(listings) {
   }
   section("Guides", guides);
   section("For coaches and program organizers", [
+    mdLink("Link to us", SITE + LINK_PATH, "Free badge and text link for listed programs, schools and community sites."),
     mdLink("Add your program for free", SITE + "/add-your-program/", "Submit a youth sports program, club, camp or activity. Every submission is reviewed against the official website."),
     mdLink("Private coaches and featured programs", SITE + OFFER_PATH, "Free for 3 months, then $25 per month for a private coach spot or $40 per month for a Featured program. No contract and no card needed to start.")
   ]);
@@ -3301,6 +3399,7 @@ function main() {
 
   buildOfferPage();
   buildAboutPage(listings);
+  buildLinkToUsPage();
 
   fs.mkdirSync(path.join(ROOT, "my-programs"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "my-programs", "index.html"), buildMyProgramsPage());

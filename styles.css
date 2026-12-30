@@ -1095,3 +1095,10 @@ body.home-filtered #results + .season-bar{margin-top:1.25rem}
 
 /* Round 13: keep wrapped inner-page headings balanced, without a lone last word. */
 .hero-page h1{text-wrap:balance}
+
+/* /link-to-us/ badge and copy-paste snippets */
+.link-content .badge-preview{margin:.25rem 0 1rem}
+.link-content .badge-preview img{display:block;max-width:100%;height:auto}
+.link-content .snippet-label{display:block;margin:.9rem 0 .35rem;font-weight:700;font-size:.95rem}
+.link-content textarea.snippet{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.45;background:var(--soft);white-space:pre;overflow-x:auto}
+.link-content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--soft);padding:.05rem .3rem;border-radius:4px;overflow-wrap:anywhere}

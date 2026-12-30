@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="68" viewBox="0 0 280 68" role="img" aria-label="Find us on Knox Kids Sports &amp; Clubs">
+  <title>Find us on Knox Kids Sports &amp; Clubs</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f76707"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+    <clipPath id="ic"><rect x="10" y="12" width="44" height="44" rx="11"/></clipPath>
+  </defs>
+  <rect x="1" y="1" width="278" height="66" rx="14" fill="#fffaf6" stroke="#c2410c" stroke-width="2"/>
+  <g clip-path="url(#ic)">
+    <rect x="10" y="12" width="44" height="44" fill="url(#bg)"/>
+    <path d="M8.6 57.4v-11l10.3-7.6 6.2 4.1 8.9-5.5 10.3 7.6 11-5.5v18z" fill="#9a3412"/>
+    <path d="M8.6 57.4v-6.9l9.6-4.8 8.3 3.4 9.6-5.5 9.6 5.5 9.6-3.4v11.7z" fill="#7c2d12"/>
+    <circle cx="32" cy="27.1" r="7.9" fill="#fff"/>
+    <path d="M26.6 21.9c2.9 3 2.9 7.4 0 10.4M37.4 21.9c-2.9 3-2.9 7.4 0 10.4" fill="none" stroke="#e8590c" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <text x="66" y="29" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#9a3412">FIND US ON</text>
+  <text x="66" y="49" font-family="Arial, Helvetica, sans-serif" font-size="16.5" font-weight="700" fill="#1f2933">Knox Kids Sports &amp; Clubs</text>
+</svg>
