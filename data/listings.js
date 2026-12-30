@@ -523,7 +523,7 @@ window.KNOX_LISTINGS = [
     "location": "4216 Sutherland Ave, Knoxville, TN 37919",
     "description": "Knoxville's studio since 1957 offering ballet, modern, jazz, tap, pointe and creative movement for preschoolers on up.",
     "website": "https://www.dancersstudioknox.com/",
-    "contact": "(865) 584-9636 · admin@dancersstudioknox.com",
+    "contact": "(865) 584-9636 · admin@dancerstudioknox.com",
     "featured": false
   },
   {
