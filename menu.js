@@ -1,5 +1,5 @@
 /* Knox Kids Sports & Clubs – phone header menu.
-   At phone widths the header links (Sign-ups, Add your program, Weekend Quest, Advertise) live behind a Menu button.
+   At phone widths the header links (Sign-ups, Add your program, Knox Weekend, Advertise) live behind a Menu button.
    "My Programs" stays in the header. On desktop the button is hidden and the links sit inline.
    Real button with aria-expanded / aria-controls; Escape or a click/tap outside closes it, and Escape returns focus to the button.
    No animation, so it behaves the same with "reduce motion". Vanilla JS, no build step. */

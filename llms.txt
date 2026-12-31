@@ -83,5 +83,5 @@ The directory is free for families and regular listings are free. Featured progr
 ## Optional
 
 - [Full program directory](https://knoxkidsports.com/llms-full.txt): Plain-text details for all 221 programs, including verified registration dates, plus links to 80 pages that combine a town and a sport.
-- [Weekend Quest](https://weekend.knoxkidsports.com/): Weekend family adventures in the Knoxville area.
+- [Knox Weekend](https://knoxweekend.com/): Weekend events and things to do in Knoxville for adults and families.
 - [XML sitemap](https://knoxkidsports.com/sitemap.xml): Complete list of indexable pages.

@@ -1,18 +1,17 @@
 /* Knox Kids Sports & Clubs – "This weekend near you" strip.
-   Reads the public Knox Weekend Quest feed at runtime (https://weekend.knoxkidsports.com/data/weekend.json, CORS-open, owned by
-   the Weekend Quest site) and shows a few picks that link out to Weekend Quest: events that overlap the coming Saturday-Sunday
+   Reads the public Knox Weekend feed at runtime (https://knoxweekend.com/data/weekend.json, CORS-open, owned by
+   the Knox Weekend site) and shows a few picks that link out to Knox Weekend: events that overlap the coming Saturday-Sunday
    and activities that are in season now. Nothing from that site is copied into this repo. If the feed is missing, empty or
    fails, the static "Plan your weekend" link card in index.html stays as it is.
    Feed item fields used: type (event|activity), title, url, dates {start,end,display,tba,recurring} (events), months_in_season
-   (activities), town, area, lat, lng (null = no pin), age_min, age_max, cost_tier, setting, category.
+   (activities), town, area, lat, lng (null = no pin), age_min, age_max, cost_tier, setting, category, audience (optional: families | everyone | adults; adults and other values are hidden), logo (optional).
    The visitor's home and Age filter come from window.KNOX_HOME (set by app.js) and are never sent anywhere. */
 (function () {
   "use strict";
-  var SITE = "https://weekend.knoxkidsports.com";
+  var SITE = "https://knoxweekend.com";
   var FEED = SITE + "/data/weekend.json";
-  // Venue logos: Weekend Quest self-hosts them and lists which items have one in /js/logo-data.js (window.KWQ_LOGOS, CORS-open).
-  var LOGO_DATA = SITE + "/js/logo-data.js";
-  var logos = null; // { id: "/img/logos/<id>.webp" } for items that have a logo; null until loaded (or if it fails)
+  // Venue logos: Knox Weekend may include an optional logo field on a feed item. Only relative paths or HTTPS URLs on
+  // knoxweekend.com are used; everything else gets an initials badge.
   var MAX_EVENTS = 3, MAX = 6;
   var AGE_RANGES = { "3-5": [3, 5], "6-8": [6, 8], "9-12": [9, 12], "13-15": [13, 15] };
   var root = document.getElementById("weekend");
@@ -28,7 +27,7 @@
   function num(v) { if (v === null || v === undefined || v === "") return null; var n = typeof v === "number" ? v : parseFloat(v); return isFinite(n) ? n : null; }
   function str(v) { return typeof v === "string" ? v.trim() : (typeof v === "number" ? String(v) : ""); }
   function wqUrl(u) {
-    try { var x = new URL(u, SITE); return x.protocol === "https:" && /(^|\.)knoxkidsports\.com$/.test(x.hostname) ? x.href : SITE; } catch (e) { return SITE; }
+    try { var x = new URL(u, SITE + "/"); return x.protocol === "https:" && x.hostname === "knoxweekend.com" && !x.port && !x.username && !x.password ? x.href : SITE + "/"; } catch (e) { return SITE + "/"; }
   }
   function toDay(v) { // "YYYY-MM-DD" -> local noon, so timezone shifts never change the day
     if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}/.test(v)) return null;
@@ -45,6 +44,7 @@
   }
   function normalize(r) {
     if (!r || typeof r !== "object") return null;
+    if (Object.prototype.hasOwnProperty.call(r, "audience") && r.audience !== "families" && r.audience !== "everyone") return null;
     var title = str(r.title || r.name);
     if (!title) return null;
     var o = { title: title.slice(0, 120), type: r.type === "event" ? "event" : "activity", url: wqUrl(str(r.url)) };
@@ -65,6 +65,7 @@
     o.kind = str(r.category).slice(0, 24);
     var id = str(r.id);
     o.id = /^[A-Za-z0-9._-]{1,80}$/.test(id) ? id : "";
+    o.logo = safeLogo(r.logo);
     return o;
   }
 
@@ -131,9 +132,15 @@
     box.textContent = "";
     box.appendChild(el("span", "prog-initials", initials(x.title)));
   }
-  function logoFor(x) {
-    var p = logos && x.id ? logos[x.id] : null;
-    return typeof p === "string" && /^\/img\/logos\/[A-Za-z0-9._-]+\.webp$/.test(p) ? SITE + p : null;
+  function logoFor(x) { return x.logo || null; }
+  function safeLogo(p) {
+    if (typeof p !== "string" || !p.trim()) return null;
+    p = p.trim();
+    if (!/^\/(?!\/)/.test(p) && !/^https:\/\//i.test(p)) return null;
+    try {
+      var x = new URL(p, SITE + "/");
+      return x.protocol === "https:" && x.hostname === "knoxweekend.com" && !x.port && !x.username && !x.password ? x.href : null;
+    } catch (e) { return null; }
   }
   function logoBox(x) {
     var box = el("span", "prog-icon wk-logo");
@@ -184,27 +191,14 @@
       listEl.appendChild(li);
     });
     titleEl.textContent = "This weekend near you";
-    subEl.textContent = fmtDay(span.sat) + "\u2013" + fmtDay(span.sun) + " picks from Knox Weekend Quest" +
+    subEl.textContent = fmtDay(span.sat) + "\u2013" + fmtDay(span.sun) + " picks from Knox Weekend" +
       (home ? ", closest to your home first (straight-line miles)." : ". Set \u201cNear me\u201d above to see the closest first.") +
       (age ? " Matching Age " + age + "." : "");
-    ctaEl.textContent = "See all on Weekend Quest";
+    ctaEl.textContent = "See all on Knox Weekend";
     listEl.hidden = false;
     root.classList.add("has-feed");
   }
 
-  function loadLogos() {
-    // Read the logo list as text (not as a script) and parse the JSON object in it. If anything fails, every card gets a badge.
-    return fetch(LOGO_DATA, { mode: "cors", credentials: "omit", signal: ctlSignal() })
-      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.text(); })
-      .then(function (t) {
-        var m = /window\.KWQ_LOGOS\s*=\s*(\{[\s\S]*\})\s*;?\s*$/.exec(t.trim());
-        var obj = m ? JSON.parse(m[1]) : null;
-        var out = {};
-        if (obj && typeof obj === "object") Object.keys(obj).forEach(function (k) { if (obj[k] && typeof obj[k].logo === "string") out[k] = obj[k].logo; });
-        logos = out;
-      })
-      .catch(function () { logos = null; });
-  }
   var ctlRef = null;
   function ctlSignal() { return ctlRef ? ctlRef.signal : undefined; }
 
@@ -217,12 +211,9 @@
       .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
       .then(function (json) {
         var items = listFrom(json).map(normalize).filter(Boolean);
-        // Wait for the logo list too (same timeout), so cards are drawn once with their logo or badge and nothing shifts.
-        return loadLogos().then(function () {
-          clearTimeout(timer);
-          raw = items;
-          render();
-        });
+        clearTimeout(timer);
+        raw = items;
+        render();
       })
       .catch(function () { clearTimeout(timer); /* keep the static "Plan your weekend" card */ });
   }

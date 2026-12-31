@@ -1668,7 +1668,7 @@ function siteHeader() {
     '          <a class="nav-link" href="/guides/">Guides</a>',
     '          <a class="nav-link" href="/for-coaches-and-programs/">Coaches</a>',
     '          <a class="nav-link" href="/add-your-program/">Add your program</a>',
-    '          <a class="nav-link" href="https://weekend.knoxkidsports.com/">Weekend Quest</a>',
+    '          <a class="nav-link" href="https://knoxweekend.com/">Knox Weekend</a>',
     '          <a class="nav-link" href="mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Advertising inquiry - ' + SITE_NAME) + '">Advertise</a>',
     '        </div>',
     '        <a class="nav-link nav-fav" href="/my-programs/" data-saved-nav><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.9l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.5l6.3-.8z"/></svg><span class="nav-label">My Programs</span><span class="fav-count" data-fav-count hidden></span></a>',
@@ -1735,7 +1735,7 @@ function footerHtml() {
     '    <div class="wrap footer-inner">',
     '      <div class="footer-brand"><img src="/assets/logo.svg" width="32" height="32" alt=""><div><strong>Knox Kids Sports &amp; Clubs</strong><p>A free, family-run directory of kids sports, clubs and activities around Knoxville and East Tennessee.</p></div></div>',
     "      <p>Verified from official program sites. " + REVIEW_NOTE + " Free for families &mdash; featured listings, private coach spots and gear links are always labeled.</p>",
-    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/guides/">Guides</a> <span aria-hidden="true">&middot;</span> <a href="/my-programs/">My Programs</a> <span aria-hidden="true">&middot;</span> <a href="/about/">About</a> <span aria-hidden="true">&middot;</span> <a href="/link-to-us/">Link to us</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://weekend.knoxkidsports.com/">Weekend Quest: family adventures &amp; points</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a> <span aria-hidden="true">&middot;</span> <a href="' + OFFER_PATH + '">Coaches &amp; programs: 3 months free</a></p>',
+    '      <p class="footer-links"><a href="/">All programs</a> <span aria-hidden="true">&middot;</span> <a href="/sign-ups/">Sign-ups open now</a> <span aria-hidden="true">&middot;</span> <a href="/guides/">Guides</a> <span aria-hidden="true">&middot;</span> <a href="/my-programs/">My Programs</a> <span aria-hidden="true">&middot;</span> <a href="/about/">About</a> <span aria-hidden="true">&middot;</span> <a href="/link-to-us/">Link to us</a> <span aria-hidden="true">&middot;</span> <a href="/add-your-program/">Add your program (free)</a> <span aria-hidden="true">&middot;</span> <a href="https://knoxweekend.com/">Knox Weekend: weekend ideas for adults and families</a> <span aria-hidden="true">&middot;</span> <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Advertising inquiry - " + SITE_NAME) + '">Advertise / feature</a> <span aria-hidden="true">&middot;</span> <a href="' + OFFER_PATH + '">Coaches &amp; programs: 3 months free</a></p>',
     '      <p class="footer-icons-note">' + 'Program names and icons belong to their owners. Programs can <a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Claim or update a listing - " + SITE_NAME) + '">claim or update a listing</a>.' + '</p>',
     '      <p>Questions or corrections? Email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> or <a href="' + REPO_URL + '" rel="noopener noreferrer" target="_blank">suggest it on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>',
     "    </div>",
@@ -1746,10 +1746,10 @@ function footerHtml() {
   ].join("\n");
 }
 
-// Sister-site pointer to Knox Weekend Quest's ice skating guide: shown on /hockey/ and the Farragut hub /farragut/.
+// Sister-site pointer to Knox Weekend's ice skating guide: shown on /hockey/ and the Farragut hub /farragut/.
 const SISTER_ICE_SKATING_GUIDE =
   '    <p class="sister-note"><span class="sister-note-label">Just want to try ice skating?</span> See our family guide to ' +
-  '<a href="https://weekend.knoxkidsports.com/guides/ice-skating-in-knoxville-with-kids/">ice skating in Knoxville with kids</a>' +
+  '<a href="https://knoxweekend.com/guides/ice-skating-in-knoxville-with-kids/">ice skating in Knoxville with kids</a>' +
   ', with public skate times at Cool Sports in Farragut.</p>';
 
 // Link to our own Spring 2027 flag football guide, shown on /flag-football/ (the guide callout below the
@@ -1762,8 +1762,8 @@ const FLAG_SPRING_GUIDE =
 // Winter sports gets both sister-site guides.
 const SISTER_WINTER_GUIDES =
   '    <p class="sister-note"><span class="sister-note-label">Winter break plans?</span> See our sister site\u2019s ' +
-  '<a href="https://weekend.knoxkidsports.com/guides/winter-break-activities-for-kids-in-knoxville/">Winter break activities for kids in Knoxville</a> guide' +
-  ', or find rinks in the <a href="https://weekend.knoxkidsports.com/guides/ice-skating-in-knoxville-with-kids/">ice skating in Knoxville with kids</a> guide.</p>';
+  '<a href="https://knoxweekend.com/guides/winter-break-activities-for-kids-in-knoxville/">Winter break activities for kids in Knoxville</a> guide' +
+  ', or find rinks in the <a href="https://knoxweekend.com/guides/ice-skating-in-knoxville-with-kids/">ice skating in Knoxville with kids</a> guide.</p>';
 
 function faqHtml(faq, heading) {
   const lines = [
@@ -3303,7 +3303,7 @@ function buildLlmsFiles(listings) {
   ]);
   section("Optional", [
     mdLink("Full program directory", SITE + "/llms-full.txt", "Plain-text details for all " + count(listings.length) + ", including verified registration dates, plus links to " + combos.length + " pages that combine a town and a sport."),
-    mdLink("Weekend Quest", "https://weekend.knoxkidsports.com/", "Weekend family adventures in the Knoxville area."),
+    mdLink("Knox Weekend", "https://knoxweekend.com/", "Weekend events and things to do in Knoxville for adults and families."),
     mdLink("XML sitemap", SITE + "/sitemap.xml", "Complete list of indexable pages.")
   ]);
 

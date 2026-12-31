@@ -383,7 +383,7 @@ const GUIDES = [
       { q: "What kinds of summer camps are there in Knoxville?", a: "Local options include sports camps, swim programs, nature and outdoor camps, zoo and museum camps, art, theater, STEM, riding and sailing camps. Our summer camps page lists them in one place." },
       { q: "Are there summer camps for preschoolers?", a: "Some local camps and programs welcome preschool-age children. Use the age filter on the homepage and choose ages 3 to 5 to see programs for younger kids." },
       { q: "What should my child bring to day camp?", a: "Most day camps ask for a labeled water bottle, lunch and snacks unless lunch is provided, sunscreen, and swim gear on swim days. Check the camp's own packing list." },
-      { q: "What can our family do on summer weekends?", a: "Our sister site Knox Weekend Quest shares family-friendly things to do around Knoxville, including parks, museums and outdoor spots." }
+      { q: "What can our family do on summer weekends?", a: "Our sister site Knox Weekend shares weekend ideas for adults and families around Knoxville, including parks, museums and outdoor spots." }
     ],
     weekend: true,
     related: ["gymnastics-dance-swim-knoxville-2027", "spring-soccer-knoxville-2027", "spring-baseball-softball-knoxville-2027"]
@@ -697,7 +697,7 @@ function relatedSection(g) {
   lines.push("      </ul>");
   lines.push('      <p><a href="/guides/">See all guides</a></p>');
   if (g.weekend) {
-    lines.push('      <p class="sister-note"><span class="sister-note-label">Weekend plans?</span> Our sister site <a href="https://weekend.knoxkidsports.com/">Knox Weekend Quest</a> has family-friendly things to do around Knoxville.</p>');
+    lines.push('      <p class="sister-note"><span class="sister-note-label">Weekend plans?</span> Our sister site <a href="https://knoxweekend.com/">Knox Weekend</a> has weekend ideas for adults and families around Knoxville.</p>');
   }
   lines.push("    </section>");
   return lines.join("\n");
@@ -864,7 +864,7 @@ function hubHtml(listings, regs) {
     GUIDES.map((g) => guideCardHtml(g, "h3")).join("\n"),
     "      </ul>",
     "    </section>",
-    '    <p class="sister-note"><span class="sister-note-label">Weekend plans?</span> Our sister site <a href="https://weekend.knoxkidsports.com/">Knox Weekend Quest</a> has family-friendly things to do around Knoxville, with guides like <a href="https://weekend.knoxkidsports.com/guides/ice-skating-in-knoxville-with-kids/">ice skating in Knoxville with kids</a>.</p>',
+    '    <p class="sister-note"><span class="sister-note-label">Weekend plans?</span> Our sister site <a href="https://knoxweekend.com/">Knox Weekend</a> has weekend ideas for adults and families around Knoxville, with guides like <a href="https://knoxweekend.com/guides/ice-skating-in-knoxville-with-kids/">ice skating in Knoxville with kids</a>.</p>',
     "  </div>",
     "  </main>",
     "",
